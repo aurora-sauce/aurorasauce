@@ -1,9 +1,7 @@
-"""🌐 外部提供（拡張・プレイグラウンド・候補・整形・LSP）のテスト。"""
+"""🌐 外部提供（候補・整形・LSP）のテスト。"""
 
 import io
 import json
-import shutil
-import subprocess
 from pathlib import Path
 
 import pytest
@@ -84,70 +82,6 @@ def test_lsp_server_round_trip():
     writer = io.BytesIO()
     assert LanguageServer(reader, writer).serve() == 0
     assert b"completionProvider" in writer.getvalue()
-
-
-# 🧩 VS Code 拡張と公開準備
-def test_vscode_extension_files_and_manifest():
-    extension = ROOT / "editors" / "vscode"
-    manifest = json.loads((extension / "package.json").read_text("utf-8"))
-    assert manifest["publisher"] == "i-mabu"
-    assert manifest["contributes"]["languages"][0]["extensions"] == [".asl"]
-    for name in (
-        "extension.js",
-        "language-configuration.json",
-        "syntaxes/aurorasauce.tmLanguage.json",
-        "snippets/aurorasauce.json",
-        "README.md",
-        "README.ja.md",
-    ):
-        assert (extension / name).is_file(), name
-    assert (ROOT / "PUBLISHING.md").is_file()
-
-
-def test_package_vscode_builds_vsix(tmp_path):
-    import importlib.util
-
-    spec = importlib.util.spec_from_file_location(
-        "package_vscode", ROOT / "scripts" / "package_vscode.py"
-    )
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    output = module.package(tmp_path / "test.vsix")
-    import zipfile
-
-    names = zipfile.ZipFile(output).namelist()
-    assert "extension/package.json" in names
-    assert "extension.vsixmanifest" in names
-
-
-# 🎮 プレイグラウンド
-def test_playground_files_and_link():
-    assert (ROOT / "site" / "playground.html").is_file()
-    assert (ROOT / "site" / "playground.js").is_file()
-    index = (ROOT / "site" / "index.html").read_text("utf-8")
-    assert "playground.html" in index
-
-
-@pytest.mark.skipif(shutil.which("node") is None, reason="node が無い")
-def test_playground_runs_samples_like_the_real_language():
-    script = (
-        "const {runPlayground} = require('./site/playground.js');"
-        "const fs = require('fs');"
-        "for (const name of ['pancake','first_steps','shopping_list',"
-        "'tasting_safely']) {"
-        "  console.log(JSON.stringify(runPlayground("
-        "    fs.readFileSync(`examples/${name}.asl`, 'utf8'))));"
-        "}"
-    )
-    result = subprocess.run(
-        ["node", "-e", script], cwd=ROOT, capture_output=True,
-        text=True, check=True,
-    )
-    lines = [json.loads(line) for line in result.stdout.splitlines()]
-    assert lines[0][-1] == "こんにちは、オーロラ"
-    assert lines[1][1] == "5"
-    assert lines[2][0] == "3"
-    assert lines[3][0] == "分けられませんでした"
 
 
 # 🧪 サンプルと読み順

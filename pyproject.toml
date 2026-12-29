@@ -31,9 +31,9 @@ keywords = ["programming-language", "interpreter", "learning", "cooking"]
 
 [project.urls]
 Homepage = "https://aurorasauce.vercel.app/"
-Repository = "https://github.com/i-mabu/aurorasauce"
-Issues = "https://github.com/i-mabu/aurorasauce/issues"
-Changelog = "https://github.com/i-mabu/aurorasauce/blob/main/CHANGELOG.md"
+Repository = "https://github.com/aurora-sauce/aurorasauce"
+Issues = "https://github.com/aurora-sauce/aurorasauce/issues"
+Changelog = "https://github.com/aurora-sauce/aurorasauce/blob/main/CHANGELOG.md"
 
 [project.scripts]
 asl = "asl.cli:main"
