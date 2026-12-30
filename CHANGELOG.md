@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+- 📦 PUBLISHING.mdのVS Codeマーケットプレイス節を、PAT前提から
+  Trusted Publishing（OIDC）方式へ整合させた
+
 ## v2.70.1（2026-12-30）
 
 ### 変更

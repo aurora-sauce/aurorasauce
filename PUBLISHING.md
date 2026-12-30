@@ -28,20 +28,29 @@
 
 ## 🧩 VS Code マーケットプレイス（`i-mabu.aurorasauce`）
 
+公開は Trusted Publishing（OIDC）方式です。PAT・Azure DevOps
+組織・`VSCE_PAT` Secretは不要です。
+
+### 初回だけの手作業
+
 1. https://marketplace.visualstudio.com/manage で発行者
-   （publisher）を作る。分離先リポジトリ `aurora-sauce/vscode-aurorasauce` の `package.json` の
-   `publisher` は `i-mabu` にしてあるので、同じ ID で作るか、
-   作った ID に合わせて書き換える
-2. Azure DevOps で個人用アクセストークン（Marketplace の
-   Manage 権限）を作る
-3. VSIX を作る: 拡張リポジトリで
-   `python scripts/package_vscode.py`
-4. 拡張リポジトリで
-   `npx @vscode/vsce publish --packagePath dist/aurorasauce-vscode-0.1.0.vsix`
-   で公開する（トークンは環境変数や対話入力で渡し、ファイルに
-   残さない）
-5. 公開後は README（英日）と公式サイトへマーケットプレイスの
-   リンクを足す
+   （publisher）を作る。分離先リポジトリ
+   `aurora-sauce/vscode-aurorasauce` の `package.json` の
+   `publisher` は `i-mabu` にしてあるので、同じ ID で作る
+2. Marketplaceのpublisher管理画面で Trusted Publishing
+   ポリシーを登録する
+   - Owner: `aurora-sauce`
+   - Repository name: `vscode-aurorasauce`
+   - Workflow name: `publish-vscode.yml`
+
+### 公開のしかた
+
+- 拡張リポジトリの Actions →「Publish VS Code extension」→
+  Run workflow で実行する。テスト→VSIX作成→
+  `npx @vscode/vsce publish --oidc`（OIDC、Trusted
+  Publishing）の順
+- 公開後は README（英日）と公式サイトへマーケットプレイスの
+  リンクを足す
 
 公開しなくても、拡張リポジトリ
 （`aurora-sauce/vscode-aurorasauce`）の GitHub Release の
