@@ -12,7 +12,7 @@ in Python.
 | Status | In development (pre-alpha; the language is not yet stable) |
 | Official site | https://aurorasauce.vercel.app |
 | Source | GitHub (`aurora-sauce/aurorasauce`) |
-| Implementation | Python 3.11+ |
+| Implementation | Standalone binary (Go) / Python 3.11+ |
 | Changelog | [CHANGELOG.md](CHANGELOG.md) |
 
 The Japanese README ([README.ja.md](README.ja.md)) carries the full,
@@ -108,7 +108,21 @@ full built-in library need the installed `asl` command.
 
 ## 🚀 Install
 
-From PyPI:
+Recommended: the standalone binary (no Python needed).
+Download `asl-go-<os>-<arch>` for your platform
+(linux/amd64, linux/arm64, windows/amd64, darwin/arm64) from the
+[GitHub Releases](https://github.com/aurora-sauce/aurorasauce/releases)
+page and run it directly. It is the full `asl` command —
+`run` / `repl` / `check` / `format` / `lsp` and all built-ins —
+in a single statically linked file. See
+[runtimes/go/README.md](runtimes/go/README.md) for details.
+
+```bash
+./asl-go-linux-amd64 --version   # asl 2.70.1
+./asl-go-linux-amd64 run examples/hello.asl
+```
+
+From PyPI (Python 3.11+):
 
 ```bash
 python -m pip install aurora-sauce-language

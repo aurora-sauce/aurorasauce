@@ -10,8 +10,8 @@
 |---|---|
 | 状態 | 開発中（初期開発段階） |
 | 公式サイト | https://aurorasauce.vercel.app |
-| 入手先 | [PyPI](https://pypi.org/project/aurora-sauce-language/) / GitHub（aurora-sauce/aurorasauce） |
-| 実装 | Python 3.11+ |
+| 入手先 | [GitHub Release](https://github.com/aurora-sauce/aurorasauce/releases)（単体バイナリ）/ [PyPI](https://pypi.org/project/aurora-sauce-language/) |
+| 実装 | 単体バイナリ（Go）/ Python 3.11+ |
 | 更新履歴 | [CHANGELOG.md](CHANGELOG.md) |
 
 ## 📖 概要
@@ -27,7 +27,21 @@
 
 ## 🚀 導入
 
-PyPIから入れるのがおすすめです。
+単体バイナリがおすすめです（Python不要）。
+[GitHub Release](https://github.com/aurora-sauce/aurorasauce/releases)
+からプラットフォームに合った `asl-go-<os>-<arch>`
+（linux/amd64・linux/arm64・windows/amd64・darwin/arm64）を
+入手して、そのまま実行できます。`run` / `repl` / `check` /
+`format` / `lsp` と全組み込みを含む `asl` コマンド全体が
+静的リンクのファイル1つに入っています。詳細は
+[runtimes/go/README.md](runtimes/go/README.md) を見てください。
+
+```bash
+./asl-go-linux-amd64 --version   # asl 2.70.1
+./asl-go-linux-amd64 run examples/hello.asl
+```
+
+PyPIから入れる場合（Python 3.11+）:
 
 ```bash
 python -m pip install aurora-sauce-language

@@ -7,11 +7,17 @@
 ### 追加
 
 - 🍅 Python不要の単体実行系 `asl-go`（Go、標準ライブラリのみ、
-  静的リンク）を `runtimes/go/` に追加した。言語コア
-  （変数・算術・文字列・条件分岐・繰り返し・レシピ・リスト・辞書・
-  基本組み込み）に対応し、examples代表8件でPython版と出力一致を
-  確認済み。対応・未対応範囲は `runtimes/go/README.md` に明記。
-  リリース時は単体バイナリ4種をGitHub Releaseへ添付する
+  静的リンク）を `runtimes/go/` に追加し、完全移行した。
+  CLI全サブコマンド（`run` / `repl` / `check` / `format` / `lsp`）、
+  `import`、組み込み全1,979種に対応し、examples全179件で
+  Python版と出力（stdout・stderr・終了コード・生成ファイル）が
+  完全一致することを確認済み。Python版ソースを `gen.py` で
+  Goへ機械変換する生成方式で、実行時にPythonは不要。
+  対応範囲と既知の差異は `runtimes/go/README.md` に明記。
+  リリース時は単体バイナリ4種（linux/amd64・linux/arm64・
+  windows/amd64・darwin/arm64）をGitHub Releaseへ添付する
+- 🧪 CIに単体実行系のジョブ（生成コード鮮度確認・`go test`・
+  4プラットフォームのクロスビルド確認）を追加した
 
 ### 変更
 
@@ -20,6 +26,9 @@
   （git形式は開発版向けの注記として残した）
 - 📦 PUBLISHING.mdのVS Codeマーケットプレイス節を、PAT前提から
   Trusted Publishing（OIDC）方式へ整合させた
+- 📦 リリースワークフローで単体バイナリ作成後に `dist/` を
+  消してしまう不整合を修正し、4プラットフォームのバイナリが
+  SHA256SUMSとGitHub Releaseへ確実に含まれるようにした
 
 ## v2.70.1（2026-12-30）
 
