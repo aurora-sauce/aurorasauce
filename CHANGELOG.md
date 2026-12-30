@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+### 変更
+
+- 📦 PyPI公開（2.70.1）に伴い、README（英日）の導入案内を
+  `python -m pip install aurora-sauce-language` 形式へ切り替えた
+  （git形式は開発版向けの注記として残した）
 - 📦 PUBLISHING.mdのVS Codeマーケットプレイス節を、PAT前提から
   Trusted Publishing（OIDC）方式へ整合させた
 
