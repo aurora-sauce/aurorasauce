@@ -126,13 +126,17 @@ asl run examples/hello.asl
 
 PyPI and VS Code Marketplace publishing are prepared but not done
 yet; see [PUBLISHING.md](PUBLISHING.md) for the checklist (accounts
-and tokens are the project owner's step). Until then, releases are
-distributed as wheel / sdist / VSIX files on GitHub Releases.
+and tokens are the project owner's step). Until then, the core is
+distributed as wheel / sdist files on
+[GitHub Releases](https://github.com/aurora-sauce/aurorasauce/releases),
+and the VS Code extension as a VSIX on the
+[extension repository's releases](https://github.com/aurora-sauce/vscode-aurorasauce/releases).
 
 ## 🧩 Editor support
 
-- VS Code: install `aurorasauce-vscode-0.1.0.vsix` from the GitHub
-  Release (**Extensions: Install from VSIX...**) for highlighting,
+- VS Code: install `aurorasauce-vscode-0.1.0.vsix` from the
+  [extension repository's GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases)
+  (**Extensions: Install from VSIX...**) for highlighting,
   snippets, completion, hover, diagnostics via `asl check`,
   formatting, and document symbols. See
   [vscode-aurorasauce](https://github.com/aurora-sauce/vscode-aurorasauce).

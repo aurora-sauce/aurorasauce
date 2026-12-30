@@ -27,7 +27,8 @@
 
 ## 🧩 エディタ支援
 
-- VS Code: GitHub Release の `aurorasauce-vscode-0.1.0.vsix` を
+- VS Code: [拡張リポジトリの GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases) の
+  `aurorasauce-vscode-0.1.0.vsix` を
   「拡張機能: VSIX からインストール...」で入れると、ハイライト・
   スニペット・補完・ホバー・`asl check` による診断・整形・
   ドキュメントシンボルが使えます

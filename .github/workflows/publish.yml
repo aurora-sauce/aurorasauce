@@ -1,0 +1,57 @@
+# 📌 タグpushでPyPIへ公開する（Trusted Publisher前提）
+# ⚠️ PyPI側のTrusted Publisher登録が済むまではタグを打たないこと
+#    （未登録のまま実行すると認証で失敗する。手順はPUBLISHING.md）
+name: Publish to PyPI
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+# 💡 同じタグの公開を同時に二重実行しない
+concurrency:
+  group: publish-pypi-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: pypi
+    permissions:
+      # 🔐 Trusted Publisher（OIDC）でトークンなし公開する
+      id-token: write
+    steps:
+      - name: 📥 ソース取得
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 🐍 Python セットアップ
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock.txt
+      # 💡 タグとpyproject.tomlの版が食い違ったら止める
+      - name: 🔍 版とタグの一致検査
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import os, tomllib
+          version = tomllib.load(open("pyproject.toml", "rb"))["project"]["version"]
+          tag = os.environ["TAG"]
+          assert tag == f"v{version}", f"tag {tag} != pyproject version {version}"
+          print(f"version ok: {tag}")
+          PY
+      - name: 📦 ロックどおりのビルド依存
+        run: python -m pip install -r requirements.lock.txt
+      - name: 📦 wheelとsdistを作成
+        run: |
+          rm -rf dist
+          python -I -m build --wheel --sdist --outdir dist .
+          ls -l dist
+      - name: 🚀 PyPIへ公開
+        uses: pypa/gh-action-pypi-publish@release/v1
