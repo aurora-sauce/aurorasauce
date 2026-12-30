@@ -12,9 +12,13 @@
    （使えない場合は `pyproject.toml` の `name` を変える）
 3. PyPI の画面で Trusted Publisher（GitHub Actions 連携）を登録する
    と、トークンなしで公開できる。登録先は
-   `aurora-sauce/aurorasauce`、ワークフローは公開用に用意する
-   `.github/workflows/publish.yml`（未追加。登録後に追加する）
-4. 公開後は `python -m pip install aurora-sauce-language` で
+   `aurora-sauce/aurorasauce`、ワークフローは
+   `.github/workflows/publish.yml`、Environment は `pypi`
+   （ワークフローは追加済み。タグ `v*` の push で自動実行）
+4. ⚠️ Trusted Publisher の登録が済むまでは、版タグ
+   （`v*`）を push しないでください。未登録のままタグを打つと
+   公開ワークフローが認証で失敗します
+5. 公開後は `python -m pip install aurora-sauce-language` で
    入ることを確認し、README（英日）と公式サイトの導入手順を
    その形へ切り替える
 
@@ -30,12 +34,15 @@
    作った ID に合わせて書き換える
 2. Azure DevOps で個人用アクセストークン（Marketplace の
    Manage 権限）を作る
-3. VSIX を作る: `python scripts/package_vscode.py`
-4. `npx @vscode/vsce publish --packagePath dist/aurorasauce-vscode-0.1.0.vsix`
+3. VSIX を作る: 拡張リポジトリで
+   `python scripts/package_vscode.py`
+4. 拡張リポジトリで
+   `npx @vscode/vsce publish --packagePath dist/aurorasauce-vscode-0.1.0.vsix`
    で公開する（トークンは環境変数や対話入力で渡し、ファイルに
    残さない）
 5. 公開後は README（英日）と公式サイトへマーケットプレイスの
    リンクを足す
 
-公開しなくても、GitHub Release の VSIX を
-「拡張機能: VSIX からインストール...」で入れられます。
+公開しなくても、拡張リポジトリ
+（`aurora-sauce/vscode-aurorasauce`）の GitHub Release の
+VSIX を「拡張機能: VSIX からインストール...」で入れられます。

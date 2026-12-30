@@ -4,9 +4,15 @@
 
 ## [Unreleased]
 
-- 🌌 公式サイトとVS Code拡張を専用リポジトリ（`aurora-sauce/aurorasauce-site`、`aurora-sauce/vscode-aurorasauce`）へ分離し、本体は `aurora-sauce` 組織へ移管した
+## v2.70.1（2026-12-30）
 
+### 変更
+
+- 🌌 公式サイトとVS Code拡張を専用リポジトリ（`aurora-sauce/aurorasauce-site`、`aurora-sauce/vscode-aurorasauce`）へ分離し、本体は `aurora-sauce` 組織へ移管した
+- 🚀 リリースワークフロー（タグpushでwheel / sdist / SHA256SUMSをGitHub Releaseへ添付）とPyPI公開ワークフロー（Trusted Publisher前提）を追加し、リリース手順を `RELEASE.md` へ明記した
+- 📝 README（英日）の導入案内を分離後の実態へ合わせ、拡張VSIXの入手先を拡張リポジトリのReleaseにした
 - Issueテンプレートへ機能提案用を追加した（全リポジトリCI・設定再確認、2026-12-28）
+- 🌐 バージョンを `2.70.0` から `2.70.1` に更新（`asl --version` の表示も `asl 2.70.1` になる）
 
 ## v2.70.0（2026-12-26）
 

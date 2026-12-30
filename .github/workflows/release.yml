@@ -1,0 +1,74 @@
+# 📌 タグpushでテスト→wheel/sdist→SHA256SUMS→GitHub Releaseを作成する
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+# 💡 同じタグのリリースを同時に二重実行しない
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: 📥 ソース取得
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 🐍 Python セットアップ
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock.txt
+      # 💡 タグとpyproject.tomlの版が食い違ったら止める
+      - name: 🔍 版とタグの一致検査
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import os, tomllib
+          version = tomllib.load(open("pyproject.toml", "rb"))["project"]["version"]
+          tag = os.environ["TAG"]
+          assert tag == f"v{version}", f"tag {tag} != pyproject version {version}"
+          print(f"version ok: {tag}")
+          PY
+      - name: 📦 ロックどおりの開発・ビルド依存
+        run: python -m pip install -r requirements.lock.txt
+      - name: 📦 本体（依存はロック済みのため追加取得なし）
+        run: python -m pip install -e . --no-deps --no-build-isolation
+      - name: 🧪 一括検証（テスト・Lint・監査・Build）
+        run: python scripts/verify.py
+      # 📦 wheelとsdistを作り、チェックサムを添える
+      # 💡 VSIXは拡張リポジトリ（vscode-aurorasauce）のReleaseで配る
+      - name: 📦 wheelとsdistを作成
+        run: |
+          rm -rf dist
+          python -I -m build --wheel --sdist --outdir dist .
+          cd dist && sha256sum *.whl *.tar.gz > SHA256SUMS && cat SHA256SUMS
+      # 💡 成果物がそろっていなければ公開前に止める
+      - name: 🔍 成果物の確認
+        run: |
+          python - <<'PY'
+          import glob
+          wheels = glob.glob("dist/*.whl")
+          sdists = glob.glob("dist/*.tar.gz")
+          assert len(wheels) == 1 and len(sdists) == 1, (wheels, sdists)
+          print("artifacts ok:", wheels[0], sdists[0])
+          PY
+      - name: 🚀 GitHub Releaseを作成
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" dist/*.whl dist/*.tar.gz dist/SHA256SUMS \
+            --title "$TAG" --generate-notes
