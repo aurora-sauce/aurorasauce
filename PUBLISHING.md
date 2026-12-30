@@ -12,7 +12,7 @@
    （使えない場合は `pyproject.toml` の `name` を変える）
 3. PyPI の画面で Trusted Publisher（GitHub Actions 連携）を登録する
    と、トークンなしで公開できる。登録先は
-   `i-mabu/aurorasauce`、ワークフローは公開用に用意する
+   `aurora-sauce/aurorasauce`、ワークフローは公開用に用意する
    `.github/workflows/publish.yml`（未追加。登録後に追加する）
 4. 公開後は `python -m pip install aurora-sauce-language` で
    入ることを確認し、README（英日）と公式サイトの導入手順を
@@ -25,7 +25,7 @@
 ## 🧩 VS Code マーケットプレイス（`i-mabu.aurorasauce`）
 
 1. https://marketplace.visualstudio.com/manage で発行者
-   （publisher）を作る。`editors/vscode/package.json` の
+   （publisher）を作る。分離先リポジトリ `aurora-sauce/vscode-aurorasauce` の `package.json` の
    `publisher` は `i-mabu` にしてあるので、同じ ID で作るか、
    作った ID に合わせて書き換える
 2. Azure DevOps で個人用アクセストークン（Marketplace の

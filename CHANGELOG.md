@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- 🌌 公式サイトとVS Code拡張を専用リポジトリ（`aurora-sauce/aurorasauce-site`、`aurora-sauce/vscode-aurorasauce`）へ分離し、本体は `aurora-sauce` 組織へ移管した
+
 - Issueテンプレートへ機能提案用を追加した（全リポジトリCI・設定再確認、2026-12-28）
 
 ## v2.70.0（2026-12-26）

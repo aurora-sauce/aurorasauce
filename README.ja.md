@@ -10,7 +10,7 @@
 |---|---|
 | 状態 | 開発中（初期開発段階） |
 | 公式サイト | https://aurorasauce.vercel.app |
-| 入手先 | GitHub（i-mabu/aurorasauce） |
+| 入手先 | GitHub（aurora-sauce/aurorasauce） |
 | 実装 | Python 3.11+ |
 | 更新履歴 | [CHANGELOG.md](CHANGELOG.md) |
 
@@ -31,7 +31,7 @@
   「拡張機能: VSIX からインストール...」で入れると、ハイライト・
   スニペット・補完・ホバー・`asl check` による診断・整形・
   ドキュメントシンボルが使えます
-  （[editors/vscode/README.ja.md](editors/vscode/README.ja.md)）
+  （[vscode-aurorasauce](https://github.com/aurora-sauce/vscode-aurorasauce)）
 - ほかのエディタ: `asl lsp` で言語サーバーが標準入出力で起動します
 - `asl format --check ファイル...` で字下げ確認、
   `asl format --write ファイル...` でその場で書き換え

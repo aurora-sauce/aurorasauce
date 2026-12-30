@@ -11,7 +11,7 @@ in Python.
 |---|---|
 | Status | In development (pre-alpha; the language is not yet stable) |
 | Official site | https://aurorasauce.vercel.app |
-| Source | GitHub (`i-mabu/aurorasauce`) |
+| Source | GitHub (`aurora-sauce/aurorasauce`) |
 | Implementation | Python 3.11+ |
 | Changelog | [CHANGELOG.md](CHANGELOG.md) |
 
@@ -118,7 +118,7 @@ asl --version
 From source:
 
 ```bash
-git clone https://github.com/i-mabu/aurorasauce.git
+git clone https://github.com/aurora-sauce/aurorasauce.git
 cd aurorasauce
 python -m pip install .
 asl run examples/hello.asl
@@ -135,7 +135,7 @@ distributed as wheel / sdist / VSIX files on GitHub Releases.
   Release (**Extensions: Install from VSIX...**) for highlighting,
   snippets, completion, hover, diagnostics via `asl check`,
   formatting, and document symbols. See
-  [editors/vscode/README.md](editors/vscode/README.md).
+  [vscode-aurorasauce](https://github.com/aurora-sauce/vscode-aurorasauce).
 - Other editors: `asl lsp` starts a language server over stdio
   (diagnostics, completion, hover, formatting, document symbols).
   It never connects anywhere and reads no secrets.
