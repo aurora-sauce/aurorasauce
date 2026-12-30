@@ -48,13 +48,28 @@ jobs:
         run: python -m pip install -e . --no-deps --no-build-isolation
       - name: 🧪 一括検証（テスト・Lint・監査・Build）
         run: python scripts/verify.py
+      - name: 🐹 Go セットアップ（単体実行系）
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.24"
+      # 📦 Python不要の単体バイナリ（静的リンク、標準ライブラリのみ）
+      - name: 📦 asl-go 単体バイナリを作成
+        run: |
+          mkdir -p dist
+          cd runtimes/go && go test ./...
+          for target in linux/amd64 linux/arm64 windows/amd64 darwin/arm64; do
+            os=${target%/*}; arch=${target#*/}
+            ext=""; [ "$os" = windows ] && ext=".exe"
+            GOOS=$os GOARCH=$arch CGO_ENABLED=0 go build -trimpath \
+              -ldflags='-s -w' -o "../../dist/asl-go-$os-$arch$ext" .
+          done
       # 📦 wheelとsdistを作り、チェックサムを添える
       # 💡 VSIXは拡張リポジトリ（vscode-aurorasauce）のReleaseで配る
       - name: 📦 wheelとsdistを作成
         run: |
           rm -rf dist
           python -I -m build --wheel --sdist --outdir dist .
-          cd dist && sha256sum *.whl *.tar.gz > SHA256SUMS && cat SHA256SUMS
+          cd dist && sha256sum *.whl *.tar.gz asl-go-* > SHA256SUMS && cat SHA256SUMS
       # 💡 成果物がそろっていなければ公開前に止める
       - name: 🔍 成果物の確認
         run: |
@@ -70,5 +85,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$TAG" dist/*.whl dist/*.tar.gz dist/SHA256SUMS \
+          gh release create "$TAG" dist/*.whl dist/*.tar.gz dist/asl-go-* dist/SHA256SUMS \
             --title "$TAG" --generate-notes
