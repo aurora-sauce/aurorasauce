@@ -61,3 +61,42 @@ jobs:
         run: python -m pip install -e . --no-deps --no-build-isolation
       - name: 🧪 一括検証（テスト・カバレッジ・Lint・依存関係監査・Build）
         run: python scripts/verify.py
+
+  go-runtime:
+    name: 🐹 単体実行系（asl-go）テスト・クロスビルド
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 📥 ソース取得
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 🐹 Go セットアップ
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.24"
+      - name: 🐍 Python セットアップ（生成コード鮮度確認用）
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # 💡 Python版を直したら gen.py で再生成すること。差分が
+      # あれば生成し忘れとして止める
+      - name: 🔍 生成コードの鮮度確認
+        run: |
+          python3 runtimes/go/gen.py
+          python3 runtimes/go/gen_unicode.py > runtimes/go/unicode_data.go
+          gofmt -w runtimes/go/gen_*.go runtimes/go/unicode_data.go
+          git diff --exit-code -- runtimes/go/
+      - name: 🧪 go test
+        working-directory: runtimes/go
+        run: go test ./...
+      - name: 📦 4プラットフォームのクロスビルド確認
+        working-directory: runtimes/go
+        run: |
+          for target in linux/amd64 linux/arm64 windows/amd64 darwin/arm64; do
+            os=${target%/*}; arch=${target#*/}
+            ext=""; [ "$os" = windows ] && ext=".exe"
+            GOOS=$os GOARCH=$arch CGO_ENABLED=0 go build -trimpath \
+              -ldflags='-s -w' -o "/tmp/asl-go-$os-$arch$ext" .
+          done
+          ls -la /tmp/asl-go-*

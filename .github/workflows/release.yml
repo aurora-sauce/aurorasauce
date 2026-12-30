@@ -67,7 +67,8 @@ jobs:
       # 💡 VSIXは拡張リポジトリ（vscode-aurorasauce）のReleaseで配る
       - name: 📦 wheelとsdistを作成
         run: |
-          rm -rf dist
+          # 💡 単体バイナリ（asl-go-*）は消さない
+          rm -f dist/*.whl dist/*.tar.gz dist/SHA256SUMS
           python -I -m build --wheel --sdist --outdir dist .
           cd dist && sha256sum *.whl *.tar.gz asl-go-* > SHA256SUMS && cat SHA256SUMS
       # 💡 成果物がそろっていなければ公開前に止める
@@ -77,8 +78,10 @@ jobs:
           import glob
           wheels = glob.glob("dist/*.whl")
           sdists = glob.glob("dist/*.tar.gz")
+          binaries = glob.glob("dist/asl-go-*")
           assert len(wheels) == 1 and len(sdists) == 1, (wheels, sdists)
-          print("artifacts ok:", wheels[0], sdists[0])
+          assert len(binaries) == 4, binaries
+          print("artifacts ok:", wheels[0], sdists[0], binaries)
           PY
       - name: 🚀 GitHub Releaseを作成
         env:
