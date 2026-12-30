@@ -108,14 +108,14 @@ full built-in library need the installed `asl` command.
 
 ## 🚀 Install
 
-From a GitHub Release wheel:
+From PyPI:
 
 ```bash
-python -m pip install aurora_sauce_language-<version>-py3-none-any.whl
+python -m pip install aurora-sauce-language
 asl --version
 ```
 
-From source:
+From source (development build):
 
 ```bash
 git clone https://github.com/aurora-sauce/aurorasauce.git
@@ -124,13 +124,15 @@ python -m pip install .
 asl run examples/hello.asl
 ```
 
-PyPI and VS Code Marketplace publishing are prepared but not done
-yet; see [PUBLISHING.md](PUBLISHING.md) for the checklist (accounts
-and tokens are the project owner's step). Until then, the core is
+The core is published on
+[PyPI](https://pypi.org/project/aurora-sauce-language/) and also
 distributed as wheel / sdist files on
-[GitHub Releases](https://github.com/aurora-sauce/aurorasauce/releases),
-and the VS Code extension as a VSIX on the
-[extension repository's releases](https://github.com/aurora-sauce/vscode-aurorasauce/releases).
+[GitHub Releases](https://github.com/aurora-sauce/aurorasauce/releases).
+To install a development build from git instead, use
+`python -m pip install "git+https://github.com/aurora-sauce/aurorasauce.git@main"`.
+The VS Code extension is distributed as a VSIX on the
+[extension repository's releases](https://github.com/aurora-sauce/vscode-aurorasauce/releases);
+see [PUBLISHING.md](PUBLISHING.md) for the publishing procedure.
 
 ## 🧩 Editor support
 

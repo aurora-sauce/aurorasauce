@@ -10,7 +10,7 @@
 |---|---|
 | 状態 | 開発中（初期開発段階） |
 | 公式サイト | https://aurorasauce.vercel.app |
-| 入手先 | GitHub（aurora-sauce/aurorasauce） |
+| 入手先 | [PyPI](https://pypi.org/project/aurora-sauce-language/) / GitHub（aurora-sauce/aurorasauce） |
 | 実装 | Python 3.11+ |
 | 更新履歴 | [CHANGELOG.md](CHANGELOG.md) |
 
@@ -25,6 +25,21 @@
 実行はページの中だけで行われ、送信されません。ファイル・`import`・
 全組み込みは本体（`asl`）でどうぞ。
 
+## 🚀 導入
+
+PyPIから入れるのがおすすめです。
+
+```bash
+python -m pip install aurora-sauce-language
+asl --version
+```
+
+開発版をgitから入れたい場合は次を使います。
+
+```bash
+python -m pip install "git+https://github.com/aurora-sauce/aurorasauce.git@main"
+```
+
 ## 🧩 エディタ支援
 
 - VS Code: [拡張リポジトリの GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases) の
@@ -37,9 +52,10 @@
 - `asl format --check ファイル...` で字下げ確認、
   `asl format --write ファイル...` でその場で書き換え
 
-PyPI と VS Code マーケットプレイスへの公開は、公開できる形まで
-整えてあります。アカウントと認証の手順は
-[PUBLISHING.md](PUBLISHING.md) を見てください。
+本体は [PyPI](https://pypi.org/project/aurora-sauce-language/) で
+公開しています。VS Code拡張は拡張リポジトリのReleaseからVSIXで
+入手できます。公開手順は [PUBLISHING.md](PUBLISHING.md) を
+見てください。
 
 サンプルの目的別読み順は
 [examples/README.ja.md](examples/README.ja.md) にあります（179 件）。
