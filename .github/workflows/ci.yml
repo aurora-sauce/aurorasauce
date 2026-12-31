@@ -161,7 +161,12 @@ jobs:
         working-directory: runtimes/rust
         shell: bash
         run: |
-          cargo build --release --locked --target ${{ matrix.target }}
+          # 💡 失敗時は末尾を注釈にも出し、ログを開かなくても読めるようにする
+          if ! cargo build --release --locked --target ${{ matrix.target }} 2>&1 | tee /tmp/cargo-build.log; then
+            tail -n 60 /tmp/cargo-build.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' > /tmp/cargo-build-annotation.txt
+            echo "::error title=cargo build failed::$(cat /tmp/cargo-build-annotation.txt)"
+            exit 1
+          fi
           ls -la target/${{ matrix.target }}/release/${{ matrix.binary }}
 
   docs:
