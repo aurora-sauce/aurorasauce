@@ -106,6 +106,10 @@ jobs:
     name: 🦀 単体実行系（asl-rust）テスト・ビルド（${{ matrix.artifact }}）
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    permissions:
+      contents: read
+      # 💡 ビルド失敗の末尾をPRコメントへ出すため
+      pull-requests: write
     env:
       # 💡 Windowsは生成コードのリンクでメモリ上限に当たりやすいため、
       #    LTOを切って並列度を下げる（他プラットフォームは従来どおり）
@@ -170,6 +174,10 @@ jobs:
           if ! cargo build --release --locked --target ${{ matrix.target }} 2>&1 | tee /tmp/cargo-build.log; then
             tail -n 60 /tmp/cargo-build.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' > /tmp/cargo-build-annotation.txt
             echo "::error title=cargo build failed::$(cat /tmp/cargo-build-annotation.txt)"
+            if [ -n "${{ github.event.pull_request.number }}" ]; then
+              { echo '🦀 cargo build 失敗（${{ matrix.artifact }}）の末尾:'; echo '```'; tail -n 60 /tmp/cargo-build.log; echo '```'; } > /tmp/cargo-build-comment.md
+              GH_TOKEN="${{ github.token }}" gh pr comment "${{ github.event.pull_request.number }}" --body-file /tmp/cargo-build-comment.md || true
+            fi
             exit 1
           fi
           ls -la target/${{ matrix.target }}/release/${{ matrix.binary }}
