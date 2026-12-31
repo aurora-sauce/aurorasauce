@@ -18,6 +18,9 @@
 
 ### 変更
 
+- 🧩 巨大ファイル `src/asl/evaluator.py`（約1.4MB）を担当ごとの
+  ミックスインモジュール `src/asl/_evaluator_*.py`（23ファイル）へ
+  分割した。メソッド本文と公開API・import互換は変えていない
 - 📦 PyPI公開（2.70.1）に伴い、README（英日）の導入案内を
   `python -m pip install aurora-sauce-language` 形式へ切り替えた
   （git形式は開発版向けの注記として残した）
