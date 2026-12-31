@@ -598,7 +598,10 @@ mod local_time {
     extern "C" {
         // 💡 環境変数TZとレジストリのタイムゾーン設定を読み直す
         fn _tzset();
+        // 💡 C側ではマクロで64ビット版へ読み替えられるため実シンボル名を使う
+        #[link_name = "_localtime64_s"]
         fn localtime_s(tm: *mut CTm, timep: *const i64) -> i32;
+        #[link_name = "_gmtime64_s"]
         fn gmtime_s(tm: *mut CTm, timep: *const i64) -> i32;
         fn mktime(tm: *mut CTm) -> i64;
         fn _mkgmtime(tm: *mut CTm) -> i64;
