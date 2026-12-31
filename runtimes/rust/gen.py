@@ -484,8 +484,8 @@ class Generator:
             # 💡 シグナル・Python例外以外はそのまま投げ直す
             self.emit(f"let {exc} = match {exc}.downcast::<Value>() {{")
             self.indent += 1
-            self.emit(f"Ok(boxed) => *boxed,")
-            self.emit(f"Err(payload) => std::panic::resume_unwind(payload),")
+            self.emit("Ok(boxed) => *boxed,")
+            self.emit("Err(payload) => std::panic::resume_unwind(payload),")
             self.indent -= 1
             self.emit("};")
             matched = self.new_temp("matched")
@@ -573,7 +573,7 @@ class Generator:
         self.indent += 1
         self.emit(f"match {payload}.downcast::<Value>() {{")
         self.indent += 1
-        self.emit(f"Ok(boxed) => {{")
+        self.emit("Ok(boxed) => {")
         self.indent += 1
         self.emit(f"if !py_with_exit(&{mgr}, Some(&*boxed)) {{")
         self.indent += 1
@@ -582,7 +582,7 @@ class Generator:
         self.emit("}")
         self.indent -= 1
         self.emit("}")
-        self.emit(f"Err(payload) => {{")
+        self.emit("Err(payload) => {")
         self.indent += 1
         self.emit(f"py_with_exit(&{mgr}, None);")
         self.emit("std::panic::resume_unwind(payload);")

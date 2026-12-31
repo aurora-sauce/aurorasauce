@@ -3,7 +3,6 @@
 # 開発時にPythonのunicodedataから表を生成してGoソースへ埋め込む。
 # 単体バイナリの実行時にはPythonは不要。
 # 使い方: python3 gen_unicode.py > unicode_data.go
-import sys
 import unicodedata
 
 MAX_CP = 0x110000
