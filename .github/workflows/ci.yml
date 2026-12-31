@@ -61,3 +61,134 @@ jobs:
         run: python -m pip install -e . --no-deps --no-build-isolation
       - name: 🧪 一括検証（テスト・カバレッジ・Lint・依存関係監査・Build）
         run: python scripts/verify.py
+
+  go-runtime:
+    name: 🐹 単体実行系（asl-go）テスト・クロスビルド
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 📥 ソース取得
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 🐹 Go セットアップ
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: runtimes/go/go.mod
+          cache-dependency-path: runtimes/go/go.mod
+      - name: 🐍 Python セットアップ（生成コード鮮度確認用）
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # 💡 Python版を直したら gen.py で再生成すること。差分が
+      # あれば生成し忘れとして止める
+      - name: 🔍 生成コードの鮮度確認
+        run: |
+          python3 runtimes/go/gen.py
+          python3 runtimes/go/gen_unicode.py > runtimes/go/unicode_data.go
+          gofmt -w runtimes/go/gen_*.go runtimes/go/unicode_data.go
+          git diff --exit-code -- runtimes/go/
+      - name: 🧪 go test
+        working-directory: runtimes/go
+        run: go test ./...
+      - name: 📦 4プラットフォームのクロスビルド確認
+        working-directory: runtimes/go
+        run: |
+          for target in linux/amd64 linux/arm64 windows/amd64 darwin/arm64; do
+            os=${target%/*}; arch=${target#*/}
+            ext=""; [ "$os" = windows ] && ext=".exe"
+            GOOS=$os GOARCH=$arch CGO_ENABLED=0 go build -trimpath \
+              -ldflags='-s -w' -o "/tmp/asl-go-$os-$arch$ext" .
+          done
+          ls -la /tmp/asl-go-*
+
+  rust-runtime:
+    name: 🦀 単体実行系（asl-rust）テスト・ビルド（${{ matrix.artifact }}）
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      # 💡 ビルド失敗の末尾をPRコメントへ出すため
+      pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            artifact: asl-rust-linux-amd64
+            binary: asl-rust
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            artifact: asl-rust-linux-arm64
+            binary: asl-rust
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            artifact: asl-rust-windows-amd64.exe
+            binary: asl-rust.exe
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            artifact: asl-rust-darwin-arm64
+            binary: asl-rust
+    steps:
+      - name: 📥 ソース取得
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 🦀 Rust セットアップ
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: 🐍 Python セットアップ（生成コード鮮度確認用）
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # 💡 Python版を直したら gen.py で再生成すること。差分が
+      # あれば生成し忘れとして止める
+      - name: 🔍 生成コードの鮮度確認
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          python3 runtimes/rust/gen.py
+          python3 runtimes/rust/gen_unicode.py > runtimes/rust/src/unicode_data.rs
+          # 💡 未追跡の新規生成ファイルも拾うため status で確認する
+          if [ -n "$(git status --porcelain -- runtimes/rust/src/)" ]; then
+            git status --porcelain -- runtimes/rust/src/
+            git diff -- runtimes/rust/src/
+            exit 1
+          fi
+      - name: 🧪 cargo test
+        if: matrix.os == 'ubuntu-latest'
+        working-directory: runtimes/rust
+        run: cargo test --release --locked --target ${{ matrix.target }}
+      - name: 📦 単体バイナリのビルド確認
+        working-directory: runtimes/rust
+        shell: bash
+        run: |
+          # 💡 失敗時は末尾を注釈にも出し、ログを開かなくても読めるようにする
+          if ! cargo build --release --locked --target ${{ matrix.target }} 2>&1 | tee /tmp/cargo-build.log; then
+            tail -n 60 /tmp/cargo-build.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' > /tmp/cargo-build-annotation.txt
+            echo "::error title=cargo build failed::$(cat /tmp/cargo-build-annotation.txt)"
+            if [ -n "${{ github.event.pull_request.number }}" ]; then
+              { echo '🦀 cargo build 失敗（${{ matrix.artifact }}）の末尾:'; echo '```'; tail -n 60 /tmp/cargo-build.log; echo '```'; } > /tmp/cargo-build-comment.md
+              GH_TOKEN="${{ github.token }}" gh pr comment "${{ github.event.pull_request.number }}" --body-file /tmp/cargo-build-comment.md || true
+            fi
+            exit 1
+          fi
+          ls -la target/${{ matrix.target }}/release/${{ matrix.binary }}
+
+  docs:
+    name: 📝 ドキュメント相対リンク検査
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 📥 ソース取得
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 🐍 Python セットアップ
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: 🔗 Markdown 相対リンク切れ検査
+        run: python scripts/check_links.py

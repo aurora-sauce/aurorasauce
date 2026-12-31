@@ -1,19 +1,19 @@
 ---
-name: Task / Feature
+name: 作業
 about: 作業・機能追加の Issue
 title: ""
 labels: []
 assignees: []
 ---
 
-## Purpose
+## 目的
 
 <!-- なぜこの作業をするのか -->
 
-## Work
+## 作業内容
 
 <!-- 何をするのか（箇条書き） -->
 
-## Done when
+## 完了条件
 
 <!-- 完了条件 -->

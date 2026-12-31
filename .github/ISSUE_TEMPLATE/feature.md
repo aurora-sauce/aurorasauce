@@ -1,19 +1,19 @@
 ---
-name: Feature request
+name: 機能提案
 about: 機能提案の Issue
 title: ""
 labels: []
 assignees: []
 ---
 
-## Purpose
+## 目的
 
 <!-- 何をできるようにしたいのか -->
 
-## Proposal
+## 提案内容
 
 <!-- 提案する内容 -->
 
-## Alternatives considered
+## 検討した代替案
 
 <!-- 検討した代替案 -->

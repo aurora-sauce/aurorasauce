@@ -1,18 +1,19 @@
-## Summary
+## 概要
 
 <!-- この PR の概要 -->
 
 Closes #
 
-## Changes
+## 変更点
 
 <!-- 変更点（箇条書き） -->
 
-## Tests
+## テスト
 
 <!-- 実行したテストと結果 -->
 
-## Checklist
+## チェックリスト
 
-- [ ] Tests pass
-- [ ] Documentation updated (README / DESIGN / CHANGELOG) if needed
+- [ ] テストが通過している
+- [ ] 必要に応じてドキュメント（README 日本語正本・英語版 / CHANGELOG）を更新した
+- [ ] 版表記を変えた場合は `pyproject.toml`・`src/asl/__init__.py`・固定テストをそろえた

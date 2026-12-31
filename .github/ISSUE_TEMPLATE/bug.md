@@ -1,23 +1,23 @@
 ---
-name: Bug report
+name: 不具合報告
 about: バグ報告の Issue
 title: ""
 labels: []
 assignees: []
 ---
 
-## Symptom
+## 症状
 
 <!-- 何が起きたのか -->
 
-## Steps to reproduce
+## 再現手順
 
 <!-- 再現手順 -->
 
-## Expected behavior
+## 期待する挙動
 
 <!-- 本来どうあるべきか -->
 
-## Environment
+## 環境
 
 <!-- バージョン、OS、Python のバージョンなど -->

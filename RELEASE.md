@@ -6,8 +6,12 @@ Aurora Sauce Language 本体のリリースは、タグ push で自動化して
 ## 📌 手順
 
 1. `CHANGELOG.md` の `[Unreleased]` を新しい版の節
-   （例: `## v2.70.1（2026-12-30）`）へ確定し、先頭に空の
-   `[Unreleased]` を足します。
+   （例: `## v2.71.0（YYYY-MM-DD）`）へ確定し、先頭に空の
+   `[Unreleased]` を足します。リリースノート下書き
+   `docs/release-notes-next.md` を確定させ、
+   `docs/release-notes-vX.Y.Z.md` へ名前を変えます
+   （ワークフローがそのファイルを Release 本文に使います。
+   無ければ自動生成に切り替わります）。
 2. 版表記をそろえます。
    - `pyproject.toml` の `version`
    - `src/asl/__init__.py` の `__version__`
@@ -18,20 +22,23 @@ Aurora Sauce Language 本体のリリースは、タグ push で自動化して
 4. main に GPG 署名付きタグを打って push します。
 
    ```bash
-   git tag -s v2.70.1 -m "v2.70.1"
-   git push origin v2.70.1
+   git tag -s vX.Y.Z -m "vX.Y.Z"
+   git push origin vX.Y.Z
    ```
 
 5. タグ push で次のワークフローが走ります。
-   - `Release`: 版とタグの一致検査 → 一括検証
-     （`scripts/verify.py`）→ wheel / sdist 作成 →
-     `SHA256SUMS` 作成 → GitHub Release 作成（資産添付）
-   - `Publish to PyPI`: 版とタグの一致検査 → wheel / sdist 作成 →
+   - `🚀 リリース（GitHub Release）`: 版とタグの一致検査 →
+     一括検証（`scripts/verify.py`）→ `asl-go` 単体バイナリ
+     4 種（linux/amd64・linux/arm64・windows/amd64・darwin/arm64）
+     と wheel / sdist 作成 → `SHA256SUMS` 作成 →
+     GitHub Release 作成（資産添付、本文は
+     `docs/release-notes-vX.Y.Z.md` があればそれを使用）
+   - `🚀 PyPIへ公開`: 版とタグの一致検査 → wheel / sdist 作成 →
      Trusted Publisher で PyPI へ公開
-     （⚠️ PyPI 側の登録が済むまではタグを打たないでください。
-     手順は [PUBLISHING.md](PUBLISHING.md)）
+     （登録済み。公開状態は [PUBLISHING.md](PUBLISHING.md)）
 6. リリース後に確認します。
-   - GitHub Release に wheel / sdist / `SHA256SUMS` がそろっている
+   - GitHub Release に wheel / sdist / `asl-go` バイナリ 4 種 /
+     `SHA256SUMS` がそろっている
    - wheel をまっさらな環境へ入れて `asl --version` が新しい版を出す
    - 公式サイトの版表記が新しい版になっている
 

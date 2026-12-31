@@ -13,6 +13,8 @@
 - `git diff --check`
 - カバレッジ計測（下限 90%、`python -m pytest -q` で自動実行）
 - 主要ユーザーフローの E2E（`tests/test_cli_e2e.py`：正常系・ファイルなし・構文エラー）
+- Markdown 相対リンク切れ検査（`python scripts/check_links.py`、CI のドキュメントジョブでも実行）
+- 単体実行系 `asl-go` の `go vet ./...` / `go test ./...`（CI の Go ジョブでも実行）
 - サンプルのゴールデン出力（`tests/test_examples_golden.py`：`examples/` の全 `.asl` の標準出力を固定）
 - 依存関係監査（`python -m pip_audit --skip-editable .`、プロジェクトの依存関係のみ対象）
 - CLI のエラー境界：日本語メッセージ＋終了コード 1、トレースバックを出さないこと
