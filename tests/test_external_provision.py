@@ -90,5 +90,5 @@ def test_new_samples_run_and_reading_order_exists(capsys):
         assert main(["run", str(ROOT / "examples" / f"{name}.asl")]) == 0
     capsys.readouterr()
     assert (ROOT / "examples" / "README.md").is_file()
-    assert (ROOT / "examples" / "README.ja.md").is_file()
+    assert (ROOT / "examples" / "README.en.md").is_file()
     assert len(list((ROOT / "examples").glob("*.asl"))) == 179

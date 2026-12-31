@@ -5,6 +5,7 @@
 ## [Unreleased]
 
 ### 追加
+- 📌 READMEを日本語正本に統一した（日本語を `README.md`、英語を `README.en.md` とし、相互リンクと参照を更新）。
 
 - 🍅 Python不要の単体実行系 `asl-go`（Go、標準ライブラリのみ、
   静的リンク）を `runtimes/go/` に追加した。言語コア

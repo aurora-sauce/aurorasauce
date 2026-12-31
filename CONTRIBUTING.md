@@ -38,7 +38,7 @@ Types in use: `feat`, `fix`, `docs`, `test`, `chore`, `refactor`.
 
 - Implementation and tests land in the same change. Language changes
   also update `ARCHITECTURE.md` (the language specification), the
-  examples, and both READMEs (`README.md` / `README.ja.md`) in the same
+  examples, and both READMEs (`README.md` / `README.en.md`) in the same
   pull request.
 - User-facing messages are Japanese, with meaningful emoji where the
   existing output already uses them. Runtime errors never show a
