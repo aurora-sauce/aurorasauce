@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/_evaluator_dict_expansion.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init__evaluator_dict_expansion() {
@@ -90,10 +90,10 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("rename_key")))) 
     if py_truthy(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_new_key, "new_key"), py_builtin("str")])))) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_dict_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": rename_key の新しい名前は文字列で書いてください"]))]));
     }
-    if py_truthy(&v_bool((!py_contains(&cell_load(&v_target, "target"), &cell_load(&v_old_key, "old_key"))))) {
+    if py_truthy(&v_bool(!py_contains(&cell_load(&v_target, "target"), &cell_load(&v_old_key, "old_key")))) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_dict_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": キー '", &py_fstr_value(&cell_load(&v_old_key, "old_key"), 0, ""), "' は辞書にありません"]))]));
     }
-    if py_truthy(&py_and(&v_bool((!py_eq(&cell_load(&v_new_key, "new_key"), &cell_load(&v_old_key, "old_key")))), { let v_new_key = v_new_key.clone(); let v_target = v_target.clone(); move || v_bool(py_contains(&cell_load(&v_target, "target"), &cell_load(&v_new_key, "new_key"))) })) {
+    if py_truthy(&py_and(&v_bool(!py_eq(&cell_load(&v_new_key, "new_key"), &cell_load(&v_old_key, "old_key"))), { let v_new_key = v_new_key.clone(); let v_target = v_target.clone(); move || v_bool(py_contains(&cell_load(&v_target, "target"), &cell_load(&v_new_key, "new_key"))) })) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_dict_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": rename_key の新しいキー '", &py_fstr_value(&cell_load(&v_new_key, "new_key"), 0, ""), "' が重なっています"]))]));
     }
     return { let v_target = v_target.clone(); let v_old_key = v_old_key.clone(); let v_new_key = v_new_key.clone(); {
@@ -114,7 +114,7 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("rename_key")))) 
 if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("put_if_absent")))) {
     cell_store(&v_key, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_key", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
     cell_store(&v_result, py_call_no_kw(&py_builtin("dict"), &[cell_load(&v_target, "target")]));
-    if py_truthy(&v_bool((!py_contains(&cell_load(&v_result, "result"), &cell_load(&v_key, "key"))))) {
+    if py_truthy(&v_bool(!py_contains(&cell_load(&v_result, "result"), &cell_load(&v_key, "key")))) {
         py_set_item(&cell_load(&v_result, "result"), &cell_load(&v_key, "key"), &py_subscript(&cell_load(&v_values, "values"), &v_int(2)));
     }
     return cell_load(&v_result, "result");
@@ -137,7 +137,7 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("replace_dict_val
 }
 if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("drop_type")))) {
     cell_store(&v_type_name, py_subscript(&cell_load(&v_values, "values"), &v_int(1)));
-    if py_truthy(&v_bool((!py_contains(&v_tuple(vec![v_str("数値"), v_str("文字列"), v_str("真偽値"), v_str("リスト"), v_str("辞書")]), &cell_load(&v_type_name, "type_name"))))) {
+    if py_truthy(&v_bool(!py_contains(&v_tuple(vec![v_str("数値"), v_str("文字列"), v_str("真偽値"), v_str("リスト"), v_str("辞書")]), &cell_load(&v_type_name, "type_name")))) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_dict_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": drop_type の型は \"数値\" / \"文字列\" / \"真偽値\" / \"リスト\" / \"辞書\" のどれかで書いてください"]))]));
     }
     return { let v_target = v_target.clone(); let v_self = v_self.clone(); let v_type_name = v_type_name.clone(); {
@@ -150,7 +150,7 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("drop_type")))) {
         let t17_unpack = py_unpack(&t16_item, 2);
         cell_store(&v_key, t17_unpack[0].clone());
         cell_store(&v_value, t17_unpack[1].clone());
-        if py_truthy(&v_bool((!py_eq(&py_call_method_no_kw(&cell_load(&v_self, "self"), "_type_builtin", &[v_str("type_of"), cell_load(&v_value, "value")]), &cell_load(&v_type_name, "type_name"))))) {
+        if py_truthy(&v_bool(!py_eq(&py_call_method_no_kw(&cell_load(&v_self, "self"), "_type_builtin", &[v_str("type_of"), cell_load(&v_value, "value")]), &cell_load(&v_type_name, "type_name")))) {
             py_dict_set(&result, &cell_load(&v_key, "key"), &cell_load(&v_value, "value"));
         }
     }
@@ -568,7 +568,7 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("fill_missing_key
     loop {
         let Some(t62_item) = py_iter_next(&t60_iter) else { break; };
         cell_store(&v_key, t62_item);
-        if py_truthy(&v_bool((!py_contains(&cell_load(&v_result, "result"), &cell_load(&v_key, "key"))))) {
+        if py_truthy(&v_bool(!py_contains(&cell_load(&v_result, "result"), &cell_load(&v_key, "key")))) {
             py_set_item(&cell_load(&v_result, "result"), &cell_load(&v_key, "key"), &py_subscript(&cell_load(&v_values, "values"), &v_int(2)));
         }
     }
@@ -1240,7 +1240,7 @@ return py_subscript(&py_subscript(&cell_load(&v_items, "items"), &cell_load(&v_i
                 let t141_unpack = py_unpack(&t140_item, 2);
                 cell_store(&v_index, t141_unpack[0].clone());
                 cell_store(&v_item, t141_unpack[1].clone());
-                if !(py_truthy(&v_bool((!py_contains(&cell_load(&v_chosen, "chosen"), &cell_load(&v_index, "index")))))) { continue; }
+                if !(py_truthy(&v_bool(!py_contains(&cell_load(&v_chosen, "chosen"), &cell_load(&v_index, "index"))))) { continue; }
                 return Some(cell_load(&v_item, "item"));
             }
         }
@@ -1260,7 +1260,7 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("adjacent_value_d
     cell_store(&v_numbers, py_call_method_no_kw(&cell_load(&v_self, "self"), "_numeric_dict_values", &[cell_load(&v_target, "target"), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
     cell_store(&v_ordered, py_call_no_kw(&py_builtin("list"), &[py_call_method_no_kw(&cell_load(&v_numbers, "numbers"), "values", &[])]));
     cell_store(&v_differences, v_list(vec![]));
-    let t142_iter = py_iterate(&py_call_no_kw(&py_builtin("zip"), &[cell_load(&v_ordered, "ordered"), py_subscript(&cell_load(&v_ordered, "ordered"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_int(1), stop: v_none(), step: v_none() })))]));
+    let t142_iter = py_iterate(&py_call(&py_builtin("zip"), &[cell_load(&v_ordered, "ordered"), py_subscript(&cell_load(&v_ordered, "ordered"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_int(1), stop: v_none(), step: v_none() })))], &py_kwargs(vec![(Some("strict"), v_bool(false))])));
     loop {
         let Some(t144_item) = py_iter_next(&t142_iter) else { break; };
         let t145_unpack = py_unpack(&t144_item, 2);
@@ -1367,7 +1367,7 @@ if py_truthy(&v_bool(!py_truthy(&py_or(&cell_load(&v_numeric_bounds, "numeric_bo
 let _ = py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_orderable_dict_values", &[cell_load(&v_items, "items"), cell_load(&v_line, "line"), cell_load(&v_name, "name")]);
 if py_truthy(&cell_load(&v_items, "items")) {
     cell_store(&v_values_are_numeric, py_call_no_kw(&py_load_global(&g_get("_evaluator_dict_expansion._is_number"), "_is_number"), &[py_subscript(&py_subscript(&cell_load(&v_items, "items"), &v_int(0)), &v_int(1))]));
-    if py_truthy(&v_bool((!py_eq(&cell_load(&v_values_are_numeric, "values_are_numeric"), &cell_load(&v_numeric_bounds, "numeric_bounds"))))) {
+    if py_truthy(&v_bool(!py_eq(&cell_load(&v_values_are_numeric, "values_are_numeric"), &cell_load(&v_numeric_bounds, "numeric_bounds")))) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_dict_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の境界は値と同じ種類で書いてください"]))]));
     }
 }
@@ -1552,7 +1552,7 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("adjacent_value_a
     cell_store(&v_numbers, py_call_method_no_kw(&cell_load(&v_self, "self"), "_numeric_dict_values", &[cell_load(&v_target, "target"), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
     cell_store(&v_ordered, py_call_no_kw(&py_builtin("list"), &[py_call_method_no_kw(&cell_load(&v_numbers, "numbers"), "values", &[])]));
     cell_store(&v_averages, v_list(vec![]));
-    let t174_iter = py_iterate(&py_call_no_kw(&py_builtin("zip"), &[cell_load(&v_ordered, "ordered"), py_subscript(&cell_load(&v_ordered, "ordered"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_int(1), stop: v_none(), step: v_none() })))]));
+    let t174_iter = py_iterate(&py_call(&py_builtin("zip"), &[cell_load(&v_ordered, "ordered"), py_subscript(&cell_load(&v_ordered, "ordered"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_int(1), stop: v_none(), step: v_none() })))], &py_kwargs(vec![(Some("strict"), v_bool(false))])));
     loop {
         let Some(t176_item) = py_iter_next(&t174_iter) else { break; };
         let t177_unpack = py_unpack(&t176_item, 2);
@@ -1613,7 +1613,7 @@ if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("adjacent_value_maxima"), v
     let v_after = cell(v_unbound());
     let v_before = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t186_iter = py_iterate(&py_call_no_kw(&py_builtin("zip"), &[cell_load(&v_ordered, "ordered"), py_subscript(&cell_load(&v_ordered, "ordered"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_int(1), stop: v_none(), step: v_none() })))]));
+    let t186_iter = py_iterate(&py_call(&py_builtin("zip"), &[cell_load(&v_ordered, "ordered"), py_subscript(&cell_load(&v_ordered, "ordered"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_int(1), stop: v_none(), step: v_none() })))], &py_kwargs(vec![(Some("strict"), v_bool(false))])));
     loop {
         let Some(t187_item) = py_iter_next(&t186_iter) else { break; };
         let t188_unpack = py_unpack(&t187_item, 2);
@@ -1633,7 +1633,7 @@ if py_truthy(&v_bool(!py_truthy(&py_or(&cell_load(&v_numeric_bound, "numeric_bou
 let _ = py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_orderable_dict_values", &[cell_load(&v_items, "items"), cell_load(&v_line, "line"), cell_load(&v_name, "name")]);
 if py_truthy(&cell_load(&v_items, "items")) {
     cell_store(&v_values_are_numeric, py_call_no_kw(&py_load_global(&g_get("_evaluator_dict_expansion._is_number"), "_is_number"), &[py_subscript(&py_subscript(&cell_load(&v_items, "items"), &v_int(0)), &v_int(1))]));
-    if py_truthy(&v_bool((!py_eq(&cell_load(&v_values_are_numeric, "values_are_numeric"), &cell_load(&v_numeric_bound, "numeric_bound"))))) {
+    if py_truthy(&v_bool(!py_eq(&cell_load(&v_values_are_numeric, "values_are_numeric"), &cell_load(&v_numeric_bound, "numeric_bound")))) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_dict_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の境界は値と同じ種類で書いてください"]))]));
     }
 }
@@ -1904,7 +1904,7 @@ let v_new_key = cell(v_unbound());
 let v_result = cell(v_unbound());
 let v_value = cell(v_unbound());
 let _py_depth = PyDepthGuard::enter();
-if py_truthy(&v_bool((!py_contains(&v_tuple(vec![v_str("upper"), v_str("lower"), v_str("trim")]), &cell_load(&v_operation, "operation"))))) {
+if py_truthy(&v_bool(!py_contains(&v_tuple(vec![v_str("upper"), v_str("lower"), v_str("trim")]), &cell_load(&v_operation, "operation")))) {
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_dict_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": map_keys の変換は \"upper\" / \"lower\" / \"trim\" のどれかで書いてください"]))]));
 }
 cell_store(&v_result, py_dict_literal(vec![]));
@@ -1997,7 +1997,7 @@ loop {
         let Some(t229_item) = py_iter_next(&t227_iter) else { break; };
         cell_store(&v_part, t229_item);
         cell_store(&v_existing, py_call_method_no_kw(&cell_load(&v_current, "current"), "get", &[cell_load(&v_part, "part")]));
-        if py_truthy(&v_bool((!py_contains(&cell_load(&v_current, "current"), &cell_load(&v_part, "part"))))) {
+        if py_truthy(&v_bool(!py_contains(&cell_load(&v_current, "current"), &cell_load(&v_part, "part")))) {
             cell_store(&v_nested, py_dict_literal(vec![]));
             py_set_item(&cell_load(&v_current, "current"), &cell_load(&v_part, "part"), &cell_load(&v_nested, "nested"));
             let _ = py_call_method_no_kw(&cell_load(&v_created, "created"), "add", &[py_call_no_kw(&py_builtin("id"), &[cell_load(&v_nested, "nested")])]);
@@ -2048,7 +2048,7 @@ cell_store(&v_kinds, { let v_target = v_target.clone(); {
     }
     py_to_set(&items)
 } });
-if py_truthy(&py_or(&v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_kinds, "kinds")]), &v_int(1)))), { let v_target = v_target.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_target = v_target.clone(); {
+if py_truthy(&py_or(&v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_kinds, "kinds")]), &v_int(1))), { let v_target = v_target.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_target = v_target.clone(); {
     let v_value = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
@@ -2177,7 +2177,7 @@ if py_truthy(&v_bool(py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_pat
     return cell_load(&v_result, "result");
 }
 cell_store(&v_existing, py_call_method_no_kw(&cell_load(&v_target, "target"), "get", &[cell_load(&v_key, "key")]));
-if py_truthy(&v_bool((!py_contains(&cell_load(&v_target, "target"), &cell_load(&v_key, "key"))))) {
+if py_truthy(&v_bool(!py_contains(&cell_load(&v_target, "target"), &cell_load(&v_key, "key")))) {
     cell_store(&v_existing, py_dict_literal(vec![]));
 } else {
     if py_truthy(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_existing, "existing"), py_builtin("dict")])))) {
@@ -2197,7 +2197,7 @@ let v_key = cell(v_unbound());
 let v_result = cell(v_unbound());
 let _py_depth = PyDepthGuard::enter();
 cell_store(&v_key, py_subscript(&cell_load(&v_path, "path"), &v_int(0)));
-if py_truthy(&v_bool((!py_contains(&cell_load(&v_target, "target"), &cell_load(&v_key, "key"))))) {
+if py_truthy(&v_bool(!py_contains(&cell_load(&v_target, "target"), &cell_load(&v_key, "key")))) {
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_dict_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": キー '", &py_fstr_value(&cell_load(&v_key, "key"), 0, ""), "' は辞書にありません", &py_fstr_value(&py_call_no_kw(&py_load_global(&g_get("_evaluator_dict_expansion._suggestion"), "_suggestion"), &[cell_load(&v_key, "key"), cell_load(&v_target, "target")]), 0, "")]))]));
 }
 cell_store(&v_result, py_call_no_kw(&py_builtin("dict"), &[cell_load(&v_target, "target")]));
@@ -2260,7 +2260,7 @@ cell_store(&v_kinds, { let v_target = v_target.clone(); {
     }
     py_to_set(&items)
 } });
-if py_truthy(&py_or(&v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_kinds, "kinds")]), &v_int(1)))), { let v_target = v_target.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_target = v_target.clone(); {
+if py_truthy(&py_or(&v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_kinds, "kinds")]), &v_int(1))), { let v_target = v_target.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_target = v_target.clone(); {
     let v_value = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
@@ -2355,7 +2355,7 @@ loop {
     let t266_unpack = py_unpack(&t265_item, 2);
     cell_store(&v_key, t266_unpack[0].clone());
     cell_store(&v_value, t266_unpack[1].clone());
-    if py_truthy(&v_bool((!py_contains(&cell_load(&v_other, "other"), &cell_load(&v_key, "key"))))) {
+    if py_truthy(&v_bool(!py_contains(&cell_load(&v_other, "other"), &cell_load(&v_key, "key")))) {
         py_set_item(&cell_load(&v_result, "result"), &cell_load(&v_key, "key"), &cell_load(&v_value, "value"));
     } else {
         if py_truthy(&py_and(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_value, "value"), py_builtin("dict")]), { let v_other = v_other.clone(); let v_key = v_key.clone(); move || py_call_no_kw(&py_builtin("isinstance"), &[py_subscript(&cell_load(&v_other, "other"), &cell_load(&v_key, "key")), py_builtin("dict")]) })) {
@@ -2371,7 +2371,7 @@ loop {
     let t270_unpack = py_unpack(&t269_item, 2);
     cell_store(&v_key, t270_unpack[0].clone());
     cell_store(&v_value, t270_unpack[1].clone());
-    if py_truthy(&v_bool((!py_contains(&cell_load(&v_target, "target"), &cell_load(&v_key, "key"))))) {
+    if py_truthy(&v_bool(!py_contains(&cell_load(&v_target, "target"), &cell_load(&v_key, "key")))) {
         py_set_item(&cell_load(&v_result, "result"), &cell_load(&v_key, "key"), &cell_load(&v_value, "value"));
     }
 }

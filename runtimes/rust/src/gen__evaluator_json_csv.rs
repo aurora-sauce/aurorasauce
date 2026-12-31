@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/_evaluator_json_csv.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init__evaluator_json_csv() {
@@ -517,7 +517,7 @@ cell_store(&v_delimiter, py_subscript(&cell_load(&v_values, "values"), &v_int(1)
 if py_truthy(&v_bool(py_eq(&cell_load(&v_delimiter, "delimiter"), &v_str("tab")))) {
     return v_str("\t");
 }
-if py_truthy(&py_or(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_delimiter, "delimiter"), py_builtin("str")]))), { let v_delimiter = v_delimiter.clone(); move || v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_delimiter, "delimiter")]), &v_int(1)))) })) {
+if py_truthy(&py_or(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_delimiter, "delimiter"), py_builtin("str")]))), { let v_delimiter = v_delimiter.clone(); move || v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_delimiter, "delimiter")]), &v_int(1))) })) {
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_json_csv.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の区切り文字は1 文字の文字列か \"tab\" で書いてください"]))]));
 }
 if py_truthy(&v_bool(py_contains(&v_str("\"\r\n\u{feff}\u{0}"), &cell_load(&v_delimiter, "delimiter")))) {
@@ -546,7 +546,7 @@ let t72_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_r
         if py_truthy(&v_bool(!py_truthy(&cell_load(&v_row, "row")))) {
             continue;
         }
-        if py_truthy(&py_and(&cell_load(&v_rows, "rows"), { let v_row = v_row.clone(); let v_rows = v_rows.clone(); move || v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_row, "row")]), &py_call_no_kw(&py_builtin("len"), &[py_subscript(&py_subscript(&cell_load(&v_rows, "rows"), &v_int(0)), &v_int(0))])))) })) {
+        if py_truthy(&py_and(&cell_load(&v_rows, "rows"), { let v_row = v_row.clone(); let v_rows = v_rows.clone(); move || v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_row, "row")]), &py_call_no_kw(&py_builtin("len"), &[py_subscript(&py_subscript(&cell_load(&v_rows, "rows"), &v_int(0)), &v_int(0))]))) })) {
             py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_json_csv.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": CSV として読めません（CSV の ", &py_fstr_value(&py_attr(&cell_load(&v_reader, "reader"), "line_num"), 0, ""), " 行目は ", &py_fstr_value(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_row, "row")]), 0, ""), " 列ですが、最初の行は ", &py_fstr_value(&py_call_no_kw(&py_builtin("len"), &[py_subscript(&py_subscript(&cell_load(&v_rows, "rows"), &v_int(0)), &v_int(0))]), 0, ""), " 列です）"]))]));
         }
         let _ = py_call_method_no_kw(&cell_load(&v_rows, "rows"), "append", &[v_tuple(vec![cell_load(&v_row, "row"), py_attr(&cell_load(&v_reader, "reader"), "line_num")])]);
@@ -644,7 +644,7 @@ loop {
     if py_truthy(&v_bool(!py_truthy(&cell_load(&v_row, "row")))) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_json_csv.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の ", &py_fstr_value(&cell_load(&v_index, "index"), 0, ""), " 行目は空のリストにできません"]))]));
     }
-    if py_truthy(&py_and(&cell_load(&v_fields, "fields"), { let v_row = v_row.clone(); let v_fields = v_fields.clone(); move || v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_row, "row")]), &py_call_no_kw(&py_builtin("len"), &[py_subscript(&cell_load(&v_fields, "fields"), &v_int(0))])))) })) {
+    if py_truthy(&py_and(&cell_load(&v_fields, "fields"), { let v_row = v_row.clone(); let v_fields = v_fields.clone(); move || v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_row, "row")]), &py_call_no_kw(&py_builtin("len"), &[py_subscript(&cell_load(&v_fields, "fields"), &v_int(0))]))) })) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_json_csv.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の ", &py_fstr_value(&cell_load(&v_index, "index"), 0, ""), " 行目は ", &py_fstr_value(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_row, "row")]), 0, ""), " 列ですが、最初の行は ", &py_fstr_value(&py_call_no_kw(&py_builtin("len"), &[py_subscript(&cell_load(&v_fields, "fields"), &v_int(0))]), 0, ""), " 列です"]))]));
     }
     let _ = py_call_method_no_kw(&cell_load(&v_fields, "fields"), "append", &[{ let v_row = v_row.clone(); let v_self = v_self.clone(); let v_line = v_line.clone(); let v_name = v_name.clone(); let v_index = v_index.clone(); {
@@ -696,7 +696,7 @@ loop {
         if py_truthy(&v_bool(!py_truthy(&cell_load(&v_key, "key")))) {
             py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_json_csv.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の見出しになるキーは空にできません"]))]));
         }
-        if py_truthy(&v_bool((!py_contains(&cell_load(&v_header, "header"), &cell_load(&v_key, "key"))))) {
+        if py_truthy(&v_bool(!py_contains(&cell_load(&v_header, "header"), &cell_load(&v_key, "key")))) {
             let _ = py_call_method_no_kw(&cell_load(&v_header, "header"), "append", &[cell_load(&v_key, "key")]);
         }
     }
@@ -802,7 +802,7 @@ loop {
     loop {
         let Some(t122_item) = py_iter_next(&t120_iter) else { break; };
         cell_store(&v_field, t122_item);
-        if py_truthy(&py_or(&v_bool((!py_eq(&cell_load(&v_field, "field"), &py_call_method_no_kw(&cell_load(&v_field, "field"), "strip", &[])))), { let v_delimiter = v_delimiter.clone(); let v_field = v_field.clone(); let v_row = v_row.clone(); move || py_or(&py_call_no_kw(&py_builtin("any"), &[{ let v_delimiter = v_delimiter.clone(); let v_field = v_field.clone(); {
+        if py_truthy(&py_or(&v_bool(!py_eq(&cell_load(&v_field, "field"), &py_call_method_no_kw(&cell_load(&v_field, "field"), "strip", &[]))), { let v_delimiter = v_delimiter.clone(); let v_field = v_field.clone(); let v_row = v_row.clone(); move || py_or(&py_call_no_kw(&py_builtin("any"), &[{ let v_delimiter = v_delimiter.clone(); let v_field = v_field.clone(); {
     let v_char = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
