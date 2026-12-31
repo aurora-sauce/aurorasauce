@@ -8,18 +8,18 @@ pub fn asl_init__evaluator_file_expansion() {
     g_set("_evaluator_file_expansion.AslRuntimeError", py_load_global(&g_get("_evaluator_common.AslRuntimeError"), "AslRuntimeError"));
     g_set("_evaluator_file_expansion._path_suffix", py_load_global(&g_get("_evaluator_common._path_suffix"), "_path_suffix"));
     let t1_class_vars: std::rc::Rc<std::cell::RefCell<std::collections::HashMap<String, Value>>> = std::rc::Rc::new(std::cell::RefCell::new(std::collections::HashMap::new()));
-    let t493_class = py_make_class("_FileExpansionMixin", vec![], vec![("_require_extension", py_method("static", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
+    let t478_class = py_make_class("_FileExpansionMixin", vec![], vec![("_require_extension", py_method("static", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
 let t2_bound = py_bind("_require_extension", &["value", "line", "name"], vec![], &[], vec![], args, kwargs);
 let v_value = cell(t2_bound[0].clone());
 let v_line = cell(t2_bound[1].clone());
 let v_name = cell(t2_bound[2].clone());
 let v_extension = cell(v_unbound());
-py_run_func({ let v_extension = v_extension.clone(); let v_line = v_line.clone(); let v_name = v_name.clone(); let v_value = v_value.clone(); move || {
-    if py_truthy(&v_bool(!py_truthy(&py_call(&py_builtin("isinstance"), &vec![cell_load(&v_value, "value"), py_builtin("str")], &Vec::new())))) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の拡張子は文字列で書いてください"]))], &Vec::new()));
-    }
-    cell_store(&v_extension, py_call(&py_attr(&cell_load(&v_value, "value"), "removeprefix"), &vec![v_str(".")], &Vec::new()));
-    if py_truthy(&py_or(&v_bool(!py_truthy(&cell_load(&v_extension, "extension"))), { let v_extension = v_extension.clone(); move || py_or(&v_bool((!py_eq(&cell_load(&v_extension, "extension"), &py_call(&py_attr(&cell_load(&v_extension, "extension"), "strip"), &Vec::new(), &Vec::new())))), { let v_extension = v_extension.clone(); move || py_call(&py_builtin("any"), &vec![{ let v_extension = v_extension.clone(); {
+let _py_depth = PyDepthGuard::enter();
+if py_truthy(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_value, "value"), py_builtin("str")])))) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の拡張子は文字列で書いてください"]))]));
+}
+cell_store(&v_extension, py_call_method_no_kw(&cell_load(&v_value, "value"), "removeprefix", &[v_str(".")]));
+if py_truthy(&py_or(&v_bool(!py_truthy(&cell_load(&v_extension, "extension"))), { let v_extension = v_extension.clone(); move || py_or(&v_bool((!py_eq(&cell_load(&v_extension, "extension"), &py_call_method_no_kw(&cell_load(&v_extension, "extension"), "strip", &[])))), { let v_extension = v_extension.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_extension = v_extension.clone(); {
     let v_mark = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
@@ -50,11 +50,10 @@ py_run_func({ let v_extension = v_extension.clone(); let v_line = v_line.clone()
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()) }) })) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の拡張子に区切りや点や空白は入れられません"]))], &Vec::new()));
-    }
-    signal_return(cell_load(&v_extension, "extension"));
-} })
+} }]) }) })) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の拡張子に区切りや点や空白は入れられません"]))]));
+}
+return cell_load(&v_extension, "extension");
 })), ("_path_expansion5", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
 let t5_bound = py_bind("_path_expansion5", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
 let v_name = cell(t5_bound[0].clone());
@@ -74,13 +73,13 @@ let v_suffix = cell(v_unbound());
 let v_target = cell(v_unbound());
 let v_target_text = cell(v_unbound());
 let v_value = cell(v_unbound());
-py_run_func({ let v_base = v_base.clone(); let v_error = v_error.clone(); let v_extension = v_extension.clone(); let v_home = v_home.clone(); let v_line = v_line.clone(); let v_name = v_name.clone(); let v_new_name = v_new_name.clone(); let v_parent = v_parent.clone(); let v_reserved = v_reserved.clone(); let v_self = v_self.clone(); let v_stem = v_stem.clone(); let v_stem_text = v_stem_text.clone(); let v_suffix = v_suffix.clone(); let v_target = v_target.clone(); let v_target_text = v_target_text.clone(); let v_value = v_value.clone(); let v_values = v_values.clone(); move || {
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_valid_file_name")))) {
-        cell_store(&v_value, py_subscript(&cell_load(&v_values, "values"), &v_int(0)));
-        if py_truthy(&v_bool(!py_truthy(&py_call(&py_builtin("isinstance"), &vec![cell_load(&v_value, "value"), py_builtin("str")], &Vec::new())))) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": is_valid_file_name の名前は文字列で書いてください"]))], &Vec::new()));
-        }
-        if py_truthy(&py_or(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_value, "value"), "strip"), &Vec::new(), &Vec::new()))), { let v_value = v_value.clone(); move || py_or(&v_bool(py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &cell_load(&v_value, "value"))), { let v_value = v_value.clone(); move || py_or(&v_bool((!py_eq(&cell_load(&v_value, "value"), &py_call(&py_attr(&cell_load(&v_value, "value"), "strip"), &Vec::new(), &Vec::new())))), { let v_value = v_value.clone(); move || py_or(&py_call(&py_attr(&cell_load(&v_value, "value"), "endswith"), &vec![v_str(".")], &Vec::new()), { let v_value = v_value.clone(); move || py_or(&py_call(&py_builtin("any"), &vec![{ let v_value = v_value.clone(); {
+let _py_depth = PyDepthGuard::enter();
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_valid_file_name")))) {
+    cell_store(&v_value, py_subscript(&cell_load(&v_values, "values"), &v_int(0)));
+    if py_truthy(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_value, "value"), py_builtin("str")])))) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": is_valid_file_name の名前は文字列で書いてください"]))]));
+    }
+    if py_truthy(&py_or(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_value, "value"), "strip", &[]))), { let v_value = v_value.clone(); move || py_or(&v_bool(py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &cell_load(&v_value, "value"))), { let v_value = v_value.clone(); move || py_or(&v_bool((!py_eq(&cell_load(&v_value, "value"), &py_call_method_no_kw(&cell_load(&v_value, "value"), "strip", &[])))), { let v_value = v_value.clone(); move || py_or(&py_call_method_no_kw(&cell_load(&v_value, "value"), "endswith", &[v_str(".")]), { let v_value = v_value.clone(); move || py_or(&py_call_no_kw(&py_builtin("any"), &[{ let v_value = v_value.clone(); {
     let v_mark = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
@@ -111,7 +110,7 @@ py_run_func({ let v_base = v_base.clone(); let v_error = v_error.clone(); let v_
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()), { let v_value = v_value.clone(); move || py_call(&py_builtin("any"), &vec![{ let v_value = v_value.clone(); {
+} }]), { let v_value = v_value.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_value = v_value.clone(); {
     let v_mark = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
@@ -129,7 +128,7 @@ py_run_func({ let v_base = v_base.clone(); let v_error = v_error.clone(); let v_
                     return None;
                 };
                 cell_store(&v_mark, t7_item);
-                return Some(v_bool(py_compare_op("<", &py_call(&py_builtin("ord"), &vec![cell_load(&v_mark, "mark")], &Vec::new()), &v_int(32))));
+                return Some(v_bool(py_compare_op("<", &py_call_no_kw(&py_builtin("ord"), &[cell_load(&v_mark, "mark")]), &v_int(32))));
             }
         }
         _ => None,
@@ -142,11 +141,11 @@ py_run_func({ let v_base = v_base.clone(); let v_error = v_error.clone(); let v_
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()) }) }) }) }) })) {
-            signal_return(v_bool(false));
-        }
-        cell_store(&v_stem, py_call(&py_attr(&py_subscript(&py_call(&py_attr(&cell_load(&v_value, "value"), "split"), &vec![v_str("."), v_int(1)], &Vec::new()), &v_int(0)), "upper"), &Vec::new(), &Vec::new()));
-        cell_store(&v_reserved, py_bin_op("|", &py_set_literal(vec![v_str("CON"), v_str("PRN"), v_str("AUX"), v_str("NUL")]), &{
+} }]) }) }) }) }) })) {
+        return v_bool(false);
+    }
+    cell_store(&v_stem, py_call_method_no_kw(&py_subscript(&py_call_method_no_kw(&cell_load(&v_value, "value"), "split", &[v_str("."), v_int(1)]), &v_int(0)), "upper", &[]));
+    cell_store(&v_reserved, py_bin_op("|", &py_set_literal(vec![v_str("CON"), v_str("PRN"), v_str("AUX"), v_str("NUL")]), &{
     let v_number = cell(v_unbound());
     let v_prefix = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
@@ -154,7 +153,7 @@ py_run_func({ let v_base = v_base.clone(); let v_error = v_error.clone(); let v_
     loop {
         let Some(t11_item) = py_iter_next(&t10_iter) else { break; };
         cell_store(&v_prefix, t11_item);
-        let t12_iter = py_iterate(&py_call(&py_builtin("range"), &vec![v_int(1), v_int(10)], &Vec::new()));
+        let t12_iter = py_iterate(&py_call_no_kw(&py_builtin("range"), &[v_int(1), v_int(10)]));
         loop {
             let Some(t13_item) = py_iter_next(&t12_iter) else { break; };
             cell_store(&v_number, t13_item);
@@ -163,78 +162,78 @@ py_run_func({ let v_base = v_base.clone(); let v_error = v_error.clone(); let v_
     }
     py_to_set(&items)
 }));
-        signal_return(v_bool((!py_contains(&cell_load(&v_reserved, "reserved"), &cell_load(&v_stem, "stem")))));
-    }
-    cell_store(&v_target_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-    cell_store(&v_target, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_target_text, "target_text")], &Vec::new()));
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("expand_home_path")))) {
-        if py_truthy(&py_or(&v_bool(py_eq(&cell_load(&v_target_text, "target_text"), &v_str("~"))), { let v_target_text = v_target_text.clone(); move || py_call(&py_attr(&cell_load(&v_target_text, "target_text"), "startswith"), &vec![v_tuple(vec![v_str("~/"), v_str("~\\")])], &Vec::new()) })) {
-            let t15_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_home = v_home.clone(); move || {
-    cell_store(&v_home, py_call(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), "home"), &Vec::new(), &Vec::new()));
+    return v_bool((!py_contains(&cell_load(&v_reserved, "reserved"), &cell_load(&v_stem, "stem"))));
+}
+cell_store(&v_target_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+cell_store(&v_target, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_target_text, "target_text")]));
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("expand_home_path")))) {
+    if py_truthy(&py_or(&v_bool(py_eq(&cell_load(&v_target_text, "target_text"), &v_str("~"))), { let v_target_text = v_target_text.clone(); move || py_call_method_no_kw(&cell_load(&v_target_text, "target_text"), "startswith", &[v_tuple(vec![v_str("~/"), v_str("~\\")])]) })) {
+        let t15_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_home = v_home.clone(); move || {
+    cell_store(&v_home, py_call_method_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), "home", &[]));
 } }));
-            match t15_result {
-                Ok(()) => {}
-                Err(t16_exc) => {
-                    let t16_exc = match t16_exc.downcast::<Value>() {
-                        Ok(boxed) => *boxed,
-                        Err(payload) => std::panic::resume_unwind(payload),
-                    };
-                    let mut t17_matched = false;
-                    if !t17_matched && py_exc_matches(&t16_exc, &v_tuple(vec![py_builtin("OSError"), py_builtin("RuntimeError")])) {
-                        t17_matched = true;
-                        py_current_exc_push(t16_exc.clone());
-                        cell_store(&v_error, t16_exc.clone());
-                        let t18_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ホームフォルダを確かめられません (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+        match t15_result {
+            Ok(()) => {}
+            Err(t16_exc) => {
+                let t16_exc = match t16_exc.downcast::<Value>() {
+                    Ok(boxed) => *boxed,
+                    Err(payload) => std::panic::resume_unwind(payload),
+                };
+                let mut t17_matched = false;
+                if !t17_matched && py_exc_matches(&t16_exc, &v_tuple(vec![py_builtin("OSError"), py_builtin("RuntimeError")])) {
+                    t17_matched = true;
+                    py_current_exc_push(t16_exc.clone());
+                    cell_store(&v_error, t16_exc.clone());
+                    let t18_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ホームフォルダを確かめられません (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
-                        py_current_exc_pop();
-                        cell_store(&v_error, v_unbound());
-                        if let Err(payload) = t18_hresult {
-                            std::panic::resume_unwind(payload);
-                        }
-                    }
-                    if !t17_matched {
-                        py_raise_value(t16_exc);
+                    py_current_exc_pop();
+                    cell_store(&v_error, v_unbound());
+                    if let Err(payload) = t18_hresult {
+                        std::panic::resume_unwind(payload);
                     }
                 }
+                if !t17_matched {
+                    py_raise_value(t16_exc);
+                }
             }
-            if py_truthy(&v_bool(py_eq(&cell_load(&v_target_text, "target_text"), &v_str("~")))) {
-                signal_return(py_call(&py_builtin("str"), &vec![cell_load(&v_home, "home")], &Vec::new()));
-            }
-            signal_return(py_call(&py_builtin("str"), &vec![py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_home, "home"), py_subscript(&cell_load(&v_target_text, "target_text"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_int(2), stop: v_none(), step: v_none() })))], &Vec::new())], &Vec::new()));
         }
-        if py_truthy(&py_call(&py_attr(&cell_load(&v_target_text, "target_text"), "startswith"), &vec![v_str("~")], &Vec::new())) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": expand_home_path は先頭の「~」だけを広げられます（「~名前」の形は書けません）"]))], &Vec::new()));
+        if py_truthy(&v_bool(py_eq(&cell_load(&v_target_text, "target_text"), &v_str("~")))) {
+            return py_call_no_kw(&py_builtin("str"), &[cell_load(&v_home, "home")]);
         }
-        signal_return(cell_load(&v_target_text, "target_text"));
+        return py_call_no_kw(&py_builtin("str"), &[py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_home, "home"), py_subscript(&cell_load(&v_target_text, "target_text"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_int(2), stop: v_none(), step: v_none() })))])]);
     }
-    if py_truthy(&py_or(&v_bool(!py_truthy(&py_attr(&cell_load(&v_target, "target"), "name"))), { let v_target = v_target.clone(); move || v_bool(py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &py_attr(&cell_load(&v_target, "target"), "name"))) })) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスには名前が必要です"]))], &Vec::new()));
+    if py_truthy(&py_call_method_no_kw(&cell_load(&v_target_text, "target_text"), "startswith", &[v_str("~")])) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": expand_home_path は先頭の「~」だけを広げられます（「~名前」の形は書けません）"]))]));
     }
-    cell_store(&v_parent, py_call(&py_builtin("str"), &vec![py_attr(&cell_load(&v_target, "target"), "parent")], &Vec::new()));
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("ensure_extension")))) {
-        cell_store(&v_extension, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_extension"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-        if py_truthy(&v_bool(py_eq(&py_call(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &vec![cell_load(&v_target, "target")], &Vec::new()), &v_string(py_fstr(&[".", &py_fstr_value(&cell_load(&v_extension, "extension"), 0, "")]))))) {
-            signal_return(cell_load(&v_target_text, "target_text"));
-        }
-        cell_store(&v_base, cell_load(&v_target_text, "target_text"));
-        if py_truthy(&py_call(&py_attr(&py_attr(&cell_load(&v_target, "target"), "name"), "endswith"), &vec![v_str(".")], &Vec::new())) {
-            cell_store(&v_base, py_subscript(&cell_load(&v_target_text, "target_text"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))));
-        }
-        signal_return(v_string(py_fstr(&[&py_fstr_value(&cell_load(&v_base, "base"), 0, ""), ".", &py_fstr_value(&cell_load(&v_extension, "extension"), 0, "")])));
+    return cell_load(&v_target_text, "target_text");
+}
+if py_truthy(&py_or(&v_bool(!py_truthy(&py_attr(&cell_load(&v_target, "target"), "name"))), { let v_target = v_target.clone(); move || v_bool(py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &py_attr(&cell_load(&v_target, "target"), "name"))) })) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスには名前が必要です"]))]));
+}
+cell_store(&v_parent, py_call_no_kw(&py_builtin("str"), &[py_attr(&cell_load(&v_target, "target"), "parent")]));
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("ensure_extension")))) {
+    cell_store(&v_extension, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_extension", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+    if py_truthy(&v_bool(py_eq(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &[cell_load(&v_target, "target")]), &v_string(py_fstr(&[".", &py_fstr_value(&cell_load(&v_extension, "extension"), 0, "")]))))) {
+        return cell_load(&v_target_text, "target_text");
     }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("remove_extension")))) {
-        cell_store(&v_stem, py_attr(&cell_load(&v_target, "target"), "stem"));
-        if py_truthy(&py_and(&v_bool(!py_truthy(&py_call(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &vec![cell_load(&v_target, "target")], &Vec::new()))), { let v_target = v_target.clone(); move || py_and(&py_call(&py_attr(&py_attr(&cell_load(&v_target, "target"), "name"), "endswith"), &vec![v_str(".")], &Vec::new()), { let v_target = v_target.clone(); move || v_bool((!py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &py_attr(&cell_load(&v_target, "target"), "name")))) }) })) {
-            cell_store(&v_stem, py_subscript(&py_attr(&cell_load(&v_target, "target"), "name"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))));
-        }
-        signal_return(py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_parent, "parent"), &v_str(".")))), { let v_stem = v_stem.clone(); move || cell_load(&v_stem, "stem") }, { let v_parent = v_parent.clone(); let v_stem = v_stem.clone(); move || py_call(&py_builtin("str"), &vec![py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_parent, "parent"), cell_load(&v_stem, "stem")], &Vec::new())], &Vec::new()) }));
+    cell_store(&v_base, cell_load(&v_target_text, "target_text"));
+    if py_truthy(&py_call_method_no_kw(&py_attr(&cell_load(&v_target, "target"), "name"), "endswith", &[v_str(".")])) {
+        cell_store(&v_base, py_subscript(&cell_load(&v_target_text, "target_text"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))));
     }
-    cell_store(&v_stem_text, py_subscript(&cell_load(&v_values, "values"), &v_int(1)));
-    if py_truthy(&v_bool(!py_truthy(&py_call(&py_builtin("isinstance"), &vec![cell_load(&v_stem_text, "stem_text"), py_builtin("str")], &Vec::new())))) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": with_path_stem の名前は文字列で書いてください"]))], &Vec::new()));
+    return v_string(py_fstr(&[&py_fstr_value(&cell_load(&v_base, "base"), 0, ""), ".", &py_fstr_value(&cell_load(&v_extension, "extension"), 0, "")]));
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("remove_extension")))) {
+    cell_store(&v_stem, py_attr(&cell_load(&v_target, "target"), "stem"));
+    if py_truthy(&py_and(&v_bool(!py_truthy(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &[cell_load(&v_target, "target")]))), { let v_target = v_target.clone(); move || py_and(&py_call_method_no_kw(&py_attr(&cell_load(&v_target, "target"), "name"), "endswith", &[v_str(".")]), { let v_target = v_target.clone(); move || v_bool((!py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &py_attr(&cell_load(&v_target, "target"), "name")))) }) })) {
+        cell_store(&v_stem, py_subscript(&py_attr(&cell_load(&v_target, "target"), "name"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))));
     }
-    if py_truthy(&py_or(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_stem_text, "stem_text"), "strip"), &Vec::new(), &Vec::new()))), { let v_stem_text = v_stem_text.clone(); move || py_or(&v_bool(py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &cell_load(&v_stem_text, "stem_text"))), { let v_stem_text = v_stem_text.clone(); move || py_or(&v_bool((!py_eq(&cell_load(&v_stem_text, "stem_text"), &py_call(&py_attr(&cell_load(&v_stem_text, "stem_text"), "strip"), &Vec::new(), &Vec::new())))), { let v_stem_text = v_stem_text.clone(); move || py_or(&py_call(&py_attr(&cell_load(&v_stem_text, "stem_text"), "endswith"), &vec![v_str(".")], &Vec::new()), { let v_stem_text = v_stem_text.clone(); move || py_call(&py_builtin("any"), &vec![{ let v_stem_text = v_stem_text.clone(); {
+    return py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_parent, "parent"), &v_str(".")))), { let v_stem = v_stem.clone(); move || cell_load(&v_stem, "stem") }, { let v_parent = v_parent.clone(); let v_stem = v_stem.clone(); move || py_call_no_kw(&py_builtin("str"), &[py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_parent, "parent"), cell_load(&v_stem, "stem")])]) });
+}
+cell_store(&v_stem_text, py_subscript(&cell_load(&v_values, "values"), &v_int(1)));
+if py_truthy(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_stem_text, "stem_text"), py_builtin("str")])))) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": with_path_stem の名前は文字列で書いてください"]))]));
+}
+if py_truthy(&py_or(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_stem_text, "stem_text"), "strip", &[]))), { let v_stem_text = v_stem_text.clone(); move || py_or(&v_bool(py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &cell_load(&v_stem_text, "stem_text"))), { let v_stem_text = v_stem_text.clone(); move || py_or(&v_bool((!py_eq(&cell_load(&v_stem_text, "stem_text"), &py_call_method_no_kw(&cell_load(&v_stem_text, "stem_text"), "strip", &[])))), { let v_stem_text = v_stem_text.clone(); move || py_or(&py_call_method_no_kw(&cell_load(&v_stem_text, "stem_text"), "endswith", &[v_str(".")]), { let v_stem_text = v_stem_text.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_stem_text = v_stem_text.clone(); {
     let v_mark = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
@@ -265,16 +264,15 @@ py_run_func({ let v_base = v_base.clone(); let v_error = v_error.clone(); let v_
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()) }) }) }) })) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": with_path_stem の名前に区切りは入れられません"]))], &Vec::new()));
-    }
-    cell_store(&v_suffix, py_call(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &vec![cell_load(&v_target, "target")], &Vec::new()));
-    if py_truthy(&py_and(&v_bool(!py_truthy(&cell_load(&v_suffix, "suffix"))), { let v_target = v_target.clone(); move || py_and(&py_call(&py_attr(&py_attr(&cell_load(&v_target, "target"), "name"), "endswith"), &vec![v_str(".")], &Vec::new()), { let v_target = v_target.clone(); move || v_bool((!py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &py_attr(&cell_load(&v_target, "target"), "name")))) }) })) {
-        cell_store(&v_suffix, v_str("."));
-    }
-    cell_store(&v_new_name, v_string(py_fstr(&[&py_fstr_value(&cell_load(&v_stem_text, "stem_text"), 0, ""), &py_fstr_value(&cell_load(&v_suffix, "suffix"), 0, "")])));
-    signal_return(py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_parent, "parent"), &v_str(".")))), { let v_new_name = v_new_name.clone(); move || cell_load(&v_new_name, "new_name") }, { let v_parent = v_parent.clone(); let v_new_name = v_new_name.clone(); move || py_call(&py_builtin("str"), &vec![py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_parent, "parent"), cell_load(&v_new_name, "new_name")], &Vec::new())], &Vec::new()) }));
-} })
+} }]) }) }) }) })) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": with_path_stem の名前に区切りは入れられません"]))]));
+}
+cell_store(&v_suffix, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &[cell_load(&v_target, "target")]));
+if py_truthy(&py_and(&v_bool(!py_truthy(&cell_load(&v_suffix, "suffix"))), { let v_target = v_target.clone(); move || py_and(&py_call_method_no_kw(&py_attr(&cell_load(&v_target, "target"), "name"), "endswith", &[v_str(".")]), { let v_target = v_target.clone(); move || v_bool((!py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &py_attr(&cell_load(&v_target, "target"), "name")))) }) })) {
+    cell_store(&v_suffix, v_str("."));
+}
+cell_store(&v_new_name, v_string(py_fstr(&[&py_fstr_value(&cell_load(&v_stem_text, "stem_text"), 0, ""), &py_fstr_value(&cell_load(&v_suffix, "suffix"), 0, "")])));
+return py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_parent, "parent"), &v_str(".")))), { let v_new_name = v_new_name.clone(); move || cell_load(&v_new_name, "new_name") }, { let v_parent = v_parent.clone(); let v_new_name = v_new_name.clone(); move || py_call_no_kw(&py_builtin("str"), &[py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_parent, "parent"), cell_load(&v_new_name, "new_name")])]) });
 })), ("_file_expansion5", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
 let t21_bound = py_bind("_file_expansion5", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
 let v_name = cell(t21_bound[0].clone());
@@ -286,47 +284,47 @@ let v_self = cell(self_value.clone());
 let v_entries = cell(v_unbound());
 let v_error = cell(v_unbound());
 let v_extension = cell(v_unbound());
-py_run_func({ let v_entries = v_entries.clone(); let v_error = v_error.clone(); let v_extension = v_extension.clone(); let v_line = v_line.clone(); let v_name = v_name.clone(); let v_path = v_path.clone(); let v_path_text = v_path_text.clone(); let v_self = v_self.clone(); let v_values = v_values.clone(); move || {
-    if py_truthy(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_dir"), &Vec::new(), &Vec::new())))) {
-        if py_truthy(&py_or(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_symlink"), &Vec::new(), &Vec::new()), { let v_path = v_path.clone(); move || py_call(&py_attr(&cell_load(&v_path, "path"), "exists"), &Vec::new(), &Vec::new()) })) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
-        }
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
+let _py_depth = PyDepthGuard::enter();
+if py_truthy(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_dir", &[])))) {
+    if py_truthy(&py_or(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_symlink", &[]), { let v_path = v_path.clone(); move || py_call_method_no_kw(&cell_load(&v_path, "path"), "exists", &[]) })) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
     }
-    let t23_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
-    cell_store(&v_entries, py_call(&py_builtin("list"), &vec![py_call(&py_attr(&cell_load(&v_path, "path"), "iterdir"), &Vec::new(), &Vec::new())], &Vec::new()));
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
+}
+let t23_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
+    cell_store(&v_entries, py_call_no_kw(&py_builtin("list"), &[py_call_method_no_kw(&cell_load(&v_path, "path"), "iterdir", &[])]));
 } }));
-    match t23_result {
-        Ok(()) => {}
-        Err(t24_exc) => {
-            let t24_exc = match t24_exc.downcast::<Value>() {
-                Ok(boxed) => *boxed,
-                Err(payload) => std::panic::resume_unwind(payload),
-            };
-            let mut t25_matched = false;
-            if !t25_matched && py_exc_matches(&t24_exc, &py_builtin("OSError")) {
-                t25_matched = true;
-                py_current_exc_push(t24_exc.clone());
-                cell_store(&v_error, t24_exc.clone());
-                let t26_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+match t23_result {
+    Ok(()) => {}
+    Err(t24_exc) => {
+        let t24_exc = match t24_exc.downcast::<Value>() {
+            Ok(boxed) => *boxed,
+            Err(payload) => std::panic::resume_unwind(payload),
+        };
+        let mut t25_matched = false;
+        if !t25_matched && py_exc_matches(&t24_exc, &py_builtin("OSError")) {
+            t25_matched = true;
+            py_current_exc_push(t24_exc.clone());
+            cell_store(&v_error, t24_exc.clone());
+            let t26_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
-                py_current_exc_pop();
-                cell_store(&v_error, v_unbound());
-                if let Err(payload) = t26_hresult {
-                    std::panic::resume_unwind(payload);
-                }
-            }
-            if !t25_matched {
-                py_raise_value(t24_exc);
+            py_current_exc_pop();
+            cell_store(&v_error, v_unbound());
+            if let Err(payload) = t26_hresult {
+                std::panic::resume_unwind(payload);
             }
         }
+        if !t25_matched {
+            py_raise_value(t24_exc);
+        }
     }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("count_entries")))) {
-        signal_return(py_call(&py_builtin("len"), &vec![cell_load(&v_entries, "entries")], &Vec::new()));
-    }
-    cell_store(&v_extension, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_extension"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-    signal_return(py_call(&py_builtin("sorted"), &vec![{ let v_entries = v_entries.clone(); let v_extension = v_extension.clone(); {
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("count_entries")))) {
+    return py_call_no_kw(&py_builtin("len"), &[cell_load(&v_entries, "entries")]);
+}
+cell_store(&v_extension, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_extension", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+return py_call_no_kw(&py_builtin("sorted"), &[{ let v_entries = v_entries.clone(); let v_extension = v_extension.clone(); {
     let v_entry = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
@@ -344,7 +342,7 @@ py_run_func({ let v_entries = v_entries.clone(); let v_error = v_error.clone(); 
                     return None;
                 };
                 cell_store(&v_entry, t28_item);
-                if !(py_truthy(&py_and(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_file"), &Vec::new(), &Vec::new()), { let v_entry = v_entry.clone(); let v_extension = v_extension.clone(); move || py_and(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_symlink"), &Vec::new(), &Vec::new()))), { let v_entry = v_entry.clone(); let v_extension = v_extension.clone(); move || v_bool(py_eq(&py_call(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &vec![cell_load(&v_entry, "entry")], &Vec::new()), &v_string(py_fstr(&[".", &py_fstr_value(&cell_load(&v_extension, "extension"), 0, "")])))) }) }))) { continue; }
+                if !(py_truthy(&py_and(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_file", &[]), { let v_entry = v_entry.clone(); let v_extension = v_extension.clone(); move || py_and(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_symlink", &[]))), { let v_entry = v_entry.clone(); let v_extension = v_extension.clone(); move || v_bool(py_eq(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &[cell_load(&v_entry, "entry")]), &v_string(py_fstr(&[".", &py_fstr_value(&cell_load(&v_extension, "extension"), 0, "")])))) }) }))) { continue; }
                 return Some(py_attr(&cell_load(&v_entry, "entry"), "name"));
             }
         }
@@ -358,8 +356,7 @@ py_run_func({ let v_entries = v_entries.clone(); let v_error = v_error.clone(); 
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
-} })
+} }]);
 })), ("_path_expansion6", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
 let t29_bound = py_bind("_path_expansion6", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
 let v_name = cell(t29_bound[0].clone());
@@ -389,10 +386,10 @@ let v_value = cell(v_unbound());
 py_run_func({ let v_candidate = v_candidate.clone(); let v_candidate_name = v_candidate_name.clone(); let v_cleaned = v_cleaned.clone(); let v_dot = v_dot.clone(); let v_error = v_error.clone(); let v_head = v_head.clone(); let v_home = v_home.clone(); let v_line = v_line.clone(); let v_name = v_name.clone(); let v_new_name = v_new_name.clone(); let v_normalized = v_normalized.clone(); let v_number = v_number.clone(); let v_other_text = v_other_text.clone(); let v_parent = v_parent.clone(); let v_relative = v_relative.clone(); let v_reserved = v_reserved.clone(); let v_rest = v_rest.clone(); let v_self = v_self.clone(); let v_stem = v_stem.clone(); let v_suffix = v_suffix.clone(); let v_target = v_target.clone(); let v_target_text = v_target_text.clone(); let v_value = v_value.clone(); let v_values = v_values.clone(); move || {
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("sanitize_file_name")))) {
         cell_store(&v_value, py_subscript(&cell_load(&v_values, "values"), &v_int(0)));
-        if py_truthy(&v_bool(!py_truthy(&py_call(&py_builtin("isinstance"), &vec![cell_load(&v_value, "value"), py_builtin("str")], &Vec::new())))) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": sanitize_file_name の名前は文字列で書いてください"]))], &Vec::new()));
+        if py_truthy(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_value, "value"), py_builtin("str")])))) {
+            py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": sanitize_file_name の名前は文字列で書いてください"]))]));
         }
-        cell_store(&v_cleaned, py_call(&py_attr(&py_call(&py_attr(&v_str(""), "join"), &vec![{ let v_value = v_value.clone(); {
+        cell_store(&v_cleaned, py_call_method_no_kw(&py_call_method_no_kw(&v_str(""), "join", &[{ let v_value = v_value.clone(); {
     let v_mark = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
@@ -410,7 +407,7 @@ py_run_func({ let v_candidate = v_candidate.clone(); let v_candidate_name = v_ca
                     return None;
                 };
                 cell_store(&v_mark, t31_item);
-                return Some(py_cond(py_truthy(&py_or(&v_bool(py_contains(&v_str("/\\<>:\"|?*"), &cell_load(&v_mark, "mark"))), { let v_mark = v_mark.clone(); move || v_bool(py_compare_op("<", &py_call(&py_builtin("ord"), &vec![cell_load(&v_mark, "mark")], &Vec::new()), &v_int(32))) })), move || v_str("_"), { let v_mark = v_mark.clone(); move || cell_load(&v_mark, "mark") }));
+                return Some(py_cond(py_truthy(&py_or(&v_bool(py_contains(&v_str("/\\<>:\"|?*"), &cell_load(&v_mark, "mark"))), { let v_mark = v_mark.clone(); move || v_bool(py_compare_op("<", &py_call_no_kw(&py_builtin("ord"), &[cell_load(&v_mark, "mark")]), &v_int(32))) })), move || v_str("_"), { let v_mark = v_mark.clone(); move || cell_load(&v_mark, "mark") }));
             }
         }
         _ => None,
@@ -423,12 +420,12 @@ py_run_func({ let v_candidate = v_candidate.clone(); let v_candidate_name = v_ca
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()), "strip"), &Vec::new(), &Vec::new()));
-        cell_store(&v_cleaned, py_call(&py_attr(&py_call(&py_attr(&cell_load(&v_cleaned, "cleaned"), "rstrip"), &vec![v_str(". ")], &Vec::new()), "strip"), &Vec::new(), &Vec::new()));
+} }]), "strip", &[]));
+        cell_store(&v_cleaned, py_call_method_no_kw(&py_call_method_no_kw(&cell_load(&v_cleaned, "cleaned"), "rstrip", &[v_str(". ")]), "strip", &[]));
         if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str(""), v_str("."), v_str("..")]), &cell_load(&v_cleaned, "cleaned")))) {
             signal_return(v_str("_"));
         }
-        cell_store(&v_stem, py_call(&py_attr(&py_subscript(&py_call(&py_attr(&cell_load(&v_cleaned, "cleaned"), "split"), &vec![v_str("."), v_int(1)], &Vec::new()), &v_int(0)), "upper"), &Vec::new(), &Vec::new()));
+        cell_store(&v_stem, py_call_method_no_kw(&py_subscript(&py_call_method_no_kw(&cell_load(&v_cleaned, "cleaned"), "split", &[v_str("."), v_int(1)]), &v_int(0)), "upper", &[]));
         cell_store(&v_reserved, py_bin_op("|", &py_set_literal(vec![v_str("CON"), v_str("PRN"), v_str("AUX"), v_str("NUL")]), &{
     let v_number = cell(v_unbound());
     let v_prefix = cell(v_unbound());
@@ -437,7 +434,7 @@ py_run_func({ let v_candidate = v_candidate.clone(); let v_candidate_name = v_ca
     loop {
         let Some(t33_item) = py_iter_next(&t32_iter) else { break; };
         cell_store(&v_prefix, t33_item);
-        let t34_iter = py_iterate(&py_call(&py_builtin("range"), &vec![v_int(1), v_int(10)], &Vec::new()));
+        let t34_iter = py_iterate(&py_call_no_kw(&py_builtin("range"), &[v_int(1), v_int(10)]));
         loop {
             let Some(t35_item) = py_iter_next(&t34_iter) else { break; };
             cell_store(&v_number, t35_item);
@@ -447,7 +444,7 @@ py_run_func({ let v_candidate = v_candidate.clone(); let v_candidate_name = v_ca
     py_to_set(&items)
 }));
         if py_truthy(&v_bool(py_contains(&cell_load(&v_reserved, "reserved"), &cell_load(&v_stem, "stem")))) {
-            let t36_unpack = py_unpack(&py_call(&py_attr(&cell_load(&v_cleaned, "cleaned"), "partition"), &vec![v_str(".")], &Vec::new()), 3);
+            let t36_unpack = py_unpack(&py_call_method_no_kw(&cell_load(&v_cleaned, "cleaned"), "partition", &[v_str(".")]), 3);
             cell_store(&v_head, t36_unpack[0].clone());
             cell_store(&v_dot, t36_unpack[1].clone());
             cell_store(&v_rest, t36_unpack[2].clone());
@@ -455,12 +452,12 @@ py_run_func({ let v_candidate = v_candidate.clone(); let v_candidate_name = v_ca
         }
         signal_return(cell_load(&v_cleaned, "cleaned"));
     }
-    cell_store(&v_target_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-    cell_store(&v_target, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_target_text, "target_text")], &Vec::new()));
+    cell_store(&v_target_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+    cell_store(&v_target, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_target_text, "target_text")]));
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_same_entry")))) {
-        cell_store(&v_other_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
+        cell_store(&v_other_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
         let t38_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_target = v_target.clone(); let v_other_text = v_other_text.clone(); move || {
-    signal_return(py_call(&py_attr(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "samefile"), &vec![cell_load(&v_target, "target"), py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_other_text, "other_text")], &Vec::new())], &Vec::new()));
+    signal_return(py_call_method_no_kw(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "samefile", &[cell_load(&v_target, "target"), py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_other_text, "other_text")])]));
 } }));
         match t38_result {
             Ok(()) => {}
@@ -488,12 +485,12 @@ py_run_func({ let v_candidate = v_candidate.clone(); let v_candidate_name = v_ca
         }
     }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("contract_home_path")))) {
-        if py_truthy(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_target, "target"), "is_absolute"), &Vec::new(), &Vec::new())))) {
+        if py_truthy(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_target, "target"), "is_absolute", &[])))) {
             signal_return(cell_load(&v_target_text, "target_text"));
         }
-        cell_store(&v_normalized, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![py_call(&py_attr(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath"), &vec![cell_load(&v_target_text, "target_text")], &Vec::new())], &Vec::new()));
+        cell_store(&v_normalized, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[py_call_method_no_kw(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath", &[cell_load(&v_target_text, "target_text")])]));
         let t43_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_home = v_home.clone(); move || {
-    cell_store(&v_home, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![py_call(&py_attr(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath"), &vec![py_call(&py_builtin("str"), &vec![py_call(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), "home"), &Vec::new(), &Vec::new())], &Vec::new())], &Vec::new())], &Vec::new()));
+    cell_store(&v_home, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[py_call_method_no_kw(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath", &[py_call_no_kw(&py_builtin("str"), &[py_call_method_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), "home", &[])])])]));
 } }));
         match t43_result {
             Ok(()) => {}
@@ -508,7 +505,7 @@ py_run_func({ let v_candidate = v_candidate.clone(); let v_candidate_name = v_ca
                     py_current_exc_push(t44_exc.clone());
                     cell_store(&v_error, t44_exc.clone());
                     let t46_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ホームフォルダを確かめられません (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ホームフォルダを確かめられません (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
                     py_current_exc_pop();
                     cell_store(&v_error, v_unbound());
@@ -525,7 +522,7 @@ py_run_func({ let v_candidate = v_candidate.clone(); let v_candidate_name = v_ca
             signal_return(v_str("~"));
         }
         let t48_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_relative = v_relative.clone(); let v_normalized = v_normalized.clone(); let v_home = v_home.clone(); move || {
-    cell_store(&v_relative, py_call(&py_attr(&cell_load(&v_normalized, "normalized"), "relative_to"), &vec![cell_load(&v_home, "home")], &Vec::new()));
+    cell_store(&v_relative, py_call_method_no_kw(&cell_load(&v_normalized, "normalized"), "relative_to", &[cell_load(&v_home, "home")]));
 } }));
         match t48_result {
             Ok(()) => {}
@@ -551,110 +548,107 @@ py_run_func({ let v_candidate = v_candidate.clone(); let v_candidate_name = v_ca
                 }
             }
         }
-        signal_return(py_call(&py_builtin("str"), &vec![py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![v_str("~"), cell_load(&v_relative, "relative")], &Vec::new())], &Vec::new()));
+        signal_return(py_call_no_kw(&py_builtin("str"), &[py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[v_str("~"), cell_load(&v_relative, "relative")])]));
     }
     if py_truthy(&py_or(&v_bool(!py_truthy(&py_attr(&cell_load(&v_target, "target"), "name"))), { let v_target = v_target.clone(); move || v_bool(py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &py_attr(&cell_load(&v_target, "target"), "name"))) })) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスには名前が必要です"]))], &Vec::new()));
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスには名前が必要です"]))]));
     }
-    cell_store(&v_parent, py_call(&py_builtin("str"), &vec![py_attr(&cell_load(&v_target, "target"), "parent")], &Vec::new()));
+    cell_store(&v_parent, py_call_no_kw(&py_builtin("str"), &[py_attr(&cell_load(&v_target, "target"), "parent")]));
     if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("lower_path_extension"), v_str("upper_path_extension")]), &cell_load(&v_name, "name")))) {
-        if py_truthy(&v_bool(!py_truthy(&py_call(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &vec![cell_load(&v_target, "target")], &Vec::new())))) {
+        if py_truthy(&v_bool(!py_truthy(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &[cell_load(&v_target, "target")])))) {
             signal_return(cell_load(&v_target_text, "target_text"));
         }
-        cell_store(&v_suffix, py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("lower_path_extension")))), { let v_target = v_target.clone(); move || py_call(&py_attr(&py_call(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &vec![cell_load(&v_target, "target")], &Vec::new()), "lower"), &Vec::new(), &Vec::new()) }, { let v_target = v_target.clone(); move || py_call(&py_attr(&py_call(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &vec![cell_load(&v_target, "target")], &Vec::new()), "upper"), &Vec::new(), &Vec::new()) }));
+        cell_store(&v_suffix, py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("lower_path_extension")))), { let v_target = v_target.clone(); move || py_call_method_no_kw(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &[cell_load(&v_target, "target")]), "lower", &[]) }, { let v_target = v_target.clone(); move || py_call_method_no_kw(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &[cell_load(&v_target, "target")]), "upper", &[]) }));
         cell_store(&v_new_name, v_string(py_fstr(&[&py_fstr_value(&py_attr(&cell_load(&v_target, "target"), "stem"), 0, ""), &py_fstr_value(&cell_load(&v_suffix, "suffix"), 0, "")])));
-        signal_return(py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_parent, "parent"), &v_str(".")))), { let v_new_name = v_new_name.clone(); move || cell_load(&v_new_name, "new_name") }, { let v_parent = v_parent.clone(); let v_new_name = v_new_name.clone(); move || py_call(&py_builtin("str"), &vec![py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_parent, "parent"), cell_load(&v_new_name, "new_name")], &Vec::new())], &Vec::new()) }));
+        signal_return(py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_parent, "parent"), &v_str(".")))), { let v_new_name = v_new_name.clone(); move || cell_load(&v_new_name, "new_name") }, { let v_parent = v_parent.clone(); let v_new_name = v_new_name.clone(); move || py_call_no_kw(&py_builtin("str"), &[py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_parent, "parent"), cell_load(&v_new_name, "new_name")])]) }));
     }
-    if py_truthy(&py_and(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_target, "target"), "is_symlink"), &Vec::new(), &Vec::new()))), { let v_target = v_target.clone(); move || v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_target, "target"), "exists"), &Vec::new(), &Vec::new()))) })) {
+    if py_truthy(&py_and(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_target, "target"), "is_symlink", &[]))), { let v_target = v_target.clone(); move || v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_target, "target"), "exists", &[]))) })) {
         signal_return(cell_load(&v_target_text, "target_text"));
     }
     cell_store(&v_stem, py_attr(&cell_load(&v_target, "target"), "stem"));
-    cell_store(&v_suffix, py_call(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &vec![cell_load(&v_target, "target")], &Vec::new()));
-    if py_truthy(&py_and(&v_bool(!py_truthy(&cell_load(&v_suffix, "suffix"))), { let v_target = v_target.clone(); move || py_and(&py_call(&py_attr(&py_attr(&cell_load(&v_target, "target"), "name"), "endswith"), &vec![v_str(".")], &Vec::new()), { let v_target = v_target.clone(); move || v_bool((!py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &py_attr(&cell_load(&v_target, "target"), "name")))) }) })) {
+    cell_store(&v_suffix, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &[cell_load(&v_target, "target")]));
+    if py_truthy(&py_and(&v_bool(!py_truthy(&cell_load(&v_suffix, "suffix"))), { let v_target = v_target.clone(); move || py_and(&py_call_method_no_kw(&py_attr(&cell_load(&v_target, "target"), "name"), "endswith", &[v_str(".")]), { let v_target = v_target.clone(); move || v_bool((!py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &py_attr(&cell_load(&v_target, "target"), "name")))) }) })) {
         cell_store(&v_stem, py_subscript(&py_attr(&cell_load(&v_target, "target"), "name"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))));
         cell_store(&v_suffix, v_str("."));
     }
     cell_store(&v_number, v_int(1));
     while py_truthy(&v_bool(true)) {
-        let t53_code = py_run_loop_body({ let v_candidate_name = v_candidate_name.clone(); let v_stem = v_stem.clone(); let v_number = v_number.clone(); let v_suffix = v_suffix.clone(); let v_candidate = v_candidate.clone(); let v_parent = v_parent.clone(); move || {
-    cell_store(&v_candidate_name, v_string(py_fstr(&[&py_fstr_value(&cell_load(&v_stem, "stem"), 0, ""), "-", &py_fstr_value(&cell_load(&v_number, "number"), 0, ""), &py_fstr_value(&cell_load(&v_suffix, "suffix"), 0, "")])));
-    cell_store(&v_candidate, py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_parent, "parent"), &v_str(".")))), { let v_candidate_name = v_candidate_name.clone(); move || py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_candidate_name, "candidate_name")], &Vec::new()) }, { let v_parent = v_parent.clone(); let v_candidate_name = v_candidate_name.clone(); move || py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_parent, "parent"), cell_load(&v_candidate_name, "candidate_name")], &Vec::new()) }));
-    if py_truthy(&py_and(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_candidate, "candidate"), "is_symlink"), &Vec::new(), &Vec::new()))), { let v_candidate = v_candidate.clone(); move || v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_candidate, "candidate"), "exists"), &Vec::new(), &Vec::new()))) })) {
-        signal_return(py_call(&py_builtin("str"), &vec![cell_load(&v_candidate, "candidate")], &Vec::new()));
-    }
-    cell_store(&v_number, py_aug_assign("+", &cell_load(&v_number, "number"), &v_int(1)));
-} });
-        if t53_code == 1 { break; }
+        cell_store(&v_candidate_name, v_string(py_fstr(&[&py_fstr_value(&cell_load(&v_stem, "stem"), 0, ""), "-", &py_fstr_value(&cell_load(&v_number, "number"), 0, ""), &py_fstr_value(&cell_load(&v_suffix, "suffix"), 0, "")])));
+        cell_store(&v_candidate, py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_parent, "parent"), &v_str(".")))), { let v_candidate_name = v_candidate_name.clone(); move || py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_candidate_name, "candidate_name")]) }, { let v_parent = v_parent.clone(); let v_candidate_name = v_candidate_name.clone(); move || py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_parent, "parent"), cell_load(&v_candidate_name, "candidate_name")]) }));
+        if py_truthy(&py_and(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_candidate, "candidate"), "is_symlink", &[]))), { let v_candidate = v_candidate.clone(); move || v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_candidate, "candidate"), "exists", &[]))) })) {
+            signal_return(py_call_no_kw(&py_builtin("str"), &[cell_load(&v_candidate, "candidate")]));
+        }
+        cell_store(&v_number, py_aug_assign("+", &cell_load(&v_number, "number"), &v_int(1)));
     }
 } })
 })), ("_file_expansion6", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t54_bound = py_bind("_file_expansion6", &["name", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t54_bound[0].clone());
-let v_path = cell(t54_bound[1].clone());
-let v_path_text = cell(t54_bound[2].clone());
-let v_line = cell(t54_bound[3].clone());
+let t53_bound = py_bind("_file_expansion6", &["name", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t53_bound[0].clone());
+let v_path = cell(t53_bound[1].clone());
+let v_path_text = cell(t53_bound[2].clone());
+let v_line = cell(t53_bound[3].clone());
 let v_self = cell(self_value.clone());
 let v_counts = cell(v_unbound());
 let v_entries = cell(v_unbound());
 let v_entry = cell(v_unbound());
 let v_error = cell(v_unbound());
 let v_extension = cell(v_unbound());
-py_run_func({ let v_counts = v_counts.clone(); let v_entries = v_entries.clone(); let v_entry = v_entry.clone(); let v_error = v_error.clone(); let v_extension = v_extension.clone(); let v_line = v_line.clone(); let v_name = v_name.clone(); let v_path = v_path.clone(); let v_path_text = v_path_text.clone(); let v_self = v_self.clone(); move || {
-    if py_truthy(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_dir"), &Vec::new(), &Vec::new())))) {
-        if py_truthy(&py_or(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_symlink"), &Vec::new(), &Vec::new()), { let v_path = v_path.clone(); move || py_call(&py_attr(&cell_load(&v_path, "path"), "exists"), &Vec::new(), &Vec::new()) })) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
-        }
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
+let _py_depth = PyDepthGuard::enter();
+if py_truthy(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_dir", &[])))) {
+    if py_truthy(&py_or(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_symlink", &[]), { let v_path = v_path.clone(); move || py_call_method_no_kw(&cell_load(&v_path, "path"), "exists", &[]) })) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
     }
-    let t56_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
-    cell_store(&v_entries, py_call(&py_builtin("list"), &vec![py_call(&py_attr(&cell_load(&v_path, "path"), "iterdir"), &Vec::new(), &Vec::new())], &Vec::new()));
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
+}
+let t55_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
+    cell_store(&v_entries, py_call_no_kw(&py_builtin("list"), &[py_call_method_no_kw(&cell_load(&v_path, "path"), "iterdir", &[])]));
 } }));
-    match t56_result {
-        Ok(()) => {}
-        Err(t57_exc) => {
-            let t57_exc = match t57_exc.downcast::<Value>() {
-                Ok(boxed) => *boxed,
-                Err(payload) => std::panic::resume_unwind(payload),
-            };
-            let mut t58_matched = false;
-            if !t58_matched && py_exc_matches(&t57_exc, &py_builtin("OSError")) {
-                t58_matched = true;
-                py_current_exc_push(t57_exc.clone());
-                cell_store(&v_error, t57_exc.clone());
-                let t59_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+match t55_result {
+    Ok(()) => {}
+    Err(t56_exc) => {
+        let t56_exc = match t56_exc.downcast::<Value>() {
+            Ok(boxed) => *boxed,
+            Err(payload) => std::panic::resume_unwind(payload),
+        };
+        let mut t57_matched = false;
+        if !t57_matched && py_exc_matches(&t56_exc, &py_builtin("OSError")) {
+            t57_matched = true;
+            py_current_exc_push(t56_exc.clone());
+            cell_store(&v_error, t56_exc.clone());
+            let t58_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
-                py_current_exc_pop();
-                cell_store(&v_error, v_unbound());
-                if let Err(payload) = t59_hresult {
-                    std::panic::resume_unwind(payload);
-                }
-            }
-            if !t58_matched {
-                py_raise_value(t57_exc);
+            py_current_exc_pop();
+            cell_store(&v_error, v_unbound());
+            if let Err(payload) = t58_hresult {
+                std::panic::resume_unwind(payload);
             }
         }
+        if !t57_matched {
+            py_raise_value(t56_exc);
+        }
     }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("list_hidden_entries")))) {
-        signal_return(py_call(&py_builtin("sorted"), &vec![{ let v_entries = v_entries.clone(); {
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("list_hidden_entries")))) {
+    return py_call_no_kw(&py_builtin("sorted"), &[{ let v_entries = v_entries.clone(); {
     let v_entry = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_entries, "entries")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t60_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t60_pull = t60_pull.clone(); let v_entries = v_entries.clone(); move |level: usize| -> Option<Value> {
+    let t59_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t59_pull = t59_pull.clone(); let v_entries = v_entries.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t61_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t61_item) = t61_item else {
+                let t60_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t60_item) = t60_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                cell_store(&v_entry, t61_item);
-                if !(py_truthy(&py_call(&py_attr(&py_attr(&cell_load(&v_entry, "entry"), "name"), "startswith"), &vec![v_str(".")], &Vec::new()))) { continue; }
+                cell_store(&v_entry, t60_item);
+                if !(py_truthy(&py_call_method_no_kw(&py_attr(&cell_load(&v_entry, "entry"), "name"), "startswith", &[v_str(".")]))) { continue; }
                 return Some(py_attr(&cell_load(&v_entry, "entry"), "name"));
             }
         }
@@ -668,28 +662,28 @@ py_run_func({ let v_counts = v_counts.clone(); let v_entries = v_entries.clone()
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
-    }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("list_symlinks")))) {
-        signal_return(py_call(&py_builtin("sorted"), &vec![{ let v_entries = v_entries.clone(); {
+} }]);
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("list_symlinks")))) {
+    return py_call_no_kw(&py_builtin("sorted"), &[{ let v_entries = v_entries.clone(); {
     let v_entry = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_entries, "entries")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t62_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t62_pull = t62_pull.clone(); let v_entries = v_entries.clone(); move |level: usize| -> Option<Value> {
+    let t61_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t61_pull = t61_pull.clone(); let v_entries = v_entries.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t63_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t63_item) = t63_item else {
+                let t62_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t62_item) = t62_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                cell_store(&v_entry, t63_item);
-                if !(py_truthy(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_symlink"), &Vec::new(), &Vec::new()))) { continue; }
+                cell_store(&v_entry, t62_item);
+                if !(py_truthy(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_symlink", &[]))) { continue; }
                 return Some(py_attr(&cell_load(&v_entry, "entry"), "name"));
             }
         }
@@ -703,28 +697,28 @@ py_run_func({ let v_counts = v_counts.clone(); let v_entries = v_entries.clone()
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
-    }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("count_files")))) {
-        signal_return(py_call(&py_builtin("sum"), &vec![{ let v_entries = v_entries.clone(); {
+} }]);
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("count_files")))) {
+    return py_call_no_kw(&py_builtin("sum"), &[{ let v_entries = v_entries.clone(); {
     let v_entry = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_entries, "entries")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t64_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t64_pull = t64_pull.clone(); let v_entries = v_entries.clone(); move |level: usize| -> Option<Value> {
+    let t63_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t63_pull = t63_pull.clone(); let v_entries = v_entries.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t65_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t65_item) = t65_item else {
+                let t64_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t64_item) = t64_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                cell_store(&v_entry, t65_item);
-                if !(py_truthy(&py_and(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_file"), &Vec::new(), &Vec::new()), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_symlink"), &Vec::new(), &Vec::new()))) }))) { continue; }
+                cell_store(&v_entry, t64_item);
+                if !(py_truthy(&py_and(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_file", &[]), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_symlink", &[]))) }))) { continue; }
                 return Some(v_int(1));
             }
         }
@@ -738,28 +732,28 @@ py_run_func({ let v_counts = v_counts.clone(); let v_entries = v_entries.clone()
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
-    }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("count_folders")))) {
-        signal_return(py_call(&py_builtin("sum"), &vec![{ let v_entries = v_entries.clone(); {
+} }]);
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("count_folders")))) {
+    return py_call_no_kw(&py_builtin("sum"), &[{ let v_entries = v_entries.clone(); {
     let v_entry = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_entries, "entries")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t66_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t66_pull = t66_pull.clone(); let v_entries = v_entries.clone(); move |level: usize| -> Option<Value> {
+    let t65_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t65_pull = t65_pull.clone(); let v_entries = v_entries.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t67_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t67_item) = t67_item else {
+                let t66_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t66_item) = t66_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                cell_store(&v_entry, t67_item);
-                if !(py_truthy(&py_and(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_dir"), &Vec::new(), &Vec::new()), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_symlink"), &Vec::new(), &Vec::new()))) }))) { continue; }
+                cell_store(&v_entry, t66_item);
+                if !(py_truthy(&py_and(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_dir", &[]), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_symlink", &[]))) }))) { continue; }
                 return Some(v_int(1));
             }
         }
@@ -773,38 +767,34 @@ py_run_func({ let v_counts = v_counts.clone(); let v_entries = v_entries.clone()
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
+} }]);
+}
+cell_store(&v_counts, py_dict_literal(vec![]));
+let t67_iter = py_iterate(&cell_load(&v_entries, "entries"));
+loop {
+    let Some(t69_item) = py_iter_next(&t67_iter) else { break; };
+    cell_store(&v_entry, t69_item);
+    if py_truthy(&py_and(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_file", &[]), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_symlink", &[]))) })) {
+        cell_store(&v_extension, py_call_method_no_kw(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &[cell_load(&v_entry, "entry")]), "removeprefix", &[v_str(".")]));
+        py_set_item(&cell_load(&v_counts, "counts"), &cell_load(&v_extension, "extension"), &py_bin_op("+", &py_call_method_no_kw(&cell_load(&v_counts, "counts"), "get", &[cell_load(&v_extension, "extension"), v_int(0)]), &v_int(1)));
     }
-    cell_store(&v_counts, py_dict_literal(vec![]));
-    let t68_iter = py_iterate(&cell_load(&v_entries, "entries"));
-    loop {
-        let Some(t70_item) = py_iter_next(&t68_iter) else { break; };
-        cell_store(&v_entry, t70_item);
-        let t71_code = py_run_loop_body({ let v_entry = v_entry.clone(); let v_extension = v_extension.clone(); let v_counts = v_counts.clone(); move || {
-    if py_truthy(&py_and(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_file"), &Vec::new(), &Vec::new()), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_symlink"), &Vec::new(), &Vec::new()))) })) {
-        cell_store(&v_extension, py_call(&py_attr(&py_call(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &vec![cell_load(&v_entry, "entry")], &Vec::new()), "removeprefix"), &vec![v_str(".")], &Vec::new()));
-        py_set_item(&cell_load(&v_counts, "counts"), &cell_load(&v_extension, "extension"), &py_bin_op("+", &py_call(&py_attr(&cell_load(&v_counts, "counts"), "get"), &vec![cell_load(&v_extension, "extension"), v_int(0)], &Vec::new()), &v_int(1)));
-    }
-} });
-        if t71_code == 1 { break; }
-    }
-    signal_return({ let v_counts = v_counts.clone(); {
+}
+return { let v_counts = v_counts.clone(); {
     let v_key = cell(v_unbound());
     let result = v_dict();
-    let t72_iter = py_iterate(&py_call(&py_builtin("sorted"), &vec![cell_load(&v_counts, "counts")], &Vec::new()));
+    let t70_iter = py_iterate(&py_call_no_kw(&py_builtin("sorted"), &[cell_load(&v_counts, "counts")]));
     loop {
-        let Some(t73_item) = py_iter_next(&t72_iter) else { break; };
-        cell_store(&v_key, t73_item);
+        let Some(t71_item) = py_iter_next(&t70_iter) else { break; };
+        cell_store(&v_key, t71_item);
         py_dict_set(&result, &cell_load(&v_key, "key"), &py_subscript(&cell_load(&v_counts, "counts"), &cell_load(&v_key, "key")));
     }
     result
-} });
-} })
+} };
 })), ("_path_expansion7", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t74_bound = py_bind("_path_expansion7", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t74_bound[0].clone());
-let v_values = cell(t74_bound[1].clone());
-let v_line = cell(t74_bound[2].clone());
+let t72_bound = py_bind("_path_expansion7", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t72_bound[0].clone());
+let v_values = cell(t72_bound[1].clone());
+let v_line = cell(t72_bound[2].clone());
 let v_self = cell(self_value.clone());
 let v_limit = cell(v_unbound());
 let v_normalized = cell(v_unbound());
@@ -817,78 +807,78 @@ let v_parts = cell(v_unbound());
 let v_position = cell(v_unbound());
 let v_target = cell(v_unbound());
 let v_target_text = cell(v_unbound());
-py_run_func({ let v_limit = v_limit.clone(); let v_line = v_line.clone(); let v_name = v_name.clone(); let v_normalized = v_normalized.clone(); let v_normalized_path = v_normalized_path.clone(); let v_other = v_other.clone(); let v_other_normalized = v_other_normalized.clone(); let v_other_text = v_other_text.clone(); let v_part = v_part.clone(); let v_parts = v_parts.clone(); let v_position = v_position.clone(); let v_self = v_self.clone(); let v_target = v_target.clone(); let v_target_text = v_target_text.clone(); let v_values = v_values.clone(); move || {
-    cell_store(&v_target_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-    cell_store(&v_target, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_target_text, "target_text")], &Vec::new()));
-    cell_store(&v_normalized, py_call(&py_attr(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath"), &vec![cell_load(&v_target_text, "target_text")], &Vec::new()));
-    cell_store(&v_normalized_path, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_normalized, "normalized")], &Vec::new()));
-    if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("has_same_extension"), v_str("has_same_folder")]), &cell_load(&v_name, "name")))) {
-        cell_store(&v_other_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-        cell_store(&v_other, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_other_text, "other_text")], &Vec::new()));
-        if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("has_same_extension")))) {
-            signal_return(v_bool(py_eq(&py_call(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &vec![cell_load(&v_target, "target")], &Vec::new()), &py_call(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &vec![cell_load(&v_other, "other")], &Vec::new()))));
-        }
-        if py_truthy(&v_bool((!py_eq(&py_call(&py_attr(&cell_load(&v_target, "target"), "is_absolute"), &Vec::new(), &Vec::new()), &py_call(&py_attr(&cell_load(&v_other, "other"), "is_absolute"), &Vec::new(), &Vec::new()))))) {
-            signal_return(v_bool(false));
-        }
-        cell_store(&v_other_normalized, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![py_call(&py_attr(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath"), &vec![cell_load(&v_other_text, "other_text")], &Vec::new())], &Vec::new()));
-        signal_return(v_bool(py_eq(&py_call(&py_builtin("str"), &vec![py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parent")], &Vec::new()), &py_call(&py_builtin("str"), &vec![py_attr(&cell_load(&v_other_normalized, "other_normalized"), "parent")], &Vec::new()))));
+let _py_depth = PyDepthGuard::enter();
+cell_store(&v_target_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+cell_store(&v_target, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_target_text, "target_text")]));
+cell_store(&v_normalized, py_call_method_no_kw(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath", &[cell_load(&v_target_text, "target_text")]));
+cell_store(&v_normalized_path, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_normalized, "normalized")]));
+if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("has_same_extension"), v_str("has_same_folder")]), &cell_load(&v_name, "name")))) {
+    cell_store(&v_other_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+    cell_store(&v_other, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_other_text, "other_text")]));
+    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("has_same_extension")))) {
+        return v_bool(py_eq(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &[cell_load(&v_target, "target")]), &py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &[cell_load(&v_other, "other")])));
     }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("parent_path")))) {
-        if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
-            signal_return(v_str("."));
-        }
-        signal_return(py_call(&py_builtin("str"), &vec![py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parent")], &Vec::new()));
+    if py_truthy(&v_bool((!py_eq(&py_call_method_no_kw(&cell_load(&v_target, "target"), "is_absolute", &[]), &py_call_method_no_kw(&cell_load(&v_other, "other"), "is_absolute", &[]))))) {
+        return v_bool(false);
     }
-    cell_store(&v_parts, { let v_normalized_path = v_normalized_path.clone(); {
+    cell_store(&v_other_normalized, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[py_call_method_no_kw(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath", &[cell_load(&v_other_text, "other_text")])]));
+    return v_bool(py_eq(&py_call_no_kw(&py_builtin("str"), &[py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parent")]), &py_call_no_kw(&py_builtin("str"), &[py_attr(&cell_load(&v_other_normalized, "other_normalized"), "parent")])));
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("parent_path")))) {
+    if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
+        return v_str(".");
+    }
+    return py_call_no_kw(&py_builtin("str"), &[py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parent")]);
+}
+cell_store(&v_parts, { let v_normalized_path = v_normalized_path.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t75_iter = py_iterate(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parts"));
+    let t73_iter = py_iterate(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parts"));
     loop {
-        let Some(t76_item) = py_iter_next(&t75_iter) else { break; };
-        cell_store(&v_part, t76_item);
+        let Some(t74_item) = py_iter_next(&t73_iter) else { break; };
+        cell_store(&v_part, t74_item);
         if py_truthy(&v_bool((!py_eq(&cell_load(&v_part, "part"), &py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"))))) {
             items.push(cell_load(&v_part, "part"));
         }
     }
     v_list(items)
 } });
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
-        cell_store(&v_parts, v_list(vec![]));
+if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
+    cell_store(&v_parts, v_list(vec![]));
+}
+cell_store(&v_position, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("位置")]));
+cell_store(&v_limit, py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("insert_path_part")))), { let v_parts = v_parts.clone(); move || py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]) }, { let v_parts = v_parts.clone(); move || py_bin_op("-", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), &v_int(1)) }));
+if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_position, "position"), &v_int(0))), { let v_position = v_position.clone(); let v_limit = v_limit.clone(); move || v_bool(py_compare_op(">", &cell_load(&v_position, "position"), &cell_load(&v_limit, "limit"))) })) {
+    if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_limit, "limit"), &v_int(0)))) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスには取り除ける部分がありません"]))]));
     }
-    cell_store(&v_position, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("位置")], &Vec::new()));
-    cell_store(&v_limit, py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("insert_path_part")))), { let v_parts = v_parts.clone(); move || py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()) }, { let v_parts = v_parts.clone(); move || py_bin_op("-", &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), &v_int(1)) }));
-    if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_position, "position"), &v_int(0))), { let v_position = v_position.clone(); let v_limit = v_limit.clone(); move || v_bool(py_compare_op(">", &cell_load(&v_position, "position"), &cell_load(&v_limit, "limit"))) })) {
-        if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_limit, "limit"), &v_int(0)))) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスには取り除ける部分がありません"]))], &Vec::new()));
-        }
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の位置が範囲外です（0 から ", &py_fstr_value(&cell_load(&v_limit, "limit"), 0, ""), " までです）"]))], &Vec::new()));
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の位置が範囲外です（0 から ", &py_fstr_value(&cell_load(&v_limit, "limit"), 0, ""), " までです）"]))]));
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("remove_path_part")))) {
+    py_del_item(&cell_load(&v_parts, "parts"), &cell_load(&v_position, "position"));
+} else {
+    cell_store(&v_part, py_subscript(&cell_load(&v_values, "values"), &v_int(2)));
+    if py_truthy(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_part, "part"), py_builtin("str")])))) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の部分は文字列で書いてください"]))]));
     }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("remove_path_part")))) {
-        py_del_item(&cell_load(&v_parts, "parts"), &cell_load(&v_position, "position"));
-    } else {
-        cell_store(&v_part, py_subscript(&cell_load(&v_values, "values"), &v_int(2)));
-        if py_truthy(&v_bool(!py_truthy(&py_call(&py_builtin("isinstance"), &vec![cell_load(&v_part, "part"), py_builtin("str")], &Vec::new())))) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の部分は文字列で書いてください"]))], &Vec::new()));
-        }
-        if py_truthy(&py_or(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_part, "part"), "strip"), &Vec::new(), &Vec::new()))), { let v_part = v_part.clone(); move || py_or(&v_bool(py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &cell_load(&v_part, "part"))), { let v_part = v_part.clone(); move || py_or(&v_bool((!py_eq(&cell_load(&v_part, "part"), &py_call(&py_attr(&cell_load(&v_part, "part"), "strip"), &Vec::new(), &Vec::new())))), { let v_part = v_part.clone(); move || py_call(&py_builtin("any"), &vec![{ let v_part = v_part.clone(); {
+    if py_truthy(&py_or(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_part, "part"), "strip", &[]))), { let v_part = v_part.clone(); move || py_or(&v_bool(py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &cell_load(&v_part, "part"))), { let v_part = v_part.clone(); move || py_or(&v_bool((!py_eq(&cell_load(&v_part, "part"), &py_call_method_no_kw(&cell_load(&v_part, "part"), "strip", &[])))), { let v_part = v_part.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_part = v_part.clone(); {
     let v_mark = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
     *it0.borrow_mut() = Some(py_iterate(&v_str("/\\\u{0}")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t77_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_mark = v_mark.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t77_pull = t77_pull.clone(); let v_part = v_part.clone(); move |level: usize| -> Option<Value> {
+    let t75_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_mark = v_mark.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t75_pull = t75_pull.clone(); let v_part = v_part.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t78_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t78_item) = t78_item else {
+                let t76_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t76_item) = t76_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                cell_store(&v_mark, t78_item);
+                cell_store(&v_mark, t76_item);
                 return Some(v_bool(py_contains(&cell_load(&v_part, "part"), &cell_load(&v_mark, "mark"))));
             }
         }
@@ -902,27 +892,26 @@ py_run_func({ let v_limit = v_limit.clone(); let v_line = v_line.clone(); let v_
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()) }) }) })) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の部分に区切りは入れられません"]))], &Vec::new()));
-        }
-        if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("insert_path_part")))) {
-            let _ = py_call(&py_attr(&cell_load(&v_parts, "parts"), "insert"), &vec![cell_load(&v_position, "position"), cell_load(&v_part, "part")], &Vec::new());
-        } else {
-            py_set_item(&cell_load(&v_parts, "parts"), &cell_load(&v_position, "position"), &cell_load(&v_part, "part"));
-        }
+} }]) }) }) })) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の部分に区切りは入れられません"]))]));
     }
-    if py_truthy(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor")) {
-        signal_return(py_call(&py_builtin("str"), &vec![py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Arg(py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor")), ArgPart::Star(cell_load(&v_parts, "parts"))]), &Vec::new())], &Vec::new()));
+    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("insert_path_part")))) {
+        let _ = py_call_method_no_kw(&cell_load(&v_parts, "parts"), "insert", &[cell_load(&v_position, "position"), cell_load(&v_part, "part")]);
+    } else {
+        py_set_item(&cell_load(&v_parts, "parts"), &cell_load(&v_position, "position"), &cell_load(&v_part, "part"));
     }
-    signal_return(py_cond(py_truthy(&cell_load(&v_parts, "parts")), { let v_parts = v_parts.clone(); move || py_call(&py_builtin("str"), &vec![py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Star(cell_load(&v_parts, "parts"))]), &Vec::new())], &Vec::new()) }, move || v_str(".")));
-} })
+}
+if py_truthy(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor")) {
+    return py_call_no_kw(&py_builtin("str"), &[py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Arg(py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor")), ArgPart::Star(cell_load(&v_parts, "parts"))]))]);
+}
+return py_cond(py_truthy(&cell_load(&v_parts, "parts")), { let v_parts = v_parts.clone(); move || py_call_no_kw(&py_builtin("str"), &[py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Star(cell_load(&v_parts, "parts"))]))]) }, move || v_str("."));
 })), ("_file_expansion7", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t79_bound = py_bind("_file_expansion7", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t79_bound[0].clone());
-let v_values = cell(t79_bound[1].clone());
-let v_path = cell(t79_bound[2].clone());
-let v_path_text = cell(t79_bound[3].clone());
-let v_line = cell(t79_bound[4].clone());
+let t77_bound = py_bind("_file_expansion7", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t77_bound[0].clone());
+let v_values = cell(t77_bound[1].clone());
+let v_path = cell(t77_bound[2].clone());
+let v_path_text = cell(t77_bound[3].clone());
+let v_line = cell(t77_bound[4].clone());
 let v_self = cell(self_value.clone());
 let v_entries = cell(v_unbound());
 let v_entry = cell(v_unbound());
@@ -934,170 +923,167 @@ let v_target_text = cell(v_unbound());
 let v_total = cell(v_unbound());
 py_run_func({ let v_entries = v_entries.clone(); let v_entry = v_entry.clone(); let v_error = v_error.clone(); let v_line = v_line.clone(); let v_name = v_name.clone(); let v_other = v_other.clone(); let v_other_text = v_other_text.clone(); let v_path = v_path.clone(); let v_path_text = v_path_text.clone(); let v_self = v_self.clone(); let v_target = v_target.clone(); let v_target_text = v_target_text.clone(); let v_total = v_total.clone(); let v_values = v_values.clone(); move || {
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_regular_file")))) {
-        let t81_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_path = v_path.clone(); move || {
-    signal_return(py_and(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_file"), &Vec::new(), &Vec::new()), { let v_path = v_path.clone(); move || v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_symlink"), &Vec::new(), &Vec::new()))) }));
+        let t79_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_path = v_path.clone(); move || {
+    signal_return(py_and(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_file", &[]), { let v_path = v_path.clone(); move || v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_symlink", &[]))) }));
 } }));
-        match t81_result {
+        match t79_result {
             Ok(()) => {}
-            Err(t82_exc) => {
-                let t82_exc = match t82_exc.downcast::<Value>() {
+            Err(t80_exc) => {
+                let t80_exc = match t80_exc.downcast::<Value>() {
                     Ok(boxed) => *boxed,
                     Err(payload) => std::panic::resume_unwind(payload),
                 };
-                let mut t83_matched = false;
-                if !t83_matched && py_exc_matches(&t82_exc, &py_builtin("OSError")) {
-                    t83_matched = true;
-                    py_current_exc_push(t82_exc.clone());
-                    let t84_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe(move || {
+                let mut t81_matched = false;
+                if !t81_matched && py_exc_matches(&t80_exc, &py_builtin("OSError")) {
+                    t81_matched = true;
+                    py_current_exc_push(t80_exc.clone());
+                    let t82_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe(move || {
     signal_return(v_bool(false));
 }));
                     py_current_exc_pop();
-                    if let Err(payload) = t84_hresult {
+                    if let Err(payload) = t82_hresult {
                         std::panic::resume_unwind(payload);
                     }
                 }
-                if !t83_matched {
-                    py_raise_value(t82_exc);
+                if !t81_matched {
+                    py_raise_value(t80_exc);
                 }
             }
         }
     }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_regular_folder")))) {
-        let t86_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_path = v_path.clone(); move || {
-    signal_return(py_and(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_dir"), &Vec::new(), &Vec::new()), { let v_path = v_path.clone(); move || v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_symlink"), &Vec::new(), &Vec::new()))) }));
+        let t84_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_path = v_path.clone(); move || {
+    signal_return(py_and(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_dir", &[]), { let v_path = v_path.clone(); move || v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_symlink", &[]))) }));
 } }));
-        match t86_result {
+        match t84_result {
             Ok(()) => {}
-            Err(t87_exc) => {
-                let t87_exc = match t87_exc.downcast::<Value>() {
+            Err(t85_exc) => {
+                let t85_exc = match t85_exc.downcast::<Value>() {
                     Ok(boxed) => *boxed,
                     Err(payload) => std::panic::resume_unwind(payload),
                 };
-                let mut t88_matched = false;
-                if !t88_matched && py_exc_matches(&t87_exc, &py_builtin("OSError")) {
-                    t88_matched = true;
-                    py_current_exc_push(t87_exc.clone());
-                    let t89_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe(move || {
+                let mut t86_matched = false;
+                if !t86_matched && py_exc_matches(&t85_exc, &py_builtin("OSError")) {
+                    t86_matched = true;
+                    py_current_exc_push(t85_exc.clone());
+                    let t87_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe(move || {
     signal_return(v_bool(false));
 }));
                     py_current_exc_pop();
-                    if let Err(payload) = t89_hresult {
+                    if let Err(payload) = t87_hresult {
                         std::panic::resume_unwind(payload);
                     }
                 }
-                if !t88_matched {
-                    py_raise_value(t87_exc);
+                if !t86_matched {
+                    py_raise_value(t85_exc);
                 }
             }
         }
     }
     if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("is_newer_file"), v_str("is_larger_file")]), &cell_load(&v_name, "name")))) {
-        cell_store(&v_other_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-        cell_store(&v_other, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_other_text, "other_text")], &Vec::new()));
-        let t90_iter = py_iterate(&v_tuple(vec![v_tuple(vec![cell_load(&v_path, "path"), cell_load(&v_path_text, "path_text")]), v_tuple(vec![cell_load(&v_other, "other"), cell_load(&v_other_text, "other_text")])]));
+        cell_store(&v_other_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+        cell_store(&v_other, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_other_text, "other_text")]));
+        let t88_iter = py_iterate(&v_tuple(vec![v_tuple(vec![cell_load(&v_path, "path"), cell_load(&v_path_text, "path_text")]), v_tuple(vec![cell_load(&v_other, "other"), cell_load(&v_other_text, "other_text")])]));
         loop {
-            let Some(t92_item) = py_iter_next(&t90_iter) else { break; };
-            let t93_unpack = py_unpack(&t92_item, 2);
-            cell_store(&v_target, t93_unpack[0].clone());
-            cell_store(&v_target_text, t93_unpack[1].clone());
-            let t94_code = py_run_loop_body({ let v_target = v_target.clone(); let v_line = v_line.clone(); let v_target_text = v_target_text.clone(); move || {
-    if py_truthy(&py_call(&py_attr(&cell_load(&v_target, "target"), "is_dir"), &Vec::new(), &Vec::new())) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルではありません（フォルダです）: ", &py_fstr_value(&cell_load(&v_target_text, "target_text"), 0, "")]))], &Vec::new()));
-    }
-    if py_truthy(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_target, "target"), "is_file"), &Vec::new(), &Vec::new())))) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルが見つかりません: ", &py_fstr_value(&cell_load(&v_target_text, "target_text"), 0, "")]))], &Vec::new()));
-    }
-} });
-            if t94_code == 1 { break; }
+            let Some(t90_item) = py_iter_next(&t88_iter) else { break; };
+            let t91_unpack = py_unpack(&t90_item, 2);
+            cell_store(&v_target, t91_unpack[0].clone());
+            cell_store(&v_target_text, t91_unpack[1].clone());
+            if py_truthy(&py_call_method_no_kw(&cell_load(&v_target, "target"), "is_dir", &[])) {
+                py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルではありません（フォルダです）: ", &py_fstr_value(&cell_load(&v_target_text, "target_text"), 0, "")]))]));
+            }
+            if py_truthy(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_target, "target"), "is_file", &[])))) {
+                py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルが見つかりません: ", &py_fstr_value(&cell_load(&v_target_text, "target_text"), 0, "")]))]));
+            }
         }
-        let t96_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_name = v_name.clone(); let v_path = v_path.clone(); let v_other = v_other.clone(); move || {
+        let t93_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_name = v_name.clone(); let v_path = v_path.clone(); let v_other = v_other.clone(); move || {
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_newer_file")))) {
-        signal_return(v_bool(py_compare_op(">", &py_attr(&py_call(&py_attr(&cell_load(&v_path, "path"), "stat"), &Vec::new(), &Vec::new()), "st_mtime"), &py_attr(&py_call(&py_attr(&cell_load(&v_other, "other"), "stat"), &Vec::new(), &Vec::new()), "st_mtime"))));
+        signal_return(v_bool(py_compare_op(">", &py_attr(&py_call_method_no_kw(&cell_load(&v_path, "path"), "stat", &[]), "st_mtime"), &py_attr(&py_call_method_no_kw(&cell_load(&v_other, "other"), "stat", &[]), "st_mtime"))));
     }
-    signal_return(v_bool(py_compare_op(">", &py_attr(&py_call(&py_attr(&cell_load(&v_path, "path"), "stat"), &Vec::new(), &Vec::new()), "st_size"), &py_attr(&py_call(&py_attr(&cell_load(&v_other, "other"), "stat"), &Vec::new(), &Vec::new()), "st_size"))));
+    signal_return(v_bool(py_compare_op(">", &py_attr(&py_call_method_no_kw(&cell_load(&v_path, "path"), "stat", &[]), "st_size"), &py_attr(&py_call_method_no_kw(&cell_load(&v_other, "other"), "stat", &[]), "st_size"))));
 } }));
-        match t96_result {
+        match t93_result {
             Ok(()) => {}
-            Err(t97_exc) => {
-                let t97_exc = match t97_exc.downcast::<Value>() {
+            Err(t94_exc) => {
+                let t94_exc = match t94_exc.downcast::<Value>() {
                     Ok(boxed) => *boxed,
                     Err(payload) => std::panic::resume_unwind(payload),
                 };
-                let mut t98_matched = false;
-                if !t98_matched && py_exc_matches(&t97_exc, &py_builtin("OSError")) {
-                    t98_matched = true;
-                    py_current_exc_push(t97_exc.clone());
-                    cell_store(&v_error, t97_exc.clone());
-                    let t99_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+                let mut t95_matched = false;
+                if !t95_matched && py_exc_matches(&t94_exc, &py_builtin("OSError")) {
+                    t95_matched = true;
+                    py_current_exc_push(t94_exc.clone());
+                    cell_store(&v_error, t94_exc.clone());
+                    let t96_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
                     py_current_exc_pop();
                     cell_store(&v_error, v_unbound());
-                    if let Err(payload) = t99_hresult {
+                    if let Err(payload) = t96_hresult {
                         std::panic::resume_unwind(payload);
                     }
                 }
-                if !t98_matched {
-                    py_raise_value(t97_exc);
+                if !t95_matched {
+                    py_raise_value(t94_exc);
                 }
             }
         }
     }
-    if py_truthy(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_dir"), &Vec::new(), &Vec::new())))) {
-        if py_truthy(&py_or(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_symlink"), &Vec::new(), &Vec::new()), { let v_path = v_path.clone(); move || py_call(&py_attr(&cell_load(&v_path, "path"), "exists"), &Vec::new(), &Vec::new()) })) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
+    if py_truthy(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_dir", &[])))) {
+        if py_truthy(&py_or(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_symlink", &[]), { let v_path = v_path.clone(); move || py_call_method_no_kw(&cell_load(&v_path, "path"), "exists", &[]) })) {
+            py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
         }
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
     }
-    let t101_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
-    cell_store(&v_entries, py_call(&py_builtin("list"), &vec![py_call(&py_attr(&cell_load(&v_path, "path"), "iterdir"), &Vec::new(), &Vec::new())], &Vec::new()));
+    let t98_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
+    cell_store(&v_entries, py_call_no_kw(&py_builtin("list"), &[py_call_method_no_kw(&cell_load(&v_path, "path"), "iterdir", &[])]));
 } }));
-    match t101_result {
+    match t98_result {
         Ok(()) => {}
-        Err(t102_exc) => {
-            let t102_exc = match t102_exc.downcast::<Value>() {
+        Err(t99_exc) => {
+            let t99_exc = match t99_exc.downcast::<Value>() {
                 Ok(boxed) => *boxed,
                 Err(payload) => std::panic::resume_unwind(payload),
             };
-            let mut t103_matched = false;
-            if !t103_matched && py_exc_matches(&t102_exc, &py_builtin("OSError")) {
-                t103_matched = true;
-                py_current_exc_push(t102_exc.clone());
-                cell_store(&v_error, t102_exc.clone());
-                let t104_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+            let mut t100_matched = false;
+            if !t100_matched && py_exc_matches(&t99_exc, &py_builtin("OSError")) {
+                t100_matched = true;
+                py_current_exc_push(t99_exc.clone());
+                cell_store(&v_error, t99_exc.clone());
+                let t101_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
                 py_current_exc_pop();
                 cell_store(&v_error, v_unbound());
-                if let Err(payload) = t104_hresult {
+                if let Err(payload) = t101_hresult {
                     std::panic::resume_unwind(payload);
                 }
             }
-            if !t103_matched {
-                py_raise_value(t102_exc);
+            if !t100_matched {
+                py_raise_value(t99_exc);
             }
         }
     }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("count_hidden_entries")))) {
-        signal_return(py_call(&py_builtin("sum"), &vec![{ let v_entries = v_entries.clone(); {
+        signal_return(py_call_no_kw(&py_builtin("sum"), &[{ let v_entries = v_entries.clone(); {
     let v_entry = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_entries, "entries")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t105_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t105_pull = t105_pull.clone(); let v_entries = v_entries.clone(); move |level: usize| -> Option<Value> {
+    let t102_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t102_pull = t102_pull.clone(); let v_entries = v_entries.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t106_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t106_item) = t106_item else {
+                let t103_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t103_item) = t103_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                cell_store(&v_entry, t106_item);
-                if !(py_truthy(&py_call(&py_attr(&py_attr(&cell_load(&v_entry, "entry"), "name"), "startswith"), &vec![v_str(".")], &Vec::new()))) { continue; }
+                cell_store(&v_entry, t103_item);
+                if !(py_truthy(&py_call_method_no_kw(&py_attr(&cell_load(&v_entry, "entry"), "name"), "startswith", &[v_str(".")]))) { continue; }
                 return Some(v_int(1));
             }
         }
@@ -1111,28 +1097,28 @@ py_run_func({ let v_entries = v_entries.clone(); let v_entry = v_entry.clone(); 
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
+} }]));
     }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("count_symlinks")))) {
-        signal_return(py_call(&py_builtin("sum"), &vec![{ let v_entries = v_entries.clone(); {
+        signal_return(py_call_no_kw(&py_builtin("sum"), &[{ let v_entries = v_entries.clone(); {
     let v_entry = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_entries, "entries")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t107_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t107_pull = t107_pull.clone(); let v_entries = v_entries.clone(); move |level: usize| -> Option<Value> {
+    let t104_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t104_pull = t104_pull.clone(); let v_entries = v_entries.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t108_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t108_item) = t108_item else {
+                let t105_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t105_item) = t105_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                cell_store(&v_entry, t108_item);
-                if !(py_truthy(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_symlink"), &Vec::new(), &Vec::new()))) { continue; }
+                cell_store(&v_entry, t105_item);
+                if !(py_truthy(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_symlink", &[]))) { continue; }
                 return Some(v_int(1));
             }
         }
@@ -1146,55 +1132,52 @@ py_run_func({ let v_entries = v_entries.clone(); let v_entry = v_entry.clone(); 
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
+} }]));
     }
     cell_store(&v_total, v_int(0));
-    let t110_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entry = v_entry.clone(); let v_entries = v_entries.clone(); let v_total = v_total.clone(); move || {
-    let t112_iter = py_iterate(&cell_load(&v_entries, "entries"));
+    let t107_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entry = v_entry.clone(); let v_entries = v_entries.clone(); let v_total = v_total.clone(); move || {
+    let t109_iter = py_iterate(&cell_load(&v_entries, "entries"));
     loop {
-        let Some(t114_item) = py_iter_next(&t112_iter) else { break; };
-        cell_store(&v_entry, t114_item);
-        let t115_code = py_run_loop_body({ let v_entry = v_entry.clone(); let v_total = v_total.clone(); move || {
-    if py_truthy(&py_and(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_file"), &Vec::new(), &Vec::new()), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_symlink"), &Vec::new(), &Vec::new()))) })) {
-        cell_store(&v_total, py_aug_assign("+", &cell_load(&v_total, "total"), &py_attr(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "stat"), &Vec::new(), &Vec::new()), "st_size")));
-    }
-} });
-        if t115_code == 1 { break; }
+        let Some(t111_item) = py_iter_next(&t109_iter) else { break; };
+        cell_store(&v_entry, t111_item);
+        if py_truthy(&py_and(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_file", &[]), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_symlink", &[]))) })) {
+            cell_store(&v_total, py_aug_assign("+", &cell_load(&v_total, "total"), &py_attr(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "stat", &[]), "st_size")));
+        }
     }
 } }));
-    match t110_result {
+    match t107_result {
         Ok(()) => {}
-        Err(t111_exc) => {
-            let t111_exc = match t111_exc.downcast::<Value>() {
+        Err(t108_exc) => {
+            let t108_exc = match t108_exc.downcast::<Value>() {
                 Ok(boxed) => *boxed,
                 Err(payload) => std::panic::resume_unwind(payload),
             };
-            let mut t116_matched = false;
-            if !t116_matched && py_exc_matches(&t111_exc, &py_builtin("OSError")) {
-                t116_matched = true;
-                py_current_exc_push(t111_exc.clone());
-                cell_store(&v_error, t111_exc.clone());
-                let t117_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+            let mut t112_matched = false;
+            if !t112_matched && py_exc_matches(&t108_exc, &py_builtin("OSError")) {
+                t112_matched = true;
+                py_current_exc_push(t108_exc.clone());
+                cell_store(&v_error, t108_exc.clone());
+                let t113_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
                 py_current_exc_pop();
                 cell_store(&v_error, v_unbound());
-                if let Err(payload) = t117_hresult {
+                if let Err(payload) = t113_hresult {
                     std::panic::resume_unwind(payload);
                 }
             }
-            if !t116_matched {
-                py_raise_value(t111_exc);
+            if !t112_matched {
+                py_raise_value(t108_exc);
             }
         }
     }
     signal_return(cell_load(&v_total, "total"));
 } })
 })), ("_path_expansion8", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t118_bound = py_bind("_path_expansion8", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t118_bound[0].clone());
-let v_values = cell(t118_bound[1].clone());
-let v_line = cell(t118_bound[2].clone());
+let t114_bound = py_bind("_path_expansion8", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t114_bound[0].clone());
+let v_values = cell(t114_bound[1].clone());
+let v_line = cell(t114_bound[2].clone());
 let v_self = cell(self_value.clone());
 let v_count = cell(v_unbound());
 let v_normalized = cell(v_unbound());
@@ -1207,99 +1190,97 @@ let v_parts = cell(v_unbound());
 let v_position = cell(v_unbound());
 let v_rebuild = cell(v_unbound());
 let v_target_text = cell(v_unbound());
-py_run_func({ let v_count = v_count.clone(); let v_line = v_line.clone(); let v_name = v_name.clone(); let v_normalized = v_normalized.clone(); let v_normalized_path = v_normalized_path.clone(); let v_other_normalized = v_other_normalized.clone(); let v_other_parts = v_other_parts.clone(); let v_other_path = v_other_path.clone(); let v_other_text = v_other_text.clone(); let v_parts = v_parts.clone(); let v_position = v_position.clone(); let v_rebuild = v_rebuild.clone(); let v_self = v_self.clone(); let v_target_text = v_target_text.clone(); let v_values = v_values.clone(); move || {
-    cell_store(&v_target_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-    cell_store(&v_normalized, py_call(&py_attr(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath"), &vec![cell_load(&v_target_text, "target_text")], &Vec::new()));
-    cell_store(&v_normalized_path, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_normalized, "normalized")], &Vec::new()));
-    cell_store(&v_parts, { let v_normalized_path = v_normalized_path.clone(); {
+let _py_depth = PyDepthGuard::enter();
+cell_store(&v_target_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+cell_store(&v_normalized, py_call_method_no_kw(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath", &[cell_load(&v_target_text, "target_text")]));
+cell_store(&v_normalized_path, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_normalized, "normalized")]));
+cell_store(&v_parts, { let v_normalized_path = v_normalized_path.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t119_iter = py_iterate(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parts"));
+    let t115_iter = py_iterate(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parts"));
     loop {
-        let Some(t120_item) = py_iter_next(&t119_iter) else { break; };
-        cell_store(&v_part, t120_item);
+        let Some(t116_item) = py_iter_next(&t115_iter) else { break; };
+        cell_store(&v_part, t116_item);
         if py_truthy(&v_bool((!py_eq(&cell_load(&v_part, "part"), &py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"))))) {
             items.push(cell_load(&v_part, "part"));
         }
     }
     v_list(items)
 } });
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
-        cell_store(&v_parts, v_list(vec![]));
-    }
-    cell_store(&v_rebuild, { let v_normalized_path = v_normalized_path.clone(); py_func("rebuild", move |args: &[Value], kwargs: &Kwargs| -> Value {
-let t121_bound = py_bind("rebuild", &["new_parts"], vec![], &[], vec![], args, kwargs);
-let v_new_parts = cell(t121_bound[0].clone());
-py_run_func({ let v_new_parts = v_new_parts.clone(); let v_normalized_path = v_normalized_path.clone(); move || {
-    if py_truthy(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor")) {
-        signal_return(py_call(&py_builtin("str"), &vec![py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Arg(py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor")), ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]), &Vec::new())], &Vec::new()));
-    }
-    signal_return(py_cond(py_truthy(&cell_load(&v_new_parts, "new_parts")), { let v_new_parts = v_new_parts.clone(); move || py_call(&py_builtin("str"), &vec![py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]), &Vec::new())], &Vec::new()) }, move || v_str(".")));
-} })
+if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
+    cell_store(&v_parts, v_list(vec![]));
+}
+cell_store(&v_rebuild, { let v_normalized_path = v_normalized_path.clone(); py_func("rebuild", move |args: &[Value], kwargs: &Kwargs| -> Value {
+let t117_bound = py_bind("rebuild", &["new_parts"], vec![], &[], vec![], args, kwargs);
+let v_new_parts = cell(t117_bound[0].clone());
+let _py_depth = PyDepthGuard::enter();
+if py_truthy(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor")) {
+    return py_call_no_kw(&py_builtin("str"), &[py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Arg(py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor")), ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]))]);
+}
+return py_cond(py_truthy(&cell_load(&v_new_parts, "new_parts")), { let v_new_parts = v_new_parts.clone(); move || py_call_no_kw(&py_builtin("str"), &[py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]))]) }, move || v_str("."));
 }) });
-    if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("has_same_name"), v_str("is_path_ancestor")]), &cell_load(&v_name, "name")))) {
-        cell_store(&v_other_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-        cell_store(&v_other_normalized, py_call(&py_attr(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath"), &vec![cell_load(&v_other_text, "other_text")], &Vec::new()));
-        cell_store(&v_other_path, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_other_normalized, "other_normalized")], &Vec::new()));
-        if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("has_same_name")))) {
-            signal_return(v_bool(py_eq(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "name"), &py_attr(&cell_load(&v_other_path, "other_path"), "name"))));
-        }
-        if py_truthy(&v_bool((!py_eq(&py_call(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "is_absolute"), &Vec::new(), &Vec::new()), &py_call(&py_attr(&cell_load(&v_other_path, "other_path"), "is_absolute"), &Vec::new(), &Vec::new()))))) {
-            signal_return(v_bool(false));
-        }
-        if py_truthy(&v_bool((!py_eq(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"), &py_attr(&cell_load(&v_other_path, "other_path"), "anchor"))))) {
-            signal_return(v_bool(false));
-        }
-        cell_store(&v_other_parts, { let v_other_path = v_other_path.clone(); {
+if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("has_same_name"), v_str("is_path_ancestor")]), &cell_load(&v_name, "name")))) {
+    cell_store(&v_other_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+    cell_store(&v_other_normalized, py_call_method_no_kw(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath", &[cell_load(&v_other_text, "other_text")]));
+    cell_store(&v_other_path, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_other_normalized, "other_normalized")]));
+    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("has_same_name")))) {
+        return v_bool(py_eq(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "name"), &py_attr(&cell_load(&v_other_path, "other_path"), "name")));
+    }
+    if py_truthy(&v_bool((!py_eq(&py_call_method_no_kw(&cell_load(&v_normalized_path, "normalized_path"), "is_absolute", &[]), &py_call_method_no_kw(&cell_load(&v_other_path, "other_path"), "is_absolute", &[]))))) {
+        return v_bool(false);
+    }
+    if py_truthy(&v_bool((!py_eq(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"), &py_attr(&cell_load(&v_other_path, "other_path"), "anchor"))))) {
+        return v_bool(false);
+    }
+    cell_store(&v_other_parts, { let v_other_path = v_other_path.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t122_iter = py_iterate(&py_attr(&cell_load(&v_other_path, "other_path"), "parts"));
+    let t118_iter = py_iterate(&py_attr(&cell_load(&v_other_path, "other_path"), "parts"));
     loop {
-        let Some(t123_item) = py_iter_next(&t122_iter) else { break; };
-        cell_store(&v_part, t123_item);
+        let Some(t119_item) = py_iter_next(&t118_iter) else { break; };
+        cell_store(&v_part, t119_item);
         if py_truthy(&v_bool((!py_eq(&cell_load(&v_part, "part"), &py_attr(&cell_load(&v_other_path, "other_path"), "anchor"))))) {
             items.push(cell_load(&v_part, "part"));
         }
     }
     v_list(items)
 } });
-        if py_truthy(&v_bool(py_eq(&cell_load(&v_other_normalized, "other_normalized"), &v_str(".")))) {
-            cell_store(&v_other_parts, v_list(vec![]));
-        }
-        signal_return(py_and(&v_bool(py_compare_op("<", &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), &py_call(&py_builtin("len"), &vec![cell_load(&v_other_parts, "other_parts")], &Vec::new()))), { let v_other_parts = v_other_parts.clone(); let v_parts = v_parts.clone(); move || v_bool(py_eq(&py_subscript(&cell_load(&v_other_parts, "other_parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), step: v_none() }))), &cell_load(&v_parts, "parts"))) }));
+    if py_truthy(&v_bool(py_eq(&cell_load(&v_other_normalized, "other_normalized"), &v_str(".")))) {
+        cell_store(&v_other_parts, v_list(vec![]));
     }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("reverse_path_parts")))) {
-        signal_return(py_call(&cell_load(&v_rebuild, "rebuild"), &vec![py_call(&py_builtin("list"), &vec![py_call(&py_builtin("reversed"), &vec![cell_load(&v_parts, "parts")], &Vec::new())], &Vec::new())], &Vec::new()));
+    return py_and(&v_bool(py_compare_op("<", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_other_parts, "other_parts")]))), { let v_other_parts = v_other_parts.clone(); let v_parts = v_parts.clone(); move || v_bool(py_eq(&py_subscript(&cell_load(&v_other_parts, "other_parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), step: v_none() }))), &cell_load(&v_parts, "parts"))) });
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("reverse_path_parts")))) {
+    return py_call_no_kw(&cell_load(&v_rebuild, "rebuild"), &[py_call_no_kw(&py_builtin("list"), &[py_call_no_kw(&py_builtin("reversed"), &[cell_load(&v_parts, "parts")])])]);
+}
+if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("drop_first_path_part"), v_str("drop_last_path_part")]), &cell_load(&v_name, "name")))) {
+    if py_truthy(&v_bool(!py_truthy(&cell_load(&v_parts, "parts")))) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスには取り除ける部分がありません"]))]));
     }
-    if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("drop_first_path_part"), v_str("drop_last_path_part")]), &cell_load(&v_name, "name")))) {
+    return py_call_no_kw(&cell_load(&v_rebuild, "rebuild"), &[py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("drop_first_path_part")))), { let v_parts = v_parts.clone(); move || py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_int(1), stop: v_none(), step: v_none() }))) }, { let v_parts = v_parts.clone(); move || py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))) })]);
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("path_part")))) {
+    cell_store(&v_position, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("位置")]));
+    if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_position, "position"), &v_int(0))), { let v_position = v_position.clone(); let v_parts = v_parts.clone(); move || v_bool(py_compare_op(">=", &cell_load(&v_position, "position"), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]))) })) {
         if py_truthy(&v_bool(!py_truthy(&cell_load(&v_parts, "parts")))) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスには取り除ける部分がありません"]))], &Vec::new()));
+            py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスには取り出せる部分がありません"]))]));
         }
-        signal_return(py_call(&cell_load(&v_rebuild, "rebuild"), &vec![py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("drop_first_path_part")))), { let v_parts = v_parts.clone(); move || py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_int(1), stop: v_none(), step: v_none() }))) }, { let v_parts = v_parts.clone(); move || py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))) })], &Vec::new()));
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の位置が範囲外です（0 から ", &py_fstr_value(&py_bin_op("-", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), &v_int(1)), 0, ""), " までです）"]))]));
     }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("path_part")))) {
-        cell_store(&v_position, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("位置")], &Vec::new()));
-        if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_position, "position"), &v_int(0))), { let v_position = v_position.clone(); let v_parts = v_parts.clone(); move || v_bool(py_compare_op(">=", &cell_load(&v_position, "position"), &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()))) })) {
-            if py_truthy(&v_bool(!py_truthy(&cell_load(&v_parts, "parts")))) {
-                py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスには取り出せる部分がありません"]))], &Vec::new()));
-            }
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の位置が範囲外です（0 から ", &py_fstr_value(&py_bin_op("-", &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), &v_int(1)), 0, ""), " までです）"]))], &Vec::new()));
-        }
-        signal_return(py_subscript(&cell_load(&v_parts, "parts"), &cell_load(&v_position, "position")));
-    }
-    cell_store(&v_count, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("個数")], &Vec::new()));
-    if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_count, "count"), &v_int(0))), { let v_count = v_count.clone(); let v_parts = v_parts.clone(); move || v_bool(py_compare_op(">", &cell_load(&v_count, "count"), &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()))) })) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の個数が範囲外です（0 から ", &py_fstr_value(&py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), 0, ""), " までです）"]))], &Vec::new()));
-    }
-    signal_return(py_call(&cell_load(&v_rebuild, "rebuild"), &vec![py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: cell_load(&v_count, "count"), step: v_none() })))], &Vec::new()));
-} })
+    return py_subscript(&cell_load(&v_parts, "parts"), &cell_load(&v_position, "position"));
+}
+cell_store(&v_count, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("個数")]));
+if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_count, "count"), &v_int(0))), { let v_count = v_count.clone(); let v_parts = v_parts.clone(); move || v_bool(py_compare_op(">", &cell_load(&v_count, "count"), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]))) })) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の個数が範囲外です（0 から ", &py_fstr_value(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), 0, ""), " までです）"]))]));
+}
+return py_call_no_kw(&cell_load(&v_rebuild, "rebuild"), &[py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: cell_load(&v_count, "count"), step: v_none() })))]);
 })), ("_file_expansion8", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t124_bound = py_bind("_file_expansion8", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t124_bound[0].clone());
-let v_values = cell(t124_bound[1].clone());
-let v_path = cell(t124_bound[2].clone());
-let v_path_text = cell(t124_bound[3].clone());
-let v_line = cell(t124_bound[4].clone());
+let t120_bound = py_bind("_file_expansion8", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t120_bound[0].clone());
+let v_values = cell(t120_bound[1].clone());
+let v_path = cell(t120_bound[2].clone());
+let v_path_text = cell(t120_bound[3].clone());
+let v_line = cell(t120_bound[4].clone());
 let v_self = cell(self_value.clone());
 let v_entries = cell(v_unbound());
 let v_entry = cell(v_unbound());
@@ -1314,65 +1295,103 @@ let v_target_text = cell(v_unbound());
 let v_totals = cell(v_unbound());
 py_run_func({ let v_entries = v_entries.clone(); let v_entry = v_entry.clone(); let v_error = v_error.clone(); let v_extension = v_extension.clone(); let v_files = v_files.clone(); let v_line = v_line.clone(); let v_name = v_name.clone(); let v_other = v_other.clone(); let v_other_text = v_other_text.clone(); let v_path = v_path.clone(); let v_path_text = v_path_text.clone(); let v_self = v_self.clone(); let v_size = v_size.clone(); let v_target = v_target.clone(); let v_target_text = v_target_text.clone(); let v_totals = v_totals.clone(); let v_values = v_values.clone(); move || {
     if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("is_older_file"), v_str("is_smaller_file")]), &cell_load(&v_name, "name")))) {
-        cell_store(&v_other_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-        cell_store(&v_other, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_other_text, "other_text")], &Vec::new()));
-        let t125_iter = py_iterate(&v_tuple(vec![v_tuple(vec![cell_load(&v_path, "path"), cell_load(&v_path_text, "path_text")]), v_tuple(vec![cell_load(&v_other, "other"), cell_load(&v_other_text, "other_text")])]));
+        cell_store(&v_other_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+        cell_store(&v_other, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_other_text, "other_text")]));
+        let t121_iter = py_iterate(&v_tuple(vec![v_tuple(vec![cell_load(&v_path, "path"), cell_load(&v_path_text, "path_text")]), v_tuple(vec![cell_load(&v_other, "other"), cell_load(&v_other_text, "other_text")])]));
         loop {
-            let Some(t127_item) = py_iter_next(&t125_iter) else { break; };
-            let t128_unpack = py_unpack(&t127_item, 2);
-            cell_store(&v_target, t128_unpack[0].clone());
-            cell_store(&v_target_text, t128_unpack[1].clone());
-            let t129_code = py_run_loop_body({ let v_target = v_target.clone(); let v_line = v_line.clone(); let v_target_text = v_target_text.clone(); move || {
-    if py_truthy(&py_call(&py_attr(&cell_load(&v_target, "target"), "is_dir"), &Vec::new(), &Vec::new())) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルではありません（フォルダです）: ", &py_fstr_value(&cell_load(&v_target_text, "target_text"), 0, "")]))], &Vec::new()));
-    }
-    if py_truthy(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_target, "target"), "is_file"), &Vec::new(), &Vec::new())))) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルが見つかりません: ", &py_fstr_value(&cell_load(&v_target_text, "target_text"), 0, "")]))], &Vec::new()));
-    }
-} });
-            if t129_code == 1 { break; }
+            let Some(t123_item) = py_iter_next(&t121_iter) else { break; };
+            let t124_unpack = py_unpack(&t123_item, 2);
+            cell_store(&v_target, t124_unpack[0].clone());
+            cell_store(&v_target_text, t124_unpack[1].clone());
+            if py_truthy(&py_call_method_no_kw(&cell_load(&v_target, "target"), "is_dir", &[])) {
+                py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルではありません（フォルダです）: ", &py_fstr_value(&cell_load(&v_target_text, "target_text"), 0, "")]))]));
+            }
+            if py_truthy(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_target, "target"), "is_file", &[])))) {
+                py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルが見つかりません: ", &py_fstr_value(&cell_load(&v_target_text, "target_text"), 0, "")]))]));
+            }
         }
-        let t131_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_name = v_name.clone(); let v_path = v_path.clone(); let v_other = v_other.clone(); move || {
+        let t126_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_name = v_name.clone(); let v_path = v_path.clone(); let v_other = v_other.clone(); move || {
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_older_file")))) {
-        signal_return(v_bool(py_compare_op("<", &py_attr(&py_call(&py_attr(&cell_load(&v_path, "path"), "stat"), &Vec::new(), &Vec::new()), "st_mtime"), &py_attr(&py_call(&py_attr(&cell_load(&v_other, "other"), "stat"), &Vec::new(), &Vec::new()), "st_mtime"))));
+        signal_return(v_bool(py_compare_op("<", &py_attr(&py_call_method_no_kw(&cell_load(&v_path, "path"), "stat", &[]), "st_mtime"), &py_attr(&py_call_method_no_kw(&cell_load(&v_other, "other"), "stat", &[]), "st_mtime"))));
     }
-    signal_return(v_bool(py_compare_op("<", &py_attr(&py_call(&py_attr(&cell_load(&v_path, "path"), "stat"), &Vec::new(), &Vec::new()), "st_size"), &py_attr(&py_call(&py_attr(&cell_load(&v_other, "other"), "stat"), &Vec::new(), &Vec::new()), "st_size"))));
+    signal_return(v_bool(py_compare_op("<", &py_attr(&py_call_method_no_kw(&cell_load(&v_path, "path"), "stat", &[]), "st_size"), &py_attr(&py_call_method_no_kw(&cell_load(&v_other, "other"), "stat", &[]), "st_size"))));
 } }));
-        match t131_result {
+        match t126_result {
             Ok(()) => {}
-            Err(t132_exc) => {
-                let t132_exc = match t132_exc.downcast::<Value>() {
+            Err(t127_exc) => {
+                let t127_exc = match t127_exc.downcast::<Value>() {
                     Ok(boxed) => *boxed,
                     Err(payload) => std::panic::resume_unwind(payload),
                 };
-                let mut t133_matched = false;
-                if !t133_matched && py_exc_matches(&t132_exc, &py_builtin("OSError")) {
-                    t133_matched = true;
-                    py_current_exc_push(t132_exc.clone());
-                    cell_store(&v_error, t132_exc.clone());
-                    let t134_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+                let mut t128_matched = false;
+                if !t128_matched && py_exc_matches(&t127_exc, &py_builtin("OSError")) {
+                    t128_matched = true;
+                    py_current_exc_push(t127_exc.clone());
+                    cell_store(&v_error, t127_exc.clone());
+                    let t129_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
                     py_current_exc_pop();
                     cell_store(&v_error, v_unbound());
-                    if let Err(payload) = t134_hresult {
+                    if let Err(payload) = t129_hresult {
                         std::panic::resume_unwind(payload);
                     }
                 }
-                if !t133_matched {
-                    py_raise_value(t132_exc);
+                if !t128_matched {
+                    py_raise_value(t127_exc);
                 }
             }
         }
     }
-    if py_truthy(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_dir"), &Vec::new(), &Vec::new())))) {
-        if py_truthy(&py_or(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_symlink"), &Vec::new(), &Vec::new()), { let v_path = v_path.clone(); move || py_call(&py_attr(&cell_load(&v_path, "path"), "exists"), &Vec::new(), &Vec::new()) })) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
+    if py_truthy(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_dir", &[])))) {
+        if py_truthy(&py_or(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_symlink", &[]), { let v_path = v_path.clone(); move || py_call_method_no_kw(&cell_load(&v_path, "path"), "exists", &[]) })) {
+            py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
         }
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
     }
-    let t136_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
-    cell_store(&v_entries, py_call(&py_builtin("list"), &vec![py_call(&py_attr(&cell_load(&v_path, "path"), "iterdir"), &Vec::new(), &Vec::new())], &Vec::new()));
+    let t131_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
+    cell_store(&v_entries, py_call_no_kw(&py_builtin("list"), &[py_call_method_no_kw(&cell_load(&v_path, "path"), "iterdir", &[])]));
+} }));
+    match t131_result {
+        Ok(()) => {}
+        Err(t132_exc) => {
+            let t132_exc = match t132_exc.downcast::<Value>() {
+                Ok(boxed) => *boxed,
+                Err(payload) => std::panic::resume_unwind(payload),
+            };
+            let mut t133_matched = false;
+            if !t133_matched && py_exc_matches(&t132_exc, &py_builtin("OSError")) {
+                t133_matched = true;
+                py_current_exc_push(t132_exc.clone());
+                cell_store(&v_error, t132_exc.clone());
+                let t134_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
+} }));
+                py_current_exc_pop();
+                cell_store(&v_error, v_unbound());
+                if let Err(payload) = t134_hresult {
+                    std::panic::resume_unwind(payload);
+                }
+            }
+            if !t133_matched {
+                py_raise_value(t132_exc);
+            }
+        }
+    }
+    let t136_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_files = v_files.clone(); let v_entries = v_entries.clone(); move || {
+    cell_store(&v_files, { let v_entries = v_entries.clone(); {
+    let v_entry = cell(v_unbound());
+    let mut items: Vec<Value> = Vec::new();
+    let t138_iter = py_iterate(&cell_load(&v_entries, "entries"));
+    loop {
+        let Some(t139_item) = py_iter_next(&t138_iter) else { break; };
+        cell_store(&v_entry, t139_item);
+        if py_truthy(&py_and(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_file", &[]), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_symlink", &[]))) })) {
+            items.push(v_tuple(vec![cell_load(&v_entry, "entry"), py_attr(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "stat", &[]), "st_size")]));
+        }
+    }
+    v_list(items)
+} });
 } }));
     match t136_result {
         Ok(()) => {}
@@ -1381,68 +1400,27 @@ py_run_func({ let v_entries = v_entries.clone(); let v_entry = v_entry.clone(); 
                 Ok(boxed) => *boxed,
                 Err(payload) => std::panic::resume_unwind(payload),
             };
-            let mut t138_matched = false;
-            if !t138_matched && py_exc_matches(&t137_exc, &py_builtin("OSError")) {
-                t138_matched = true;
+            let mut t140_matched = false;
+            if !t140_matched && py_exc_matches(&t137_exc, &py_builtin("OSError")) {
+                t140_matched = true;
                 py_current_exc_push(t137_exc.clone());
                 cell_store(&v_error, t137_exc.clone());
-                let t139_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+                let t141_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
                 py_current_exc_pop();
                 cell_store(&v_error, v_unbound());
-                if let Err(payload) = t139_hresult {
+                if let Err(payload) = t141_hresult {
                     std::panic::resume_unwind(payload);
                 }
             }
-            if !t138_matched {
+            if !t140_matched {
                 py_raise_value(t137_exc);
             }
         }
     }
-    let t141_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_files = v_files.clone(); let v_entries = v_entries.clone(); move || {
-    cell_store(&v_files, { let v_entries = v_entries.clone(); {
-    let v_entry = cell(v_unbound());
-    let mut items: Vec<Value> = Vec::new();
-    let t143_iter = py_iterate(&cell_load(&v_entries, "entries"));
-    loop {
-        let Some(t144_item) = py_iter_next(&t143_iter) else { break; };
-        cell_store(&v_entry, t144_item);
-        if py_truthy(&py_and(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_file"), &Vec::new(), &Vec::new()), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_symlink"), &Vec::new(), &Vec::new()))) })) {
-            items.push(v_tuple(vec![cell_load(&v_entry, "entry"), py_attr(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "stat"), &Vec::new(), &Vec::new()), "st_size")]));
-        }
-    }
-    v_list(items)
-} });
-} }));
-    match t141_result {
-        Ok(()) => {}
-        Err(t142_exc) => {
-            let t142_exc = match t142_exc.downcast::<Value>() {
-                Ok(boxed) => *boxed,
-                Err(payload) => std::panic::resume_unwind(payload),
-            };
-            let mut t145_matched = false;
-            if !t145_matched && py_exc_matches(&t142_exc, &py_builtin("OSError")) {
-                t145_matched = true;
-                py_current_exc_push(t142_exc.clone());
-                cell_store(&v_error, t142_exc.clone());
-                let t146_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
-} }));
-                py_current_exc_pop();
-                cell_store(&v_error, v_unbound());
-                if let Err(payload) = t146_hresult {
-                    std::panic::resume_unwind(payload);
-                }
-            }
-            if !t145_matched {
-                py_raise_value(t142_exc);
-            }
-        }
-    }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("list_empty_files")))) {
-        signal_return(py_call(&py_builtin("sorted"), &vec![{ let v_files = v_files.clone(); {
+        signal_return(py_call_no_kw(&py_builtin("sorted"), &[{ let v_files = v_files.clone(); {
     let v_entry = cell(v_unbound());
     let v_size = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
@@ -1450,19 +1428,19 @@ py_run_func({ let v_entries = v_entries.clone(); let v_entry = v_entry.clone(); 
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_files, "files")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t147_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t147_pull = t147_pull.clone(); let v_files = v_files.clone(); move |level: usize| -> Option<Value> {
+    let t142_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t142_pull = t142_pull.clone(); let v_files = v_files.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t148_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t148_item) = t148_item else {
+                let t143_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t143_item) = t143_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                let t149_unpack = py_unpack(&t148_item, 2);
-                cell_store(&v_entry, t149_unpack[0].clone());
-                cell_store(&v_size, t149_unpack[1].clone());
+                let t144_unpack = py_unpack(&t143_item, 2);
+                cell_store(&v_entry, t144_unpack[0].clone());
+                cell_store(&v_size, t144_unpack[1].clone());
                 if !(py_truthy(&v_bool(py_eq(&cell_load(&v_size, "size"), &v_int(0))))) { continue; }
                 return Some(py_attr(&cell_load(&v_entry, "entry"), "name"));
             }
@@ -1477,10 +1455,10 @@ py_run_func({ let v_entries = v_entries.clone(); let v_entry = v_entry.clone(); 
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
+} }]));
     }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("count_empty_files")))) {
-        signal_return(py_call(&py_builtin("sum"), &vec![{ let v_files = v_files.clone(); {
+        signal_return(py_call_no_kw(&py_builtin("sum"), &[{ let v_files = v_files.clone(); {
     let v__entry = cell(v_unbound());
     let v_size = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
@@ -1488,19 +1466,19 @@ py_run_func({ let v_entries = v_entries.clone(); let v_entry = v_entry.clone(); 
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_files, "files")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t150_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v__entry = v__entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t150_pull = t150_pull.clone(); let v_files = v_files.clone(); move |level: usize| -> Option<Value> {
+    let t145_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v__entry = v__entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t145_pull = t145_pull.clone(); let v_files = v_files.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t151_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t151_item) = t151_item else {
+                let t146_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t146_item) = t146_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                let t152_unpack = py_unpack(&t151_item, 2);
-                cell_store(&v__entry, t152_unpack[0].clone());
-                cell_store(&v_size, t152_unpack[1].clone());
+                let t147_unpack = py_unpack(&t146_item, 2);
+                cell_store(&v__entry, t147_unpack[0].clone());
+                cell_store(&v_size, t147_unpack[1].clone());
                 if !(py_truthy(&v_bool(py_eq(&cell_load(&v_size, "size"), &v_int(0))))) { continue; }
                 return Some(v_int(1));
             }
@@ -1515,13 +1493,13 @@ py_run_func({ let v_entries = v_entries.clone(); let v_entry = v_entry.clone(); 
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
+} }]));
     }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("average_file_size")))) {
         if py_truthy(&v_bool(!py_truthy(&cell_load(&v_files, "files")))) {
             signal_return(v_int(0));
         }
-        signal_return(py_bin_op("/", &py_call(&py_builtin("sum"), &vec![{ let v_files = v_files.clone(); {
+        signal_return(py_bin_op("/", &py_call_no_kw(&py_builtin("sum"), &[{ let v_files = v_files.clone(); {
     let v__entry = cell(v_unbound());
     let v_size = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
@@ -1529,19 +1507,19 @@ py_run_func({ let v_entries = v_entries.clone(); let v_entry = v_entry.clone(); 
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_files, "files")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t153_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v__entry = v__entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t153_pull = t153_pull.clone(); let v_files = v_files.clone(); move |level: usize| -> Option<Value> {
+    let t148_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v__entry = v__entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t148_pull = t148_pull.clone(); let v_files = v_files.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t154_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t154_item) = t154_item else {
+                let t149_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t149_item) = t149_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                let t155_unpack = py_unpack(&t154_item, 2);
-                cell_store(&v__entry, t155_unpack[0].clone());
-                cell_store(&v_size, t155_unpack[1].clone());
+                let t150_unpack = py_unpack(&t149_item, 2);
+                cell_store(&v__entry, t150_unpack[0].clone());
+                cell_store(&v_size, t150_unpack[1].clone());
                 return Some(cell_load(&v_size, "size"));
             }
         }
@@ -1555,38 +1533,35 @@ py_run_func({ let v_entries = v_entries.clone(); let v_entry = v_entry.clone(); 
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()), &py_call(&py_builtin("len"), &vec![cell_load(&v_files, "files")], &Vec::new())));
+} }]), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_files, "files")])));
     }
     cell_store(&v_totals, py_dict_literal(vec![]));
-    let t156_iter = py_iterate(&cell_load(&v_files, "files"));
+    let t151_iter = py_iterate(&cell_load(&v_files, "files"));
     loop {
-        let Some(t158_item) = py_iter_next(&t156_iter) else { break; };
-        let t159_unpack = py_unpack(&t158_item, 2);
-        cell_store(&v_entry, t159_unpack[0].clone());
-        cell_store(&v_size, t159_unpack[1].clone());
-        let t160_code = py_run_loop_body({ let v_extension = v_extension.clone(); let v_entry = v_entry.clone(); let v_totals = v_totals.clone(); let v_size = v_size.clone(); move || {
-    cell_store(&v_extension, py_call(&py_attr(&py_call(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &vec![cell_load(&v_entry, "entry")], &Vec::new()), "removeprefix"), &vec![v_str(".")], &Vec::new()));
-    py_set_item(&cell_load(&v_totals, "totals"), &cell_load(&v_extension, "extension"), &py_bin_op("+", &py_call(&py_attr(&cell_load(&v_totals, "totals"), "get"), &vec![cell_load(&v_extension, "extension"), v_int(0)], &Vec::new()), &cell_load(&v_size, "size")));
-} });
-        if t160_code == 1 { break; }
+        let Some(t153_item) = py_iter_next(&t151_iter) else { break; };
+        let t154_unpack = py_unpack(&t153_item, 2);
+        cell_store(&v_entry, t154_unpack[0].clone());
+        cell_store(&v_size, t154_unpack[1].clone());
+        cell_store(&v_extension, py_call_method_no_kw(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &[cell_load(&v_entry, "entry")]), "removeprefix", &[v_str(".")]));
+        py_set_item(&cell_load(&v_totals, "totals"), &cell_load(&v_extension, "extension"), &py_bin_op("+", &py_call_method_no_kw(&cell_load(&v_totals, "totals"), "get", &[cell_load(&v_extension, "extension"), v_int(0)]), &cell_load(&v_size, "size")));
     }
     signal_return({ let v_totals = v_totals.clone(); {
     let v_key = cell(v_unbound());
     let result = v_dict();
-    let t161_iter = py_iterate(&py_call(&py_builtin("sorted"), &vec![cell_load(&v_totals, "totals")], &Vec::new()));
+    let t155_iter = py_iterate(&py_call_no_kw(&py_builtin("sorted"), &[cell_load(&v_totals, "totals")]));
     loop {
-        let Some(t162_item) = py_iter_next(&t161_iter) else { break; };
-        cell_store(&v_key, t162_item);
+        let Some(t156_item) = py_iter_next(&t155_iter) else { break; };
+        cell_store(&v_key, t156_item);
         py_dict_set(&result, &cell_load(&v_key, "key"), &py_subscript(&cell_load(&v_totals, "totals"), &cell_load(&v_key, "key")));
     }
     result
 } });
 } })
 })), ("_path_expansion9", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t163_bound = py_bind("_path_expansion9", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t163_bound[0].clone());
-let v_values = cell(t163_bound[1].clone());
-let v_line = cell(t163_bound[2].clone());
+let t157_bound = py_bind("_path_expansion9", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t157_bound[0].clone());
+let v_values = cell(t157_bound[1].clone());
+let v_line = cell(t157_bound[2].clone());
 let v_self = cell(self_value.clone());
 let v_count = cell(v_unbound());
 let v_end = cell(v_unbound());
@@ -1605,134 +1580,128 @@ let v_rebuild = cell(v_unbound());
 let v_start = cell(v_unbound());
 let v_stem_of = cell(v_unbound());
 let v_target_text = cell(v_unbound());
-py_run_func({ let v_count = v_count.clone(); let v_end = v_end.clone(); let v_line = v_line.clone(); let v_moved = v_moved.clone(); let v_name = v_name.clone(); let v_normalized = v_normalized.clone(); let v_normalized_path = v_normalized_path.clone(); let v_other_normalized = v_other_normalized.clone(); let v_other_parts = v_other_parts.clone(); let v_other_path = v_other_path.clone(); let v_other_text = v_other_text.clone(); let v_part = v_part.clone(); let v_parts = v_parts.clone(); let v_position = v_position.clone(); let v_positions = v_positions.clone(); let v_rebuild = v_rebuild.clone(); let v_self = v_self.clone(); let v_start = v_start.clone(); let v_stem_of = v_stem_of.clone(); let v_target_text = v_target_text.clone(); let v_values = v_values.clone(); move || {
-    cell_store(&v_target_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-    cell_store(&v_normalized, py_call(&py_attr(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath"), &vec![cell_load(&v_target_text, "target_text")], &Vec::new()));
-    cell_store(&v_normalized_path, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_normalized, "normalized")], &Vec::new()));
-    cell_store(&v_parts, { let v_normalized_path = v_normalized_path.clone(); {
+let _py_depth = PyDepthGuard::enter();
+cell_store(&v_target_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+cell_store(&v_normalized, py_call_method_no_kw(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath", &[cell_load(&v_target_text, "target_text")]));
+cell_store(&v_normalized_path, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_normalized, "normalized")]));
+cell_store(&v_parts, { let v_normalized_path = v_normalized_path.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t164_iter = py_iterate(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parts"));
+    let t158_iter = py_iterate(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parts"));
     loop {
-        let Some(t165_item) = py_iter_next(&t164_iter) else { break; };
-        cell_store(&v_part, t165_item);
+        let Some(t159_item) = py_iter_next(&t158_iter) else { break; };
+        cell_store(&v_part, t159_item);
         if py_truthy(&v_bool((!py_eq(&cell_load(&v_part, "part"), &py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"))))) {
             items.push(cell_load(&v_part, "part"));
         }
     }
     v_list(items)
 } });
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
-        cell_store(&v_parts, v_list(vec![]));
-    }
-    cell_store(&v_rebuild, { let v_normalized_path = v_normalized_path.clone(); py_func("rebuild", move |args: &[Value], kwargs: &Kwargs| -> Value {
-let t166_bound = py_bind("rebuild", &["new_parts"], vec![], &[], vec![], args, kwargs);
-let v_new_parts = cell(t166_bound[0].clone());
-py_run_func({ let v_new_parts = v_new_parts.clone(); let v_normalized_path = v_normalized_path.clone(); move || {
-    if py_truthy(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor")) {
-        signal_return(py_call(&py_builtin("str"), &vec![py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Arg(py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor")), ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]), &Vec::new())], &Vec::new()));
-    }
-    signal_return(py_cond(py_truthy(&cell_load(&v_new_parts, "new_parts")), { let v_new_parts = v_new_parts.clone(); move || py_call(&py_builtin("str"), &vec![py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]), &Vec::new())], &Vec::new()) }, move || v_str(".")));
-} })
+if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
+    cell_store(&v_parts, v_list(vec![]));
+}
+cell_store(&v_rebuild, { let v_normalized_path = v_normalized_path.clone(); py_func("rebuild", move |args: &[Value], kwargs: &Kwargs| -> Value {
+let t160_bound = py_bind("rebuild", &["new_parts"], vec![], &[], vec![], args, kwargs);
+let v_new_parts = cell(t160_bound[0].clone());
+let _py_depth = PyDepthGuard::enter();
+if py_truthy(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor")) {
+    return py_call_no_kw(&py_builtin("str"), &[py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Arg(py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor")), ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]))]);
+}
+return py_cond(py_truthy(&cell_load(&v_new_parts, "new_parts")), { let v_new_parts = v_new_parts.clone(); move || py_call_no_kw(&py_builtin("str"), &[py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]))]) }, move || v_str("."));
 }) });
-    if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("has_same_stem"), v_str("is_path_descendant")]), &cell_load(&v_name, "name")))) {
-        cell_store(&v_other_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-        cell_store(&v_other_normalized, py_call(&py_attr(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath"), &vec![cell_load(&v_other_text, "other_text")], &Vec::new()));
-        cell_store(&v_other_path, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_other_normalized, "other_normalized")], &Vec::new()));
-        if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("has_same_stem")))) {
-            cell_store(&v_stem_of, py_func("stem_of", move |args: &[Value], kwargs: &Kwargs| -> Value {
-let t167_bound = py_bind("stem_of", &["path"], vec![], &[], vec![], args, kwargs);
-let v_path = cell(t167_bound[0].clone());
-py_run_func({ let v_path = v_path.clone(); move || {
-    if py_truthy(&v_bool(!py_truthy(&py_attr(&cell_load(&v_path, "path"), "name")))) {
-        signal_return(v_str(""));
-    }
-    if py_truthy(&py_and(&v_bool(!py_truthy(&py_call(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &vec![cell_load(&v_path, "path")], &Vec::new()))), { let v_path = v_path.clone(); move || py_and(&py_call(&py_attr(&py_attr(&cell_load(&v_path, "path"), "name"), "endswith"), &vec![v_str(".")], &Vec::new()), { let v_path = v_path.clone(); move || v_bool((!py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &py_attr(&cell_load(&v_path, "path"), "name")))) }) })) {
-        signal_return(py_subscript(&py_attr(&cell_load(&v_path, "path"), "name"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))));
-    }
-    signal_return(py_attr(&cell_load(&v_path, "path"), "stem"));
-} })
+if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("has_same_stem"), v_str("is_path_descendant")]), &cell_load(&v_name, "name")))) {
+    cell_store(&v_other_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+    cell_store(&v_other_normalized, py_call_method_no_kw(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath", &[cell_load(&v_other_text, "other_text")]));
+    cell_store(&v_other_path, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_other_normalized, "other_normalized")]));
+    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("has_same_stem")))) {
+        cell_store(&v_stem_of, py_func("stem_of", move |args: &[Value], kwargs: &Kwargs| -> Value {
+let t161_bound = py_bind("stem_of", &["path"], vec![], &[], vec![], args, kwargs);
+let v_path = cell(t161_bound[0].clone());
+let _py_depth = PyDepthGuard::enter();
+if py_truthy(&v_bool(!py_truthy(&py_attr(&cell_load(&v_path, "path"), "name")))) {
+    return v_str("");
+}
+if py_truthy(&py_and(&v_bool(!py_truthy(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &[cell_load(&v_path, "path")]))), { let v_path = v_path.clone(); move || py_and(&py_call_method_no_kw(&py_attr(&cell_load(&v_path, "path"), "name"), "endswith", &[v_str(".")]), { let v_path = v_path.clone(); move || v_bool((!py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &py_attr(&cell_load(&v_path, "path"), "name")))) }) })) {
+    return py_subscript(&py_attr(&cell_load(&v_path, "path"), "name"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() })));
+}
+return py_attr(&cell_load(&v_path, "path"), "stem");
 }));
-            signal_return(v_bool(py_eq(&py_call(&cell_load(&v_stem_of, "stem_of"), &vec![cell_load(&v_normalized_path, "normalized_path")], &Vec::new()), &py_call(&cell_load(&v_stem_of, "stem_of"), &vec![cell_load(&v_other_path, "other_path")], &Vec::new()))));
-        }
-        if py_truthy(&v_bool((!py_eq(&py_call(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "is_absolute"), &Vec::new(), &Vec::new()), &py_call(&py_attr(&cell_load(&v_other_path, "other_path"), "is_absolute"), &Vec::new(), &Vec::new()))))) {
-            signal_return(v_bool(false));
-        }
-        if py_truthy(&v_bool((!py_eq(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"), &py_attr(&cell_load(&v_other_path, "other_path"), "anchor"))))) {
-            signal_return(v_bool(false));
-        }
-        cell_store(&v_other_parts, { let v_other_path = v_other_path.clone(); {
+        return v_bool(py_eq(&py_call_no_kw(&cell_load(&v_stem_of, "stem_of"), &[cell_load(&v_normalized_path, "normalized_path")]), &py_call_no_kw(&cell_load(&v_stem_of, "stem_of"), &[cell_load(&v_other_path, "other_path")])));
+    }
+    if py_truthy(&v_bool((!py_eq(&py_call_method_no_kw(&cell_load(&v_normalized_path, "normalized_path"), "is_absolute", &[]), &py_call_method_no_kw(&cell_load(&v_other_path, "other_path"), "is_absolute", &[]))))) {
+        return v_bool(false);
+    }
+    if py_truthy(&v_bool((!py_eq(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"), &py_attr(&cell_load(&v_other_path, "other_path"), "anchor"))))) {
+        return v_bool(false);
+    }
+    cell_store(&v_other_parts, { let v_other_path = v_other_path.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t168_iter = py_iterate(&py_attr(&cell_load(&v_other_path, "other_path"), "parts"));
+    let t162_iter = py_iterate(&py_attr(&cell_load(&v_other_path, "other_path"), "parts"));
     loop {
-        let Some(t169_item) = py_iter_next(&t168_iter) else { break; };
-        cell_store(&v_part, t169_item);
+        let Some(t163_item) = py_iter_next(&t162_iter) else { break; };
+        cell_store(&v_part, t163_item);
         if py_truthy(&v_bool((!py_eq(&cell_load(&v_part, "part"), &py_attr(&cell_load(&v_other_path, "other_path"), "anchor"))))) {
             items.push(cell_load(&v_part, "part"));
         }
     }
     v_list(items)
 } });
-        if py_truthy(&v_bool(py_eq(&cell_load(&v_other_normalized, "other_normalized"), &v_str(".")))) {
-            cell_store(&v_other_parts, v_list(vec![]));
-        }
-        signal_return(py_and(&v_bool(py_compare_op("<", &py_call(&py_builtin("len"), &vec![cell_load(&v_other_parts, "other_parts")], &Vec::new()), &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()))), { let v_parts = v_parts.clone(); let v_other_parts = v_other_parts.clone(); move || v_bool(py_eq(&py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_call(&py_builtin("len"), &vec![cell_load(&v_other_parts, "other_parts")], &Vec::new()), step: v_none() }))), &cell_load(&v_other_parts, "other_parts"))) }));
+    if py_truthy(&v_bool(py_eq(&cell_load(&v_other_normalized, "other_normalized"), &v_str(".")))) {
+        cell_store(&v_other_parts, v_list(vec![]));
     }
-    if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("take_last_path_parts"), v_str("drop_path_parts"), v_str("drop_last_path_parts")]), &cell_load(&v_name, "name")))) {
-        cell_store(&v_count, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("個数")], &Vec::new()));
-        if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_count, "count"), &v_int(0))), { let v_count = v_count.clone(); let v_parts = v_parts.clone(); move || v_bool(py_compare_op(">", &cell_load(&v_count, "count"), &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()))) })) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の個数が範囲外です（0 から ", &py_fstr_value(&py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), 0, ""), " までです）"]))], &Vec::new()));
-        }
-        if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("take_last_path_parts")))) {
-            signal_return(py_call(&cell_load(&v_rebuild, "rebuild"), &vec![py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: py_bin_op("-", &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), &cell_load(&v_count, "count")), stop: v_none(), step: v_none() })))], &Vec::new()));
-        }
-        if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("drop_path_parts")))) {
-            signal_return(py_call(&cell_load(&v_rebuild, "rebuild"), &vec![py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_count, "count"), stop: v_none(), step: v_none() })))], &Vec::new()));
-        }
-        signal_return(py_call(&cell_load(&v_rebuild, "rebuild"), &vec![py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_bin_op("-", &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), &cell_load(&v_count, "count")), step: v_none() })))], &Vec::new()));
+    return py_and(&v_bool(py_compare_op("<", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_other_parts, "other_parts")]), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]))), { let v_parts = v_parts.clone(); let v_other_parts = v_other_parts.clone(); move || v_bool(py_eq(&py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_call_no_kw(&py_builtin("len"), &[cell_load(&v_other_parts, "other_parts")]), step: v_none() }))), &cell_load(&v_other_parts, "other_parts"))) });
+}
+if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("take_last_path_parts"), v_str("drop_path_parts"), v_str("drop_last_path_parts")]), &cell_load(&v_name, "name")))) {
+    cell_store(&v_count, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("個数")]));
+    if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_count, "count"), &v_int(0))), { let v_count = v_count.clone(); let v_parts = v_parts.clone(); move || v_bool(py_compare_op(">", &cell_load(&v_count, "count"), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]))) })) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の個数が範囲外です（0 から ", &py_fstr_value(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), 0, ""), " までです）"]))]));
     }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("slice_path_parts")))) {
-        cell_store(&v_start, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("開始位置")], &Vec::new()));
-        cell_store(&v_end, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(2)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("終了位置")], &Vec::new()));
-        if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_start, "start"), &v_int(0))), { let v_end = v_end.clone(); let v_start = v_start.clone(); let v_parts = v_parts.clone(); move || py_or(&v_bool(py_compare_op("<", &cell_load(&v_end, "end"), &cell_load(&v_start, "start"))), { let v_end = v_end.clone(); let v_parts = v_parts.clone(); move || v_bool(py_compare_op(">", &cell_load(&v_end, "end"), &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()))) }) })) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の位置が範囲外です（0 から ", &py_fstr_value(&py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), 0, ""), " までで、開始位置は終了位置以下です）"]))], &Vec::new()));
-        }
-        signal_return(py_call(&cell_load(&v_rebuild, "rebuild"), &vec![py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: cell_load(&v_end, "end"), step: v_none() })))], &Vec::new()));
+    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("take_last_path_parts")))) {
+        return py_call_no_kw(&cell_load(&v_rebuild, "rebuild"), &[py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: py_bin_op("-", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), &cell_load(&v_count, "count")), stop: v_none(), step: v_none() })))]);
     }
-    cell_store(&v_positions, v_list(vec![py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("位置")], &Vec::new()), py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(2)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("位置")], &Vec::new())]));
-    let t170_iter = py_iterate(&cell_load(&v_positions, "positions"));
-    loop {
-        let Some(t172_item) = py_iter_next(&t170_iter) else { break; };
-        cell_store(&v_position, t172_item);
-        let t173_code = py_run_loop_body({ let v_position = v_position.clone(); let v_parts = v_parts.clone(); let v_line = v_line.clone(); let v_name = v_name.clone(); move || {
-    if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_position, "position"), &v_int(0))), { let v_position = v_position.clone(); let v_parts = v_parts.clone(); move || v_bool(py_compare_op(">=", &cell_load(&v_position, "position"), &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()))) })) {
+    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("drop_path_parts")))) {
+        return py_call_no_kw(&cell_load(&v_rebuild, "rebuild"), &[py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_count, "count"), stop: v_none(), step: v_none() })))]);
+    }
+    return py_call_no_kw(&cell_load(&v_rebuild, "rebuild"), &[py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_bin_op("-", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), &cell_load(&v_count, "count")), step: v_none() })))]);
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("slice_path_parts")))) {
+    cell_store(&v_start, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("開始位置")]));
+    cell_store(&v_end, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(2)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("終了位置")]));
+    if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_start, "start"), &v_int(0))), { let v_end = v_end.clone(); let v_start = v_start.clone(); let v_parts = v_parts.clone(); move || py_or(&v_bool(py_compare_op("<", &cell_load(&v_end, "end"), &cell_load(&v_start, "start"))), { let v_end = v_end.clone(); let v_parts = v_parts.clone(); move || v_bool(py_compare_op(">", &cell_load(&v_end, "end"), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]))) }) })) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の位置が範囲外です（0 から ", &py_fstr_value(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), 0, ""), " までで、開始位置は終了位置以下です）"]))]));
+    }
+    return py_call_no_kw(&cell_load(&v_rebuild, "rebuild"), &[py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: cell_load(&v_end, "end"), step: v_none() })))]);
+}
+cell_store(&v_positions, v_list(vec![py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("位置")]), py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(2)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("位置")])]));
+let t164_iter = py_iterate(&cell_load(&v_positions, "positions"));
+loop {
+    let Some(t166_item) = py_iter_next(&t164_iter) else { break; };
+    cell_store(&v_position, t166_item);
+    if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_position, "position"), &v_int(0))), { let v_position = v_position.clone(); let v_parts = v_parts.clone(); move || v_bool(py_compare_op(">=", &cell_load(&v_position, "position"), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]))) })) {
         if py_truthy(&v_bool(!py_truthy(&cell_load(&v_parts, "parts")))) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスには取り出せる部分がありません"]))], &Vec::new()));
+            py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスには取り出せる部分がありません"]))]));
         }
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の位置が範囲外です（0 から ", &py_fstr_value(&py_bin_op("-", &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), &v_int(1)), 0, ""), " までです）"]))], &Vec::new()));
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の位置が範囲外です（0 から ", &py_fstr_value(&py_bin_op("-", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), &v_int(1)), 0, ""), " までです）"]))]));
     }
-} });
-        if t173_code == 1 { break; }
-    }
-    cell_store(&v_moved, py_call(&py_builtin("list"), &vec![cell_load(&v_parts, "parts")], &Vec::new()));
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("move_path_part")))) {
-        cell_store(&v_part, py_call(&py_attr(&cell_load(&v_moved, "moved"), "pop"), &vec![py_subscript(&cell_load(&v_positions, "positions"), &v_int(0))], &Vec::new()));
-        let _ = py_call(&py_attr(&cell_load(&v_moved, "moved"), "insert"), &vec![py_subscript(&cell_load(&v_positions, "positions"), &v_int(1)), cell_load(&v_part, "part")], &Vec::new());
-    } else {
-        let t174_unpack = py_unpack(&v_tuple(vec![py_subscript(&cell_load(&v_moved, "moved"), &py_subscript(&cell_load(&v_positions, "positions"), &v_int(1))), py_subscript(&cell_load(&v_moved, "moved"), &py_subscript(&cell_load(&v_positions, "positions"), &v_int(0)))]), 2);
-        py_set_item(&cell_load(&v_moved, "moved"), &py_subscript(&cell_load(&v_positions, "positions"), &v_int(0)), &t174_unpack[0].clone());
-        py_set_item(&cell_load(&v_moved, "moved"), &py_subscript(&cell_load(&v_positions, "positions"), &v_int(1)), &t174_unpack[1].clone());
-    }
-    signal_return(py_call(&cell_load(&v_rebuild, "rebuild"), &vec![cell_load(&v_moved, "moved")], &Vec::new()));
-} })
+}
+cell_store(&v_moved, py_call_no_kw(&py_builtin("list"), &[cell_load(&v_parts, "parts")]));
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("move_path_part")))) {
+    cell_store(&v_part, py_call_method_no_kw(&cell_load(&v_moved, "moved"), "pop", &[py_subscript(&cell_load(&v_positions, "positions"), &v_int(0))]));
+    let _ = py_call_method_no_kw(&cell_load(&v_moved, "moved"), "insert", &[py_subscript(&cell_load(&v_positions, "positions"), &v_int(1)), cell_load(&v_part, "part")]);
+} else {
+    let t167_unpack = py_unpack(&v_tuple(vec![py_subscript(&cell_load(&v_moved, "moved"), &py_subscript(&cell_load(&v_positions, "positions"), &v_int(1))), py_subscript(&cell_load(&v_moved, "moved"), &py_subscript(&cell_load(&v_positions, "positions"), &v_int(0)))]), 2);
+    py_set_item(&cell_load(&v_moved, "moved"), &py_subscript(&cell_load(&v_positions, "positions"), &v_int(0)), &t167_unpack[0].clone());
+    py_set_item(&cell_load(&v_moved, "moved"), &py_subscript(&cell_load(&v_positions, "positions"), &v_int(1)), &t167_unpack[1].clone());
+}
+return py_call_no_kw(&cell_load(&v_rebuild, "rebuild"), &[cell_load(&v_moved, "moved")]);
 })), ("_file_expansion9", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t175_bound = py_bind("_file_expansion9", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t175_bound[0].clone());
-let v_values = cell(t175_bound[1].clone());
-let v_path = cell(t175_bound[2].clone());
-let v_path_text = cell(t175_bound[3].clone());
-let v_line = cell(t175_bound[4].clone());
+let t168_bound = py_bind("_file_expansion9", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t168_bound[0].clone());
+let v_values = cell(t168_bound[1].clone());
+let v_path = cell(t168_bound[2].clone());
+let v_path_text = cell(t168_bound[3].clone());
+let v_line = cell(t168_bound[4].clone());
 let v_self = cell(self_value.clone());
 let v_entries = cell(v_unbound());
 let v_error = cell(v_unbound());
@@ -1745,135 +1714,132 @@ let v_target = cell(v_unbound());
 let v_target_text = cell(v_unbound());
 py_run_func({ let v_entries = v_entries.clone(); let v_error = v_error.clone(); let v_files = v_files.clone(); let v_line = v_line.clone(); let v_middle = v_middle.clone(); let v_name = v_name.clone(); let v_other = v_other.clone(); let v_other_text = v_other_text.clone(); let v_path = v_path.clone(); let v_path_text = v_path_text.clone(); let v_self = v_self.clone(); let v_sizes = v_sizes.clone(); let v_target = v_target.clone(); let v_target_text = v_target_text.clone(); let v_values = v_values.clone(); move || {
     if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("is_same_size_file"), v_str("is_same_age_file")]), &cell_load(&v_name, "name")))) {
-        cell_store(&v_other_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-        cell_store(&v_other, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_other_text, "other_text")], &Vec::new()));
-        let t176_iter = py_iterate(&v_tuple(vec![v_tuple(vec![cell_load(&v_path, "path"), cell_load(&v_path_text, "path_text")]), v_tuple(vec![cell_load(&v_other, "other"), cell_load(&v_other_text, "other_text")])]));
+        cell_store(&v_other_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+        cell_store(&v_other, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_other_text, "other_text")]));
+        let t169_iter = py_iterate(&v_tuple(vec![v_tuple(vec![cell_load(&v_path, "path"), cell_load(&v_path_text, "path_text")]), v_tuple(vec![cell_load(&v_other, "other"), cell_load(&v_other_text, "other_text")])]));
         loop {
-            let Some(t178_item) = py_iter_next(&t176_iter) else { break; };
-            let t179_unpack = py_unpack(&t178_item, 2);
-            cell_store(&v_target, t179_unpack[0].clone());
-            cell_store(&v_target_text, t179_unpack[1].clone());
-            let t180_code = py_run_loop_body({ let v_target = v_target.clone(); let v_line = v_line.clone(); let v_target_text = v_target_text.clone(); move || {
-    if py_truthy(&py_call(&py_attr(&cell_load(&v_target, "target"), "is_dir"), &Vec::new(), &Vec::new())) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルではありません（フォルダです）: ", &py_fstr_value(&cell_load(&v_target_text, "target_text"), 0, "")]))], &Vec::new()));
-    }
-    if py_truthy(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_target, "target"), "is_file"), &Vec::new(), &Vec::new())))) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルが見つかりません: ", &py_fstr_value(&cell_load(&v_target_text, "target_text"), 0, "")]))], &Vec::new()));
-    }
-} });
-            if t180_code == 1 { break; }
+            let Some(t171_item) = py_iter_next(&t169_iter) else { break; };
+            let t172_unpack = py_unpack(&t171_item, 2);
+            cell_store(&v_target, t172_unpack[0].clone());
+            cell_store(&v_target_text, t172_unpack[1].clone());
+            if py_truthy(&py_call_method_no_kw(&cell_load(&v_target, "target"), "is_dir", &[])) {
+                py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルではありません（フォルダです）: ", &py_fstr_value(&cell_load(&v_target_text, "target_text"), 0, "")]))]));
+            }
+            if py_truthy(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_target, "target"), "is_file", &[])))) {
+                py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルが見つかりません: ", &py_fstr_value(&cell_load(&v_target_text, "target_text"), 0, "")]))]));
+            }
         }
-        let t182_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_name = v_name.clone(); let v_path = v_path.clone(); let v_other = v_other.clone(); move || {
+        let t174_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_name = v_name.clone(); let v_path = v_path.clone(); let v_other = v_other.clone(); move || {
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_same_size_file")))) {
-        signal_return(v_bool(py_eq(&py_attr(&py_call(&py_attr(&cell_load(&v_path, "path"), "stat"), &Vec::new(), &Vec::new()), "st_size"), &py_attr(&py_call(&py_attr(&cell_load(&v_other, "other"), "stat"), &Vec::new(), &Vec::new()), "st_size"))));
+        signal_return(v_bool(py_eq(&py_attr(&py_call_method_no_kw(&cell_load(&v_path, "path"), "stat", &[]), "st_size"), &py_attr(&py_call_method_no_kw(&cell_load(&v_other, "other"), "stat", &[]), "st_size"))));
     }
-    signal_return(v_bool(py_eq(&py_attr(&py_call(&py_attr(&cell_load(&v_path, "path"), "stat"), &Vec::new(), &Vec::new()), "st_mtime"), &py_attr(&py_call(&py_attr(&cell_load(&v_other, "other"), "stat"), &Vec::new(), &Vec::new()), "st_mtime"))));
+    signal_return(v_bool(py_eq(&py_attr(&py_call_method_no_kw(&cell_load(&v_path, "path"), "stat", &[]), "st_mtime"), &py_attr(&py_call_method_no_kw(&cell_load(&v_other, "other"), "stat", &[]), "st_mtime"))));
 } }));
-        match t182_result {
+        match t174_result {
             Ok(()) => {}
-            Err(t183_exc) => {
-                let t183_exc = match t183_exc.downcast::<Value>() {
+            Err(t175_exc) => {
+                let t175_exc = match t175_exc.downcast::<Value>() {
                     Ok(boxed) => *boxed,
                     Err(payload) => std::panic::resume_unwind(payload),
                 };
-                let mut t184_matched = false;
-                if !t184_matched && py_exc_matches(&t183_exc, &py_builtin("OSError")) {
-                    t184_matched = true;
-                    py_current_exc_push(t183_exc.clone());
-                    cell_store(&v_error, t183_exc.clone());
-                    let t185_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+                let mut t176_matched = false;
+                if !t176_matched && py_exc_matches(&t175_exc, &py_builtin("OSError")) {
+                    t176_matched = true;
+                    py_current_exc_push(t175_exc.clone());
+                    cell_store(&v_error, t175_exc.clone());
+                    let t177_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
                     py_current_exc_pop();
                     cell_store(&v_error, v_unbound());
-                    if let Err(payload) = t185_hresult {
+                    if let Err(payload) = t177_hresult {
                         std::panic::resume_unwind(payload);
                     }
                 }
-                if !t184_matched {
-                    py_raise_value(t183_exc);
+                if !t176_matched {
+                    py_raise_value(t175_exc);
                 }
             }
         }
     }
-    if py_truthy(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_dir"), &Vec::new(), &Vec::new())))) {
-        if py_truthy(&py_or(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_symlink"), &Vec::new(), &Vec::new()), { let v_path = v_path.clone(); move || py_call(&py_attr(&cell_load(&v_path, "path"), "exists"), &Vec::new(), &Vec::new()) })) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
+    if py_truthy(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_dir", &[])))) {
+        if py_truthy(&py_or(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_symlink", &[]), { let v_path = v_path.clone(); move || py_call_method_no_kw(&cell_load(&v_path, "path"), "exists", &[]) })) {
+            py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
         }
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
     }
-    let t187_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
-    cell_store(&v_entries, py_call(&py_builtin("list"), &vec![py_call(&py_attr(&cell_load(&v_path, "path"), "iterdir"), &Vec::new(), &Vec::new())], &Vec::new()));
+    let t179_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
+    cell_store(&v_entries, py_call_no_kw(&py_builtin("list"), &[py_call_method_no_kw(&cell_load(&v_path, "path"), "iterdir", &[])]));
 } }));
-    match t187_result {
+    match t179_result {
         Ok(()) => {}
-        Err(t188_exc) => {
-            let t188_exc = match t188_exc.downcast::<Value>() {
+        Err(t180_exc) => {
+            let t180_exc = match t180_exc.downcast::<Value>() {
                 Ok(boxed) => *boxed,
                 Err(payload) => std::panic::resume_unwind(payload),
             };
-            let mut t189_matched = false;
-            if !t189_matched && py_exc_matches(&t188_exc, &py_builtin("OSError")) {
-                t189_matched = true;
-                py_current_exc_push(t188_exc.clone());
-                cell_store(&v_error, t188_exc.clone());
-                let t190_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+            let mut t181_matched = false;
+            if !t181_matched && py_exc_matches(&t180_exc, &py_builtin("OSError")) {
+                t181_matched = true;
+                py_current_exc_push(t180_exc.clone());
+                cell_store(&v_error, t180_exc.clone());
+                let t182_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
                 py_current_exc_pop();
                 cell_store(&v_error, v_unbound());
-                if let Err(payload) = t190_hresult {
+                if let Err(payload) = t182_hresult {
                     std::panic::resume_unwind(payload);
                 }
             }
-            if !t189_matched {
-                py_raise_value(t188_exc);
+            if !t181_matched {
+                py_raise_value(t180_exc);
             }
         }
     }
-    let t192_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_files = v_files.clone(); let v_entries = v_entries.clone(); move || {
+    let t184_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_files = v_files.clone(); let v_entries = v_entries.clone(); move || {
     cell_store(&v_files, { let v_entries = v_entries.clone(); {
     let v_entry = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t194_iter = py_iterate(&cell_load(&v_entries, "entries"));
+    let t186_iter = py_iterate(&cell_load(&v_entries, "entries"));
     loop {
-        let Some(t195_item) = py_iter_next(&t194_iter) else { break; };
-        cell_store(&v_entry, t195_item);
-        if py_truthy(&py_and(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_file"), &Vec::new(), &Vec::new()), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_symlink"), &Vec::new(), &Vec::new()))) })) {
-            items.push(v_tuple(vec![cell_load(&v_entry, "entry"), py_attr(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "stat"), &Vec::new(), &Vec::new()), "st_size")]));
+        let Some(t187_item) = py_iter_next(&t186_iter) else { break; };
+        cell_store(&v_entry, t187_item);
+        if py_truthy(&py_and(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_file", &[]), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_symlink", &[]))) })) {
+            items.push(v_tuple(vec![cell_load(&v_entry, "entry"), py_attr(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "stat", &[]), "st_size")]));
         }
     }
     v_list(items)
 } });
 } }));
-    match t192_result {
+    match t184_result {
         Ok(()) => {}
-        Err(t193_exc) => {
-            let t193_exc = match t193_exc.downcast::<Value>() {
+        Err(t185_exc) => {
+            let t185_exc = match t185_exc.downcast::<Value>() {
                 Ok(boxed) => *boxed,
                 Err(payload) => std::panic::resume_unwind(payload),
             };
-            let mut t196_matched = false;
-            if !t196_matched && py_exc_matches(&t193_exc, &py_builtin("OSError")) {
-                t196_matched = true;
-                py_current_exc_push(t193_exc.clone());
-                cell_store(&v_error, t193_exc.clone());
-                let t197_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+            let mut t188_matched = false;
+            if !t188_matched && py_exc_matches(&t185_exc, &py_builtin("OSError")) {
+                t188_matched = true;
+                py_current_exc_push(t185_exc.clone());
+                cell_store(&v_error, t185_exc.clone());
+                let t189_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
                 py_current_exc_pop();
                 cell_store(&v_error, v_unbound());
-                if let Err(payload) = t197_hresult {
+                if let Err(payload) = t189_hresult {
                     std::panic::resume_unwind(payload);
                 }
             }
-            if !t196_matched {
-                py_raise_value(t193_exc);
+            if !t188_matched {
+                py_raise_value(t185_exc);
             }
         }
     }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("list_nonempty_files")))) {
-        signal_return(py_call(&py_builtin("sorted"), &vec![{ let v_files = v_files.clone(); {
+        signal_return(py_call_no_kw(&py_builtin("sorted"), &[{ let v_files = v_files.clone(); {
     let v_entry = cell(v_unbound());
     let v_size = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
@@ -1881,19 +1847,19 @@ py_run_func({ let v_entries = v_entries.clone(); let v_error = v_error.clone(); 
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_files, "files")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t198_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t198_pull = t198_pull.clone(); let v_files = v_files.clone(); move |level: usize| -> Option<Value> {
+    let t190_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t190_pull = t190_pull.clone(); let v_files = v_files.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t199_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t199_item) = t199_item else {
+                let t191_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t191_item) = t191_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                let t200_unpack = py_unpack(&t199_item, 2);
-                cell_store(&v_entry, t200_unpack[0].clone());
-                cell_store(&v_size, t200_unpack[1].clone());
+                let t192_unpack = py_unpack(&t191_item, 2);
+                cell_store(&v_entry, t192_unpack[0].clone());
+                cell_store(&v_size, t192_unpack[1].clone());
                 if !(py_truthy(&v_bool(py_compare_op(">", &cell_load(&v_size, "size"), &v_int(0))))) { continue; }
                 return Some(py_attr(&cell_load(&v_entry, "entry"), "name"));
             }
@@ -1908,10 +1874,10 @@ py_run_func({ let v_entries = v_entries.clone(); let v_error = v_error.clone(); 
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
+} }]));
     }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("count_nonempty_files")))) {
-        signal_return(py_call(&py_builtin("sum"), &vec![{ let v_files = v_files.clone(); {
+        signal_return(py_call_no_kw(&py_builtin("sum"), &[{ let v_files = v_files.clone(); {
     let v__entry = cell(v_unbound());
     let v_size = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
@@ -1919,19 +1885,19 @@ py_run_func({ let v_entries = v_entries.clone(); let v_error = v_error.clone(); 
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_files, "files")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t201_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v__entry = v__entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t201_pull = t201_pull.clone(); let v_files = v_files.clone(); move |level: usize| -> Option<Value> {
+    let t193_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v__entry = v__entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t193_pull = t193_pull.clone(); let v_files = v_files.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t202_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t202_item) = t202_item else {
+                let t194_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t194_item) = t194_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                let t203_unpack = py_unpack(&t202_item, 2);
-                cell_store(&v__entry, t203_unpack[0].clone());
-                cell_store(&v_size, t203_unpack[1].clone());
+                let t195_unpack = py_unpack(&t194_item, 2);
+                cell_store(&v__entry, t195_unpack[0].clone());
+                cell_store(&v_size, t195_unpack[1].clone());
                 if !(py_truthy(&v_bool(py_compare_op(">", &cell_load(&v_size, "size"), &v_int(0))))) { continue; }
                 return Some(v_int(1));
             }
@@ -1946,12 +1912,12 @@ py_run_func({ let v_entries = v_entries.clone(); let v_error = v_error.clone(); 
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
+} }]));
     }
     if py_truthy(&v_bool(!py_truthy(&cell_load(&v_files, "files")))) {
         signal_return(v_int(0));
     }
-    cell_store(&v_sizes, py_call(&py_builtin("sorted"), &vec![{ let v_files = v_files.clone(); {
+    cell_store(&v_sizes, py_call_no_kw(&py_builtin("sorted"), &[{ let v_files = v_files.clone(); {
     let v__entry = cell(v_unbound());
     let v_size = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
@@ -1959,19 +1925,19 @@ py_run_func({ let v_entries = v_entries.clone(); let v_error = v_error.clone(); 
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_files, "files")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t204_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v__entry = v__entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t204_pull = t204_pull.clone(); let v_files = v_files.clone(); move |level: usize| -> Option<Value> {
+    let t196_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v__entry = v__entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t196_pull = t196_pull.clone(); let v_files = v_files.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t205_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t205_item) = t205_item else {
+                let t197_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t197_item) = t197_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                let t206_unpack = py_unpack(&t205_item, 2);
-                cell_store(&v__entry, t206_unpack[0].clone());
-                cell_store(&v_size, t206_unpack[1].clone());
+                let t198_unpack = py_unpack(&t197_item, 2);
+                cell_store(&v__entry, t198_unpack[0].clone());
+                cell_store(&v_size, t198_unpack[1].clone());
                 return Some(cell_load(&v_size, "size"));
             }
         }
@@ -1985,18 +1951,18 @@ py_run_func({ let v_entries = v_entries.clone(); let v_error = v_error.clone(); 
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
-    cell_store(&v_middle, py_bin_op("//", &py_call(&py_builtin("len"), &vec![cell_load(&v_sizes, "sizes")], &Vec::new()), &v_int(2)));
-    if py_truthy(&py_bin_op("%", &py_call(&py_builtin("len"), &vec![cell_load(&v_sizes, "sizes")], &Vec::new()), &v_int(2))) {
+} }]));
+    cell_store(&v_middle, py_bin_op("//", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_sizes, "sizes")]), &v_int(2)));
+    if py_truthy(&py_bin_op("%", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_sizes, "sizes")]), &v_int(2))) {
         signal_return(py_subscript(&cell_load(&v_sizes, "sizes"), &cell_load(&v_middle, "middle")));
     }
     signal_return(py_bin_op("/", &py_bin_op("+", &py_subscript(&cell_load(&v_sizes, "sizes"), &py_bin_op("-", &cell_load(&v_middle, "middle"), &v_int(1))), &py_subscript(&cell_load(&v_sizes, "sizes"), &cell_load(&v_middle, "middle"))), &v_int(2)));
 } })
 })), ("_path_expansion10", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t207_bound = py_bind("_path_expansion10", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t207_bound[0].clone());
-let v_values = cell(t207_bound[1].clone());
-let v_line = cell(t207_bound[2].clone());
+let t199_bound = py_bind("_path_expansion10", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t199_bound[0].clone());
+let v_values = cell(t199_bound[1].clone());
+let v_line = cell(t199_bound[2].clone());
 let v_self = cell(self_value.clone());
 let v_anchor = cell(v_unbound());
 let v_duplicated = cell(v_unbound());
@@ -2014,130 +1980,124 @@ let v_shift = cell(v_unbound());
 let v_split_parts = cell(v_unbound());
 let v_target_text = cell(v_unbound());
 let v_unique = cell(v_unbound());
-py_run_func({ let v_anchor = v_anchor.clone(); let v_duplicated = v_duplicated.clone(); let v_line = v_line.clone(); let v_middle = v_middle.clone(); let v_name = v_name.clone(); let v_offset = v_offset.clone(); let v_other_anchor = v_other_anchor.clone(); let v_other_parts = v_other_parts.clone(); let v_other_text = v_other_text.clone(); let v_part = v_part.clone(); let v_parts = v_parts.clone(); let v_position = v_position.clone(); let v_rebuild = v_rebuild.clone(); let v_seen = v_seen.clone(); let v_self = v_self.clone(); let v_shift = v_shift.clone(); let v_split_parts = v_split_parts.clone(); let v_target_text = v_target_text.clone(); let v_unique = v_unique.clone(); let v_values = v_values.clone(); move || {
-    cell_store(&v_split_parts, py_func("split_parts", move |args: &[Value], kwargs: &Kwargs| -> Value {
-let t208_bound = py_bind("split_parts", &["text"], vec![], &[], vec![], args, kwargs);
-let v_text = cell(t208_bound[0].clone());
+let _py_depth = PyDepthGuard::enter();
+cell_store(&v_split_parts, py_func("split_parts", move |args: &[Value], kwargs: &Kwargs| -> Value {
+let t200_bound = py_bind("split_parts", &["text"], vec![], &[], vec![], args, kwargs);
+let v_text = cell(t200_bound[0].clone());
 let v_normalized = cell(v_unbound());
 let v_normalized_path = cell(v_unbound());
 let v_parts = cell(v_unbound());
-py_run_func({ let v_normalized = v_normalized.clone(); let v_normalized_path = v_normalized_path.clone(); let v_parts = v_parts.clone(); let v_text = v_text.clone(); move || {
-    cell_store(&v_normalized, py_call(&py_attr(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath"), &vec![cell_load(&v_text, "text")], &Vec::new()));
-    cell_store(&v_normalized_path, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_normalized, "normalized")], &Vec::new()));
-    cell_store(&v_parts, { let v_normalized_path = v_normalized_path.clone(); {
+let _py_depth = PyDepthGuard::enter();
+cell_store(&v_normalized, py_call_method_no_kw(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath", &[cell_load(&v_text, "text")]));
+cell_store(&v_normalized_path, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_normalized, "normalized")]));
+cell_store(&v_parts, { let v_normalized_path = v_normalized_path.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t209_iter = py_iterate(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parts"));
+    let t201_iter = py_iterate(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parts"));
     loop {
-        let Some(t210_item) = py_iter_next(&t209_iter) else { break; };
-        cell_store(&v_part, t210_item);
+        let Some(t202_item) = py_iter_next(&t201_iter) else { break; };
+        cell_store(&v_part, t202_item);
         if py_truthy(&v_bool((!py_eq(&cell_load(&v_part, "part"), &py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"))))) {
             items.push(cell_load(&v_part, "part"));
         }
     }
     v_list(items)
 } });
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
-        cell_store(&v_parts, v_list(vec![]));
-    }
-    signal_return(v_tuple(vec![py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"), cell_load(&v_parts, "parts")]));
-} })
+if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
+    cell_store(&v_parts, v_list(vec![]));
+}
+return v_tuple(vec![py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"), cell_load(&v_parts, "parts")]);
 }));
-    cell_store(&v_target_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-    let t211_unpack = py_unpack(&py_call(&cell_load(&v_split_parts, "split_parts"), &vec![cell_load(&v_target_text, "target_text")], &Vec::new()), 2);
-    cell_store(&v_anchor, t211_unpack[0].clone());
-    cell_store(&v_parts, t211_unpack[1].clone());
-    cell_store(&v_rebuild, { let v_anchor = v_anchor.clone(); py_func("rebuild", move |args: &[Value], kwargs: &Kwargs| -> Value {
-let t212_bound = py_bind("rebuild", &["new_parts"], vec![], &[], vec![], args, kwargs);
-let v_new_parts = cell(t212_bound[0].clone());
-py_run_func({ let v_new_parts = v_new_parts.clone(); let v_anchor = v_anchor.clone(); move || {
-    if py_truthy(&cell_load(&v_anchor, "anchor")) {
-        signal_return(py_call(&py_builtin("str"), &vec![py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Arg(cell_load(&v_anchor, "anchor")), ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]), &Vec::new())], &Vec::new()));
-    }
-    signal_return(py_cond(py_truthy(&cell_load(&v_new_parts, "new_parts")), { let v_new_parts = v_new_parts.clone(); move || py_call(&py_builtin("str"), &vec![py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]), &Vec::new())], &Vec::new()) }, move || v_str(".")));
-} })
+cell_store(&v_target_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+let t203_unpack = py_unpack(&py_call_no_kw(&cell_load(&v_split_parts, "split_parts"), &[cell_load(&v_target_text, "target_text")]), 2);
+cell_store(&v_anchor, t203_unpack[0].clone());
+cell_store(&v_parts, t203_unpack[1].clone());
+cell_store(&v_rebuild, { let v_anchor = v_anchor.clone(); py_func("rebuild", move |args: &[Value], kwargs: &Kwargs| -> Value {
+let t204_bound = py_bind("rebuild", &["new_parts"], vec![], &[], vec![], args, kwargs);
+let v_new_parts = cell(t204_bound[0].clone());
+let _py_depth = PyDepthGuard::enter();
+if py_truthy(&cell_load(&v_anchor, "anchor")) {
+    return py_call_no_kw(&py_builtin("str"), &[py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Arg(cell_load(&v_anchor, "anchor")), ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]))]);
+}
+return py_cond(py_truthy(&cell_load(&v_new_parts, "new_parts")), { let v_new_parts = v_new_parts.clone(); move || py_call_no_kw(&py_builtin("str"), &[py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]))]) }, move || v_str("."));
 }) });
-    if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("is_path_child"), v_str("is_path_parent"), v_str("is_same_path_depth")]), &cell_load(&v_name, "name")))) {
-        cell_store(&v_other_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-        let t213_unpack = py_unpack(&py_call(&cell_load(&v_split_parts, "split_parts"), &vec![cell_load(&v_other_text, "other_text")], &Vec::new()), 2);
-        cell_store(&v_other_anchor, t213_unpack[0].clone());
-        cell_store(&v_other_parts, t213_unpack[1].clone());
-        if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_same_path_depth")))) {
-            signal_return(v_bool(py_eq(&py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), &py_call(&py_builtin("len"), &vec![cell_load(&v_other_parts, "other_parts")], &Vec::new()))));
-        }
-        if py_truthy(&v_bool((!py_eq(&py_call(&py_builtin("bool"), &vec![cell_load(&v_anchor, "anchor")], &Vec::new()), &py_call(&py_builtin("bool"), &vec![cell_load(&v_other_anchor, "other_anchor")], &Vec::new()))))) {
-            signal_return(v_bool(false));
-        }
-        if py_truthy(&v_bool((!py_eq(&cell_load(&v_anchor, "anchor"), &cell_load(&v_other_anchor, "other_anchor"))))) {
-            signal_return(v_bool(false));
-        }
-        if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_path_child")))) {
-            signal_return(py_and(&v_bool(py_eq(&py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), &py_bin_op("+", &py_call(&py_builtin("len"), &vec![cell_load(&v_other_parts, "other_parts")], &Vec::new()), &v_int(1)))), { let v_parts = v_parts.clone(); let v_other_parts = v_other_parts.clone(); move || v_bool(py_eq(&py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))), &cell_load(&v_other_parts, "other_parts"))) }));
-        }
-        signal_return(py_and(&v_bool(py_eq(&py_call(&py_builtin("len"), &vec![cell_load(&v_other_parts, "other_parts")], &Vec::new()), &py_bin_op("+", &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), &v_int(1)))), { let v_other_parts = v_other_parts.clone(); let v_parts = v_parts.clone(); move || v_bool(py_eq(&py_subscript(&cell_load(&v_other_parts, "other_parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))), &cell_load(&v_parts, "parts"))) }));
+if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("is_path_child"), v_str("is_path_parent"), v_str("is_same_path_depth")]), &cell_load(&v_name, "name")))) {
+    cell_store(&v_other_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+    let t205_unpack = py_unpack(&py_call_no_kw(&cell_load(&v_split_parts, "split_parts"), &[cell_load(&v_other_text, "other_text")]), 2);
+    cell_store(&v_other_anchor, t205_unpack[0].clone());
+    cell_store(&v_other_parts, t205_unpack[1].clone());
+    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_same_path_depth")))) {
+        return v_bool(py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_other_parts, "other_parts")])));
     }
-    if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("first_path_part"), v_str("last_path_part"), v_str("center_path_parts")]), &cell_load(&v_name, "name")))) {
+    if py_truthy(&v_bool((!py_eq(&py_call_no_kw(&py_builtin("bool"), &[cell_load(&v_anchor, "anchor")]), &py_call_no_kw(&py_builtin("bool"), &[cell_load(&v_other_anchor, "other_anchor")]))))) {
+        return v_bool(false);
+    }
+    if py_truthy(&v_bool((!py_eq(&cell_load(&v_anchor, "anchor"), &cell_load(&v_other_anchor, "other_anchor"))))) {
+        return v_bool(false);
+    }
+    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_path_child")))) {
+        return py_and(&v_bool(py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), &py_bin_op("+", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_other_parts, "other_parts")]), &v_int(1)))), { let v_parts = v_parts.clone(); let v_other_parts = v_other_parts.clone(); move || v_bool(py_eq(&py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))), &cell_load(&v_other_parts, "other_parts"))) });
+    }
+    return py_and(&v_bool(py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_other_parts, "other_parts")]), &py_bin_op("+", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), &v_int(1)))), { let v_other_parts = v_other_parts.clone(); let v_parts = v_parts.clone(); move || v_bool(py_eq(&py_subscript(&cell_load(&v_other_parts, "other_parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))), &cell_load(&v_parts, "parts"))) });
+}
+if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("first_path_part"), v_str("last_path_part"), v_str("center_path_parts")]), &cell_load(&v_name, "name")))) {
+    if py_truthy(&v_bool(!py_truthy(&cell_load(&v_parts, "parts")))) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスには取り出せる部分がありません"]))]));
+    }
+    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("first_path_part")))) {
+        return py_subscript(&cell_load(&v_parts, "parts"), &v_int(0));
+    }
+    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("last_path_part")))) {
+        return py_subscript(&cell_load(&v_parts, "parts"), &py_unary("-", &v_int(1)));
+    }
+    cell_store(&v_middle, py_bin_op("//", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), &v_int(2)));
+    if py_truthy(&py_bin_op("%", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), &v_int(2))) {
+        return v_list(vec![py_subscript(&cell_load(&v_parts, "parts"), &cell_load(&v_middle, "middle"))]);
+    }
+    return v_list(vec![py_subscript(&cell_load(&v_parts, "parts"), &py_bin_op("-", &cell_load(&v_middle, "middle"), &v_int(1))), py_subscript(&cell_load(&v_parts, "parts"), &cell_load(&v_middle, "middle"))]);
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("duplicate_path_part")))) {
+    cell_store(&v_position, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("位置")]));
+    if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_position, "position"), &v_int(0))), { let v_position = v_position.clone(); let v_parts = v_parts.clone(); move || v_bool(py_compare_op(">=", &cell_load(&v_position, "position"), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]))) })) {
         if py_truthy(&v_bool(!py_truthy(&cell_load(&v_parts, "parts")))) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスには取り出せる部分がありません"]))], &Vec::new()));
+            py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスには取り出せる部分がありません"]))]));
         }
-        if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("first_path_part")))) {
-            signal_return(py_subscript(&cell_load(&v_parts, "parts"), &v_int(0)));
-        }
-        if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("last_path_part")))) {
-            signal_return(py_subscript(&cell_load(&v_parts, "parts"), &py_unary("-", &v_int(1))));
-        }
-        cell_store(&v_middle, py_bin_op("//", &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), &v_int(2)));
-        if py_truthy(&py_bin_op("%", &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), &v_int(2))) {
-            signal_return(v_list(vec![py_subscript(&cell_load(&v_parts, "parts"), &cell_load(&v_middle, "middle"))]));
-        }
-        signal_return(v_list(vec![py_subscript(&cell_load(&v_parts, "parts"), &py_bin_op("-", &cell_load(&v_middle, "middle"), &v_int(1))), py_subscript(&cell_load(&v_parts, "parts"), &cell_load(&v_middle, "middle"))]));
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の位置が範囲外です（0 から ", &py_fstr_value(&py_bin_op("-", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), &v_int(1)), 0, ""), " までです）"]))]));
     }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("duplicate_path_part")))) {
-        cell_store(&v_position, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("位置")], &Vec::new()));
-        if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_position, "position"), &v_int(0))), { let v_position = v_position.clone(); let v_parts = v_parts.clone(); move || v_bool(py_compare_op(">=", &cell_load(&v_position, "position"), &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()))) })) {
-            if py_truthy(&v_bool(!py_truthy(&cell_load(&v_parts, "parts")))) {
-                py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスには取り出せる部分がありません"]))], &Vec::new()));
-            }
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の位置が範囲外です（0 から ", &py_fstr_value(&py_bin_op("-", &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), &v_int(1)), 0, ""), " までです）"]))], &Vec::new()));
-        }
-        cell_store(&v_duplicated, py_call(&py_builtin("list"), &vec![cell_load(&v_parts, "parts")], &Vec::new()));
-        let _ = py_call(&py_attr(&cell_load(&v_duplicated, "duplicated"), "insert"), &vec![py_bin_op("+", &cell_load(&v_position, "position"), &v_int(1)), py_subscript(&cell_load(&v_parts, "parts"), &cell_load(&v_position, "position"))], &Vec::new());
-        signal_return(py_call(&cell_load(&v_rebuild, "rebuild"), &vec![cell_load(&v_duplicated, "duplicated")], &Vec::new()));
+    cell_store(&v_duplicated, py_call_no_kw(&py_builtin("list"), &[cell_load(&v_parts, "parts")]));
+    let _ = py_call_method_no_kw(&cell_load(&v_duplicated, "duplicated"), "insert", &[py_bin_op("+", &cell_load(&v_position, "position"), &v_int(1)), py_subscript(&cell_load(&v_parts, "parts"), &cell_load(&v_position, "position"))]);
+    return py_call_no_kw(&cell_load(&v_rebuild, "rebuild"), &[cell_load(&v_duplicated, "duplicated")]);
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("rotate_path_parts")))) {
+    cell_store(&v_shift, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("ずらす数")]));
+    if py_truthy(&v_bool(!py_truthy(&cell_load(&v_parts, "parts")))) {
+        return py_call_no_kw(&cell_load(&v_rebuild, "rebuild"), &[cell_load(&v_parts, "parts")]);
     }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("rotate_path_parts")))) {
-        cell_store(&v_shift, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("ずらす数")], &Vec::new()));
-        if py_truthy(&v_bool(!py_truthy(&cell_load(&v_parts, "parts")))) {
-            signal_return(py_call(&cell_load(&v_rebuild, "rebuild"), &vec![cell_load(&v_parts, "parts")], &Vec::new()));
-        }
-        cell_store(&v_offset, py_bin_op("%", &cell_load(&v_shift, "shift"), &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new())));
-        signal_return(py_call(&cell_load(&v_rebuild, "rebuild"), &vec![py_bin_op("+", &py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_offset, "offset"), stop: v_none(), step: v_none() }))), &py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: cell_load(&v_offset, "offset"), step: v_none() }))))], &Vec::new()));
-    }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("sort_path_parts")))) {
-        signal_return(py_call(&cell_load(&v_rebuild, "rebuild"), &vec![py_call(&py_builtin("sorted"), &vec![cell_load(&v_parts, "parts")], &Vec::new())], &Vec::new()));
-    }
-    cell_store(&v_seen, py_call(&py_builtin("set"), &Vec::new(), &Vec::new()));
-    cell_store(&v_unique, v_list(vec![]));
-    let t214_iter = py_iterate(&cell_load(&v_parts, "parts"));
-    loop {
-        let Some(t216_item) = py_iter_next(&t214_iter) else { break; };
-        cell_store(&v_part, t216_item);
-        let t217_code = py_run_loop_body({ let v_part = v_part.clone(); let v_seen = v_seen.clone(); let v_unique = v_unique.clone(); move || {
+    cell_store(&v_offset, py_bin_op("%", &cell_load(&v_shift, "shift"), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")])));
+    return py_call_no_kw(&cell_load(&v_rebuild, "rebuild"), &[py_bin_op("+", &py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_offset, "offset"), stop: v_none(), step: v_none() }))), &py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: cell_load(&v_offset, "offset"), step: v_none() }))))]);
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("sort_path_parts")))) {
+    return py_call_no_kw(&cell_load(&v_rebuild, "rebuild"), &[py_call_no_kw(&py_builtin("sorted"), &[cell_load(&v_parts, "parts")])]);
+}
+cell_store(&v_seen, py_call_no_kw(&py_builtin("set"), &[]));
+cell_store(&v_unique, v_list(vec![]));
+let t206_iter = py_iterate(&cell_load(&v_parts, "parts"));
+loop {
+    let Some(t208_item) = py_iter_next(&t206_iter) else { break; };
+    cell_store(&v_part, t208_item);
     if py_truthy(&v_bool((!py_contains(&cell_load(&v_seen, "seen"), &cell_load(&v_part, "part"))))) {
-        let _ = py_call(&py_attr(&cell_load(&v_seen, "seen"), "add"), &vec![cell_load(&v_part, "part")], &Vec::new());
-        let _ = py_call(&py_attr(&cell_load(&v_unique, "unique"), "append"), &vec![cell_load(&v_part, "part")], &Vec::new());
+        let _ = py_call_method_no_kw(&cell_load(&v_seen, "seen"), "add", &[cell_load(&v_part, "part")]);
+        let _ = py_call_method_no_kw(&cell_load(&v_unique, "unique"), "append", &[cell_load(&v_part, "part")]);
     }
-} });
-        if t217_code == 1 { break; }
-    }
-    signal_return(py_call(&cell_load(&v_rebuild, "rebuild"), &vec![cell_load(&v_unique, "unique")], &Vec::new()));
-} })
+}
+return py_call_no_kw(&cell_load(&v_rebuild, "rebuild"), &[cell_load(&v_unique, "unique")]);
 })), ("_file_expansion10", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t218_bound = py_bind("_file_expansion10", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t218_bound[0].clone());
-let v_values = cell(t218_bound[1].clone());
-let v_path = cell(t218_bound[2].clone());
-let v_path_text = cell(t218_bound[3].clone());
-let v_line = cell(t218_bound[4].clone());
+let t209_bound = py_bind("_file_expansion10", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t209_bound[0].clone());
+let v_values = cell(t209_bound[1].clone());
+let v_path = cell(t209_bound[2].clone());
+let v_path_text = cell(t209_bound[3].clone());
+let v_line = cell(t209_bound[4].clone());
 let v_self = cell(self_value.clone());
 let v_counts = cell(v_unbound());
 let v_entries = cell(v_unbound());
@@ -2148,92 +2108,92 @@ let v_files = cell(v_unbound());
 let v_size = cell(v_unbound());
 let v_threshold = cell(v_unbound());
 let v_totals = cell(v_unbound());
-py_run_func({ let v_counts = v_counts.clone(); let v_entries = v_entries.clone(); let v_entry = v_entry.clone(); let v_error = v_error.clone(); let v_extension = v_extension.clone(); let v_files = v_files.clone(); let v_line = v_line.clone(); let v_name = v_name.clone(); let v_path = v_path.clone(); let v_path_text = v_path_text.clone(); let v_self = v_self.clone(); let v_size = v_size.clone(); let v_threshold = v_threshold.clone(); let v_totals = v_totals.clone(); let v_values = v_values.clone(); move || {
-    cell_store(&v_threshold, v_int(0));
-    if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("list_larger_files"), v_str("count_larger_files")]), &cell_load(&v_name, "name")))) {
-        cell_store(&v_threshold, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("大きさ")], &Vec::new()));
-        if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_threshold, "threshold"), &v_int(0)))) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の大きさが範囲外です（0 以上です）"]))], &Vec::new()));
-        }
+let _py_depth = PyDepthGuard::enter();
+cell_store(&v_threshold, v_int(0));
+if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("list_larger_files"), v_str("count_larger_files")]), &cell_load(&v_name, "name")))) {
+    cell_store(&v_threshold, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("大きさ")]));
+    if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_threshold, "threshold"), &v_int(0)))) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の大きさが範囲外です（0 以上です）"]))]));
     }
-    if py_truthy(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_dir"), &Vec::new(), &Vec::new())))) {
-        if py_truthy(&py_or(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_symlink"), &Vec::new(), &Vec::new()), { let v_path = v_path.clone(); move || py_call(&py_attr(&cell_load(&v_path, "path"), "exists"), &Vec::new(), &Vec::new()) })) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
-        }
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
+}
+if py_truthy(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_dir", &[])))) {
+    if py_truthy(&py_or(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_symlink", &[]), { let v_path = v_path.clone(); move || py_call_method_no_kw(&cell_load(&v_path, "path"), "exists", &[]) })) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
     }
-    let t220_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
-    cell_store(&v_entries, py_call(&py_builtin("list"), &vec![py_call(&py_attr(&cell_load(&v_path, "path"), "iterdir"), &Vec::new(), &Vec::new())], &Vec::new()));
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
+}
+let t211_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
+    cell_store(&v_entries, py_call_no_kw(&py_builtin("list"), &[py_call_method_no_kw(&cell_load(&v_path, "path"), "iterdir", &[])]));
 } }));
-    match t220_result {
-        Ok(()) => {}
-        Err(t221_exc) => {
-            let t221_exc = match t221_exc.downcast::<Value>() {
-                Ok(boxed) => *boxed,
-                Err(payload) => std::panic::resume_unwind(payload),
-            };
-            let mut t222_matched = false;
-            if !t222_matched && py_exc_matches(&t221_exc, &py_builtin("OSError")) {
-                t222_matched = true;
-                py_current_exc_push(t221_exc.clone());
-                cell_store(&v_error, t221_exc.clone());
-                let t223_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+match t211_result {
+    Ok(()) => {}
+    Err(t212_exc) => {
+        let t212_exc = match t212_exc.downcast::<Value>() {
+            Ok(boxed) => *boxed,
+            Err(payload) => std::panic::resume_unwind(payload),
+        };
+        let mut t213_matched = false;
+        if !t213_matched && py_exc_matches(&t212_exc, &py_builtin("OSError")) {
+            t213_matched = true;
+            py_current_exc_push(t212_exc.clone());
+            cell_store(&v_error, t212_exc.clone());
+            let t214_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
-                py_current_exc_pop();
-                cell_store(&v_error, v_unbound());
-                if let Err(payload) = t223_hresult {
-                    std::panic::resume_unwind(payload);
-                }
-            }
-            if !t222_matched {
-                py_raise_value(t221_exc);
+            py_current_exc_pop();
+            cell_store(&v_error, v_unbound());
+            if let Err(payload) = t214_hresult {
+                std::panic::resume_unwind(payload);
             }
         }
+        if !t213_matched {
+            py_raise_value(t212_exc);
+        }
     }
-    let t225_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_files = v_files.clone(); let v_entries = v_entries.clone(); move || {
+}
+let t216_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_files = v_files.clone(); let v_entries = v_entries.clone(); move || {
     cell_store(&v_files, { let v_entries = v_entries.clone(); {
     let v_entry = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t227_iter = py_iterate(&cell_load(&v_entries, "entries"));
+    let t218_iter = py_iterate(&cell_load(&v_entries, "entries"));
     loop {
-        let Some(t228_item) = py_iter_next(&t227_iter) else { break; };
-        cell_store(&v_entry, t228_item);
-        if py_truthy(&py_and(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_file"), &Vec::new(), &Vec::new()), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_symlink"), &Vec::new(), &Vec::new()))) })) {
-            items.push(v_tuple(vec![cell_load(&v_entry, "entry"), py_attr(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "stat"), &Vec::new(), &Vec::new()), "st_size")]));
+        let Some(t219_item) = py_iter_next(&t218_iter) else { break; };
+        cell_store(&v_entry, t219_item);
+        if py_truthy(&py_and(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_file", &[]), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_symlink", &[]))) })) {
+            items.push(v_tuple(vec![cell_load(&v_entry, "entry"), py_attr(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "stat", &[]), "st_size")]));
         }
     }
     v_list(items)
 } });
 } }));
-    match t225_result {
-        Ok(()) => {}
-        Err(t226_exc) => {
-            let t226_exc = match t226_exc.downcast::<Value>() {
-                Ok(boxed) => *boxed,
-                Err(payload) => std::panic::resume_unwind(payload),
-            };
-            let mut t229_matched = false;
-            if !t229_matched && py_exc_matches(&t226_exc, &py_builtin("OSError")) {
-                t229_matched = true;
-                py_current_exc_push(t226_exc.clone());
-                cell_store(&v_error, t226_exc.clone());
-                let t230_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+match t216_result {
+    Ok(()) => {}
+    Err(t217_exc) => {
+        let t217_exc = match t217_exc.downcast::<Value>() {
+            Ok(boxed) => *boxed,
+            Err(payload) => std::panic::resume_unwind(payload),
+        };
+        let mut t220_matched = false;
+        if !t220_matched && py_exc_matches(&t217_exc, &py_builtin("OSError")) {
+            t220_matched = true;
+            py_current_exc_push(t217_exc.clone());
+            cell_store(&v_error, t217_exc.clone());
+            let t221_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
-                py_current_exc_pop();
-                cell_store(&v_error, v_unbound());
-                if let Err(payload) = t230_hresult {
-                    std::panic::resume_unwind(payload);
-                }
-            }
-            if !t229_matched {
-                py_raise_value(t226_exc);
+            py_current_exc_pop();
+            cell_store(&v_error, v_unbound());
+            if let Err(payload) = t221_hresult {
+                std::panic::resume_unwind(payload);
             }
         }
+        if !t220_matched {
+            py_raise_value(t217_exc);
+        }
     }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("list_larger_files")))) {
-        signal_return(py_call(&py_builtin("sorted"), &vec![{ let v_files = v_files.clone(); let v_threshold = v_threshold.clone(); {
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("list_larger_files")))) {
+    return py_call_no_kw(&py_builtin("sorted"), &[{ let v_files = v_files.clone(); let v_threshold = v_threshold.clone(); {
     let v_entry = cell(v_unbound());
     let v_size = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
@@ -2241,19 +2201,19 @@ py_run_func({ let v_counts = v_counts.clone(); let v_entries = v_entries.clone()
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_files, "files")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t231_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t231_pull = t231_pull.clone(); let v_files = v_files.clone(); let v_threshold = v_threshold.clone(); move |level: usize| -> Option<Value> {
+    let t222_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t222_pull = t222_pull.clone(); let v_files = v_files.clone(); let v_threshold = v_threshold.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t232_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t232_item) = t232_item else {
+                let t223_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t223_item) = t223_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                let t233_unpack = py_unpack(&t232_item, 2);
-                cell_store(&v_entry, t233_unpack[0].clone());
-                cell_store(&v_size, t233_unpack[1].clone());
+                let t224_unpack = py_unpack(&t223_item, 2);
+                cell_store(&v_entry, t224_unpack[0].clone());
+                cell_store(&v_size, t224_unpack[1].clone());
                 if !(py_truthy(&v_bool(py_compare_op(">", &cell_load(&v_size, "size"), &cell_load(&v_threshold, "threshold"))))) { continue; }
                 return Some(py_attr(&cell_load(&v_entry, "entry"), "name"));
             }
@@ -2268,10 +2228,10 @@ py_run_func({ let v_counts = v_counts.clone(); let v_entries = v_entries.clone()
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
-    }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("count_larger_files")))) {
-        signal_return(py_call(&py_builtin("sum"), &vec![{ let v_files = v_files.clone(); let v_threshold = v_threshold.clone(); {
+} }]);
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("count_larger_files")))) {
+    return py_call_no_kw(&py_builtin("sum"), &[{ let v_files = v_files.clone(); let v_threshold = v_threshold.clone(); {
     let v__entry = cell(v_unbound());
     let v_size = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
@@ -2279,19 +2239,19 @@ py_run_func({ let v_counts = v_counts.clone(); let v_entries = v_entries.clone()
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_files, "files")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t234_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v__entry = v__entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t234_pull = t234_pull.clone(); let v_files = v_files.clone(); let v_threshold = v_threshold.clone(); move |level: usize| -> Option<Value> {
+    let t225_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v__entry = v__entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t225_pull = t225_pull.clone(); let v_files = v_files.clone(); let v_threshold = v_threshold.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t235_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t235_item) = t235_item else {
+                let t226_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t226_item) = t226_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                let t236_unpack = py_unpack(&t235_item, 2);
-                cell_store(&v__entry, t236_unpack[0].clone());
-                cell_store(&v_size, t236_unpack[1].clone());
+                let t227_unpack = py_unpack(&t226_item, 2);
+                cell_store(&v__entry, t227_unpack[0].clone());
+                cell_store(&v_size, t227_unpack[1].clone());
                 if !(py_truthy(&v_bool(py_compare_op(">", &cell_load(&v_size, "size"), &cell_load(&v_threshold, "threshold"))))) { continue; }
                 return Some(v_int(1));
             }
@@ -2306,40 +2266,36 @@ py_run_func({ let v_counts = v_counts.clone(); let v_entries = v_entries.clone()
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
-    }
-    cell_store(&v_totals, py_dict_literal(vec![]));
-    cell_store(&v_counts, py_dict_literal(vec![]));
-    let t237_iter = py_iterate(&cell_load(&v_files, "files"));
-    loop {
-        let Some(t239_item) = py_iter_next(&t237_iter) else { break; };
-        let t240_unpack = py_unpack(&t239_item, 2);
-        cell_store(&v_entry, t240_unpack[0].clone());
-        cell_store(&v_size, t240_unpack[1].clone());
-        let t241_code = py_run_loop_body({ let v_extension = v_extension.clone(); let v_entry = v_entry.clone(); let v_totals = v_totals.clone(); let v_size = v_size.clone(); let v_counts = v_counts.clone(); move || {
-    cell_store(&v_extension, py_call(&py_attr(&py_call(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &vec![cell_load(&v_entry, "entry")], &Vec::new()), "removeprefix"), &vec![v_str(".")], &Vec::new()));
-    py_set_item(&cell_load(&v_totals, "totals"), &cell_load(&v_extension, "extension"), &py_bin_op("+", &py_call(&py_attr(&cell_load(&v_totals, "totals"), "get"), &vec![cell_load(&v_extension, "extension"), v_int(0)], &Vec::new()), &cell_load(&v_size, "size")));
-    py_set_item(&cell_load(&v_counts, "counts"), &cell_load(&v_extension, "extension"), &py_bin_op("+", &py_call(&py_attr(&cell_load(&v_counts, "counts"), "get"), &vec![cell_load(&v_extension, "extension"), v_int(0)], &Vec::new()), &v_int(1)));
-} });
-        if t241_code == 1 { break; }
-    }
-    signal_return({ let v_totals = v_totals.clone(); let v_counts = v_counts.clone(); {
+} }]);
+}
+cell_store(&v_totals, py_dict_literal(vec![]));
+cell_store(&v_counts, py_dict_literal(vec![]));
+let t228_iter = py_iterate(&cell_load(&v_files, "files"));
+loop {
+    let Some(t230_item) = py_iter_next(&t228_iter) else { break; };
+    let t231_unpack = py_unpack(&t230_item, 2);
+    cell_store(&v_entry, t231_unpack[0].clone());
+    cell_store(&v_size, t231_unpack[1].clone());
+    cell_store(&v_extension, py_call_method_no_kw(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion._path_suffix"), "_path_suffix"), &[cell_load(&v_entry, "entry")]), "removeprefix", &[v_str(".")]));
+    py_set_item(&cell_load(&v_totals, "totals"), &cell_load(&v_extension, "extension"), &py_bin_op("+", &py_call_method_no_kw(&cell_load(&v_totals, "totals"), "get", &[cell_load(&v_extension, "extension"), v_int(0)]), &cell_load(&v_size, "size")));
+    py_set_item(&cell_load(&v_counts, "counts"), &cell_load(&v_extension, "extension"), &py_bin_op("+", &py_call_method_no_kw(&cell_load(&v_counts, "counts"), "get", &[cell_load(&v_extension, "extension"), v_int(0)]), &v_int(1)));
+}
+return { let v_totals = v_totals.clone(); let v_counts = v_counts.clone(); {
     let v_key = cell(v_unbound());
     let result = v_dict();
-    let t242_iter = py_iterate(&py_call(&py_builtin("sorted"), &vec![cell_load(&v_totals, "totals")], &Vec::new()));
+    let t232_iter = py_iterate(&py_call_no_kw(&py_builtin("sorted"), &[cell_load(&v_totals, "totals")]));
     loop {
-        let Some(t243_item) = py_iter_next(&t242_iter) else { break; };
-        cell_store(&v_key, t243_item);
+        let Some(t233_item) = py_iter_next(&t232_iter) else { break; };
+        cell_store(&v_key, t233_item);
         py_dict_set(&result, &cell_load(&v_key, "key"), &py_bin_op("/", &py_subscript(&cell_load(&v_totals, "totals"), &cell_load(&v_key, "key")), &py_subscript(&cell_load(&v_counts, "counts"), &cell_load(&v_key, "key"))));
     }
     result
-} });
-} })
+} };
 })), ("_path_expansion11", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t244_bound = py_bind("_path_expansion11", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t244_bound[0].clone());
-let v_values = cell(t244_bound[1].clone());
-let v_line = cell(t244_bound[2].clone());
+let t234_bound = py_bind("_path_expansion11", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t234_bound[0].clone());
+let v_values = cell(t234_bound[1].clone());
+let v_line = cell(t234_bound[2].clone());
 let v_self = cell(self_value.clone());
 let v_anchor = cell(v_unbound());
 let v_changed = cell(v_unbound());
@@ -2360,216 +2316,214 @@ let v_start = cell(v_unbound());
 let v_target = cell(v_unbound());
 let v_target_text = cell(v_unbound());
 let v_upper = cell(v_unbound());
-py_run_func({ let v_anchor = v_anchor.clone(); let v_changed = v_changed.clone(); let v_end = v_end.clone(); let v_lengths = v_lengths.clone(); let v_line = v_line.clone(); let v_lower = v_lower.clone(); let v_matched = v_matched.clone(); let v_middle = v_middle.clone(); let v_name = v_name.clone(); let v_normalized = v_normalized.clone(); let v_normalized_path = v_normalized_path.clone(); let v_offset = v_offset.clone(); let v_parts = v_parts.clone(); let v_rebuild = v_rebuild.clone(); let v_removed = v_removed.clone(); let v_segment = v_segment.clone(); let v_self = v_self.clone(); let v_shift = v_shift.clone(); let v_start = v_start.clone(); let v_target = v_target.clone(); let v_target_text = v_target_text.clone(); let v_upper = v_upper.clone(); let v_values = v_values.clone(); move || {
-    cell_store(&v_target_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-    cell_store(&v_normalized, py_call(&py_attr(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath"), &vec![cell_load(&v_target_text, "target_text")], &Vec::new()));
-    cell_store(&v_normalized_path, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_normalized, "normalized")], &Vec::new()));
-    cell_store(&v_anchor, py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"));
-    cell_store(&v_parts, { let v_normalized_path = v_normalized_path.clone(); let v_anchor = v_anchor.clone(); {
+let _py_depth = PyDepthGuard::enter();
+cell_store(&v_target_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+cell_store(&v_normalized, py_call_method_no_kw(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath", &[cell_load(&v_target_text, "target_text")]));
+cell_store(&v_normalized_path, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_normalized, "normalized")]));
+cell_store(&v_anchor, py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"));
+cell_store(&v_parts, { let v_normalized_path = v_normalized_path.clone(); let v_anchor = v_anchor.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t245_iter = py_iterate(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parts"));
+    let t235_iter = py_iterate(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parts"));
     loop {
-        let Some(t246_item) = py_iter_next(&t245_iter) else { break; };
-        cell_store(&v_part, t246_item);
+        let Some(t236_item) = py_iter_next(&t235_iter) else { break; };
+        cell_store(&v_part, t236_item);
         if py_truthy(&v_bool((!py_eq(&cell_load(&v_part, "part"), &cell_load(&v_anchor, "anchor"))))) {
             items.push(cell_load(&v_part, "part"));
         }
     }
     v_list(items)
 } });
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
-        cell_store(&v_parts, v_list(vec![]));
-    }
-    cell_store(&v_rebuild, { let v_anchor = v_anchor.clone(); py_func("rebuild", move |args: &[Value], kwargs: &Kwargs| -> Value {
-let t247_bound = py_bind("rebuild", &["new_parts"], vec![], &[], vec![], args, kwargs);
-let v_new_parts = cell(t247_bound[0].clone());
-py_run_func({ let v_new_parts = v_new_parts.clone(); let v_anchor = v_anchor.clone(); move || {
-    if py_truthy(&cell_load(&v_anchor, "anchor")) {
-        signal_return(py_call(&py_builtin("str"), &vec![py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Arg(cell_load(&v_anchor, "anchor")), ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]), &Vec::new())], &Vec::new()));
-    }
-    signal_return(py_cond(py_truthy(&cell_load(&v_new_parts, "new_parts")), { let v_new_parts = v_new_parts.clone(); move || py_call(&py_builtin("str"), &vec![py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]), &Vec::new())], &Vec::new()) }, move || v_str(".")));
-} })
+if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
+    cell_store(&v_parts, v_list(vec![]));
+}
+cell_store(&v_rebuild, { let v_anchor = v_anchor.clone(); py_func("rebuild", move |args: &[Value], kwargs: &Kwargs| -> Value {
+let t237_bound = py_bind("rebuild", &["new_parts"], vec![], &[], vec![], args, kwargs);
+let v_new_parts = cell(t237_bound[0].clone());
+let _py_depth = PyDepthGuard::enter();
+if py_truthy(&cell_load(&v_anchor, "anchor")) {
+    return py_call_no_kw(&py_builtin("str"), &[py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Arg(cell_load(&v_anchor, "anchor")), ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]))]);
+}
+return py_cond(py_truthy(&cell_load(&v_new_parts, "new_parts")), { let v_new_parts = v_new_parts.clone(); move || py_call_no_kw(&py_builtin("str"), &[py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]))]) }, move || v_str("."));
 }) });
-    if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("first_half_path_parts"), v_str("second_half_path_parts")]), &cell_load(&v_name, "name")))) {
-        cell_store(&v_middle, py_bin_op("//", &py_bin_op("+", &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), &v_int(1)), &v_int(2)));
-        if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("first_half_path_parts")))) {
-            signal_return(py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: cell_load(&v_middle, "middle"), step: v_none() }))));
-        }
-        signal_return(py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_middle, "middle"), stop: v_none(), step: v_none() }))));
+if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("first_half_path_parts"), v_str("second_half_path_parts")]), &cell_load(&v_name, "name")))) {
+    cell_store(&v_middle, py_bin_op("//", &py_bin_op("+", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), &v_int(1)), &v_int(2)));
+    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("first_half_path_parts")))) {
+        return py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: cell_load(&v_middle, "middle"), step: v_none() })));
     }
-    if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("even_index_path_parts"), v_str("odd_index_path_parts")]), &cell_load(&v_name, "name")))) {
-        cell_store(&v_start, py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("even_index_path_parts")))), move || v_int(0), move || v_int(1)));
-        signal_return(py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: v_none(), step: v_int(2) }))));
+    return py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_middle, "middle"), stop: v_none(), step: v_none() })));
+}
+if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("even_index_path_parts"), v_str("odd_index_path_parts")]), &cell_load(&v_name, "name")))) {
+    cell_store(&v_start, py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("even_index_path_parts")))), move || v_int(0), move || v_int(1)));
+    return py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: v_none(), step: v_int(2) })));
+}
+if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("remove_shortest_path_part"), v_str("remove_longest_path_part")]), &cell_load(&v_name, "name")))) {
+    if py_truthy(&v_bool(!py_truthy(&cell_load(&v_parts, "parts")))) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスには取り除ける部分がありません"]))]));
     }
-    if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("remove_shortest_path_part"), v_str("remove_longest_path_part")]), &cell_load(&v_name, "name")))) {
-        if py_truthy(&v_bool(!py_truthy(&cell_load(&v_parts, "parts")))) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスには取り除ける部分がありません"]))], &Vec::new()));
-        }
-        cell_store(&v_lengths, { let v_parts = v_parts.clone(); {
+    cell_store(&v_lengths, { let v_parts = v_parts.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t248_iter = py_iterate(&cell_load(&v_parts, "parts"));
+    let t238_iter = py_iterate(&cell_load(&v_parts, "parts"));
     loop {
-        let Some(t249_item) = py_iter_next(&t248_iter) else { break; };
-        cell_store(&v_part, t249_item);
-        items.push(py_call(&py_builtin("len"), &vec![cell_load(&v_part, "part")], &Vec::new()));
+        let Some(t239_item) = py_iter_next(&t238_iter) else { break; };
+        cell_store(&v_part, t239_item);
+        items.push(py_call_no_kw(&py_builtin("len"), &[cell_load(&v_part, "part")]));
     }
     v_list(items)
 } });
-        cell_store(&v_target, py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("remove_shortest_path_part")))), { let v_lengths = v_lengths.clone(); move || py_call(&py_builtin("min"), &vec![cell_load(&v_lengths, "lengths")], &Vec::new()) }, { let v_lengths = v_lengths.clone(); move || py_call(&py_builtin("max"), &vec![cell_load(&v_lengths, "lengths")], &Vec::new()) }));
-        cell_store(&v_removed, py_call(&py_builtin("list"), &vec![cell_load(&v_parts, "parts")], &Vec::new()));
-        py_del_item(&cell_load(&v_removed, "removed"), &py_call(&py_attr(&cell_load(&v_lengths, "lengths"), "index"), &vec![cell_load(&v_target, "target")], &Vec::new()));
-        signal_return(py_call(&cell_load(&v_rebuild, "rebuild"), &vec![cell_load(&v_removed, "removed")], &Vec::new()));
+    cell_store(&v_target, py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("remove_shortest_path_part")))), { let v_lengths = v_lengths.clone(); move || py_call_no_kw(&py_builtin("min"), &[cell_load(&v_lengths, "lengths")]) }, { let v_lengths = v_lengths.clone(); move || py_call_no_kw(&py_builtin("max"), &[cell_load(&v_lengths, "lengths")]) }));
+    cell_store(&v_removed, py_call_no_kw(&py_builtin("list"), &[cell_load(&v_parts, "parts")]));
+    py_del_item(&cell_load(&v_removed, "removed"), &py_call_method_no_kw(&cell_load(&v_lengths, "lengths"), "index", &[cell_load(&v_target, "target")]));
+    return py_call_no_kw(&cell_load(&v_rebuild, "rebuild"), &[cell_load(&v_removed, "removed")]);
+}
+if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("sort_range_path_parts"), v_str("rotate_range_path_parts")]), &cell_load(&v_name, "name")))) {
+    cell_store(&v_start, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("開始位置")]));
+    cell_store(&v_end, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(2)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("終了位置")]));
+    if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_start, "start"), &v_int(0))), { let v_end = v_end.clone(); let v_start = v_start.clone(); let v_parts = v_parts.clone(); move || py_or(&v_bool(py_compare_op("<", &cell_load(&v_end, "end"), &cell_load(&v_start, "start"))), { let v_end = v_end.clone(); let v_parts = v_parts.clone(); move || v_bool(py_compare_op(">", &cell_load(&v_end, "end"), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]))) }) })) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の範囲が範囲外です（0 から ", &py_fstr_value(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), 0, ""), " までで、開始位置は終了位置以下です）"]))]));
     }
-    if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("sort_range_path_parts"), v_str("rotate_range_path_parts")]), &cell_load(&v_name, "name")))) {
-        cell_store(&v_start, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("開始位置")], &Vec::new()));
-        cell_store(&v_end, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(2)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("終了位置")], &Vec::new()));
-        if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_start, "start"), &v_int(0))), { let v_end = v_end.clone(); let v_start = v_start.clone(); let v_parts = v_parts.clone(); move || py_or(&v_bool(py_compare_op("<", &cell_load(&v_end, "end"), &cell_load(&v_start, "start"))), { let v_end = v_end.clone(); let v_parts = v_parts.clone(); move || v_bool(py_compare_op(">", &cell_load(&v_end, "end"), &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()))) }) })) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の範囲が範囲外です（0 から ", &py_fstr_value(&py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), 0, ""), " までで、開始位置は終了位置以下です）"]))], &Vec::new()));
+    cell_store(&v_changed, py_call_no_kw(&py_builtin("list"), &[cell_load(&v_parts, "parts")]));
+    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("sort_range_path_parts")))) {
+        py_set_item(&cell_load(&v_changed, "changed"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: cell_load(&v_end, "end"), step: v_none() })), &py_call_no_kw(&py_builtin("sorted"), &[py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: cell_load(&v_end, "end"), step: v_none() })))]));
+    } else {
+        cell_store(&v_shift, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(3)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("ずらす数")]));
+        cell_store(&v_segment, py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: cell_load(&v_end, "end"), step: v_none() }))));
+        if py_truthy(&cell_load(&v_segment, "segment")) {
+            cell_store(&v_offset, py_bin_op("%", &cell_load(&v_shift, "shift"), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_segment, "segment")])));
+            py_set_item(&cell_load(&v_changed, "changed"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: cell_load(&v_end, "end"), step: v_none() })), &py_bin_op("+", &py_subscript(&cell_load(&v_segment, "segment"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_offset, "offset"), stop: v_none(), step: v_none() }))), &py_subscript(&cell_load(&v_segment, "segment"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: cell_load(&v_offset, "offset"), step: v_none() })))));
         }
-        cell_store(&v_changed, py_call(&py_builtin("list"), &vec![cell_load(&v_parts, "parts")], &Vec::new()));
-        if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("sort_range_path_parts")))) {
-            py_set_item(&cell_load(&v_changed, "changed"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: cell_load(&v_end, "end"), step: v_none() })), &py_call(&py_builtin("sorted"), &vec![py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: cell_load(&v_end, "end"), step: v_none() })))], &Vec::new()));
-        } else {
-            cell_store(&v_shift, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(3)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("ずらす数")], &Vec::new()));
-            cell_store(&v_segment, py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: cell_load(&v_end, "end"), step: v_none() }))));
-            if py_truthy(&cell_load(&v_segment, "segment")) {
-                cell_store(&v_offset, py_bin_op("%", &cell_load(&v_shift, "shift"), &py_call(&py_builtin("len"), &vec![cell_load(&v_segment, "segment")], &Vec::new())));
-                py_set_item(&cell_load(&v_changed, "changed"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: cell_load(&v_end, "end"), step: v_none() })), &py_bin_op("+", &py_subscript(&cell_load(&v_segment, "segment"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_offset, "offset"), stop: v_none(), step: v_none() }))), &py_subscript(&cell_load(&v_segment, "segment"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: cell_load(&v_offset, "offset"), step: v_none() })))));
-            }
-        }
-        signal_return(py_call(&cell_load(&v_rebuild, "rebuild"), &vec![cell_load(&v_changed, "changed")], &Vec::new()));
     }
-    if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("path_parts_between_lengths"), v_str("count_path_parts_between")]), &cell_load(&v_name, "name")))) {
-        cell_store(&v_lower, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("下限")], &Vec::new()));
-        cell_store(&v_upper, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(2)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("上限")], &Vec::new()));
-        if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_lower, "lower"), &v_int(0))), { let v_upper = v_upper.clone(); let v_lower = v_lower.clone(); move || v_bool(py_compare_op("<", &cell_load(&v_upper, "upper"), &cell_load(&v_lower, "lower"))) })) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の長さの範囲が範囲外です（下限・上限は 0 以上で、下限は上限以下です）"]))], &Vec::new()));
-        }
-        cell_store(&v_matched, { let v_parts = v_parts.clone(); let v_lower = v_lower.clone(); let v_upper = v_upper.clone(); {
+    return py_call_no_kw(&cell_load(&v_rebuild, "rebuild"), &[cell_load(&v_changed, "changed")]);
+}
+if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("path_parts_between_lengths"), v_str("count_path_parts_between")]), &cell_load(&v_name, "name")))) {
+    cell_store(&v_lower, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("下限")]));
+    cell_store(&v_upper, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(2)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("上限")]));
+    if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_lower, "lower"), &v_int(0))), { let v_upper = v_upper.clone(); let v_lower = v_lower.clone(); move || v_bool(py_compare_op("<", &cell_load(&v_upper, "upper"), &cell_load(&v_lower, "lower"))) })) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の長さの範囲が範囲外です（下限・上限は 0 以上で、下限は上限以下です）"]))]));
+    }
+    cell_store(&v_matched, { let v_parts = v_parts.clone(); let v_lower = v_lower.clone(); let v_upper = v_upper.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t250_iter = py_iterate(&cell_load(&v_parts, "parts"));
+    let t240_iter = py_iterate(&cell_load(&v_parts, "parts"));
     loop {
-        let Some(t251_item) = py_iter_next(&t250_iter) else { break; };
-        cell_store(&v_part, t251_item);
+        let Some(t241_item) = py_iter_next(&t240_iter) else { break; };
+        cell_store(&v_part, t241_item);
         if py_truthy(&{
-    let t252_cmp = cell_load(&v_lower, "lower");
-    let mut t253_cmp_result = true;
-    let t254_cmp = if t253_cmp_result { py_call(&py_builtin("len"), &vec![cell_load(&v_part, "part")], &Vec::new()) } else { v_none() };
-    if t253_cmp_result && !py_compare_op("<=", &t252_cmp, &t254_cmp) { t253_cmp_result = false; }
-    let t255_cmp = if t253_cmp_result { cell_load(&v_upper, "upper") } else { v_none() };
-    if t253_cmp_result && !py_compare_op("<=", &t254_cmp, &t255_cmp) { t253_cmp_result = false; }
-    v_bool(t253_cmp_result)
+    let t242_cmp = cell_load(&v_lower, "lower");
+    let mut t243_cmp_result = true;
+    let t244_cmp = if t243_cmp_result { py_call_no_kw(&py_builtin("len"), &[cell_load(&v_part, "part")]) } else { v_none() };
+    if t243_cmp_result && !py_compare_op("<=", &t242_cmp, &t244_cmp) { t243_cmp_result = false; }
+    let t245_cmp = if t243_cmp_result { cell_load(&v_upper, "upper") } else { v_none() };
+    if t243_cmp_result && !py_compare_op("<=", &t244_cmp, &t245_cmp) { t243_cmp_result = false; }
+    v_bool(t243_cmp_result)
 }) {
             items.push(cell_load(&v_part, "part"));
         }
     }
     v_list(items)
 } });
-        if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("path_parts_between_lengths")))) {
-            signal_return(cell_load(&v_matched, "matched"));
-        }
-        signal_return(py_call(&py_builtin("len"), &vec![cell_load(&v_matched, "matched")], &Vec::new()));
+    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("path_parts_between_lengths")))) {
+        return cell_load(&v_matched, "matched");
     }
-    signal_return(py_call(&py_builtin("len"), &vec![py_call(&py_builtin("set"), &vec![cell_load(&v_parts, "parts")], &Vec::new())], &Vec::new()));
-} })
+    return py_call_no_kw(&py_builtin("len"), &[cell_load(&v_matched, "matched")]);
+}
+return py_call_no_kw(&py_builtin("len"), &[py_call_no_kw(&py_builtin("set"), &[cell_load(&v_parts, "parts")])]);
 })), ("_file_expansion11", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t256_bound = py_bind("_file_expansion11", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t256_bound[0].clone());
-let v_values = cell(t256_bound[1].clone());
-let v_path = cell(t256_bound[2].clone());
-let v_path_text = cell(t256_bound[3].clone());
-let v_line = cell(t256_bound[4].clone());
+let t246_bound = py_bind("_file_expansion11", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t246_bound[0].clone());
+let v_values = cell(t246_bound[1].clone());
+let v_path = cell(t246_bound[2].clone());
+let v_path_text = cell(t246_bound[3].clone());
+let v_line = cell(t246_bound[4].clone());
 let v_self = cell(self_value.clone());
 let v_entries = cell(v_unbound());
 let v_error = cell(v_unbound());
 let v_files = cell(v_unbound());
 let v_threshold = cell(v_unbound());
-py_run_func({ let v_entries = v_entries.clone(); let v_error = v_error.clone(); let v_files = v_files.clone(); let v_line = v_line.clone(); let v_name = v_name.clone(); let v_path = v_path.clone(); let v_path_text = v_path_text.clone(); let v_self = v_self.clone(); let v_threshold = v_threshold.clone(); let v_values = v_values.clone(); move || {
-    cell_store(&v_threshold, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("大きさ")], &Vec::new()));
-    if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_threshold, "threshold"), &v_int(0)))) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の大きさが範囲外です（0 以上です）"]))], &Vec::new()));
+let _py_depth = PyDepthGuard::enter();
+cell_store(&v_threshold, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("大きさ")]));
+if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_threshold, "threshold"), &v_int(0)))) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の大きさが範囲外です（0 以上です）"]))]));
+}
+if py_truthy(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_dir", &[])))) {
+    if py_truthy(&py_or(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_symlink", &[]), { let v_path = v_path.clone(); move || py_call_method_no_kw(&cell_load(&v_path, "path"), "exists", &[]) })) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
     }
-    if py_truthy(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_dir"), &Vec::new(), &Vec::new())))) {
-        if py_truthy(&py_or(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_symlink"), &Vec::new(), &Vec::new()), { let v_path = v_path.clone(); move || py_call(&py_attr(&cell_load(&v_path, "path"), "exists"), &Vec::new(), &Vec::new()) })) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
-        }
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
-    }
-    let t258_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
-    cell_store(&v_entries, py_call(&py_builtin("list"), &vec![py_call(&py_attr(&cell_load(&v_path, "path"), "iterdir"), &Vec::new(), &Vec::new())], &Vec::new()));
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
+}
+let t248_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
+    cell_store(&v_entries, py_call_no_kw(&py_builtin("list"), &[py_call_method_no_kw(&cell_load(&v_path, "path"), "iterdir", &[])]));
 } }));
-    match t258_result {
-        Ok(()) => {}
-        Err(t259_exc) => {
-            let t259_exc = match t259_exc.downcast::<Value>() {
-                Ok(boxed) => *boxed,
-                Err(payload) => std::panic::resume_unwind(payload),
-            };
-            let mut t260_matched = false;
-            if !t260_matched && py_exc_matches(&t259_exc, &py_builtin("OSError")) {
-                t260_matched = true;
-                py_current_exc_push(t259_exc.clone());
-                cell_store(&v_error, t259_exc.clone());
-                let t261_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+match t248_result {
+    Ok(()) => {}
+    Err(t249_exc) => {
+        let t249_exc = match t249_exc.downcast::<Value>() {
+            Ok(boxed) => *boxed,
+            Err(payload) => std::panic::resume_unwind(payload),
+        };
+        let mut t250_matched = false;
+        if !t250_matched && py_exc_matches(&t249_exc, &py_builtin("OSError")) {
+            t250_matched = true;
+            py_current_exc_push(t249_exc.clone());
+            cell_store(&v_error, t249_exc.clone());
+            let t251_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
-                py_current_exc_pop();
-                cell_store(&v_error, v_unbound());
-                if let Err(payload) = t261_hresult {
-                    std::panic::resume_unwind(payload);
-                }
-            }
-            if !t260_matched {
-                py_raise_value(t259_exc);
+            py_current_exc_pop();
+            cell_store(&v_error, v_unbound());
+            if let Err(payload) = t251_hresult {
+                std::panic::resume_unwind(payload);
             }
         }
+        if !t250_matched {
+            py_raise_value(t249_exc);
+        }
     }
-    let t263_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_files = v_files.clone(); let v_entries = v_entries.clone(); move || {
+}
+let t253_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_files = v_files.clone(); let v_entries = v_entries.clone(); move || {
     cell_store(&v_files, { let v_entries = v_entries.clone(); {
     let v_entry = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t265_iter = py_iterate(&cell_load(&v_entries, "entries"));
+    let t255_iter = py_iterate(&cell_load(&v_entries, "entries"));
     loop {
-        let Some(t266_item) = py_iter_next(&t265_iter) else { break; };
-        cell_store(&v_entry, t266_item);
-        if py_truthy(&py_and(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_file"), &Vec::new(), &Vec::new()), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_symlink"), &Vec::new(), &Vec::new()))) })) {
-            items.push(v_tuple(vec![cell_load(&v_entry, "entry"), py_attr(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "stat"), &Vec::new(), &Vec::new()), "st_size")]));
+        let Some(t256_item) = py_iter_next(&t255_iter) else { break; };
+        cell_store(&v_entry, t256_item);
+        if py_truthy(&py_and(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_file", &[]), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_symlink", &[]))) })) {
+            items.push(v_tuple(vec![cell_load(&v_entry, "entry"), py_attr(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "stat", &[]), "st_size")]));
         }
     }
     v_list(items)
 } });
 } }));
-    match t263_result {
-        Ok(()) => {}
-        Err(t264_exc) => {
-            let t264_exc = match t264_exc.downcast::<Value>() {
-                Ok(boxed) => *boxed,
-                Err(payload) => std::panic::resume_unwind(payload),
-            };
-            let mut t267_matched = false;
-            if !t267_matched && py_exc_matches(&t264_exc, &py_builtin("OSError")) {
-                t267_matched = true;
-                py_current_exc_push(t264_exc.clone());
-                cell_store(&v_error, t264_exc.clone());
-                let t268_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+match t253_result {
+    Ok(()) => {}
+    Err(t254_exc) => {
+        let t254_exc = match t254_exc.downcast::<Value>() {
+            Ok(boxed) => *boxed,
+            Err(payload) => std::panic::resume_unwind(payload),
+        };
+        let mut t257_matched = false;
+        if !t257_matched && py_exc_matches(&t254_exc, &py_builtin("OSError")) {
+            t257_matched = true;
+            py_current_exc_push(t254_exc.clone());
+            cell_store(&v_error, t254_exc.clone());
+            let t258_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
-                py_current_exc_pop();
-                cell_store(&v_error, v_unbound());
-                if let Err(payload) = t268_hresult {
-                    std::panic::resume_unwind(payload);
-                }
-            }
-            if !t267_matched {
-                py_raise_value(t264_exc);
+            py_current_exc_pop();
+            cell_store(&v_error, v_unbound());
+            if let Err(payload) = t258_hresult {
+                std::panic::resume_unwind(payload);
             }
         }
+        if !t257_matched {
+            py_raise_value(t254_exc);
+        }
     }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("list_smaller_files")))) {
-        signal_return(py_call(&py_builtin("sorted"), &vec![{ let v_files = v_files.clone(); let v_threshold = v_threshold.clone(); {
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("list_smaller_files")))) {
+    return py_call_no_kw(&py_builtin("sorted"), &[{ let v_files = v_files.clone(); let v_threshold = v_threshold.clone(); {
     let v_entry = cell(v_unbound());
     let v_size = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
@@ -2577,19 +2531,19 @@ py_run_func({ let v_entries = v_entries.clone(); let v_error = v_error.clone(); 
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_files, "files")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t269_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t269_pull = t269_pull.clone(); let v_files = v_files.clone(); let v_threshold = v_threshold.clone(); move |level: usize| -> Option<Value> {
+    let t259_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_entry = v_entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t259_pull = t259_pull.clone(); let v_files = v_files.clone(); let v_threshold = v_threshold.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t270_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t270_item) = t270_item else {
+                let t260_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t260_item) = t260_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                let t271_unpack = py_unpack(&t270_item, 2);
-                cell_store(&v_entry, t271_unpack[0].clone());
-                cell_store(&v_size, t271_unpack[1].clone());
+                let t261_unpack = py_unpack(&t260_item, 2);
+                cell_store(&v_entry, t261_unpack[0].clone());
+                cell_store(&v_size, t261_unpack[1].clone());
                 if !(py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_size, "size"), &cell_load(&v_threshold, "threshold"))))) { continue; }
                 return Some(py_attr(&cell_load(&v_entry, "entry"), "name"));
             }
@@ -2604,9 +2558,9 @@ py_run_func({ let v_entries = v_entries.clone(); let v_error = v_error.clone(); 
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
-    }
-    signal_return(py_call(&py_builtin("sum"), &vec![{ let v_files = v_files.clone(); let v_threshold = v_threshold.clone(); {
+} }]);
+}
+return py_call_no_kw(&py_builtin("sum"), &[{ let v_files = v_files.clone(); let v_threshold = v_threshold.clone(); {
     let v__entry = cell(v_unbound());
     let v_size = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
@@ -2614,19 +2568,19 @@ py_run_func({ let v_entries = v_entries.clone(); let v_error = v_error.clone(); 
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_files, "files")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t272_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v__entry = v__entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t272_pull = t272_pull.clone(); let v_files = v_files.clone(); let v_threshold = v_threshold.clone(); move |level: usize| -> Option<Value> {
+    let t262_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v__entry = v__entry.clone(); let v_size = v_size.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t262_pull = t262_pull.clone(); let v_files = v_files.clone(); let v_threshold = v_threshold.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t273_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t273_item) = t273_item else {
+                let t263_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t263_item) = t263_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                let t274_unpack = py_unpack(&t273_item, 2);
-                cell_store(&v__entry, t274_unpack[0].clone());
-                cell_store(&v_size, t274_unpack[1].clone());
+                let t264_unpack = py_unpack(&t263_item, 2);
+                cell_store(&v__entry, t264_unpack[0].clone());
+                cell_store(&v_size, t264_unpack[1].clone());
                 if !(py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_size, "size"), &cell_load(&v_threshold, "threshold"))))) { continue; }
                 return Some(v_int(1));
             }
@@ -2641,13 +2595,12 @@ py_run_func({ let v_entries = v_entries.clone(); let v_error = v_error.clone(); 
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
-} })
+} }]);
 })), ("_path_expansion12", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t275_bound = py_bind("_path_expansion12", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t275_bound[0].clone());
-let v_values = cell(t275_bound[1].clone());
-let v_line = cell(t275_bound[2].clone());
+let t265_bound = py_bind("_path_expansion12", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t265_bound[0].clone());
+let v_values = cell(t265_bound[1].clone());
+let v_line = cell(t265_bound[2].clone());
 let v_self = cell(self_value.clone());
 let v_anchor = cell(v_unbound());
 let v_base = cell(v_unbound());
@@ -2669,158 +2622,153 @@ let v_size = cell(v_unbound());
 let v_sizes = cell(v_unbound());
 let v_start = cell(v_unbound());
 let v_target_text = cell(v_unbound());
-py_run_func({ let v_anchor = v_anchor.clone(); let v_base = v_base.clone(); let v_bound = v_bound.clone(); let v_changed = v_changed.clone(); let v_chunks = v_chunks.clone(); let v_count = v_count.clone(); let v_end = v_end.clone(); let v_extra = v_extra.clone(); let v_index = v_index.clone(); let v_line = v_line.clone(); let v_name = v_name.clone(); let v_normalized = v_normalized.clone(); let v_normalized_path = v_normalized_path.clone(); let v_order = v_order.clone(); let v_parts = v_parts.clone(); let v_rebuild = v_rebuild.clone(); let v_removed = v_removed.clone(); let v_self = v_self.clone(); let v_shortest = v_shortest.clone(); let v_size = v_size.clone(); let v_sizes = v_sizes.clone(); let v_start = v_start.clone(); let v_target_text = v_target_text.clone(); let v_values = v_values.clone(); move || {
-    cell_store(&v_target_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-    cell_store(&v_normalized, py_call(&py_attr(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath"), &vec![cell_load(&v_target_text, "target_text")], &Vec::new()));
-    cell_store(&v_normalized_path, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_normalized, "normalized")], &Vec::new()));
-    cell_store(&v_anchor, py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"));
-    cell_store(&v_parts, { let v_normalized_path = v_normalized_path.clone(); let v_anchor = v_anchor.clone(); {
+let _py_depth = PyDepthGuard::enter();
+cell_store(&v_target_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+cell_store(&v_normalized, py_call_method_no_kw(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath", &[cell_load(&v_target_text, "target_text")]));
+cell_store(&v_normalized_path, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_normalized, "normalized")]));
+cell_store(&v_anchor, py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"));
+cell_store(&v_parts, { let v_normalized_path = v_normalized_path.clone(); let v_anchor = v_anchor.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t276_iter = py_iterate(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parts"));
+    let t266_iter = py_iterate(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parts"));
     loop {
-        let Some(t277_item) = py_iter_next(&t276_iter) else { break; };
-        cell_store(&v_part, t277_item);
+        let Some(t267_item) = py_iter_next(&t266_iter) else { break; };
+        cell_store(&v_part, t267_item);
         if py_truthy(&v_bool((!py_eq(&cell_load(&v_part, "part"), &cell_load(&v_anchor, "anchor"))))) {
             items.push(cell_load(&v_part, "part"));
         }
     }
     v_list(items)
 } });
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
-        cell_store(&v_parts, v_list(vec![]));
-    }
-    cell_store(&v_rebuild, { let v_anchor = v_anchor.clone(); py_func("rebuild", move |args: &[Value], kwargs: &Kwargs| -> Value {
-let t278_bound = py_bind("rebuild", &["new_parts"], vec![], &[], vec![], args, kwargs);
-let v_new_parts = cell(t278_bound[0].clone());
-py_run_func({ let v_new_parts = v_new_parts.clone(); let v_anchor = v_anchor.clone(); move || {
-    if py_truthy(&cell_load(&v_anchor, "anchor")) {
-        signal_return(py_call(&py_builtin("str"), &vec![py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Arg(cell_load(&v_anchor, "anchor")), ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]), &Vec::new())], &Vec::new()));
-    }
-    signal_return(py_cond(py_truthy(&cell_load(&v_new_parts, "new_parts")), { let v_new_parts = v_new_parts.clone(); move || py_call(&py_builtin("str"), &vec![py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]), &Vec::new())], &Vec::new()) }, move || v_str(".")));
-} })
+if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
+    cell_store(&v_parts, v_list(vec![]));
+}
+cell_store(&v_rebuild, { let v_anchor = v_anchor.clone(); py_func("rebuild", move |args: &[Value], kwargs: &Kwargs| -> Value {
+let t268_bound = py_bind("rebuild", &["new_parts"], vec![], &[], vec![], args, kwargs);
+let v_new_parts = cell(t268_bound[0].clone());
+let _py_depth = PyDepthGuard::enter();
+if py_truthy(&cell_load(&v_anchor, "anchor")) {
+    return py_call_no_kw(&py_builtin("str"), &[py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Arg(cell_load(&v_anchor, "anchor")), ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]))]);
+}
+return py_cond(py_truthy(&cell_load(&v_new_parts, "new_parts")), { let v_new_parts = v_new_parts.clone(); move || py_call_no_kw(&py_builtin("str"), &[py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &py_arg_list(vec![ArgPart::Star(cell_load(&v_new_parts, "new_parts"))]))]) }, move || v_str("."));
 }) });
-    if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("first_third_path_parts"), v_str("middle_third_path_parts"), v_str("last_third_path_parts")]), &cell_load(&v_name, "name")))) {
-        let t279_unpack = py_unpack(&py_call(&py_builtin("divmod"), &vec![py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), v_int(3)], &Vec::new()), 2);
-        cell_store(&v_base, t279_unpack[0].clone());
-        cell_store(&v_extra, t279_unpack[1].clone());
-        cell_store(&v_sizes, { let v_base = v_base.clone(); let v_extra = v_extra.clone(); {
+if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("first_third_path_parts"), v_str("middle_third_path_parts"), v_str("last_third_path_parts")]), &cell_load(&v_name, "name")))) {
+    let t269_unpack = py_unpack(&py_call_no_kw(&py_builtin("divmod"), &[py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), v_int(3)]), 2);
+    cell_store(&v_base, t269_unpack[0].clone());
+    cell_store(&v_extra, t269_unpack[1].clone());
+    cell_store(&v_sizes, { let v_base = v_base.clone(); let v_extra = v_extra.clone(); {
     let v_index = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t280_iter = py_iterate(&py_call(&py_builtin("range"), &vec![v_int(3)], &Vec::new()));
+    let t270_iter = py_iterate(&py_call_no_kw(&py_builtin("range"), &[v_int(3)]));
     loop {
-        let Some(t281_item) = py_iter_next(&t280_iter) else { break; };
-        cell_store(&v_index, t281_item);
+        let Some(t271_item) = py_iter_next(&t270_iter) else { break; };
+        cell_store(&v_index, t271_item);
         items.push(py_bin_op("+", &cell_load(&v_base, "base"), &py_cond(py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_index, "index"), &cell_load(&v_extra, "extra")))), move || v_int(1), move || v_int(0))));
     }
     v_list(items)
 } });
-        cell_store(&v_chunks, v_list(vec![]));
-        cell_store(&v_start, v_int(0));
-        let t282_iter = py_iterate(&cell_load(&v_sizes, "sizes"));
-        loop {
-            let Some(t284_item) = py_iter_next(&t282_iter) else { break; };
-            cell_store(&v_size, t284_item);
-            let t285_code = py_run_loop_body({ let v_chunks = v_chunks.clone(); let v_parts = v_parts.clone(); let v_start = v_start.clone(); let v_size = v_size.clone(); move || {
-    let _ = py_call(&py_attr(&cell_load(&v_chunks, "chunks"), "append"), &vec![py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: py_bin_op("+", &cell_load(&v_start, "start"), &cell_load(&v_size, "size")), step: v_none() })))], &Vec::new());
-    cell_store(&v_start, py_aug_assign("+", &cell_load(&v_start, "start"), &cell_load(&v_size, "size")));
-} });
-            if t285_code == 1 { break; }
-        }
-        cell_store(&v_index, py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("first_third_path_parts")))), move || v_int(0), { let v_name = v_name.clone(); move || py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("middle_third_path_parts")))), move || v_int(1), move || v_int(2)) }));
-        signal_return(py_subscript(&cell_load(&v_chunks, "chunks"), &cell_load(&v_index, "index")));
+    cell_store(&v_chunks, v_list(vec![]));
+    cell_store(&v_start, v_int(0));
+    let t272_iter = py_iterate(&cell_load(&v_sizes, "sizes"));
+    loop {
+        let Some(t274_item) = py_iter_next(&t272_iter) else { break; };
+        cell_store(&v_size, t274_item);
+        let _ = py_call_method_no_kw(&cell_load(&v_chunks, "chunks"), "append", &[py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: py_bin_op("+", &cell_load(&v_start, "start"), &cell_load(&v_size, "size")), step: v_none() })))]);
+        cell_store(&v_start, py_aug_assign("+", &cell_load(&v_start, "start"), &cell_load(&v_size, "size")));
     }
-    if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("drop_shortest_path_parts"), v_str("drop_longest_path_parts"), v_str("keep_shortest_path_parts"), v_str("keep_longest_path_parts")]), &cell_load(&v_name, "name")))) {
-        cell_store(&v_count, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("個数")], &Vec::new()));
-        if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_count, "count"), &v_int(0))), { let v_count = v_count.clone(); let v_parts = v_parts.clone(); move || v_bool(py_compare_op(">", &cell_load(&v_count, "count"), &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()))) })) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の個数は 0 から部分の個数（", &py_fstr_value(&py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), 0, ""), " 個）までで書いてください"]))], &Vec::new()));
-        }
-        cell_store(&v_shortest, v_bool(py_contains(&v_tuple(vec![v_str("drop_shortest_path_parts"), v_str("keep_shortest_path_parts")]), &cell_load(&v_name, "name"))));
-        cell_store(&v_order, py_call(&py_builtin("sorted"), &vec![py_call(&py_builtin("range"), &vec![py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new())], &Vec::new())], &py_kwargs(vec![(Some("key"), { let v_shortest = v_shortest.clone(); let v_parts = v_parts.clone(); py_func("<lambda>", move |args: &[Value], kwargs: &Kwargs| -> Value {
-let t286_bound = py_bind("<lambda>", &["i"], vec![], &[], vec![], args, kwargs);
-let v_i = cell(t286_bound[0].clone());
-py_run_func({ let v_i = v_i.clone(); let v_shortest = v_shortest.clone(); let v_parts = v_parts.clone(); move || {
-    signal_return(v_tuple(vec![py_cond(py_truthy(&cell_load(&v_shortest, "shortest")), { let v_parts = v_parts.clone(); let v_i = v_i.clone(); move || py_call(&py_builtin("len"), &vec![py_subscript(&cell_load(&v_parts, "parts"), &cell_load(&v_i, "i"))], &Vec::new()) }, { let v_parts = v_parts.clone(); let v_i = v_i.clone(); move || py_unary("-", &py_call(&py_builtin("len"), &vec![py_subscript(&cell_load(&v_parts, "parts"), &cell_load(&v_i, "i"))], &Vec::new())) }), cell_load(&v_i, "i")]));
-} })
+    cell_store(&v_index, py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("first_third_path_parts")))), move || v_int(0), { let v_name = v_name.clone(); move || py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("middle_third_path_parts")))), move || v_int(1), move || v_int(2)) }));
+    return py_subscript(&cell_load(&v_chunks, "chunks"), &cell_load(&v_index, "index"));
+}
+if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("drop_shortest_path_parts"), v_str("drop_longest_path_parts"), v_str("keep_shortest_path_parts"), v_str("keep_longest_path_parts")]), &cell_load(&v_name, "name")))) {
+    cell_store(&v_count, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("個数")]));
+    if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_count, "count"), &v_int(0))), { let v_count = v_count.clone(); let v_parts = v_parts.clone(); move || v_bool(py_compare_op(">", &cell_load(&v_count, "count"), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]))) })) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の個数は 0 から部分の個数（", &py_fstr_value(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), 0, ""), " 個）までで書いてください"]))]));
+    }
+    cell_store(&v_shortest, v_bool(py_contains(&v_tuple(vec![v_str("drop_shortest_path_parts"), v_str("keep_shortest_path_parts")]), &cell_load(&v_name, "name"))));
+    cell_store(&v_order, py_call(&py_builtin("sorted"), &[py_call_no_kw(&py_builtin("range"), &[py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")])])], &py_kwargs(vec![(Some("key"), { let v_shortest = v_shortest.clone(); let v_parts = v_parts.clone(); py_func("<lambda>", move |args: &[Value], kwargs: &Kwargs| -> Value {
+let t275_bound = py_bind("<lambda>", &["i"], vec![], &[], vec![], args, kwargs);
+let v_i = cell(t275_bound[0].clone());
+let _py_depth = PyDepthGuard::enter();
+return v_tuple(vec![py_cond(py_truthy(&cell_load(&v_shortest, "shortest")), { let v_parts = v_parts.clone(); let v_i = v_i.clone(); move || py_call_no_kw(&py_builtin("len"), &[py_subscript(&cell_load(&v_parts, "parts"), &cell_load(&v_i, "i"))]) }, { let v_parts = v_parts.clone(); let v_i = v_i.clone(); move || py_unary("-", &py_call_no_kw(&py_builtin("len"), &[py_subscript(&cell_load(&v_parts, "parts"), &cell_load(&v_i, "i"))])) }), cell_load(&v_i, "i")]);
 }) })])));
-        if py_truthy(&py_call(&py_attr(&cell_load(&v_name, "name"), "startswith"), &vec![v_str("keep_")], &Vec::new())) {
-            signal_return(py_call(&cell_load(&v_rebuild, "rebuild"), &vec![{ let v_order = v_order.clone(); let v_count = v_count.clone(); let v_parts = v_parts.clone(); {
+    if py_truthy(&py_call_method_no_kw(&cell_load(&v_name, "name"), "startswith", &[v_str("keep_")])) {
+        return py_call_no_kw(&cell_load(&v_rebuild, "rebuild"), &[{ let v_order = v_order.clone(); let v_count = v_count.clone(); let v_parts = v_parts.clone(); {
     let v_i = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t287_iter = py_iterate(&py_subscript(&cell_load(&v_order, "order"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: cell_load(&v_count, "count"), step: v_none() }))));
+    let t276_iter = py_iterate(&py_subscript(&cell_load(&v_order, "order"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: cell_load(&v_count, "count"), step: v_none() }))));
     loop {
-        let Some(t288_item) = py_iter_next(&t287_iter) else { break; };
-        cell_store(&v_i, t288_item);
+        let Some(t277_item) = py_iter_next(&t276_iter) else { break; };
+        cell_store(&v_i, t277_item);
         items.push(py_subscript(&cell_load(&v_parts, "parts"), &cell_load(&v_i, "i")));
     }
     v_list(items)
-} }], &Vec::new()));
-        }
-        cell_store(&v_removed, py_call(&py_builtin("set"), &vec![py_subscript(&cell_load(&v_order, "order"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: cell_load(&v_count, "count"), step: v_none() })))], &Vec::new()));
-        signal_return(py_call(&cell_load(&v_rebuild, "rebuild"), &vec![{ let v_parts = v_parts.clone(); let v_removed = v_removed.clone(); {
+} }]);
+    }
+    cell_store(&v_removed, py_call_no_kw(&py_builtin("set"), &[py_subscript(&cell_load(&v_order, "order"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: cell_load(&v_count, "count"), step: v_none() })))]));
+    return py_call_no_kw(&cell_load(&v_rebuild, "rebuild"), &[{ let v_parts = v_parts.clone(); let v_removed = v_removed.clone(); {
     let v_i = cell(v_unbound());
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t289_iter = py_iterate(&py_call(&py_builtin("enumerate"), &vec![cell_load(&v_parts, "parts")], &Vec::new()));
+    let t278_iter = py_iterate(&py_call_no_kw(&py_builtin("enumerate"), &[cell_load(&v_parts, "parts")]));
     loop {
-        let Some(t290_item) = py_iter_next(&t289_iter) else { break; };
-        let t291_unpack = py_unpack(&t290_item, 2);
-        cell_store(&v_i, t291_unpack[0].clone());
-        cell_store(&v_part, t291_unpack[1].clone());
+        let Some(t279_item) = py_iter_next(&t278_iter) else { break; };
+        let t280_unpack = py_unpack(&t279_item, 2);
+        cell_store(&v_i, t280_unpack[0].clone());
+        cell_store(&v_part, t280_unpack[1].clone());
         if py_truthy(&v_bool((!py_contains(&cell_load(&v_removed, "removed"), &cell_load(&v_i, "i"))))) {
             items.push(cell_load(&v_part, "part"));
         }
     }
     v_list(items)
-} }], &Vec::new()));
-    }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("adjacent_path_part_length_differences")))) {
-        signal_return({ let v_parts = v_parts.clone(); {
+} }]);
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("adjacent_path_part_length_differences")))) {
+    return { let v_parts = v_parts.clone(); {
     let v_i = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t292_iter = py_iterate(&py_call(&py_builtin("range"), &vec![py_bin_op("-", &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), &v_int(1))], &Vec::new()));
+    let t281_iter = py_iterate(&py_call_no_kw(&py_builtin("range"), &[py_bin_op("-", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), &v_int(1))]));
     loop {
-        let Some(t293_item) = py_iter_next(&t292_iter) else { break; };
-        cell_store(&v_i, t293_item);
-        items.push(py_call(&py_builtin("abs"), &vec![py_bin_op("-", &py_call(&py_builtin("len"), &vec![py_subscript(&cell_load(&v_parts, "parts"), &py_bin_op("+", &cell_load(&v_i, "i"), &v_int(1)))], &Vec::new()), &py_call(&py_builtin("len"), &vec![py_subscript(&cell_load(&v_parts, "parts"), &cell_load(&v_i, "i"))], &Vec::new()))], &Vec::new()));
+        let Some(t282_item) = py_iter_next(&t281_iter) else { break; };
+        cell_store(&v_i, t282_item);
+        items.push(py_call_no_kw(&py_builtin("abs"), &[py_bin_op("-", &py_call_no_kw(&py_builtin("len"), &[py_subscript(&cell_load(&v_parts, "parts"), &py_bin_op("+", &cell_load(&v_i, "i"), &v_int(1)))]), &py_call_no_kw(&py_builtin("len"), &[py_subscript(&cell_load(&v_parts, "parts"), &cell_load(&v_i, "i"))]))]));
     }
     v_list(items)
-} });
+} };
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("reverse_sort_range_path_parts")))) {
+    cell_store(&v_start, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("開始位置")]));
+    cell_store(&v_end, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(2)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("終了位置")]));
+    if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_start, "start"), &v_int(0))), { let v_end = v_end.clone(); let v_start = v_start.clone(); let v_parts = v_parts.clone(); move || py_or(&v_bool(py_compare_op("<", &cell_load(&v_end, "end"), &cell_load(&v_start, "start"))), { let v_end = v_end.clone(); let v_parts = v_parts.clone(); move || v_bool(py_compare_op(">", &cell_load(&v_end, "end"), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]))) }) })) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の範囲が範囲外です（0 から ", &py_fstr_value(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), 0, ""), " までで、開始位置は終了位置以下です）"]))]));
     }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("reverse_sort_range_path_parts")))) {
-        cell_store(&v_start, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("開始位置")], &Vec::new()));
-        cell_store(&v_end, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(2)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("終了位置")], &Vec::new()));
-        if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_start, "start"), &v_int(0))), { let v_end = v_end.clone(); let v_start = v_start.clone(); let v_parts = v_parts.clone(); move || py_or(&v_bool(py_compare_op("<", &cell_load(&v_end, "end"), &cell_load(&v_start, "start"))), { let v_end = v_end.clone(); let v_parts = v_parts.clone(); move || v_bool(py_compare_op(">", &cell_load(&v_end, "end"), &py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()))) }) })) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の範囲が範囲外です（0 から ", &py_fstr_value(&py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), 0, ""), " までで、開始位置は終了位置以下です）"]))], &Vec::new()));
-        }
-        cell_store(&v_changed, py_call(&py_builtin("list"), &vec![cell_load(&v_parts, "parts")], &Vec::new()));
-        py_set_item(&cell_load(&v_changed, "changed"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: cell_load(&v_end, "end"), step: v_none() })), &py_call(&py_builtin("sorted"), &vec![py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: cell_load(&v_end, "end"), step: v_none() })))], &py_kwargs(vec![(Some("reverse"), v_bool(true))])));
-        signal_return(py_call(&cell_load(&v_rebuild, "rebuild"), &vec![cell_load(&v_changed, "changed")], &Vec::new()));
-    }
-    cell_store(&v_bound, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("境界")], &Vec::new()));
-    if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_bound, "bound"), &v_int(0)))) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の境界が範囲外です（0 以上です）"]))], &Vec::new()));
-    }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("count_path_parts_longer_than")))) {
-        signal_return(py_call(&py_builtin("sum"), &vec![{ let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
+    cell_store(&v_changed, py_call_no_kw(&py_builtin("list"), &[cell_load(&v_parts, "parts")]));
+    py_set_item(&cell_load(&v_changed, "changed"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: cell_load(&v_end, "end"), step: v_none() })), &py_call(&py_builtin("sorted"), &[py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: cell_load(&v_end, "end"), step: v_none() })))], &py_kwargs(vec![(Some("reverse"), v_bool(true))])));
+    return py_call_no_kw(&cell_load(&v_rebuild, "rebuild"), &[cell_load(&v_changed, "changed")]);
+}
+cell_store(&v_bound, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("境界")]));
+if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_bound, "bound"), &v_int(0)))) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の境界が範囲外です（0 以上です）"]))]));
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("count_path_parts_longer_than")))) {
+    return py_call_no_kw(&py_builtin("sum"), &[{ let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
     let v_part = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_parts, "parts")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t294_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_part = v_part.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t294_pull = t294_pull.clone(); let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); move |level: usize| -> Option<Value> {
+    let t283_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_part = v_part.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t283_pull = t283_pull.clone(); let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t295_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t295_item) = t295_item else {
+                let t284_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t284_item) = t284_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                cell_store(&v_part, t295_item);
-                if !(py_truthy(&v_bool(py_compare_op(">", &py_call(&py_builtin("len"), &vec![cell_load(&v_part, "part")], &Vec::new()), &cell_load(&v_bound, "bound"))))) { continue; }
+                cell_store(&v_part, t284_item);
+                if !(py_truthy(&v_bool(py_compare_op(">", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_part, "part")]), &cell_load(&v_bound, "bound"))))) { continue; }
                 return Some(v_int(1));
             }
         }
@@ -2834,27 +2782,27 @@ py_run_func({ let v_i = v_i.clone(); let v_shortest = v_shortest.clone(); let v_
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
-    }
-    signal_return(py_call(&py_builtin("sum"), &vec![{ let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
+} }]);
+}
+return py_call_no_kw(&py_builtin("sum"), &[{ let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
     let v_part = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_parts, "parts")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t296_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_part = v_part.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t296_pull = t296_pull.clone(); let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); move |level: usize| -> Option<Value> {
+    let t285_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_part = v_part.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t285_pull = t285_pull.clone(); let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t297_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t297_item) = t297_item else {
+                let t286_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t286_item) = t286_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                cell_store(&v_part, t297_item);
-                if !(py_truthy(&v_bool(py_compare_op("<", &py_call(&py_builtin("len"), &vec![cell_load(&v_part, "part")], &Vec::new()), &cell_load(&v_bound, "bound"))))) { continue; }
+                cell_store(&v_part, t286_item);
+                if !(py_truthy(&v_bool(py_compare_op("<", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_part, "part")]), &cell_load(&v_bound, "bound"))))) { continue; }
                 return Some(v_int(1));
             }
         }
@@ -2868,15 +2816,14 @@ py_run_func({ let v_i = v_i.clone(); let v_shortest = v_shortest.clone(); let v_
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
-} })
+} }]);
 })), ("_file_expansion12", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t298_bound = py_bind("_file_expansion12", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t298_bound[0].clone());
-let v_values = cell(t298_bound[1].clone());
-let v_path = cell(t298_bound[2].clone());
-let v_path_text = cell(t298_bound[3].clone());
-let v_line = cell(t298_bound[4].clone());
+let t287_bound = py_bind("_file_expansion12", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t287_bound[0].clone());
+let v_values = cell(t287_bound[1].clone());
+let v_path = cell(t287_bound[2].clone());
+let v_path_text = cell(t287_bound[3].clone());
+let v_line = cell(t287_bound[4].clone());
 let v_self = cell(self_value.clone());
 let v_entries = cell(v_unbound());
 let v_error = cell(v_unbound());
@@ -2884,122 +2831,121 @@ let v_files = cell(v_unbound());
 let v_lower = cell(v_unbound());
 let v_matched = cell(v_unbound());
 let v_upper = cell(v_unbound());
-py_run_func({ let v_entries = v_entries.clone(); let v_error = v_error.clone(); let v_files = v_files.clone(); let v_line = v_line.clone(); let v_lower = v_lower.clone(); let v_matched = v_matched.clone(); let v_name = v_name.clone(); let v_path = v_path.clone(); let v_path_text = v_path_text.clone(); let v_self = v_self.clone(); let v_upper = v_upper.clone(); let v_values = v_values.clone(); move || {
-    cell_store(&v_lower, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("下限")], &Vec::new()));
-    cell_store(&v_upper, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(2)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("上限")], &Vec::new()));
-    if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_lower, "lower"), &v_int(0))), { let v_upper = v_upper.clone(); let v_lower = v_lower.clone(); move || v_bool(py_compare_op("<", &cell_load(&v_upper, "upper"), &cell_load(&v_lower, "lower"))) })) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の大きさの範囲が範囲外です（下限・上限は 0 以上で、下限は上限以下です）"]))], &Vec::new()));
+let _py_depth = PyDepthGuard::enter();
+cell_store(&v_lower, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("下限")]));
+cell_store(&v_upper, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(2)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("上限")]));
+if py_truthy(&py_or(&v_bool(py_compare_op("<", &cell_load(&v_lower, "lower"), &v_int(0))), { let v_upper = v_upper.clone(); let v_lower = v_lower.clone(); move || v_bool(py_compare_op("<", &cell_load(&v_upper, "upper"), &cell_load(&v_lower, "lower"))) })) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の大きさの範囲が範囲外です（下限・上限は 0 以上で、下限は上限以下です）"]))]));
+}
+if py_truthy(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_dir", &[])))) {
+    if py_truthy(&py_or(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_symlink", &[]), { let v_path = v_path.clone(); move || py_call_method_no_kw(&cell_load(&v_path, "path"), "exists", &[]) })) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
     }
-    if py_truthy(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_dir"), &Vec::new(), &Vec::new())))) {
-        if py_truthy(&py_or(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_symlink"), &Vec::new(), &Vec::new()), { let v_path = v_path.clone(); move || py_call(&py_attr(&cell_load(&v_path, "path"), "exists"), &Vec::new(), &Vec::new()) })) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
-        }
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
-    }
-    let t300_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
-    cell_store(&v_entries, py_call(&py_builtin("list"), &vec![py_call(&py_attr(&cell_load(&v_path, "path"), "iterdir"), &Vec::new(), &Vec::new())], &Vec::new()));
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
+}
+let t289_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
+    cell_store(&v_entries, py_call_no_kw(&py_builtin("list"), &[py_call_method_no_kw(&cell_load(&v_path, "path"), "iterdir", &[])]));
 } }));
-    match t300_result {
-        Ok(()) => {}
-        Err(t301_exc) => {
-            let t301_exc = match t301_exc.downcast::<Value>() {
-                Ok(boxed) => *boxed,
-                Err(payload) => std::panic::resume_unwind(payload),
-            };
-            let mut t302_matched = false;
-            if !t302_matched && py_exc_matches(&t301_exc, &py_builtin("OSError")) {
-                t302_matched = true;
-                py_current_exc_push(t301_exc.clone());
-                cell_store(&v_error, t301_exc.clone());
-                let t303_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+match t289_result {
+    Ok(()) => {}
+    Err(t290_exc) => {
+        let t290_exc = match t290_exc.downcast::<Value>() {
+            Ok(boxed) => *boxed,
+            Err(payload) => std::panic::resume_unwind(payload),
+        };
+        let mut t291_matched = false;
+        if !t291_matched && py_exc_matches(&t290_exc, &py_builtin("OSError")) {
+            t291_matched = true;
+            py_current_exc_push(t290_exc.clone());
+            cell_store(&v_error, t290_exc.clone());
+            let t292_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
-                py_current_exc_pop();
-                cell_store(&v_error, v_unbound());
-                if let Err(payload) = t303_hresult {
-                    std::panic::resume_unwind(payload);
-                }
-            }
-            if !t302_matched {
-                py_raise_value(t301_exc);
+            py_current_exc_pop();
+            cell_store(&v_error, v_unbound());
+            if let Err(payload) = t292_hresult {
+                std::panic::resume_unwind(payload);
             }
         }
+        if !t291_matched {
+            py_raise_value(t290_exc);
+        }
     }
-    let t305_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_files = v_files.clone(); let v_entries = v_entries.clone(); move || {
+}
+let t294_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_files = v_files.clone(); let v_entries = v_entries.clone(); move || {
     cell_store(&v_files, { let v_entries = v_entries.clone(); {
     let v_entry = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t307_iter = py_iterate(&cell_load(&v_entries, "entries"));
+    let t296_iter = py_iterate(&cell_load(&v_entries, "entries"));
     loop {
-        let Some(t308_item) = py_iter_next(&t307_iter) else { break; };
-        cell_store(&v_entry, t308_item);
-        if py_truthy(&py_and(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_file"), &Vec::new(), &Vec::new()), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_symlink"), &Vec::new(), &Vec::new()))) })) {
-            items.push(v_tuple(vec![cell_load(&v_entry, "entry"), py_attr(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "stat"), &Vec::new(), &Vec::new()), "st_size")]));
+        let Some(t297_item) = py_iter_next(&t296_iter) else { break; };
+        cell_store(&v_entry, t297_item);
+        if py_truthy(&py_and(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_file", &[]), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_symlink", &[]))) })) {
+            items.push(v_tuple(vec![cell_load(&v_entry, "entry"), py_attr(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "stat", &[]), "st_size")]));
         }
     }
     v_list(items)
 } });
 } }));
-    match t305_result {
-        Ok(()) => {}
-        Err(t306_exc) => {
-            let t306_exc = match t306_exc.downcast::<Value>() {
-                Ok(boxed) => *boxed,
-                Err(payload) => std::panic::resume_unwind(payload),
-            };
-            let mut t309_matched = false;
-            if !t309_matched && py_exc_matches(&t306_exc, &py_builtin("OSError")) {
-                t309_matched = true;
-                py_current_exc_push(t306_exc.clone());
-                cell_store(&v_error, t306_exc.clone());
-                let t310_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+match t294_result {
+    Ok(()) => {}
+    Err(t295_exc) => {
+        let t295_exc = match t295_exc.downcast::<Value>() {
+            Ok(boxed) => *boxed,
+            Err(payload) => std::panic::resume_unwind(payload),
+        };
+        let mut t298_matched = false;
+        if !t298_matched && py_exc_matches(&t295_exc, &py_builtin("OSError")) {
+            t298_matched = true;
+            py_current_exc_push(t295_exc.clone());
+            cell_store(&v_error, t295_exc.clone());
+            let t299_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
-                py_current_exc_pop();
-                cell_store(&v_error, v_unbound());
-                if let Err(payload) = t310_hresult {
-                    std::panic::resume_unwind(payload);
-                }
-            }
-            if !t309_matched {
-                py_raise_value(t306_exc);
+            py_current_exc_pop();
+            cell_store(&v_error, v_unbound());
+            if let Err(payload) = t299_hresult {
+                std::panic::resume_unwind(payload);
             }
         }
+        if !t298_matched {
+            py_raise_value(t295_exc);
+        }
     }
-    cell_store(&v_matched, { let v_files = v_files.clone(); let v_lower = v_lower.clone(); let v_upper = v_upper.clone(); {
+}
+cell_store(&v_matched, { let v_files = v_files.clone(); let v_lower = v_lower.clone(); let v_upper = v_upper.clone(); {
     let v_entry = cell(v_unbound());
     let v_size = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t311_iter = py_iterate(&cell_load(&v_files, "files"));
+    let t300_iter = py_iterate(&cell_load(&v_files, "files"));
     loop {
-        let Some(t312_item) = py_iter_next(&t311_iter) else { break; };
-        let t313_unpack = py_unpack(&t312_item, 2);
-        cell_store(&v_entry, t313_unpack[0].clone());
-        cell_store(&v_size, t313_unpack[1].clone());
+        let Some(t301_item) = py_iter_next(&t300_iter) else { break; };
+        let t302_unpack = py_unpack(&t301_item, 2);
+        cell_store(&v_entry, t302_unpack[0].clone());
+        cell_store(&v_size, t302_unpack[1].clone());
         if py_truthy(&{
-    let t314_cmp = cell_load(&v_lower, "lower");
-    let mut t315_cmp_result = true;
-    let t316_cmp = if t315_cmp_result { cell_load(&v_size, "size") } else { v_none() };
-    if t315_cmp_result && !py_compare_op("<=", &t314_cmp, &t316_cmp) { t315_cmp_result = false; }
-    let t317_cmp = if t315_cmp_result { cell_load(&v_upper, "upper") } else { v_none() };
-    if t315_cmp_result && !py_compare_op("<=", &t316_cmp, &t317_cmp) { t315_cmp_result = false; }
-    v_bool(t315_cmp_result)
+    let t303_cmp = cell_load(&v_lower, "lower");
+    let mut t304_cmp_result = true;
+    let t305_cmp = if t304_cmp_result { cell_load(&v_size, "size") } else { v_none() };
+    if t304_cmp_result && !py_compare_op("<=", &t303_cmp, &t305_cmp) { t304_cmp_result = false; }
+    let t306_cmp = if t304_cmp_result { cell_load(&v_upper, "upper") } else { v_none() };
+    if t304_cmp_result && !py_compare_op("<=", &t305_cmp, &t306_cmp) { t304_cmp_result = false; }
+    v_bool(t304_cmp_result)
 }) {
             items.push(py_attr(&cell_load(&v_entry, "entry"), "name"));
         }
     }
     v_list(items)
 } });
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("list_files_between_sizes")))) {
-        signal_return(py_call(&py_builtin("sorted"), &vec![cell_load(&v_matched, "matched")], &Vec::new()));
-    }
-    signal_return(py_call(&py_builtin("len"), &vec![cell_load(&v_matched, "matched")], &Vec::new()));
-} })
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("list_files_between_sizes")))) {
+    return py_call_no_kw(&py_builtin("sorted"), &[cell_load(&v_matched, "matched")]);
+}
+return py_call_no_kw(&py_builtin("len"), &[cell_load(&v_matched, "matched")]);
 })), ("_path_expansion13", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t318_bound = py_bind("_path_expansion13", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t318_bound[0].clone());
-let v_values = cell(t318_bound[1].clone());
-let v_line = cell(t318_bound[2].clone());
+let t307_bound = py_bind("_path_expansion13", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t307_bound[0].clone());
+let v_values = cell(t307_bound[1].clone());
+let v_line = cell(t307_bound[2].clone());
 let v_self = cell(self_value.clone());
 let v_anchor = cell(v_unbound());
 let v_base = cell(v_unbound());
@@ -3016,339 +2962,334 @@ let v_sizes = cell(v_unbound());
 let v_start = cell(v_unbound());
 let v_starts = cell(v_unbound());
 let v_target_text = cell(v_unbound());
-py_run_func({ let v_anchor = v_anchor.clone(); let v_base = v_base.clone(); let v_bound = v_bound.clone(); let v_extra = v_extra.clone(); let v_index = v_index.clone(); let v_lengths = v_lengths.clone(); let v_line = v_line.clone(); let v_name = v_name.clone(); let v_normalized = v_normalized.clone(); let v_normalized_path = v_normalized_path.clone(); let v_pairs = v_pairs.clone(); let v_parts = v_parts.clone(); let v_self = v_self.clone(); let v_size = v_size.clone(); let v_sizes = v_sizes.clone(); let v_start = v_start.clone(); let v_starts = v_starts.clone(); let v_target_text = v_target_text.clone(); let v_values = v_values.clone(); move || {
-    cell_store(&v_target_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-    cell_store(&v_normalized, py_call(&py_attr(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath"), &vec![cell_load(&v_target_text, "target_text")], &Vec::new()));
-    cell_store(&v_normalized_path, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_normalized, "normalized")], &Vec::new()));
-    cell_store(&v_anchor, py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"));
-    cell_store(&v_parts, { let v_normalized_path = v_normalized_path.clone(); let v_anchor = v_anchor.clone(); {
+let _py_depth = PyDepthGuard::enter();
+cell_store(&v_target_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+cell_store(&v_normalized, py_call_method_no_kw(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath", &[cell_load(&v_target_text, "target_text")]));
+cell_store(&v_normalized_path, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_normalized, "normalized")]));
+cell_store(&v_anchor, py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"));
+cell_store(&v_parts, { let v_normalized_path = v_normalized_path.clone(); let v_anchor = v_anchor.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t319_iter = py_iterate(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parts"));
+    let t308_iter = py_iterate(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parts"));
     loop {
-        let Some(t320_item) = py_iter_next(&t319_iter) else { break; };
-        cell_store(&v_part, t320_item);
+        let Some(t309_item) = py_iter_next(&t308_iter) else { break; };
+        cell_store(&v_part, t309_item);
         if py_truthy(&v_bool((!py_eq(&cell_load(&v_part, "part"), &cell_load(&v_anchor, "anchor"))))) {
             items.push(cell_load(&v_part, "part"));
         }
     }
     v_list(items)
 } });
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
-        cell_store(&v_parts, v_list(vec![]));
-    }
-    if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("first_quarter_path_parts"), v_str("second_quarter_path_parts"), v_str("third_quarter_path_parts"), v_str("fourth_quarter_path_parts")]), &cell_load(&v_name, "name")))) {
-        let t321_unpack = py_unpack(&py_call(&py_builtin("divmod"), &vec![py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), v_int(4)], &Vec::new()), 2);
-        cell_store(&v_base, t321_unpack[0].clone());
-        cell_store(&v_extra, t321_unpack[1].clone());
-        cell_store(&v_sizes, { let v_base = v_base.clone(); let v_extra = v_extra.clone(); {
+if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
+    cell_store(&v_parts, v_list(vec![]));
+}
+if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("first_quarter_path_parts"), v_str("second_quarter_path_parts"), v_str("third_quarter_path_parts"), v_str("fourth_quarter_path_parts")]), &cell_load(&v_name, "name")))) {
+    let t310_unpack = py_unpack(&py_call_no_kw(&py_builtin("divmod"), &[py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), v_int(4)]), 2);
+    cell_store(&v_base, t310_unpack[0].clone());
+    cell_store(&v_extra, t310_unpack[1].clone());
+    cell_store(&v_sizes, { let v_base = v_base.clone(); let v_extra = v_extra.clone(); {
     let v_index = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t322_iter = py_iterate(&py_call(&py_builtin("range"), &vec![v_int(4)], &Vec::new()));
+    let t311_iter = py_iterate(&py_call_no_kw(&py_builtin("range"), &[v_int(4)]));
     loop {
-        let Some(t323_item) = py_iter_next(&t322_iter) else { break; };
-        cell_store(&v_index, t323_item);
+        let Some(t312_item) = py_iter_next(&t311_iter) else { break; };
+        cell_store(&v_index, t312_item);
         items.push(py_bin_op("+", &cell_load(&v_base, "base"), &py_cond(py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_index, "index"), &cell_load(&v_extra, "extra")))), move || v_int(1), move || v_int(0))));
     }
     v_list(items)
 } });
-        cell_store(&v_starts, v_list(vec![v_int(0)]));
-        let t324_iter = py_iterate(&py_subscript(&cell_load(&v_sizes, "sizes"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))));
-        loop {
-            let Some(t326_item) = py_iter_next(&t324_iter) else { break; };
-            cell_store(&v_size, t326_item);
-            let t327_code = py_run_loop_body({ let v_starts = v_starts.clone(); let v_size = v_size.clone(); move || {
-    let _ = py_call(&py_attr(&cell_load(&v_starts, "starts"), "append"), &vec![py_bin_op("+", &py_subscript(&cell_load(&v_starts, "starts"), &py_unary("-", &v_int(1))), &cell_load(&v_size, "size"))], &Vec::new());
-} });
-            if t327_code == 1 { break; }
-        }
-        cell_store(&v_index, py_call(&py_attr(&v_tuple(vec![v_str("first_quarter_path_parts"), v_str("second_quarter_path_parts"), v_str("third_quarter_path_parts"), v_str("fourth_quarter_path_parts")]), "index"), &vec![cell_load(&v_name, "name")], &Vec::new()));
-        cell_store(&v_start, py_subscript(&cell_load(&v_starts, "starts"), &cell_load(&v_index, "index")));
-        signal_return(py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: py_bin_op("+", &cell_load(&v_start, "start"), &py_subscript(&cell_load(&v_sizes, "sizes"), &cell_load(&v_index, "index"))), step: v_none() }))));
+    cell_store(&v_starts, v_list(vec![v_int(0)]));
+    let t313_iter = py_iterate(&py_subscript(&cell_load(&v_sizes, "sizes"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))));
+    loop {
+        let Some(t315_item) = py_iter_next(&t313_iter) else { break; };
+        cell_store(&v_size, t315_item);
+        let _ = py_call_method_no_kw(&cell_load(&v_starts, "starts"), "append", &[py_bin_op("+", &py_subscript(&cell_load(&v_starts, "starts"), &py_unary("-", &v_int(1))), &cell_load(&v_size, "size"))]);
     }
-    if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("adjacent_path_part_length_maxima"), v_str("adjacent_path_part_length_minima"), v_str("adjacent_path_part_length_averages")]), &cell_load(&v_name, "name")))) {
-        cell_store(&v_lengths, { let v_parts = v_parts.clone(); {
+    cell_store(&v_index, py_call_method_no_kw(&v_tuple(vec![v_str("first_quarter_path_parts"), v_str("second_quarter_path_parts"), v_str("third_quarter_path_parts"), v_str("fourth_quarter_path_parts")]), "index", &[cell_load(&v_name, "name")]));
+    cell_store(&v_start, py_subscript(&cell_load(&v_starts, "starts"), &cell_load(&v_index, "index")));
+    return py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: py_bin_op("+", &cell_load(&v_start, "start"), &py_subscript(&cell_load(&v_sizes, "sizes"), &cell_load(&v_index, "index"))), step: v_none() })));
+}
+if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("adjacent_path_part_length_maxima"), v_str("adjacent_path_part_length_minima"), v_str("adjacent_path_part_length_averages")]), &cell_load(&v_name, "name")))) {
+    cell_store(&v_lengths, { let v_parts = v_parts.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t328_iter = py_iterate(&cell_load(&v_parts, "parts"));
+    let t316_iter = py_iterate(&cell_load(&v_parts, "parts"));
     loop {
-        let Some(t329_item) = py_iter_next(&t328_iter) else { break; };
-        cell_store(&v_part, t329_item);
-        items.push(py_call(&py_builtin("len"), &vec![cell_load(&v_part, "part")], &Vec::new()));
+        let Some(t317_item) = py_iter_next(&t316_iter) else { break; };
+        cell_store(&v_part, t317_item);
+        items.push(py_call_no_kw(&py_builtin("len"), &[cell_load(&v_part, "part")]));
     }
     v_list(items)
 } });
-        cell_store(&v_pairs, py_call(&py_builtin("list"), &vec![py_call(&py_builtin("zip"), &vec![cell_load(&v_lengths, "lengths"), py_subscript(&cell_load(&v_lengths, "lengths"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_int(1), stop: v_none(), step: v_none() })))], &py_kwargs(vec![(Some("strict"), v_bool(false))]))], &Vec::new()));
-        if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("adjacent_path_part_length_maxima")))) {
-            signal_return({ let v_pairs = v_pairs.clone(); {
+    cell_store(&v_pairs, py_call_no_kw(&py_builtin("list"), &[py_call(&py_builtin("zip"), &[cell_load(&v_lengths, "lengths"), py_subscript(&cell_load(&v_lengths, "lengths"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_int(1), stop: v_none(), step: v_none() })))], &py_kwargs(vec![(Some("strict"), v_bool(false))]))]));
+    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("adjacent_path_part_length_maxima")))) {
+        return { let v_pairs = v_pairs.clone(); {
     let v_left = cell(v_unbound());
     let v_right = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t330_iter = py_iterate(&cell_load(&v_pairs, "pairs"));
+    let t318_iter = py_iterate(&cell_load(&v_pairs, "pairs"));
     loop {
-        let Some(t331_item) = py_iter_next(&t330_iter) else { break; };
-        let t332_unpack = py_unpack(&t331_item, 2);
-        cell_store(&v_left, t332_unpack[0].clone());
-        cell_store(&v_right, t332_unpack[1].clone());
-        items.push(py_call(&py_builtin("max"), &vec![cell_load(&v_left, "left"), cell_load(&v_right, "right")], &Vec::new()));
+        let Some(t319_item) = py_iter_next(&t318_iter) else { break; };
+        let t320_unpack = py_unpack(&t319_item, 2);
+        cell_store(&v_left, t320_unpack[0].clone());
+        cell_store(&v_right, t320_unpack[1].clone());
+        items.push(py_call_no_kw(&py_builtin("max"), &[cell_load(&v_left, "left"), cell_load(&v_right, "right")]));
     }
     v_list(items)
-} });
+} };
+    }
+    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("adjacent_path_part_length_minima")))) {
+        return { let v_pairs = v_pairs.clone(); {
+    let v_left = cell(v_unbound());
+    let v_right = cell(v_unbound());
+    let mut items: Vec<Value> = Vec::new();
+    let t321_iter = py_iterate(&cell_load(&v_pairs, "pairs"));
+    loop {
+        let Some(t322_item) = py_iter_next(&t321_iter) else { break; };
+        let t323_unpack = py_unpack(&t322_item, 2);
+        cell_store(&v_left, t323_unpack[0].clone());
+        cell_store(&v_right, t323_unpack[1].clone());
+        items.push(py_call_no_kw(&py_builtin("min"), &[cell_load(&v_left, "left"), cell_load(&v_right, "right")]));
+    }
+    v_list(items)
+} };
+    }
+    return { let v_pairs = v_pairs.clone(); let v_self = v_self.clone(); {
+    let v_left = cell(v_unbound());
+    let v_right = cell(v_unbound());
+    let mut items: Vec<Value> = Vec::new();
+    let t324_iter = py_iterate(&cell_load(&v_pairs, "pairs"));
+    loop {
+        let Some(t325_item) = py_iter_next(&t324_iter) else { break; };
+        let t326_unpack = py_unpack(&t325_item, 2);
+        cell_store(&v_left, t326_unpack[0].clone());
+        cell_store(&v_right, t326_unpack[1].clone());
+        items.push(py_bin_op("/", &py_call_method_no_kw(&cell_load(&v_self, "self"), "_sum_statistic", &[v_list(vec![cell_load(&v_left, "left"), cell_load(&v_right, "right")])]), &v_int(2)));
+    }
+    v_list(items)
+} };
+}
+cell_store(&v_bound, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("境界")]));
+if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_bound, "bound"), &v_int(0)))) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の境界が範囲外です（0 以上です）"]))]));
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("count_path_parts_at_least_length")))) {
+    return py_call_no_kw(&py_builtin("sum"), &[{ let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
+    let v_part = cell(v_unbound());
+    let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
+    let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
+    *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_parts, "parts")));
+    let done = std::rc::Rc::new(std::cell::Cell::new(false));
+    let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
+    let t327_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_part = v_part.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t327_pull = t327_pull.clone(); let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); move |level: usize| -> Option<Value> {
+        match level {
+        0 => {
+            loop {
+                let t328_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t328_item) = t328_item else {
+                    *it0.borrow_mut() = None;
+                    return None;
+                };
+                cell_store(&v_part, t328_item);
+                if !(py_truthy(&v_bool(py_compare_op(">=", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_part, "part")]), &cell_load(&v_bound, "bound"))))) { continue; }
+                return Some(v_int(1));
+            }
         }
-        if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("adjacent_path_part_length_minima")))) {
-            signal_return({ let v_pairs = v_pairs.clone(); {
-    let v_left = cell(v_unbound());
-    let v_right = cell(v_unbound());
+        _ => None,
+        }
+    } }));
+    let pull_for_iter = pull.borrow().as_ref().unwrap().clone();
+    Value::Iter(std::rc::Rc::new(std::cell::RefCell::new(move || {
+        if done.get() { return None; }
+        let value = pull_for_iter(0);
+        if value.is_none() { done.set(true); }
+        value
+    })))
+} }]);
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("count_path_parts_at_most_length")))) {
+    return py_call_no_kw(&py_builtin("sum"), &[{ let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
+    let v_part = cell(v_unbound());
+    let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
+    let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
+    *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_parts, "parts")));
+    let done = std::rc::Rc::new(std::cell::Cell::new(false));
+    let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
+    let t329_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_part = v_part.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t329_pull = t329_pull.clone(); let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); move |level: usize| -> Option<Value> {
+        match level {
+        0 => {
+            loop {
+                let t330_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t330_item) = t330_item else {
+                    *it0.borrow_mut() = None;
+                    return None;
+                };
+                cell_store(&v_part, t330_item);
+                if !(py_truthy(&v_bool(py_compare_op("<=", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_part, "part")]), &cell_load(&v_bound, "bound"))))) { continue; }
+                return Some(v_int(1));
+            }
+        }
+        _ => None,
+        }
+    } }));
+    let pull_for_iter = pull.borrow().as_ref().unwrap().clone();
+    Value::Iter(std::rc::Rc::new(std::cell::RefCell::new(move || {
+        if done.get() { return None; }
+        let value = pull_for_iter(0);
+        if value.is_none() { done.set(true); }
+        value
+    })))
+} }]);
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("path_parts_longer_than")))) {
+    return { let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
+    let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t333_iter = py_iterate(&cell_load(&v_pairs, "pairs"));
+    let t331_iter = py_iterate(&cell_load(&v_parts, "parts"));
+    loop {
+        let Some(t332_item) = py_iter_next(&t331_iter) else { break; };
+        cell_store(&v_part, t332_item);
+        if py_truthy(&v_bool(py_compare_op(">", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_part, "part")]), &cell_load(&v_bound, "bound")))) {
+            items.push(cell_load(&v_part, "part"));
+        }
+    }
+    v_list(items)
+} };
+}
+return { let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
+    let v_part = cell(v_unbound());
+    let mut items: Vec<Value> = Vec::new();
+    let t333_iter = py_iterate(&cell_load(&v_parts, "parts"));
     loop {
         let Some(t334_item) = py_iter_next(&t333_iter) else { break; };
-        let t335_unpack = py_unpack(&t334_item, 2);
-        cell_store(&v_left, t335_unpack[0].clone());
-        cell_store(&v_right, t335_unpack[1].clone());
-        items.push(py_call(&py_builtin("min"), &vec![cell_load(&v_left, "left"), cell_load(&v_right, "right")], &Vec::new()));
-    }
-    v_list(items)
-} });
-        }
-        signal_return({ let v_pairs = v_pairs.clone(); let v_self = v_self.clone(); {
-    let v_left = cell(v_unbound());
-    let v_right = cell(v_unbound());
-    let mut items: Vec<Value> = Vec::new();
-    let t336_iter = py_iterate(&cell_load(&v_pairs, "pairs"));
-    loop {
-        let Some(t337_item) = py_iter_next(&t336_iter) else { break; };
-        let t338_unpack = py_unpack(&t337_item, 2);
-        cell_store(&v_left, t338_unpack[0].clone());
-        cell_store(&v_right, t338_unpack[1].clone());
-        items.push(py_bin_op("/", &py_call(&py_attr(&cell_load(&v_self, "self"), "_sum_statistic"), &vec![v_list(vec![cell_load(&v_left, "left"), cell_load(&v_right, "right")])], &Vec::new()), &v_int(2)));
-    }
-    v_list(items)
-} });
-    }
-    cell_store(&v_bound, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("境界")], &Vec::new()));
-    if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_bound, "bound"), &v_int(0)))) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の境界が範囲外です（0 以上です）"]))], &Vec::new()));
-    }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("count_path_parts_at_least_length")))) {
-        signal_return(py_call(&py_builtin("sum"), &vec![{ let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
-    let v_part = cell(v_unbound());
-    let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
-    *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_parts, "parts")));
-    let done = std::rc::Rc::new(std::cell::Cell::new(false));
-    let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t339_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_part = v_part.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t339_pull = t339_pull.clone(); let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); move |level: usize| -> Option<Value> {
-        match level {
-        0 => {
-            loop {
-                let t340_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t340_item) = t340_item else {
-                    *it0.borrow_mut() = None;
-                    return None;
-                };
-                cell_store(&v_part, t340_item);
-                if !(py_truthy(&v_bool(py_compare_op(">=", &py_call(&py_builtin("len"), &vec![cell_load(&v_part, "part")], &Vec::new()), &cell_load(&v_bound, "bound"))))) { continue; }
-                return Some(v_int(1));
-            }
-        }
-        _ => None,
-        }
-    } }));
-    let pull_for_iter = pull.borrow().as_ref().unwrap().clone();
-    Value::Iter(std::rc::Rc::new(std::cell::RefCell::new(move || {
-        if done.get() { return None; }
-        let value = pull_for_iter(0);
-        if value.is_none() { done.set(true); }
-        value
-    })))
-} }], &Vec::new()));
-    }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("count_path_parts_at_most_length")))) {
-        signal_return(py_call(&py_builtin("sum"), &vec![{ let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
-    let v_part = cell(v_unbound());
-    let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
-    *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_parts, "parts")));
-    let done = std::rc::Rc::new(std::cell::Cell::new(false));
-    let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t341_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_part = v_part.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t341_pull = t341_pull.clone(); let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); move |level: usize| -> Option<Value> {
-        match level {
-        0 => {
-            loop {
-                let t342_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t342_item) = t342_item else {
-                    *it0.borrow_mut() = None;
-                    return None;
-                };
-                cell_store(&v_part, t342_item);
-                if !(py_truthy(&v_bool(py_compare_op("<=", &py_call(&py_builtin("len"), &vec![cell_load(&v_part, "part")], &Vec::new()), &cell_load(&v_bound, "bound"))))) { continue; }
-                return Some(v_int(1));
-            }
-        }
-        _ => None,
-        }
-    } }));
-    let pull_for_iter = pull.borrow().as_ref().unwrap().clone();
-    Value::Iter(std::rc::Rc::new(std::cell::RefCell::new(move || {
-        if done.get() { return None; }
-        let value = pull_for_iter(0);
-        if value.is_none() { done.set(true); }
-        value
-    })))
-} }], &Vec::new()));
-    }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("path_parts_longer_than")))) {
-        signal_return({ let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
-    let v_part = cell(v_unbound());
-    let mut items: Vec<Value> = Vec::new();
-    let t343_iter = py_iterate(&cell_load(&v_parts, "parts"));
-    loop {
-        let Some(t344_item) = py_iter_next(&t343_iter) else { break; };
-        cell_store(&v_part, t344_item);
-        if py_truthy(&v_bool(py_compare_op(">", &py_call(&py_builtin("len"), &vec![cell_load(&v_part, "part")], &Vec::new()), &cell_load(&v_bound, "bound")))) {
+        cell_store(&v_part, t334_item);
+        if py_truthy(&v_bool(py_compare_op("<", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_part, "part")]), &cell_load(&v_bound, "bound")))) {
             items.push(cell_load(&v_part, "part"));
         }
     }
     v_list(items)
-} });
-    }
-    signal_return({ let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
-    let v_part = cell(v_unbound());
-    let mut items: Vec<Value> = Vec::new();
-    let t345_iter = py_iterate(&cell_load(&v_parts, "parts"));
-    loop {
-        let Some(t346_item) = py_iter_next(&t345_iter) else { break; };
-        cell_store(&v_part, t346_item);
-        if py_truthy(&v_bool(py_compare_op("<", &py_call(&py_builtin("len"), &vec![cell_load(&v_part, "part")], &Vec::new()), &cell_load(&v_bound, "bound")))) {
-            items.push(cell_load(&v_part, "part"));
-        }
-    }
-    v_list(items)
-} });
-} })
+} };
 })), ("_file_expansion13", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t347_bound = py_bind("_file_expansion13", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t347_bound[0].clone());
-let v_values = cell(t347_bound[1].clone());
-let v_path = cell(t347_bound[2].clone());
-let v_path_text = cell(t347_bound[3].clone());
-let v_line = cell(t347_bound[4].clone());
+let t335_bound = py_bind("_file_expansion13", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t335_bound[0].clone());
+let v_values = cell(t335_bound[1].clone());
+let v_path = cell(t335_bound[2].clone());
+let v_path_text = cell(t335_bound[3].clone());
+let v_line = cell(t335_bound[4].clone());
 let v_self = cell(self_value.clone());
 let v_bound = cell(v_unbound());
 let v_entries = cell(v_unbound());
 let v_error = cell(v_unbound());
 let v_files = cell(v_unbound());
 let v_matched = cell(v_unbound());
-py_run_func({ let v_bound = v_bound.clone(); let v_entries = v_entries.clone(); let v_error = v_error.clone(); let v_files = v_files.clone(); let v_line = v_line.clone(); let v_matched = v_matched.clone(); let v_name = v_name.clone(); let v_path = v_path.clone(); let v_path_text = v_path_text.clone(); let v_self = v_self.clone(); let v_values = v_values.clone(); move || {
-    cell_store(&v_bound, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("境界")], &Vec::new()));
-    if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_bound, "bound"), &v_int(0)))) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の境界が範囲外です（0 以上です）"]))], &Vec::new()));
+let _py_depth = PyDepthGuard::enter();
+cell_store(&v_bound, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("境界")]));
+if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_bound, "bound"), &v_int(0)))) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の境界が範囲外です（0 以上です）"]))]));
+}
+if py_truthy(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_dir", &[])))) {
+    if py_truthy(&py_or(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_symlink", &[]), { let v_path = v_path.clone(); move || py_call_method_no_kw(&cell_load(&v_path, "path"), "exists", &[]) })) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
     }
-    if py_truthy(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_dir"), &Vec::new(), &Vec::new())))) {
-        if py_truthy(&py_or(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_symlink"), &Vec::new(), &Vec::new()), { let v_path = v_path.clone(); move || py_call(&py_attr(&cell_load(&v_path, "path"), "exists"), &Vec::new(), &Vec::new()) })) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
-        }
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
-    }
-    let t349_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
-    cell_store(&v_entries, py_call(&py_builtin("list"), &vec![py_call(&py_attr(&cell_load(&v_path, "path"), "iterdir"), &Vec::new(), &Vec::new())], &Vec::new()));
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
+}
+let t337_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
+    cell_store(&v_entries, py_call_no_kw(&py_builtin("list"), &[py_call_method_no_kw(&cell_load(&v_path, "path"), "iterdir", &[])]));
 } }));
-    match t349_result {
-        Ok(()) => {}
-        Err(t350_exc) => {
-            let t350_exc = match t350_exc.downcast::<Value>() {
-                Ok(boxed) => *boxed,
-                Err(payload) => std::panic::resume_unwind(payload),
-            };
-            let mut t351_matched = false;
-            if !t351_matched && py_exc_matches(&t350_exc, &py_builtin("OSError")) {
-                t351_matched = true;
-                py_current_exc_push(t350_exc.clone());
-                cell_store(&v_error, t350_exc.clone());
-                let t352_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+match t337_result {
+    Ok(()) => {}
+    Err(t338_exc) => {
+        let t338_exc = match t338_exc.downcast::<Value>() {
+            Ok(boxed) => *boxed,
+            Err(payload) => std::panic::resume_unwind(payload),
+        };
+        let mut t339_matched = false;
+        if !t339_matched && py_exc_matches(&t338_exc, &py_builtin("OSError")) {
+            t339_matched = true;
+            py_current_exc_push(t338_exc.clone());
+            cell_store(&v_error, t338_exc.clone());
+            let t340_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
-                py_current_exc_pop();
-                cell_store(&v_error, v_unbound());
-                if let Err(payload) = t352_hresult {
-                    std::panic::resume_unwind(payload);
-                }
-            }
-            if !t351_matched {
-                py_raise_value(t350_exc);
+            py_current_exc_pop();
+            cell_store(&v_error, v_unbound());
+            if let Err(payload) = t340_hresult {
+                std::panic::resume_unwind(payload);
             }
         }
+        if !t339_matched {
+            py_raise_value(t338_exc);
+        }
     }
-    let t354_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_files = v_files.clone(); let v_entries = v_entries.clone(); move || {
+}
+let t342_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_files = v_files.clone(); let v_entries = v_entries.clone(); move || {
     cell_store(&v_files, { let v_entries = v_entries.clone(); {
     let v_entry = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t356_iter = py_iterate(&cell_load(&v_entries, "entries"));
+    let t344_iter = py_iterate(&cell_load(&v_entries, "entries"));
     loop {
-        let Some(t357_item) = py_iter_next(&t356_iter) else { break; };
-        cell_store(&v_entry, t357_item);
-        if py_truthy(&py_and(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_file"), &Vec::new(), &Vec::new()), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_symlink"), &Vec::new(), &Vec::new()))) })) {
-            items.push(v_tuple(vec![cell_load(&v_entry, "entry"), py_attr(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "stat"), &Vec::new(), &Vec::new()), "st_size")]));
+        let Some(t345_item) = py_iter_next(&t344_iter) else { break; };
+        cell_store(&v_entry, t345_item);
+        if py_truthy(&py_and(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_file", &[]), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_symlink", &[]))) })) {
+            items.push(v_tuple(vec![cell_load(&v_entry, "entry"), py_attr(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "stat", &[]), "st_size")]));
         }
     }
     v_list(items)
 } });
 } }));
-    match t354_result {
-        Ok(()) => {}
-        Err(t355_exc) => {
-            let t355_exc = match t355_exc.downcast::<Value>() {
-                Ok(boxed) => *boxed,
-                Err(payload) => std::panic::resume_unwind(payload),
-            };
-            let mut t358_matched = false;
-            if !t358_matched && py_exc_matches(&t355_exc, &py_builtin("OSError")) {
-                t358_matched = true;
-                py_current_exc_push(t355_exc.clone());
-                cell_store(&v_error, t355_exc.clone());
-                let t359_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+match t342_result {
+    Ok(()) => {}
+    Err(t343_exc) => {
+        let t343_exc = match t343_exc.downcast::<Value>() {
+            Ok(boxed) => *boxed,
+            Err(payload) => std::panic::resume_unwind(payload),
+        };
+        let mut t346_matched = false;
+        if !t346_matched && py_exc_matches(&t343_exc, &py_builtin("OSError")) {
+            t346_matched = true;
+            py_current_exc_push(t343_exc.clone());
+            cell_store(&v_error, t343_exc.clone());
+            let t347_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
-                py_current_exc_pop();
-                cell_store(&v_error, v_unbound());
-                if let Err(payload) = t359_hresult {
-                    std::panic::resume_unwind(payload);
-                }
-            }
-            if !t358_matched {
-                py_raise_value(t355_exc);
+            py_current_exc_pop();
+            cell_store(&v_error, v_unbound());
+            if let Err(payload) = t347_hresult {
+                std::panic::resume_unwind(payload);
             }
         }
+        if !t346_matched {
+            py_raise_value(t343_exc);
+        }
     }
-    cell_store(&v_matched, { let v_files = v_files.clone(); let v_bound = v_bound.clone(); {
+}
+cell_store(&v_matched, { let v_files = v_files.clone(); let v_bound = v_bound.clone(); {
     let v_entry = cell(v_unbound());
     let v_size = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t360_iter = py_iterate(&cell_load(&v_files, "files"));
+    let t348_iter = py_iterate(&cell_load(&v_files, "files"));
     loop {
-        let Some(t361_item) = py_iter_next(&t360_iter) else { break; };
-        let t362_unpack = py_unpack(&t361_item, 2);
-        cell_store(&v_entry, t362_unpack[0].clone());
-        cell_store(&v_size, t362_unpack[1].clone());
+        let Some(t349_item) = py_iter_next(&t348_iter) else { break; };
+        let t350_unpack = py_unpack(&t349_item, 2);
+        cell_store(&v_entry, t350_unpack[0].clone());
+        cell_store(&v_size, t350_unpack[1].clone());
         if py_truthy(&v_bool(py_compare_op(">=", &cell_load(&v_size, "size"), &cell_load(&v_bound, "bound")))) {
             items.push(py_attr(&cell_load(&v_entry, "entry"), "name"));
         }
     }
     v_list(items)
 } });
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("list_files_at_least_size")))) {
-        signal_return(py_call(&py_builtin("sorted"), &vec![cell_load(&v_matched, "matched")], &Vec::new()));
-    }
-    signal_return(py_call(&py_builtin("len"), &vec![cell_load(&v_matched, "matched")], &Vec::new()));
-} })
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("list_files_at_least_size")))) {
+    return py_call_no_kw(&py_builtin("sorted"), &[cell_load(&v_matched, "matched")]);
+}
+return py_call_no_kw(&py_builtin("len"), &[cell_load(&v_matched, "matched")]);
 })), ("_path_expansion14", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t363_bound = py_bind("_path_expansion14", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t363_bound[0].clone());
-let v_values = cell(t363_bound[1].clone());
-let v_line = cell(t363_bound[2].clone());
+let t351_bound = py_bind("_path_expansion14", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t351_bound[0].clone());
+let v_values = cell(t351_bound[1].clone());
+let v_line = cell(t351_bound[2].clone());
 let v_self = cell(self_value.clone());
 let v_anchor = cell(v_unbound());
 let v_base = cell(v_unbound());
@@ -3365,152 +3306,149 @@ let v_sizes = cell(v_unbound());
 let v_start = cell(v_unbound());
 let v_starts = cell(v_unbound());
 let v_target_text = cell(v_unbound());
-py_run_func({ let v_anchor = v_anchor.clone(); let v_base = v_base.clone(); let v_bound = v_bound.clone(); let v_extra = v_extra.clone(); let v_fifths = v_fifths.clone(); let v_index = v_index.clone(); let v_lengths = v_lengths.clone(); let v_line = v_line.clone(); let v_name = v_name.clone(); let v_normalized = v_normalized.clone(); let v_normalized_path = v_normalized_path.clone(); let v_parts = v_parts.clone(); let v_self = v_self.clone(); let v_size = v_size.clone(); let v_sizes = v_sizes.clone(); let v_start = v_start.clone(); let v_starts = v_starts.clone(); let v_target_text = v_target_text.clone(); let v_values = v_values.clone(); move || {
-    cell_store(&v_target_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-    cell_store(&v_normalized, py_call(&py_attr(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath"), &vec![cell_load(&v_target_text, "target_text")], &Vec::new()));
-    cell_store(&v_normalized_path, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_normalized, "normalized")], &Vec::new()));
-    cell_store(&v_anchor, py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"));
-    cell_store(&v_parts, { let v_normalized_path = v_normalized_path.clone(); let v_anchor = v_anchor.clone(); {
+let _py_depth = PyDepthGuard::enter();
+cell_store(&v_target_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+cell_store(&v_normalized, py_call_method_no_kw(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath", &[cell_load(&v_target_text, "target_text")]));
+cell_store(&v_normalized_path, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_normalized, "normalized")]));
+cell_store(&v_anchor, py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"));
+cell_store(&v_parts, { let v_normalized_path = v_normalized_path.clone(); let v_anchor = v_anchor.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t364_iter = py_iterate(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parts"));
+    let t352_iter = py_iterate(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parts"));
     loop {
-        let Some(t365_item) = py_iter_next(&t364_iter) else { break; };
-        cell_store(&v_part, t365_item);
+        let Some(t353_item) = py_iter_next(&t352_iter) else { break; };
+        cell_store(&v_part, t353_item);
         if py_truthy(&v_bool((!py_eq(&cell_load(&v_part, "part"), &cell_load(&v_anchor, "anchor"))))) {
             items.push(cell_load(&v_part, "part"));
         }
     }
     v_list(items)
 } });
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
-        cell_store(&v_parts, v_list(vec![]));
-    }
-    cell_store(&v_fifths, v_tuple(vec![v_str("first_fifth_path_parts"), v_str("second_fifth_path_parts"), v_str("third_fifth_path_parts"), v_str("fourth_fifth_path_parts"), v_str("fifth_fifth_path_parts")]));
-    if py_truthy(&v_bool(py_contains(&cell_load(&v_fifths, "fifths"), &cell_load(&v_name, "name")))) {
-        let t366_unpack = py_unpack(&py_call(&py_builtin("divmod"), &vec![py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), v_int(5)], &Vec::new()), 2);
-        cell_store(&v_base, t366_unpack[0].clone());
-        cell_store(&v_extra, t366_unpack[1].clone());
-        cell_store(&v_sizes, { let v_base = v_base.clone(); let v_extra = v_extra.clone(); {
+if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
+    cell_store(&v_parts, v_list(vec![]));
+}
+cell_store(&v_fifths, v_tuple(vec![v_str("first_fifth_path_parts"), v_str("second_fifth_path_parts"), v_str("third_fifth_path_parts"), v_str("fourth_fifth_path_parts"), v_str("fifth_fifth_path_parts")]));
+if py_truthy(&v_bool(py_contains(&cell_load(&v_fifths, "fifths"), &cell_load(&v_name, "name")))) {
+    let t354_unpack = py_unpack(&py_call_no_kw(&py_builtin("divmod"), &[py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), v_int(5)]), 2);
+    cell_store(&v_base, t354_unpack[0].clone());
+    cell_store(&v_extra, t354_unpack[1].clone());
+    cell_store(&v_sizes, { let v_base = v_base.clone(); let v_extra = v_extra.clone(); {
     let v_index = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t367_iter = py_iterate(&py_call(&py_builtin("range"), &vec![v_int(5)], &Vec::new()));
+    let t355_iter = py_iterate(&py_call_no_kw(&py_builtin("range"), &[v_int(5)]));
     loop {
-        let Some(t368_item) = py_iter_next(&t367_iter) else { break; };
-        cell_store(&v_index, t368_item);
+        let Some(t356_item) = py_iter_next(&t355_iter) else { break; };
+        cell_store(&v_index, t356_item);
         items.push(py_bin_op("+", &cell_load(&v_base, "base"), &py_cond(py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_index, "index"), &cell_load(&v_extra, "extra")))), move || v_int(1), move || v_int(0))));
     }
     v_list(items)
 } });
-        cell_store(&v_starts, v_list(vec![v_int(0)]));
-        let t369_iter = py_iterate(&py_subscript(&cell_load(&v_sizes, "sizes"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))));
-        loop {
-            let Some(t371_item) = py_iter_next(&t369_iter) else { break; };
-            cell_store(&v_size, t371_item);
-            let t372_code = py_run_loop_body({ let v_starts = v_starts.clone(); let v_size = v_size.clone(); move || {
-    let _ = py_call(&py_attr(&cell_load(&v_starts, "starts"), "append"), &vec![py_bin_op("+", &py_subscript(&cell_load(&v_starts, "starts"), &py_unary("-", &v_int(1))), &cell_load(&v_size, "size"))], &Vec::new());
-} });
-            if t372_code == 1 { break; }
-        }
-        cell_store(&v_index, py_call(&py_attr(&cell_load(&v_fifths, "fifths"), "index"), &vec![cell_load(&v_name, "name")], &Vec::new()));
-        cell_store(&v_start, py_subscript(&cell_load(&v_starts, "starts"), &cell_load(&v_index, "index")));
-        signal_return(py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: py_bin_op("+", &cell_load(&v_start, "start"), &py_subscript(&cell_load(&v_sizes, "sizes"), &cell_load(&v_index, "index"))), step: v_none() }))));
+    cell_store(&v_starts, v_list(vec![v_int(0)]));
+    let t357_iter = py_iterate(&py_subscript(&cell_load(&v_sizes, "sizes"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))));
+    loop {
+        let Some(t359_item) = py_iter_next(&t357_iter) else { break; };
+        cell_store(&v_size, t359_item);
+        let _ = py_call_method_no_kw(&cell_load(&v_starts, "starts"), "append", &[py_bin_op("+", &py_subscript(&cell_load(&v_starts, "starts"), &py_unary("-", &v_int(1))), &cell_load(&v_size, "size"))]);
     }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("adjacent_path_part_length_sums")))) {
-        cell_store(&v_lengths, { let v_parts = v_parts.clone(); {
+    cell_store(&v_index, py_call_method_no_kw(&cell_load(&v_fifths, "fifths"), "index", &[cell_load(&v_name, "name")]));
+    cell_store(&v_start, py_subscript(&cell_load(&v_starts, "starts"), &cell_load(&v_index, "index")));
+    return py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: py_bin_op("+", &cell_load(&v_start, "start"), &py_subscript(&cell_load(&v_sizes, "sizes"), &cell_load(&v_index, "index"))), step: v_none() })));
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("adjacent_path_part_length_sums")))) {
+    cell_store(&v_lengths, { let v_parts = v_parts.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t373_iter = py_iterate(&cell_load(&v_parts, "parts"));
+    let t360_iter = py_iterate(&cell_load(&v_parts, "parts"));
     loop {
-        let Some(t374_item) = py_iter_next(&t373_iter) else { break; };
-        cell_store(&v_part, t374_item);
-        items.push(py_call(&py_builtin("len"), &vec![cell_load(&v_part, "part")], &Vec::new()));
+        let Some(t361_item) = py_iter_next(&t360_iter) else { break; };
+        cell_store(&v_part, t361_item);
+        items.push(py_call_no_kw(&py_builtin("len"), &[cell_load(&v_part, "part")]));
     }
     v_list(items)
 } });
-        signal_return({ let v_lengths = v_lengths.clone(); {
+    return { let v_lengths = v_lengths.clone(); {
     let v_left = cell(v_unbound());
     let v_right = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t375_iter = py_iterate(&py_call(&py_builtin("zip"), &vec![cell_load(&v_lengths, "lengths"), py_subscript(&cell_load(&v_lengths, "lengths"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_int(1), stop: v_none(), step: v_none() })))], &py_kwargs(vec![(Some("strict"), v_bool(false))])));
+    let t362_iter = py_iterate(&py_call(&py_builtin("zip"), &[cell_load(&v_lengths, "lengths"), py_subscript(&cell_load(&v_lengths, "lengths"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_int(1), stop: v_none(), step: v_none() })))], &py_kwargs(vec![(Some("strict"), v_bool(false))])));
     loop {
-        let Some(t376_item) = py_iter_next(&t375_iter) else { break; };
-        let t377_unpack = py_unpack(&t376_item, 2);
-        cell_store(&v_left, t377_unpack[0].clone());
-        cell_store(&v_right, t377_unpack[1].clone());
+        let Some(t363_item) = py_iter_next(&t362_iter) else { break; };
+        let t364_unpack = py_unpack(&t363_item, 2);
+        cell_store(&v_left, t364_unpack[0].clone());
+        cell_store(&v_right, t364_unpack[1].clone());
         items.push(py_bin_op("+", &cell_load(&v_left, "left"), &cell_load(&v_right, "right")));
     }
     v_list(items)
-} });
-    }
-    cell_store(&v_bound, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("境界")], &Vec::new()));
-    if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_bound, "bound"), &v_int(0)))) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の境界が範囲外です（0 以上です）"]))], &Vec::new()));
-    }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("path_parts_at_least_length")))) {
-        signal_return({ let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
+} };
+}
+cell_store(&v_bound, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("境界")]));
+if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_bound, "bound"), &v_int(0)))) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の境界が範囲外です（0 以上です）"]))]));
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("path_parts_at_least_length")))) {
+    return { let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t378_iter = py_iterate(&cell_load(&v_parts, "parts"));
+    let t365_iter = py_iterate(&cell_load(&v_parts, "parts"));
     loop {
-        let Some(t379_item) = py_iter_next(&t378_iter) else { break; };
-        cell_store(&v_part, t379_item);
-        if py_truthy(&v_bool(py_compare_op(">=", &py_call(&py_builtin("len"), &vec![cell_load(&v_part, "part")], &Vec::new()), &cell_load(&v_bound, "bound")))) {
+        let Some(t366_item) = py_iter_next(&t365_iter) else { break; };
+        cell_store(&v_part, t366_item);
+        if py_truthy(&v_bool(py_compare_op(">=", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_part, "part")]), &cell_load(&v_bound, "bound")))) {
             items.push(cell_load(&v_part, "part"));
         }
     }
     v_list(items)
-} });
-    }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("path_parts_at_most_length")))) {
-        signal_return({ let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
+} };
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("path_parts_at_most_length")))) {
+    return { let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t380_iter = py_iterate(&cell_load(&v_parts, "parts"));
+    let t367_iter = py_iterate(&cell_load(&v_parts, "parts"));
     loop {
-        let Some(t381_item) = py_iter_next(&t380_iter) else { break; };
-        cell_store(&v_part, t381_item);
-        if py_truthy(&v_bool(py_compare_op("<=", &py_call(&py_builtin("len"), &vec![cell_load(&v_part, "part")], &Vec::new()), &cell_load(&v_bound, "bound")))) {
+        let Some(t368_item) = py_iter_next(&t367_iter) else { break; };
+        cell_store(&v_part, t368_item);
+        if py_truthy(&v_bool(py_compare_op("<=", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_part, "part")]), &cell_load(&v_bound, "bound")))) {
             items.push(cell_load(&v_part, "part"));
         }
     }
     v_list(items)
-} });
-    }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("path_parts_exactly_length")))) {
-        signal_return({ let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
+} };
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("path_parts_exactly_length")))) {
+    return { let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t382_iter = py_iterate(&cell_load(&v_parts, "parts"));
+    let t369_iter = py_iterate(&cell_load(&v_parts, "parts"));
     loop {
-        let Some(t383_item) = py_iter_next(&t382_iter) else { break; };
-        cell_store(&v_part, t383_item);
-        if py_truthy(&v_bool(py_eq(&py_call(&py_builtin("len"), &vec![cell_load(&v_part, "part")], &Vec::new()), &cell_load(&v_bound, "bound")))) {
+        let Some(t370_item) = py_iter_next(&t369_iter) else { break; };
+        cell_store(&v_part, t370_item);
+        if py_truthy(&v_bool(py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_part, "part")]), &cell_load(&v_bound, "bound")))) {
             items.push(cell_load(&v_part, "part"));
         }
     }
     v_list(items)
-} });
-    }
-    signal_return(py_call(&py_builtin("sum"), &vec![{ let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
+} };
+}
+return py_call_no_kw(&py_builtin("sum"), &[{ let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
     let v_part = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_parts, "parts")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t384_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_part = v_part.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t384_pull = t384_pull.clone(); let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); move |level: usize| -> Option<Value> {
+    let t371_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_part = v_part.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t371_pull = t371_pull.clone(); let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t385_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t385_item) = t385_item else {
+                let t372_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t372_item) = t372_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                cell_store(&v_part, t385_item);
-                if !(py_truthy(&v_bool(py_eq(&py_call(&py_builtin("len"), &vec![cell_load(&v_part, "part")], &Vec::new()), &cell_load(&v_bound, "bound"))))) { continue; }
+                cell_store(&v_part, t372_item);
+                if !(py_truthy(&v_bool(py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_part, "part")]), &cell_load(&v_bound, "bound"))))) { continue; }
                 return Some(v_int(1));
             }
         }
@@ -3524,147 +3462,145 @@ py_run_func({ let v_anchor = v_anchor.clone(); let v_base = v_base.clone(); let 
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
-} })
+} }]);
 })), ("_file_expansion14", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t386_bound = py_bind("_file_expansion14", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t386_bound[0].clone());
-let v_values = cell(t386_bound[1].clone());
-let v_path = cell(t386_bound[2].clone());
-let v_path_text = cell(t386_bound[3].clone());
-let v_line = cell(t386_bound[4].clone());
+let t373_bound = py_bind("_file_expansion14", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t373_bound[0].clone());
+let v_values = cell(t373_bound[1].clone());
+let v_path = cell(t373_bound[2].clone());
+let v_path_text = cell(t373_bound[3].clone());
+let v_line = cell(t373_bound[4].clone());
 let v_self = cell(self_value.clone());
 let v_bound = cell(v_unbound());
 let v_entries = cell(v_unbound());
 let v_error = cell(v_unbound());
 let v_files = cell(v_unbound());
 let v_matched = cell(v_unbound());
-py_run_func({ let v_bound = v_bound.clone(); let v_entries = v_entries.clone(); let v_error = v_error.clone(); let v_files = v_files.clone(); let v_line = v_line.clone(); let v_matched = v_matched.clone(); let v_name = v_name.clone(); let v_path = v_path.clone(); let v_path_text = v_path_text.clone(); let v_self = v_self.clone(); let v_values = v_values.clone(); move || {
-    cell_store(&v_bound, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("境界")], &Vec::new()));
-    if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_bound, "bound"), &v_int(0)))) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の境界が範囲外です（0 以上です）"]))], &Vec::new()));
+let _py_depth = PyDepthGuard::enter();
+cell_store(&v_bound, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("境界")]));
+if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_bound, "bound"), &v_int(0)))) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の境界が範囲外です（0 以上です）"]))]));
+}
+if py_truthy(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_dir", &[])))) {
+    if py_truthy(&py_or(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_symlink", &[]), { let v_path = v_path.clone(); move || py_call_method_no_kw(&cell_load(&v_path, "path"), "exists", &[]) })) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
     }
-    if py_truthy(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_dir"), &Vec::new(), &Vec::new())))) {
-        if py_truthy(&py_or(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_symlink"), &Vec::new(), &Vec::new()), { let v_path = v_path.clone(); move || py_call(&py_attr(&cell_load(&v_path, "path"), "exists"), &Vec::new(), &Vec::new()) })) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
-        }
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
-    }
-    let t388_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
-    cell_store(&v_entries, py_call(&py_builtin("list"), &vec![py_call(&py_attr(&cell_load(&v_path, "path"), "iterdir"), &Vec::new(), &Vec::new())], &Vec::new()));
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
+}
+let t375_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
+    cell_store(&v_entries, py_call_no_kw(&py_builtin("list"), &[py_call_method_no_kw(&cell_load(&v_path, "path"), "iterdir", &[])]));
 } }));
-    match t388_result {
-        Ok(()) => {}
-        Err(t389_exc) => {
-            let t389_exc = match t389_exc.downcast::<Value>() {
-                Ok(boxed) => *boxed,
-                Err(payload) => std::panic::resume_unwind(payload),
-            };
-            let mut t390_matched = false;
-            if !t390_matched && py_exc_matches(&t389_exc, &py_builtin("OSError")) {
-                t390_matched = true;
-                py_current_exc_push(t389_exc.clone());
-                cell_store(&v_error, t389_exc.clone());
-                let t391_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+match t375_result {
+    Ok(()) => {}
+    Err(t376_exc) => {
+        let t376_exc = match t376_exc.downcast::<Value>() {
+            Ok(boxed) => *boxed,
+            Err(payload) => std::panic::resume_unwind(payload),
+        };
+        let mut t377_matched = false;
+        if !t377_matched && py_exc_matches(&t376_exc, &py_builtin("OSError")) {
+            t377_matched = true;
+            py_current_exc_push(t376_exc.clone());
+            cell_store(&v_error, t376_exc.clone());
+            let t378_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
-                py_current_exc_pop();
-                cell_store(&v_error, v_unbound());
-                if let Err(payload) = t391_hresult {
-                    std::panic::resume_unwind(payload);
-                }
-            }
-            if !t390_matched {
-                py_raise_value(t389_exc);
+            py_current_exc_pop();
+            cell_store(&v_error, v_unbound());
+            if let Err(payload) = t378_hresult {
+                std::panic::resume_unwind(payload);
             }
         }
+        if !t377_matched {
+            py_raise_value(t376_exc);
+        }
     }
-    let t393_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_files = v_files.clone(); let v_entries = v_entries.clone(); move || {
+}
+let t380_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_files = v_files.clone(); let v_entries = v_entries.clone(); move || {
     cell_store(&v_files, { let v_entries = v_entries.clone(); {
     let v_entry = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t395_iter = py_iterate(&cell_load(&v_entries, "entries"));
+    let t382_iter = py_iterate(&cell_load(&v_entries, "entries"));
     loop {
-        let Some(t396_item) = py_iter_next(&t395_iter) else { break; };
-        cell_store(&v_entry, t396_item);
-        if py_truthy(&py_and(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_file"), &Vec::new(), &Vec::new()), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_symlink"), &Vec::new(), &Vec::new()))) })) {
-            items.push(v_tuple(vec![cell_load(&v_entry, "entry"), py_attr(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "stat"), &Vec::new(), &Vec::new()), "st_size")]));
+        let Some(t383_item) = py_iter_next(&t382_iter) else { break; };
+        cell_store(&v_entry, t383_item);
+        if py_truthy(&py_and(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_file", &[]), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_symlink", &[]))) })) {
+            items.push(v_tuple(vec![cell_load(&v_entry, "entry"), py_attr(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "stat", &[]), "st_size")]));
         }
     }
     v_list(items)
 } });
 } }));
-    match t393_result {
-        Ok(()) => {}
-        Err(t394_exc) => {
-            let t394_exc = match t394_exc.downcast::<Value>() {
-                Ok(boxed) => *boxed,
-                Err(payload) => std::panic::resume_unwind(payload),
-            };
-            let mut t397_matched = false;
-            if !t397_matched && py_exc_matches(&t394_exc, &py_builtin("OSError")) {
-                t397_matched = true;
-                py_current_exc_push(t394_exc.clone());
-                cell_store(&v_error, t394_exc.clone());
-                let t398_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+match t380_result {
+    Ok(()) => {}
+    Err(t381_exc) => {
+        let t381_exc = match t381_exc.downcast::<Value>() {
+            Ok(boxed) => *boxed,
+            Err(payload) => std::panic::resume_unwind(payload),
+        };
+        let mut t384_matched = false;
+        if !t384_matched && py_exc_matches(&t381_exc, &py_builtin("OSError")) {
+            t384_matched = true;
+            py_current_exc_push(t381_exc.clone());
+            cell_store(&v_error, t381_exc.clone());
+            let t385_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
-                py_current_exc_pop();
-                cell_store(&v_error, v_unbound());
-                if let Err(payload) = t398_hresult {
-                    std::panic::resume_unwind(payload);
-                }
-            }
-            if !t397_matched {
-                py_raise_value(t394_exc);
+            py_current_exc_pop();
+            cell_store(&v_error, v_unbound());
+            if let Err(payload) = t385_hresult {
+                std::panic::resume_unwind(payload);
             }
         }
+        if !t384_matched {
+            py_raise_value(t381_exc);
+        }
     }
-    if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("list_files_at_most_size"), v_str("count_files_at_most_size")]), &cell_load(&v_name, "name")))) {
-        cell_store(&v_matched, { let v_files = v_files.clone(); let v_bound = v_bound.clone(); {
+}
+if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("list_files_at_most_size"), v_str("count_files_at_most_size")]), &cell_load(&v_name, "name")))) {
+    cell_store(&v_matched, { let v_files = v_files.clone(); let v_bound = v_bound.clone(); {
     let v_entry = cell(v_unbound());
     let v_size = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t399_iter = py_iterate(&cell_load(&v_files, "files"));
+    let t386_iter = py_iterate(&cell_load(&v_files, "files"));
     loop {
-        let Some(t400_item) = py_iter_next(&t399_iter) else { break; };
-        let t401_unpack = py_unpack(&t400_item, 2);
-        cell_store(&v_entry, t401_unpack[0].clone());
-        cell_store(&v_size, t401_unpack[1].clone());
+        let Some(t387_item) = py_iter_next(&t386_iter) else { break; };
+        let t388_unpack = py_unpack(&t387_item, 2);
+        cell_store(&v_entry, t388_unpack[0].clone());
+        cell_store(&v_size, t388_unpack[1].clone());
         if py_truthy(&v_bool(py_compare_op("<=", &cell_load(&v_size, "size"), &cell_load(&v_bound, "bound")))) {
             items.push(py_attr(&cell_load(&v_entry, "entry"), "name"));
         }
     }
     v_list(items)
 } });
-    } else {
-        cell_store(&v_matched, { let v_files = v_files.clone(); let v_bound = v_bound.clone(); {
+} else {
+    cell_store(&v_matched, { let v_files = v_files.clone(); let v_bound = v_bound.clone(); {
     let v_entry = cell(v_unbound());
     let v_size = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t402_iter = py_iterate(&cell_load(&v_files, "files"));
+    let t389_iter = py_iterate(&cell_load(&v_files, "files"));
     loop {
-        let Some(t403_item) = py_iter_next(&t402_iter) else { break; };
-        let t404_unpack = py_unpack(&t403_item, 2);
-        cell_store(&v_entry, t404_unpack[0].clone());
-        cell_store(&v_size, t404_unpack[1].clone());
+        let Some(t390_item) = py_iter_next(&t389_iter) else { break; };
+        let t391_unpack = py_unpack(&t390_item, 2);
+        cell_store(&v_entry, t391_unpack[0].clone());
+        cell_store(&v_size, t391_unpack[1].clone());
         if py_truthy(&v_bool(py_eq(&cell_load(&v_size, "size"), &cell_load(&v_bound, "bound")))) {
             items.push(py_attr(&cell_load(&v_entry, "entry"), "name"));
         }
     }
     v_list(items)
 } });
-    }
-    if py_truthy(&py_call(&py_attr(&cell_load(&v_name, "name"), "startswith"), &vec![v_str("list_")], &Vec::new())) {
-        signal_return(py_call(&py_builtin("sorted"), &vec![cell_load(&v_matched, "matched")], &Vec::new()));
-    }
-    signal_return(py_call(&py_builtin("len"), &vec![cell_load(&v_matched, "matched")], &Vec::new()));
-} })
+}
+if py_truthy(&py_call_method_no_kw(&cell_load(&v_name, "name"), "startswith", &[v_str("list_")])) {
+    return py_call_no_kw(&py_builtin("sorted"), &[cell_load(&v_matched, "matched")]);
+}
+return py_call_no_kw(&py_builtin("len"), &[cell_load(&v_matched, "matched")]);
 })), ("_path_expansion15", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t405_bound = py_bind("_path_expansion15", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t405_bound[0].clone());
-let v_values = cell(t405_bound[1].clone());
-let v_line = cell(t405_bound[2].clone());
+let t392_bound = py_bind("_path_expansion15", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t392_bound[0].clone());
+let v_values = cell(t392_bound[1].clone());
+let v_line = cell(t392_bound[2].clone());
 let v_self = cell(self_value.clone());
 let v_anchor = cell(v_unbound());
 let v_base = cell(v_unbound());
@@ -3681,142 +3617,139 @@ let v_sizes = cell(v_unbound());
 let v_start = cell(v_unbound());
 let v_starts = cell(v_unbound());
 let v_target_text = cell(v_unbound());
-py_run_func({ let v_anchor = v_anchor.clone(); let v_base = v_base.clone(); let v_bound = v_bound.clone(); let v_extra = v_extra.clone(); let v_index = v_index.clone(); let v_lengths = v_lengths.clone(); let v_line = v_line.clone(); let v_name = v_name.clone(); let v_normalized = v_normalized.clone(); let v_normalized_path = v_normalized_path.clone(); let v_parts = v_parts.clone(); let v_self = v_self.clone(); let v_sixths = v_sixths.clone(); let v_size = v_size.clone(); let v_sizes = v_sizes.clone(); let v_start = v_start.clone(); let v_starts = v_starts.clone(); let v_target_text = v_target_text.clone(); let v_values = v_values.clone(); move || {
-    cell_store(&v_target_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-    cell_store(&v_normalized, py_call(&py_attr(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath"), &vec![cell_load(&v_target_text, "target_text")], &Vec::new()));
-    cell_store(&v_normalized_path, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_normalized, "normalized")], &Vec::new()));
-    cell_store(&v_anchor, py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"));
-    cell_store(&v_parts, { let v_normalized_path = v_normalized_path.clone(); let v_anchor = v_anchor.clone(); {
+let _py_depth = PyDepthGuard::enter();
+cell_store(&v_target_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+cell_store(&v_normalized, py_call_method_no_kw(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "path"), "normpath", &[cell_load(&v_target_text, "target_text")]));
+cell_store(&v_normalized_path, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_normalized, "normalized")]));
+cell_store(&v_anchor, py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"));
+cell_store(&v_parts, { let v_normalized_path = v_normalized_path.clone(); let v_anchor = v_anchor.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t406_iter = py_iterate(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parts"));
+    let t393_iter = py_iterate(&py_attr(&cell_load(&v_normalized_path, "normalized_path"), "parts"));
     loop {
-        let Some(t407_item) = py_iter_next(&t406_iter) else { break; };
-        cell_store(&v_part, t407_item);
+        let Some(t394_item) = py_iter_next(&t393_iter) else { break; };
+        cell_store(&v_part, t394_item);
         if py_truthy(&v_bool((!py_eq(&cell_load(&v_part, "part"), &cell_load(&v_anchor, "anchor"))))) {
             items.push(cell_load(&v_part, "part"));
         }
     }
     v_list(items)
 } });
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
-        cell_store(&v_parts, v_list(vec![]));
-    }
-    cell_store(&v_sixths, v_tuple(vec![v_str("first_sixth_path_parts"), v_str("second_sixth_path_parts"), v_str("third_sixth_path_parts"), v_str("fourth_sixth_path_parts"), v_str("fifth_sixth_path_parts"), v_str("sixth_sixth_path_parts")]));
-    if py_truthy(&v_bool(py_contains(&cell_load(&v_sixths, "sixths"), &cell_load(&v_name, "name")))) {
-        let t408_unpack = py_unpack(&py_call(&py_builtin("divmod"), &vec![py_call(&py_builtin("len"), &vec![cell_load(&v_parts, "parts")], &Vec::new()), v_int(6)], &Vec::new()), 2);
-        cell_store(&v_base, t408_unpack[0].clone());
-        cell_store(&v_extra, t408_unpack[1].clone());
-        cell_store(&v_sizes, { let v_base = v_base.clone(); let v_extra = v_extra.clone(); {
+if py_truthy(&v_bool(py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".")))) {
+    cell_store(&v_parts, v_list(vec![]));
+}
+cell_store(&v_sixths, v_tuple(vec![v_str("first_sixth_path_parts"), v_str("second_sixth_path_parts"), v_str("third_sixth_path_parts"), v_str("fourth_sixth_path_parts"), v_str("fifth_sixth_path_parts"), v_str("sixth_sixth_path_parts")]));
+if py_truthy(&v_bool(py_contains(&cell_load(&v_sixths, "sixths"), &cell_load(&v_name, "name")))) {
+    let t395_unpack = py_unpack(&py_call_no_kw(&py_builtin("divmod"), &[py_call_no_kw(&py_builtin("len"), &[cell_load(&v_parts, "parts")]), v_int(6)]), 2);
+    cell_store(&v_base, t395_unpack[0].clone());
+    cell_store(&v_extra, t395_unpack[1].clone());
+    cell_store(&v_sizes, { let v_base = v_base.clone(); let v_extra = v_extra.clone(); {
     let v_index = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t409_iter = py_iterate(&py_call(&py_builtin("range"), &vec![v_int(6)], &Vec::new()));
+    let t396_iter = py_iterate(&py_call_no_kw(&py_builtin("range"), &[v_int(6)]));
     loop {
-        let Some(t410_item) = py_iter_next(&t409_iter) else { break; };
-        cell_store(&v_index, t410_item);
+        let Some(t397_item) = py_iter_next(&t396_iter) else { break; };
+        cell_store(&v_index, t397_item);
         items.push(py_bin_op("+", &cell_load(&v_base, "base"), &py_cond(py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_index, "index"), &cell_load(&v_extra, "extra")))), move || v_int(1), move || v_int(0))));
     }
     v_list(items)
 } });
-        cell_store(&v_starts, v_list(vec![v_int(0)]));
-        let t411_iter = py_iterate(&py_subscript(&cell_load(&v_sizes, "sizes"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))));
-        loop {
-            let Some(t413_item) = py_iter_next(&t411_iter) else { break; };
-            cell_store(&v_size, t413_item);
-            let t414_code = py_run_loop_body({ let v_starts = v_starts.clone(); let v_size = v_size.clone(); move || {
-    let _ = py_call(&py_attr(&cell_load(&v_starts, "starts"), "append"), &vec![py_bin_op("+", &py_subscript(&cell_load(&v_starts, "starts"), &py_unary("-", &v_int(1))), &cell_load(&v_size, "size"))], &Vec::new());
-} });
-            if t414_code == 1 { break; }
-        }
-        cell_store(&v_index, py_call(&py_attr(&cell_load(&v_sixths, "sixths"), "index"), &vec![cell_load(&v_name, "name")], &Vec::new()));
-        cell_store(&v_start, py_subscript(&cell_load(&v_starts, "starts"), &cell_load(&v_index, "index")));
-        signal_return(py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: py_bin_op("+", &cell_load(&v_start, "start"), &py_subscript(&cell_load(&v_sizes, "sizes"), &cell_load(&v_index, "index"))), step: v_none() }))));
+    cell_store(&v_starts, v_list(vec![v_int(0)]));
+    let t398_iter = py_iterate(&py_subscript(&cell_load(&v_sizes, "sizes"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))));
+    loop {
+        let Some(t400_item) = py_iter_next(&t398_iter) else { break; };
+        cell_store(&v_size, t400_item);
+        let _ = py_call_method_no_kw(&cell_load(&v_starts, "starts"), "append", &[py_bin_op("+", &py_subscript(&cell_load(&v_starts, "starts"), &py_unary("-", &v_int(1))), &cell_load(&v_size, "size"))]);
     }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("adjacent_path_part_length_products")))) {
-        cell_store(&v_lengths, { let v_parts = v_parts.clone(); {
+    cell_store(&v_index, py_call_method_no_kw(&cell_load(&v_sixths, "sixths"), "index", &[cell_load(&v_name, "name")]));
+    cell_store(&v_start, py_subscript(&cell_load(&v_starts, "starts"), &cell_load(&v_index, "index")));
+    return py_subscript(&cell_load(&v_parts, "parts"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_start, "start"), stop: py_bin_op("+", &cell_load(&v_start, "start"), &py_subscript(&cell_load(&v_sizes, "sizes"), &cell_load(&v_index, "index"))), step: v_none() })));
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("adjacent_path_part_length_products")))) {
+    cell_store(&v_lengths, { let v_parts = v_parts.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t415_iter = py_iterate(&cell_load(&v_parts, "parts"));
+    let t401_iter = py_iterate(&cell_load(&v_parts, "parts"));
     loop {
-        let Some(t416_item) = py_iter_next(&t415_iter) else { break; };
-        cell_store(&v_part, t416_item);
-        items.push(py_call(&py_builtin("len"), &vec![cell_load(&v_part, "part")], &Vec::new()));
+        let Some(t402_item) = py_iter_next(&t401_iter) else { break; };
+        cell_store(&v_part, t402_item);
+        items.push(py_call_no_kw(&py_builtin("len"), &[cell_load(&v_part, "part")]));
     }
     v_list(items)
 } });
-        signal_return({ let v_lengths = v_lengths.clone(); {
+    return { let v_lengths = v_lengths.clone(); {
     let v_left = cell(v_unbound());
     let v_right = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t417_iter = py_iterate(&py_call(&py_builtin("zip"), &vec![cell_load(&v_lengths, "lengths"), py_subscript(&cell_load(&v_lengths, "lengths"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_int(1), stop: v_none(), step: v_none() })))], &py_kwargs(vec![(Some("strict"), v_bool(false))])));
+    let t403_iter = py_iterate(&py_call(&py_builtin("zip"), &[cell_load(&v_lengths, "lengths"), py_subscript(&cell_load(&v_lengths, "lengths"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_int(1), stop: v_none(), step: v_none() })))], &py_kwargs(vec![(Some("strict"), v_bool(false))])));
     loop {
-        let Some(t418_item) = py_iter_next(&t417_iter) else { break; };
-        let t419_unpack = py_unpack(&t418_item, 2);
-        cell_store(&v_left, t419_unpack[0].clone());
-        cell_store(&v_right, t419_unpack[1].clone());
+        let Some(t404_item) = py_iter_next(&t403_iter) else { break; };
+        let t405_unpack = py_unpack(&t404_item, 2);
+        cell_store(&v_left, t405_unpack[0].clone());
+        cell_store(&v_right, t405_unpack[1].clone());
         items.push(py_bin_op("*", &cell_load(&v_left, "left"), &cell_load(&v_right, "right")));
     }
     v_list(items)
-} });
+} };
+}
+if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("shortest_path_part_length"), v_str("longest_path_part_length")]), &cell_load(&v_name, "name")))) {
+    if py_truthy(&v_bool(!py_truthy(&cell_load(&v_parts, "parts")))) {
+        return v_int(0);
     }
-    if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("shortest_path_part_length"), v_str("longest_path_part_length")]), &cell_load(&v_name, "name")))) {
-        if py_truthy(&v_bool(!py_truthy(&cell_load(&v_parts, "parts")))) {
-            signal_return(v_int(0));
-        }
-        cell_store(&v_lengths, { let v_parts = v_parts.clone(); {
+    cell_store(&v_lengths, { let v_parts = v_parts.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t420_iter = py_iterate(&cell_load(&v_parts, "parts"));
+    let t406_iter = py_iterate(&cell_load(&v_parts, "parts"));
     loop {
-        let Some(t421_item) = py_iter_next(&t420_iter) else { break; };
-        cell_store(&v_part, t421_item);
-        items.push(py_call(&py_builtin("len"), &vec![cell_load(&v_part, "part")], &Vec::new()));
+        let Some(t407_item) = py_iter_next(&t406_iter) else { break; };
+        cell_store(&v_part, t407_item);
+        items.push(py_call_no_kw(&py_builtin("len"), &[cell_load(&v_part, "part")]));
     }
     v_list(items)
 } });
-        if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("shortest_path_part_length")))) {
-            signal_return(py_call(&py_builtin("min"), &vec![cell_load(&v_lengths, "lengths")], &Vec::new()));
-        }
-        signal_return(py_call(&py_builtin("max"), &vec![cell_load(&v_lengths, "lengths")], &Vec::new()));
+    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("shortest_path_part_length")))) {
+        return py_call_no_kw(&py_builtin("min"), &[cell_load(&v_lengths, "lengths")]);
     }
-    cell_store(&v_bound, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("境界")], &Vec::new()));
-    if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_bound, "bound"), &v_int(0)))) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の境界が範囲外です（0 以上です）"]))], &Vec::new()));
-    }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("path_parts_not_exactly_length")))) {
-        signal_return({ let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
+    return py_call_no_kw(&py_builtin("max"), &[cell_load(&v_lengths, "lengths")]);
+}
+cell_store(&v_bound, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("境界")]));
+if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_bound, "bound"), &v_int(0)))) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の境界が範囲外です（0 以上です）"]))]));
+}
+if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("path_parts_not_exactly_length")))) {
+    return { let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
     let v_part = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t422_iter = py_iterate(&cell_load(&v_parts, "parts"));
+    let t408_iter = py_iterate(&cell_load(&v_parts, "parts"));
     loop {
-        let Some(t423_item) = py_iter_next(&t422_iter) else { break; };
-        cell_store(&v_part, t423_item);
-        if py_truthy(&v_bool((!py_eq(&py_call(&py_builtin("len"), &vec![cell_load(&v_part, "part")], &Vec::new()), &cell_load(&v_bound, "bound"))))) {
+        let Some(t409_item) = py_iter_next(&t408_iter) else { break; };
+        cell_store(&v_part, t409_item);
+        if py_truthy(&v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_part, "part")]), &cell_load(&v_bound, "bound"))))) {
             items.push(cell_load(&v_part, "part"));
         }
     }
     v_list(items)
-} });
-    }
-    signal_return(py_call(&py_builtin("sum"), &vec![{ let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
+} };
+}
+return py_call_no_kw(&py_builtin("sum"), &[{ let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); {
     let v_part = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
     *it0.borrow_mut() = Some(py_iterate(&cell_load(&v_parts, "parts")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t424_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_part = v_part.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t424_pull = t424_pull.clone(); let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); move |level: usize| -> Option<Value> {
+    let t410_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_part = v_part.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t410_pull = t410_pull.clone(); let v_parts = v_parts.clone(); let v_bound = v_bound.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t425_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t425_item) = t425_item else {
+                let t411_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t411_item) = t411_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                cell_store(&v_part, t425_item);
-                if !(py_truthy(&v_bool((!py_eq(&py_call(&py_builtin("len"), &vec![cell_load(&v_part, "part")], &Vec::new()), &cell_load(&v_bound, "bound")))))) { continue; }
+                cell_store(&v_part, t411_item);
+                if !(py_truthy(&v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_part, "part")]), &cell_load(&v_bound, "bound")))))) { continue; }
                 return Some(v_int(1));
             }
         }
@@ -3830,130 +3763,128 @@ py_run_func({ let v_anchor = v_anchor.clone(); let v_base = v_base.clone(); let 
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()));
-} })
+} }]);
 })), ("_file_expansion15", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t426_bound = py_bind("_file_expansion15", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t426_bound[0].clone());
-let v_values = cell(t426_bound[1].clone());
-let v_path = cell(t426_bound[2].clone());
-let v_path_text = cell(t426_bound[3].clone());
-let v_line = cell(t426_bound[4].clone());
+let t412_bound = py_bind("_file_expansion15", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t412_bound[0].clone());
+let v_values = cell(t412_bound[1].clone());
+let v_path = cell(t412_bound[2].clone());
+let v_path_text = cell(t412_bound[3].clone());
+let v_line = cell(t412_bound[4].clone());
 let v_self = cell(self_value.clone());
 let v_bound = cell(v_unbound());
 let v_entries = cell(v_unbound());
 let v_error = cell(v_unbound());
 let v_files = cell(v_unbound());
 let v_matched = cell(v_unbound());
-py_run_func({ let v_bound = v_bound.clone(); let v_entries = v_entries.clone(); let v_error = v_error.clone(); let v_files = v_files.clone(); let v_line = v_line.clone(); let v_matched = v_matched.clone(); let v_name = v_name.clone(); let v_path = v_path.clone(); let v_path_text = v_path_text.clone(); let v_self = v_self.clone(); let v_values = v_values.clone(); move || {
-    cell_store(&v_bound, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_integer"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("境界")], &Vec::new()));
-    if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_bound, "bound"), &v_int(0)))) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の境界が範囲外です（0 以上です）"]))], &Vec::new()));
+let _py_depth = PyDepthGuard::enter();
+cell_store(&v_bound, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("境界")]));
+if py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_bound, "bound"), &v_int(0)))) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の境界が範囲外です（0 以上です）"]))]));
+}
+if py_truthy(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_dir", &[])))) {
+    if py_truthy(&py_or(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_symlink", &[]), { let v_path = v_path.clone(); move || py_call_method_no_kw(&cell_load(&v_path, "path"), "exists", &[]) })) {
+        py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
     }
-    if py_truthy(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_dir"), &Vec::new(), &Vec::new())))) {
-        if py_truthy(&py_or(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_symlink"), &Vec::new(), &Vec::new()), { let v_path = v_path.clone(); move || py_call(&py_attr(&cell_load(&v_path, "path"), "exists"), &Vec::new(), &Vec::new()) })) {
-            py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダではありません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
-        }
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
-    }
-    let t428_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
-    cell_store(&v_entries, py_call(&py_builtin("list"), &vec![py_call(&py_attr(&cell_load(&v_path, "path"), "iterdir"), &Vec::new(), &Vec::new())], &Vec::new()));
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
+}
+let t414_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_entries = v_entries.clone(); let v_path = v_path.clone(); move || {
+    cell_store(&v_entries, py_call_no_kw(&py_builtin("list"), &[py_call_method_no_kw(&cell_load(&v_path, "path"), "iterdir", &[])]));
 } }));
-    match t428_result {
-        Ok(()) => {}
-        Err(t429_exc) => {
-            let t429_exc = match t429_exc.downcast::<Value>() {
-                Ok(boxed) => *boxed,
-                Err(payload) => std::panic::resume_unwind(payload),
-            };
-            let mut t430_matched = false;
-            if !t430_matched && py_exc_matches(&t429_exc, &py_builtin("OSError")) {
-                t430_matched = true;
-                py_current_exc_push(t429_exc.clone());
-                cell_store(&v_error, t429_exc.clone());
-                let t431_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+match t414_result {
+    Ok(()) => {}
+    Err(t415_exc) => {
+        let t415_exc = match t415_exc.downcast::<Value>() {
+            Ok(boxed) => *boxed,
+            Err(payload) => std::panic::resume_unwind(payload),
+        };
+        let mut t416_matched = false;
+        if !t416_matched && py_exc_matches(&t415_exc, &py_builtin("OSError")) {
+            t416_matched = true;
+            py_current_exc_push(t415_exc.clone());
+            cell_store(&v_error, t415_exc.clone());
+            let t417_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": フォルダの一覧を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
-                py_current_exc_pop();
-                cell_store(&v_error, v_unbound());
-                if let Err(payload) = t431_hresult {
-                    std::panic::resume_unwind(payload);
-                }
-            }
-            if !t430_matched {
-                py_raise_value(t429_exc);
+            py_current_exc_pop();
+            cell_store(&v_error, v_unbound());
+            if let Err(payload) = t417_hresult {
+                std::panic::resume_unwind(payload);
             }
         }
+        if !t416_matched {
+            py_raise_value(t415_exc);
+        }
     }
-    let t433_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_files = v_files.clone(); let v_entries = v_entries.clone(); move || {
+}
+let t419_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_files = v_files.clone(); let v_entries = v_entries.clone(); move || {
     cell_store(&v_files, { let v_entries = v_entries.clone(); {
     let v_entry = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t435_iter = py_iterate(&cell_load(&v_entries, "entries"));
+    let t421_iter = py_iterate(&cell_load(&v_entries, "entries"));
     loop {
-        let Some(t436_item) = py_iter_next(&t435_iter) else { break; };
-        cell_store(&v_entry, t436_item);
-        if py_truthy(&py_and(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_file"), &Vec::new(), &Vec::new()), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "is_symlink"), &Vec::new(), &Vec::new()))) })) {
-            items.push(v_tuple(vec![cell_load(&v_entry, "entry"), py_attr(&py_call(&py_attr(&cell_load(&v_entry, "entry"), "stat"), &Vec::new(), &Vec::new()), "st_size")]));
+        let Some(t422_item) = py_iter_next(&t421_iter) else { break; };
+        cell_store(&v_entry, t422_item);
+        if py_truthy(&py_and(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_file", &[]), { let v_entry = v_entry.clone(); move || v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "is_symlink", &[]))) })) {
+            items.push(v_tuple(vec![cell_load(&v_entry, "entry"), py_attr(&py_call_method_no_kw(&cell_load(&v_entry, "entry"), "stat", &[]), "st_size")]));
         }
     }
     v_list(items)
 } });
 } }));
-    match t433_result {
-        Ok(()) => {}
-        Err(t434_exc) => {
-            let t434_exc = match t434_exc.downcast::<Value>() {
-                Ok(boxed) => *boxed,
-                Err(payload) => std::panic::resume_unwind(payload),
-            };
-            let mut t437_matched = false;
-            if !t437_matched && py_exc_matches(&t434_exc, &py_builtin("OSError")) {
-                t437_matched = true;
-                py_current_exc_push(t434_exc.clone());
-                cell_store(&v_error, t434_exc.clone());
-                let t438_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))], &Vec::new()));
+match t419_result {
+    Ok(()) => {}
+    Err(t420_exc) => {
+        let t420_exc = match t420_exc.downcast::<Value>() {
+            Ok(boxed) => *boxed,
+            Err(payload) => std::panic::resume_unwind(payload),
+        };
+        let mut t423_matched = false;
+        if !t423_matched && py_exc_matches(&t420_exc, &py_builtin("OSError")) {
+            t423_matched = true;
+            py_current_exc_push(t420_exc.clone());
+            cell_store(&v_error, t420_exc.clone());
+            let t424_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_path_text = v_path_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルの情報を読めません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]))]));
 } }));
-                py_current_exc_pop();
-                cell_store(&v_error, v_unbound());
-                if let Err(payload) = t438_hresult {
-                    std::panic::resume_unwind(payload);
-                }
-            }
-            if !t437_matched {
-                py_raise_value(t434_exc);
+            py_current_exc_pop();
+            cell_store(&v_error, v_unbound());
+            if let Err(payload) = t424_hresult {
+                std::panic::resume_unwind(payload);
             }
         }
+        if !t423_matched {
+            py_raise_value(t420_exc);
+        }
     }
-    cell_store(&v_matched, { let v_files = v_files.clone(); let v_bound = v_bound.clone(); {
+}
+cell_store(&v_matched, { let v_files = v_files.clone(); let v_bound = v_bound.clone(); {
     let v_entry = cell(v_unbound());
     let v_size = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
-    let t439_iter = py_iterate(&cell_load(&v_files, "files"));
+    let t425_iter = py_iterate(&cell_load(&v_files, "files"));
     loop {
-        let Some(t440_item) = py_iter_next(&t439_iter) else { break; };
-        let t441_unpack = py_unpack(&t440_item, 2);
-        cell_store(&v_entry, t441_unpack[0].clone());
-        cell_store(&v_size, t441_unpack[1].clone());
+        let Some(t426_item) = py_iter_next(&t425_iter) else { break; };
+        let t427_unpack = py_unpack(&t426_item, 2);
+        cell_store(&v_entry, t427_unpack[0].clone());
+        cell_store(&v_size, t427_unpack[1].clone());
         if py_truthy(&v_bool((!py_eq(&cell_load(&v_size, "size"), &cell_load(&v_bound, "bound"))))) {
             items.push(py_attr(&cell_load(&v_entry, "entry"), "name"));
         }
     }
     v_list(items)
 } });
-    if py_truthy(&py_call(&py_attr(&cell_load(&v_name, "name"), "startswith"), &vec![v_str("list_")], &Vec::new())) {
-        signal_return(py_call(&py_builtin("sorted"), &vec![cell_load(&v_matched, "matched")], &Vec::new()));
-    }
-    signal_return(py_call(&py_builtin("len"), &vec![cell_load(&v_matched, "matched")], &Vec::new()));
-} })
+if py_truthy(&py_call_method_no_kw(&cell_load(&v_name, "name"), "startswith", &[v_str("list_")])) {
+    return py_call_no_kw(&py_builtin("sorted"), &[cell_load(&v_matched, "matched")]);
+}
+return py_call_no_kw(&py_builtin("len"), &[cell_load(&v_matched, "matched")]);
 })), ("_move_or_copy", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t442_bound = py_bind("_move_or_copy", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
-let v_name = cell(t442_bound[0].clone());
-let v_values = cell(t442_bound[1].clone());
-let v_path = cell(t442_bound[2].clone());
-let v_path_text = cell(t442_bound[3].clone());
-let v_line = cell(t442_bound[4].clone());
+let t428_bound = py_bind("_move_or_copy", &["name", "values", "path", "path_text", "line"], vec![], &[], vec![], args, kwargs);
+let v_name = cell(t428_bound[0].clone());
+let v_values = cell(t428_bound[1].clone());
+let v_path = cell(t428_bound[2].clone());
+let v_path_text = cell(t428_bound[3].clone());
+let v_line = cell(t428_bound[4].clone());
 let v_self = cell(self_value.clone());
 let v_action = cell(v_unbound());
 let v_chunk = cell(v_unbound());
@@ -3962,134 +3893,217 @@ let v_dest_text = cell(v_unbound());
 let v_error = cell(v_unbound());
 let v_source = cell(v_unbound());
 let v_target = cell(v_unbound());
-py_run_func({ let v_action = v_action.clone(); let v_chunk = v_chunk.clone(); let v_dest = v_dest.clone(); let v_dest_text = v_dest_text.clone(); let v_error = v_error.clone(); let v_line = v_line.clone(); let v_name = v_name.clone(); let v_path = v_path.clone(); let v_path_text = v_path_text.clone(); let v_self = v_self.clone(); let v_source = v_source.clone(); let v_target = v_target.clone(); let v_values = v_values.clone(); move || {
-    cell_store(&v_action, py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("rename_file")))), move || v_str("名前を変更できません"), move || v_str("複写できません")));
-    cell_store(&v_dest_text, py_call(&py_attr(&cell_load(&v_self, "self"), "_require_path"), &vec![py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")], &Vec::new()));
-    cell_store(&v_dest, py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_dest_text, "dest_text")], &Vec::new()));
-    let _ = py_call(&py_attr(&cell_load(&v_self, "self"), "_require_file"), &vec![cell_load(&v_path, "path"), cell_load(&v_path_text, "path_text"), cell_load(&v_line, "line"), cell_load(&v_action, "action")], &py_kwargs(vec![(Some("follow_symlink"), v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("copy_file"))))]));
-    if py_truthy(&py_or(&py_call(&py_attr(&cell_load(&v_dest, "dest"), "is_symlink"), &Vec::new(), &Vec::new()), { let v_dest = v_dest.clone(); move || py_call(&py_attr(&cell_load(&v_dest, "dest"), "exists"), &Vec::new(), &Vec::new()) })) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイル", &py_fstr_value(&cell_load(&v_action, "action"), 0, ""), "（移動先にすでにあります）: ", &py_fstr_value(&cell_load(&v_dest_text, "dest_text"), 0, "")]))], &Vec::new()));
-    }
-    let t444_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_name = v_name.clone(); let v_self = v_self.clone(); let v_path = v_path.clone(); let v_dest = v_dest.clone(); let v_source = v_source.clone(); let v_target = v_target.clone(); let v_chunk = v_chunk.clone(); move || {
+let _py_depth = PyDepthGuard::enter();
+cell_store(&v_action, py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("rename_file")))), move || v_str("名前を変更できません"), move || v_str("複写できません")));
+cell_store(&v_dest_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
+cell_store(&v_dest, py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_dest_text, "dest_text")]));
+let _ = py_call_method(&cell_load(&v_self, "self"), "_require_file", &[cell_load(&v_path, "path"), cell_load(&v_path_text, "path_text"), cell_load(&v_line, "line"), cell_load(&v_action, "action")], &py_kwargs(vec![(Some("follow_symlink"), v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("copy_file"))))]));
+if py_truthy(&py_or(&py_call_method_no_kw(&cell_load(&v_dest, "dest"), "is_symlink", &[]), { let v_dest = v_dest.clone(); move || py_call_method_no_kw(&cell_load(&v_dest, "dest"), "exists", &[]) })) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイル", &py_fstr_value(&cell_load(&v_action, "action"), 0, ""), "（移動先にすでにあります）: ", &py_fstr_value(&cell_load(&v_dest_text, "dest_text"), 0, "")]))]));
+}
+let t430_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_name = v_name.clone(); let v_self = v_self.clone(); let v_path = v_path.clone(); let v_dest = v_dest.clone(); let v_source = v_source.clone(); let v_target = v_target.clone(); let v_chunk = v_chunk.clone(); move || {
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("rename_file")))) {
-        let _ = py_call(&py_attr(&cell_load(&v_self, "self"), "_rename_no_overwrite"), &vec![cell_load(&v_path, "path"), cell_load(&v_dest, "dest")], &Vec::new());
+        let _ = py_call_method_no_kw(&cell_load(&v_self, "self"), "_rename_no_overwrite", &[cell_load(&v_path, "path"), cell_load(&v_dest, "dest")]);
     } else {
-        let t447_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_path = v_path.clone(); let v_source = v_source.clone(); let v_dest = v_dest.clone(); let v_target = v_target.clone(); let v_chunk = v_chunk.clone(); move || {
-    let t449_mgr = py_call(&py_attr(&cell_load(&v_path, "path"), "open"), &vec![v_str("rb")], &Vec::new());
-    let t450_entered = py_with_enter(&t449_mgr);
-    cell_store(&v_source, t450_entered);
-    let t451_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_dest = v_dest.clone(); let v_target = v_target.clone(); let v_chunk = v_chunk.clone(); let v_source = v_source.clone(); move || {
-    let t452_mgr = py_call(&py_attr(&cell_load(&v_dest, "dest"), "open"), &vec![v_str("xb")], &Vec::new());
-    let t453_entered = py_with_enter(&t452_mgr);
-    cell_store(&v_target, t453_entered);
-    let t454_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_chunk = v_chunk.clone(); let v_source = v_source.clone(); let v_target = v_target.clone(); move || {
+        let t433_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_path = v_path.clone(); let v_source = v_source.clone(); let v_dest = v_dest.clone(); let v_target = v_target.clone(); let v_chunk = v_chunk.clone(); move || {
+    let t435_mgr = py_call_method_no_kw(&cell_load(&v_path, "path"), "open", &[v_str("rb")]);
+    let t436_entered = py_with_enter(&t435_mgr);
+    cell_store(&v_source, t436_entered);
+    let t437_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_dest = v_dest.clone(); let v_target = v_target.clone(); let v_chunk = v_chunk.clone(); let v_source = v_source.clone(); move || {
+    let t438_mgr = py_call_method_no_kw(&cell_load(&v_dest, "dest"), "open", &[v_str("xb")]);
+    let t439_entered = py_with_enter(&t438_mgr);
+    cell_store(&v_target, t439_entered);
+    let t440_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_chunk = v_chunk.clone(); let v_source = v_source.clone(); let v_target = v_target.clone(); move || {
     while py_truthy(&{
-    let t456_walrus = py_call(&py_attr(&cell_load(&v_source, "source"), "read"), &vec![py_bin_op("*", &v_int(1024), &v_int(1024))], &Vec::new());
-    cell_store(&v_chunk, t456_walrus.clone());
-    t456_walrus
+    let t442_walrus = py_call_method_no_kw(&cell_load(&v_source, "source"), "read", &[py_bin_op("*", &v_int(1024), &v_int(1024))]);
+    cell_store(&v_chunk, t442_walrus.clone());
+    t442_walrus
 }) {
-        let t457_code = py_run_loop_body({ let v_target = v_target.clone(); let v_chunk = v_chunk.clone(); move || {
-    let _ = py_call(&py_attr(&cell_load(&v_target, "target"), "write"), &vec![cell_load(&v_chunk, "chunk")], &Vec::new());
-} });
-        if t457_code == 1 { break; }
+        let _ = py_call_method_no_kw(&cell_load(&v_target, "target"), "write", &[cell_load(&v_chunk, "chunk")]);
     }
 } }));
-    match t454_result {
-        Ok(()) => { py_with_exit(&t452_mgr, None); }
-        Err(t458_payload) => {
-            match t458_payload.downcast::<Value>() {
+    match t440_result {
+        Ok(()) => { py_with_exit(&t438_mgr, None); }
+        Err(t443_payload) => {
+            match t443_payload.downcast::<Value>() {
                 Ok(boxed) => {
-                    if !py_with_exit(&t452_mgr, Some(&*boxed)) {
+                    if !py_with_exit(&t438_mgr, Some(&*boxed)) {
                         py_raise_value(*boxed);
                     }
                 }
                 Err(payload) => {
-                    py_with_exit(&t452_mgr, None);
+                    py_with_exit(&t438_mgr, None);
                     std::panic::resume_unwind(payload);
                 }
             }
         }
     }
 } }));
-    match t451_result {
-        Ok(()) => { py_with_exit(&t449_mgr, None); }
-        Err(t459_payload) => {
-            match t459_payload.downcast::<Value>() {
+    match t437_result {
+        Ok(()) => { py_with_exit(&t435_mgr, None); }
+        Err(t444_payload) => {
+            match t444_payload.downcast::<Value>() {
                 Ok(boxed) => {
-                    if !py_with_exit(&t449_mgr, Some(&*boxed)) {
+                    if !py_with_exit(&t435_mgr, Some(&*boxed)) {
                         py_raise_value(*boxed);
                     }
                 }
                 Err(payload) => {
-                    py_with_exit(&t449_mgr, None);
+                    py_with_exit(&t435_mgr, None);
                     std::panic::resume_unwind(payload);
                 }
             }
         }
     }
 } }));
-        match t447_result {
+        match t433_result {
             Ok(()) => {}
-            Err(t448_exc) => {
-                let t448_exc = match t448_exc.downcast::<Value>() {
+            Err(t434_exc) => {
+                let t434_exc = match t434_exc.downcast::<Value>() {
                     Ok(boxed) => *boxed,
                     Err(payload) => std::panic::resume_unwind(payload),
                 };
-                let mut t460_matched = false;
-                if !t460_matched && py_exc_matches(&t448_exc, &py_builtin("OSError")) {
-                    t460_matched = true;
-                    py_current_exc_push(t448_exc.clone());
-                    let t461_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_dest = v_dest.clone(); move || {
-    let _ = py_call(&py_attr(&cell_load(&v_dest, "dest"), "unlink"), &Vec::new(), &py_kwargs(vec![(Some("missing_ok"), v_bool(true))]));
+                let mut t445_matched = false;
+                if !t445_matched && py_exc_matches(&t434_exc, &py_builtin("OSError")) {
+                    t445_matched = true;
+                    py_current_exc_push(t434_exc.clone());
+                    let t446_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_dest = v_dest.clone(); move || {
+    let _ = py_call_method(&cell_load(&v_dest, "dest"), "unlink", &[], &py_kwargs(vec![(Some("missing_ok"), v_bool(true))]));
     py_reraise();
 } }));
                     py_current_exc_pop();
-                    if let Err(payload) = t461_hresult {
+                    if let Err(payload) = t446_hresult {
                         std::panic::resume_unwind(payload);
                     }
                 }
-                if !t460_matched {
-                    py_raise_value(t448_exc);
+                if !t445_matched {
+                    py_raise_value(t434_exc);
                 }
             }
         }
     }
 } }));
-    match t444_result {
+match t430_result {
+    Ok(()) => {}
+    Err(t431_exc) => {
+        let t431_exc = match t431_exc.downcast::<Value>() {
+            Ok(boxed) => *boxed,
+            Err(payload) => std::panic::resume_unwind(payload),
+        };
+        let mut t447_matched = false;
+        if !t447_matched && py_exc_matches(&t431_exc, &py_builtin("OSError")) {
+            t447_matched = true;
+            py_current_exc_push(t431_exc.clone());
+            cell_store(&v_error, t431_exc.clone());
+            let t448_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_self = v_self.clone(); let v_action = v_action.clone(); let v_dest_text = v_dest_text.clone(); let v_error = v_error.clone(); move || {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&py_call_method_no_kw(&cell_load(&v_self, "self"), "_file_error", &[cell_load(&v_action, "action"), cell_load(&v_dest_text, "dest_text"), cell_load(&v_error, "error")]), 0, "")]))]));
+} }));
+            py_current_exc_pop();
+            cell_store(&v_error, v_unbound());
+            if let Err(payload) = t448_hresult {
+                std::panic::resume_unwind(payload);
+            }
+        }
+        if !t447_matched {
+            py_raise_value(t431_exc);
+        }
+    }
+}
+return cell_load(&v_dest_text, "dest_text");
+})), ("_rename_no_overwrite", py_method("static", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
+let t449_bound = py_bind("_rename_no_overwrite", &["path", "dest"], vec![], &[], vec![], args, kwargs);
+let v_path = cell(t449_bound[0].clone());
+let v_dest = cell(t449_bound[1].clone());
+py_run_func({ let v_dest = v_dest.clone(); let v_path = v_path.clone(); move || {
+    let t451_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_path = v_path.clone(); let v_dest = v_dest.clone(); move || {
+    let _ = py_call_method(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "link", &[cell_load(&v_path, "path"), cell_load(&v_dest, "dest")], &py_kwargs(vec![(Some("follow_symlinks"), v_bool(false))]));
+} }));
+    match t451_result {
         Ok(()) => {}
-        Err(t445_exc) => {
-            let t445_exc = match t445_exc.downcast::<Value>() {
+        Err(t452_exc) => {
+            let t452_exc = match t452_exc.downcast::<Value>() {
+                Ok(boxed) => *boxed,
+                Err(payload) => std::panic::resume_unwind(payload),
+            };
+            let mut t453_matched = false;
+            if !t453_matched && py_exc_matches(&t452_exc, &py_builtin("FileExistsError")) {
+                t453_matched = true;
+                py_current_exc_push(t452_exc.clone());
+                let t454_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe(move || {
+    py_reraise();
+}));
+                py_current_exc_pop();
+                if let Err(payload) = t454_hresult {
+                    std::panic::resume_unwind(payload);
+                }
+            }
+            if !t453_matched && py_exc_matches(&t452_exc, &v_tuple(vec![py_builtin("OSError"), py_builtin("NotImplementedError")])) {
+                t453_matched = true;
+                py_current_exc_push(t452_exc.clone());
+                let t464_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_dest = v_dest.clone(); let v_path = v_path.clone(); move || {
+    let t455_mgr = py_call_method_no_kw(&cell_load(&v_dest, "dest"), "open", &[v_str("xb")]);
+    let t456_entered = py_with_enter(&t455_mgr);
+    let t457_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(move || {
+    let _ = ();
+}));
+    match t457_result {
+        Ok(()) => { py_with_exit(&t455_mgr, None); }
+        Err(t458_payload) => {
+            match t458_payload.downcast::<Value>() {
+                Ok(boxed) => {
+                    if !py_with_exit(&t455_mgr, Some(&*boxed)) {
+                        py_raise_value(*boxed);
+                    }
+                }
+                Err(payload) => {
+                    py_with_exit(&t455_mgr, None);
+                    std::panic::resume_unwind(payload);
+                }
+            }
+        }
+    }
+    let t460_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_path = v_path.clone(); let v_dest = v_dest.clone(); move || {
+    let _ = py_call_method_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "replace", &[cell_load(&v_path, "path"), cell_load(&v_dest, "dest")]);
+} }));
+    match t460_result {
+        Ok(()) => {}
+        Err(t461_exc) => {
+            let t461_exc = match t461_exc.downcast::<Value>() {
                 Ok(boxed) => *boxed,
                 Err(payload) => std::panic::resume_unwind(payload),
             };
             let mut t462_matched = false;
-            if !t462_matched && py_exc_matches(&t445_exc, &py_builtin("OSError")) {
+            if !t462_matched && py_exc_matches(&t461_exc, &py_builtin("OSError")) {
                 t462_matched = true;
-                py_current_exc_push(t445_exc.clone());
-                cell_store(&v_error, t445_exc.clone());
-                let t463_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_line = v_line.clone(); let v_self = v_self.clone(); let v_action = v_action.clone(); let v_dest_text = v_dest_text.clone(); let v_error = v_error.clone(); move || {
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&py_call(&py_attr(&cell_load(&v_self, "self"), "_file_error"), &vec![cell_load(&v_action, "action"), cell_load(&v_dest_text, "dest_text"), cell_load(&v_error, "error")], &Vec::new()), 0, "")]))], &Vec::new()));
+                py_current_exc_push(t461_exc.clone());
+                let t463_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_dest = v_dest.clone(); move || {
+    let _ = py_call_method(&cell_load(&v_dest, "dest"), "unlink", &[], &py_kwargs(vec![(Some("missing_ok"), v_bool(true))]));
+    py_reraise();
 } }));
                 py_current_exc_pop();
-                cell_store(&v_error, v_unbound());
                 if let Err(payload) = t463_hresult {
                     std::panic::resume_unwind(payload);
                 }
             }
             if !t462_matched {
-                py_raise_value(t445_exc);
+                py_raise_value(t461_exc);
             }
         }
     }
-    signal_return(cell_load(&v_dest_text, "dest_text"));
-} })
-})), ("_rename_no_overwrite", py_method("static", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t464_bound = py_bind("_rename_no_overwrite", &["path", "dest"], vec![], &[], vec![], args, kwargs);
-let v_path = cell(t464_bound[0].clone());
-let v_dest = cell(t464_bound[1].clone());
-py_run_func({ let v_dest = v_dest.clone(); let v_path = v_path.clone(); move || {
-    let t466_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_path = v_path.clone(); let v_dest = v_dest.clone(); move || {
-    let _ = py_call(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "link"), &vec![cell_load(&v_path, "path"), cell_load(&v_dest, "dest")], &py_kwargs(vec![(Some("follow_symlinks"), v_bool(false))]));
+    signal_return(v_none());
+} }));
+                py_current_exc_pop();
+                if let Err(payload) = t464_hresult {
+                    std::panic::resume_unwind(payload);
+                }
+            }
+            if !t453_matched {
+                py_raise_value(t452_exc);
+            }
+        }
+    }
+    let t466_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_path = v_path.clone(); move || {
+    let _ = py_call_method_no_kw(&cell_load(&v_path, "path"), "unlink", &[]);
 } }));
     match t466_result {
         Ok(()) => {}
@@ -4099,74 +4113,15 @@ py_run_func({ let v_dest = v_dest.clone(); let v_path = v_path.clone(); move || 
                 Err(payload) => std::panic::resume_unwind(payload),
             };
             let mut t468_matched = false;
-            if !t468_matched && py_exc_matches(&t467_exc, &py_builtin("FileExistsError")) {
+            if !t468_matched && py_exc_matches(&t467_exc, &py_builtin("OSError")) {
                 t468_matched = true;
                 py_current_exc_push(t467_exc.clone());
-                let t469_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe(move || {
+                let t469_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_dest = v_dest.clone(); move || {
+    let _ = py_call_method(&cell_load(&v_dest, "dest"), "unlink", &[], &py_kwargs(vec![(Some("missing_ok"), v_bool(true))]));
     py_reraise();
-}));
+} }));
                 py_current_exc_pop();
                 if let Err(payload) = t469_hresult {
-                    std::panic::resume_unwind(payload);
-                }
-            }
-            if !t468_matched && py_exc_matches(&t467_exc, &v_tuple(vec![py_builtin("OSError"), py_builtin("NotImplementedError")])) {
-                t468_matched = true;
-                py_current_exc_push(t467_exc.clone());
-                let t479_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_dest = v_dest.clone(); let v_path = v_path.clone(); move || {
-    let t470_mgr = py_call(&py_attr(&cell_load(&v_dest, "dest"), "open"), &vec![v_str("xb")], &Vec::new());
-    let t471_entered = py_with_enter(&t470_mgr);
-    let t472_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(move || {
-    let _ = ();
-}));
-    match t472_result {
-        Ok(()) => { py_with_exit(&t470_mgr, None); }
-        Err(t473_payload) => {
-            match t473_payload.downcast::<Value>() {
-                Ok(boxed) => {
-                    if !py_with_exit(&t470_mgr, Some(&*boxed)) {
-                        py_raise_value(*boxed);
-                    }
-                }
-                Err(payload) => {
-                    py_with_exit(&t470_mgr, None);
-                    std::panic::resume_unwind(payload);
-                }
-            }
-        }
-    }
-    let t475_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_path = v_path.clone(); let v_dest = v_dest.clone(); move || {
-    let _ = py_call(&py_attr(&py_load_global(&g_get("_evaluator_file_expansion.os"), "os"), "replace"), &vec![cell_load(&v_path, "path"), cell_load(&v_dest, "dest")], &Vec::new());
-} }));
-    match t475_result {
-        Ok(()) => {}
-        Err(t476_exc) => {
-            let t476_exc = match t476_exc.downcast::<Value>() {
-                Ok(boxed) => *boxed,
-                Err(payload) => std::panic::resume_unwind(payload),
-            };
-            let mut t477_matched = false;
-            if !t477_matched && py_exc_matches(&t476_exc, &py_builtin("OSError")) {
-                t477_matched = true;
-                py_current_exc_push(t476_exc.clone());
-                let t478_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_dest = v_dest.clone(); move || {
-    let _ = py_call(&py_attr(&cell_load(&v_dest, "dest"), "unlink"), &Vec::new(), &py_kwargs(vec![(Some("missing_ok"), v_bool(true))]));
-    py_reraise();
-} }));
-                py_current_exc_pop();
-                if let Err(payload) = t478_hresult {
-                    std::panic::resume_unwind(payload);
-                }
-            }
-            if !t477_matched {
-                py_raise_value(t476_exc);
-            }
-        }
-    }
-    signal_return(v_none());
-} }));
-                py_current_exc_pop();
-                if let Err(payload) = t479_hresult {
                     std::panic::resume_unwind(payload);
                 }
             }
@@ -4175,87 +4130,58 @@ py_run_func({ let v_dest = v_dest.clone(); let v_path = v_path.clone(); move || 
             }
         }
     }
-    let t481_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_path = v_path.clone(); move || {
-    let _ = py_call(&py_attr(&cell_load(&v_path, "path"), "unlink"), &Vec::new(), &Vec::new());
-} }));
-    match t481_result {
-        Ok(()) => {}
-        Err(t482_exc) => {
-            let t482_exc = match t482_exc.downcast::<Value>() {
-                Ok(boxed) => *boxed,
-                Err(payload) => std::panic::resume_unwind(payload),
-            };
-            let mut t483_matched = false;
-            if !t483_matched && py_exc_matches(&t482_exc, &py_builtin("OSError")) {
-                t483_matched = true;
-                py_current_exc_push(t482_exc.clone());
-                let t484_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_dest = v_dest.clone(); move || {
-    let _ = py_call(&py_attr(&cell_load(&v_dest, "dest"), "unlink"), &Vec::new(), &py_kwargs(vec![(Some("missing_ok"), v_bool(true))]));
-    py_reraise();
-} }));
-                py_current_exc_pop();
-                if let Err(payload) = t484_hresult {
-                    std::panic::resume_unwind(payload);
-                }
-            }
-            if !t483_matched {
-                py_raise_value(t482_exc);
-            }
-        }
-    }
 } })
 })), ("_require_file", py_method("static", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t485_bound = py_bind("_require_file", &["path", "path_text", "line", "action"], vec![], &["follow_symlink"], vec![v_bool(false)], args, kwargs);
-let v_path = cell(t485_bound[0].clone());
-let v_path_text = cell(t485_bound[1].clone());
-let v_line = cell(t485_bound[2].clone());
-let v_action = cell(t485_bound[3].clone());
-let v_follow_symlink = cell(t485_bound[4].clone());
-py_run_func({ let v_action = v_action.clone(); let v_follow_symlink = v_follow_symlink.clone(); let v_line = v_line.clone(); let v_path = v_path.clone(); let v_path_text = v_path_text.clone(); move || {
-    if py_truthy(&cell_load(&v_follow_symlink, "follow_symlink")) {
-        if py_truthy(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_file"), &Vec::new(), &Vec::new())) {
-            signal_return(v_none());
-        }
-    } else {
-        if py_truthy(&py_or(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_symlink"), &Vec::new(), &Vec::new()), { let v_path = v_path.clone(); move || py_call(&py_attr(&cell_load(&v_path, "path"), "is_file"), &Vec::new(), &Vec::new()) })) {
-            signal_return(v_none());
-        }
+let t470_bound = py_bind("_require_file", &["path", "path_text", "line", "action"], vec![], &["follow_symlink"], vec![v_bool(false)], args, kwargs);
+let v_path = cell(t470_bound[0].clone());
+let v_path_text = cell(t470_bound[1].clone());
+let v_line = cell(t470_bound[2].clone());
+let v_action = cell(t470_bound[3].clone());
+let v_follow_symlink = cell(t470_bound[4].clone());
+let _py_depth = PyDepthGuard::enter();
+if py_truthy(&cell_load(&v_follow_symlink, "follow_symlink")) {
+    if py_truthy(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_file", &[])) {
+        return v_none();
     }
-    if py_truthy(&py_call(&py_attr(&cell_load(&v_path, "path"), "is_dir"), &Vec::new(), &Vec::new())) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイル", &py_fstr_value(&cell_load(&v_action, "action"), 0, ""), "（フォルダです）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
+} else {
+    if py_truthy(&py_or(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_symlink", &[]), { let v_path = v_path.clone(); move || py_call_method_no_kw(&cell_load(&v_path, "path"), "is_file", &[]) })) {
+        return v_none();
     }
-    if py_truthy(&py_call(&py_attr(&cell_load(&v_path, "path"), "exists"), &Vec::new(), &Vec::new())) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイル", &py_fstr_value(&cell_load(&v_action, "action"), 0, ""), "（ファイルではありません）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
-    }
-    py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))], &Vec::new()));
-} })
+}
+if py_truthy(&py_call_method_no_kw(&cell_load(&v_path, "path"), "is_dir", &[])) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイル", &py_fstr_value(&cell_load(&v_action, "action"), 0, ""), "（フォルダです）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
+}
+if py_truthy(&py_call_method_no_kw(&cell_load(&v_path, "path"), "exists", &[])) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイル", &py_fstr_value(&cell_load(&v_action, "action"), 0, ""), "（ファイルではありません）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
+}
+py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ファイルが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]))]));
 })), ("_folder_error", py_method("static", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t486_bound = py_bind("_folder_error", &["path_text", "error"], vec![], &[], vec![], args, kwargs);
-let v_path_text = cell(t486_bound[0].clone());
-let v_error = cell(t486_bound[1].clone());
-py_run_func({ let v_error = v_error.clone(); let v_path_text = v_path_text.clone(); move || {
-    if py_truthy(&py_call(&py_builtin("isinstance"), &vec![cell_load(&v_error, "error"), py_builtin("FileNotFoundError")], &Vec::new())) {
-        signal_return(v_string(py_fstr(&["フォルダを作れません（親フォルダがありません）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")])));
-    }
-    if py_truthy(&py_or(&py_call(&py_builtin("isinstance"), &vec![cell_load(&v_error, "error"), py_builtin("NotADirectoryError")], &Vec::new()), { let v_path_text = v_path_text.clone(); move || py_call(&py_builtin("any"), &vec![{ let v_path_text = v_path_text.clone(); {
+let t471_bound = py_bind("_folder_error", &["path_text", "error"], vec![], &[], vec![], args, kwargs);
+let v_path_text = cell(t471_bound[0].clone());
+let v_error = cell(t471_bound[1].clone());
+let _py_depth = PyDepthGuard::enter();
+if py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_error, "error"), py_builtin("FileNotFoundError")])) {
+    return v_string(py_fstr(&["フォルダを作れません（親フォルダがありません）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]));
+}
+if py_truthy(&py_or(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_error, "error"), py_builtin("NotADirectoryError")]), { let v_path_text = v_path_text.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_path_text = v_path_text.clone(); {
     let v_parent = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
-    *it0.borrow_mut() = Some(py_iterate(&py_attr(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_path_text, "path_text")], &Vec::new()), "parents")));
+    *it0.borrow_mut() = Some(py_iterate(&py_attr(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_path_text, "path_text")]), "parents")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t487_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_parent = v_parent.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t487_pull = t487_pull.clone(); let v_path_text = v_path_text.clone(); move |level: usize| -> Option<Value> {
+    let t472_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_parent = v_parent.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t472_pull = t472_pull.clone(); let v_path_text = v_path_text.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t488_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t488_item) = t488_item else {
+                let t473_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t473_item) = t473_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                cell_store(&v_parent, t488_item);
-                return Some(py_call(&py_attr(&cell_load(&v_parent, "parent"), "is_file"), &Vec::new(), &Vec::new()));
+                cell_store(&v_parent, t473_item);
+                return Some(py_call_method_no_kw(&cell_load(&v_parent, "parent"), "is_file", &[]));
             }
         }
         _ => None,
@@ -4268,62 +4194,60 @@ py_run_func({ let v_error = v_error.clone(); let v_path_text = v_path_text.clone
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()) })) {
-        signal_return(v_string(py_fstr(&["フォルダを作れません（途中のフォルダがありません）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")])));
-    }
-    if py_truthy(&py_call(&py_builtin("isinstance"), &vec![cell_load(&v_error, "error"), py_builtin("PermissionError")], &Vec::new())) {
-        signal_return(v_string(py_fstr(&["フォルダを作れません（権限がありません）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")])));
-    }
-    if py_truthy(&py_call(&py_builtin("isinstance"), &vec![cell_load(&v_error, "error"), py_builtin("FileExistsError")], &Vec::new())) {
-        signal_return(v_string(py_fstr(&["フォルダを作れません（すでにあります）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")])));
-    }
-    signal_return(v_string(py_fstr(&["フォルダを作れません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"])));
-} })
+} }]) })) {
+    return v_string(py_fstr(&["フォルダを作れません（途中のフォルダがありません）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]));
+}
+if py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_error, "error"), py_builtin("PermissionError")])) {
+    return v_string(py_fstr(&["フォルダを作れません（権限がありません）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]));
+}
+if py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_error, "error"), py_builtin("FileExistsError")])) {
+    return v_string(py_fstr(&["フォルダを作れません（すでにあります）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]));
+}
+return v_string(py_fstr(&["フォルダを作れません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]));
 })), ("_require_path", py_method("static", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t489_bound = py_bind("_require_path", &["value", "line", "name"], vec![], &[], vec![], args, kwargs);
-let v_value = cell(t489_bound[0].clone());
-let v_line = cell(t489_bound[1].clone());
-let v_name = cell(t489_bound[2].clone());
-py_run_func({ let v_line = v_line.clone(); let v_name = v_name.clone(); let v_value = v_value.clone(); move || {
-    if py_truthy(&v_bool(!py_truthy(&py_call(&py_builtin("isinstance"), &vec![cell_load(&v_value, "value"), py_builtin("str")], &Vec::new())))) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスは文字列で書いてください"]))], &Vec::new()));
-    }
-    if py_truthy(&v_bool(!py_truthy(&py_call(&py_attr(&cell_load(&v_value, "value"), "strip"), &Vec::new(), &Vec::new())))) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスは空にできません"]))], &Vec::new()));
-    }
-    if py_truthy(&v_bool(py_contains(&cell_load(&v_value, "value"), &v_str("\u{0}")))) {
-        py_raise_obj(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &vec![v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスに使えない文字が含まれています"]))], &Vec::new()));
-    }
-    signal_return(cell_load(&v_value, "value"));
-} })
+let t474_bound = py_bind("_require_path", &["value", "line", "name"], vec![], &[], vec![], args, kwargs);
+let v_value = cell(t474_bound[0].clone());
+let v_line = cell(t474_bound[1].clone());
+let v_name = cell(t474_bound[2].clone());
+let _py_depth = PyDepthGuard::enter();
+if py_truthy(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_value, "value"), py_builtin("str")])))) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスは文字列で書いてください"]))]));
+}
+if py_truthy(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_value, "value"), "strip", &[])))) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスは空にできません"]))]));
+}
+if py_truthy(&v_bool(py_contains(&cell_load(&v_value, "value"), &v_str("\u{0}")))) {
+    py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパスに使えない文字が含まれています"]))]));
+}
+return cell_load(&v_value, "value");
 })), ("_file_error", py_method("static", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
-let t490_bound = py_bind("_file_error", &["action", "path_text", "error"], vec![], &[], vec![], args, kwargs);
-let v_action = cell(t490_bound[0].clone());
-let v_path_text = cell(t490_bound[1].clone());
-let v_error = cell(t490_bound[2].clone());
-py_run_func({ let v_action = v_action.clone(); let v_error = v_error.clone(); let v_path_text = v_path_text.clone(); move || {
-    if py_truthy(&py_or(&py_call(&py_builtin("isinstance"), &vec![cell_load(&v_error, "error"), py_builtin("IsADirectoryError")], &Vec::new()), { let v_path_text = v_path_text.clone(); move || py_call(&py_attr(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_path_text, "path_text")], &Vec::new()), "is_dir"), &Vec::new(), &Vec::new()) })) {
-        signal_return(v_string(py_fstr(&["ファイル", &py_fstr_value(&cell_load(&v_action, "action"), 0, ""), "（ディレクトリです）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")])));
-    }
-    if py_truthy(&py_or(&py_call(&py_builtin("isinstance"), &vec![cell_load(&v_error, "error"), py_builtin("NotADirectoryError")], &Vec::new()), { let v_path_text = v_path_text.clone(); move || py_call(&py_builtin("any"), &vec![{ let v_path_text = v_path_text.clone(); {
+let t475_bound = py_bind("_file_error", &["action", "path_text", "error"], vec![], &[], vec![], args, kwargs);
+let v_action = cell(t475_bound[0].clone());
+let v_path_text = cell(t475_bound[1].clone());
+let v_error = cell(t475_bound[2].clone());
+let _py_depth = PyDepthGuard::enter();
+if py_truthy(&py_or(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_error, "error"), py_builtin("IsADirectoryError")]), { let v_path_text = v_path_text.clone(); move || py_call_method_no_kw(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_path_text, "path_text")]), "is_dir", &[]) })) {
+    return v_string(py_fstr(&["ファイル", &py_fstr_value(&cell_load(&v_action, "action"), 0, ""), "（ディレクトリです）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]));
+}
+if py_truthy(&py_or(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_error, "error"), py_builtin("NotADirectoryError")]), { let v_path_text = v_path_text.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_path_text = v_path_text.clone(); {
     let v_parent = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
-    *it0.borrow_mut() = Some(py_iterate(&py_attr(&py_call(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &vec![cell_load(&v_path_text, "path_text")], &Vec::new()), "parents")));
+    *it0.borrow_mut() = Some(py_iterate(&py_attr(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file_expansion.Path"), "Path"), &[cell_load(&v_path_text, "path_text")]), "parents")));
     let done = std::rc::Rc::new(std::cell::Cell::new(false));
     let pull: std::rc::Rc<std::cell::RefCell<Option<std::rc::Rc<dyn Fn(usize) -> Option<Value>>>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
-    let t491_pull = pull.clone();
-    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_parent = v_parent.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t491_pull = t491_pull.clone(); let v_path_text = v_path_text.clone(); move |level: usize| -> Option<Value> {
+    let t476_pull = pull.clone();
+    *pull.borrow_mut() = Some(std::rc::Rc::new({ let v_parent = v_parent.clone(); let it0 = it0.clone(); let inner_active0 = inner_active0.clone(); let t476_pull = t476_pull.clone(); let v_path_text = v_path_text.clone(); move |level: usize| -> Option<Value> {
         match level {
         0 => {
             loop {
-                let t492_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
-                let Some(t492_item) = t492_item else {
+                let t477_item = { let iter_value = it0.borrow().clone().unwrap(); py_iter_next(&iter_value) };
+                let Some(t477_item) = t477_item else {
                     *it0.borrow_mut() = None;
                     return None;
                 };
-                cell_store(&v_parent, t492_item);
-                return Some(py_call(&py_attr(&cell_load(&v_parent, "parent"), "is_file"), &Vec::new(), &Vec::new()));
+                cell_store(&v_parent, t477_item);
+                return Some(py_call_method_no_kw(&cell_load(&v_parent, "parent"), "is_file", &[]));
             }
         }
         _ => None,
@@ -4336,20 +4260,19 @@ py_run_func({ let v_action = v_action.clone(); let v_error = v_error.clone(); le
         if value.is_none() { done.set(true); }
         value
     })))
-} }], &Vec::new()) })) {
-        signal_return(v_string(py_fstr(&["ファイル", &py_fstr_value(&cell_load(&v_action, "action"), 0, ""), "（途中のフォルダがありません）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")])));
-    }
-    if py_truthy(&py_call(&py_builtin("isinstance"), &vec![cell_load(&v_error, "error"), py_builtin("FileNotFoundError")], &Vec::new())) {
-        signal_return(v_string(py_fstr(&["ファイルが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")])));
-    }
-    if py_truthy(&py_call(&py_builtin("isinstance"), &vec![cell_load(&v_error, "error"), py_builtin("PermissionError")], &Vec::new())) {
-        signal_return(v_string(py_fstr(&["ファイル", &py_fstr_value(&cell_load(&v_action, "action"), 0, ""), "（権限がありません）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")])));
-    }
-    if py_truthy(&py_call(&py_builtin("isinstance"), &vec![cell_load(&v_error, "error"), py_builtin("FileExistsError")], &Vec::new())) {
-        signal_return(v_string(py_fstr(&["ファイル", &py_fstr_value(&cell_load(&v_action, "action"), 0, ""), "（移動先にすでにあります）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")])));
-    }
-    signal_return(v_string(py_fstr(&["ファイル", &py_fstr_value(&cell_load(&v_action, "action"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"])));
-} })
+} }]) })) {
+    return v_string(py_fstr(&["ファイル", &py_fstr_value(&cell_load(&v_action, "action"), 0, ""), "（途中のフォルダがありません）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]));
+}
+if py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_error, "error"), py_builtin("FileNotFoundError")])) {
+    return v_string(py_fstr(&["ファイルが見つかりません: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]));
+}
+if py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_error, "error"), py_builtin("PermissionError")])) {
+    return v_string(py_fstr(&["ファイル", &py_fstr_value(&cell_load(&v_action, "action"), 0, ""), "（権限がありません）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]));
+}
+if py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_error, "error"), py_builtin("FileExistsError")])) {
+    return v_string(py_fstr(&["ファイル", &py_fstr_value(&cell_load(&v_action, "action"), 0, ""), "（移動先にすでにあります）: ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, "")]));
+}
+return v_string(py_fstr(&["ファイル", &py_fstr_value(&cell_load(&v_action, "action"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_path_text, "path_text"), 0, ""), " (", &py_fstr_value(&cell_load(&v_error, "error"), 0, ""), ")"]));
 }))], t1_class_vars.clone());
-    g_set("_evaluator_file_expansion._FileExpansionMixin", t493_class);
+    g_set("_evaluator_file_expansion._FileExpansionMixin", t478_class);
 }

@@ -71,13 +71,13 @@ pub fn py_adjust_indices(mut start: i64, mut end: i64, length: i64) -> (i64, i64
 
 // 📌 文字列メソッド
 pub fn py_str_method(s: &str, name: &str, args: &[Value], kwargs: &Kwargs) -> Option<Value> {
-    let runes = py_runes(s);
     let result: Value = match name {
         "upper" => v_string(py_str_upper(s)),
         "lower" => v_string(py_str_lower(s)),
         "casefold" => v_string(py_str_casefold(s)),
         "title" => v_string(py_str_title(s)),
         "capitalize" => {
+            let runes = py_runes(s);
             if runes.is_empty() {
                 v_string(s.to_string())
             } else {
@@ -90,6 +90,7 @@ pub fn py_str_method(s: &str, name: &str, args: &[Value], kwargs: &Kwargs) -> Op
             }
         }
         "swapcase" => {
+            let runes = py_runes(s);
             let mut out = String::new();
             for r in &runes {
                 if py_is_lower_rune(*r) {
@@ -103,29 +104,20 @@ pub fn py_str_method(s: &str, name: &str, args: &[Value], kwargs: &Kwargs) -> Op
             v_string(out)
         }
         "strip" | "lstrip" | "rstrip" => {
-            let chars: Option<Vec<char>> = if !args.is_empty() && !args[0].is_none() {
-                Some(py_method_arg_str(args, 0, name).chars().collect())
+            let chars: Option<String> = if !args.is_empty() && !args[0].is_none() {
+                Some(py_method_arg_str(args, 0, name))
             } else {
                 None
             };
-            let is_match = |r: char| -> bool {
-                match &chars {
-                    Some(cs) => cs.contains(&r),
-                    None => py_is_space_rune(r),
-                }
+            let trimmed = match (&chars, name) {
+                (Some(cs), "strip") => s.trim_matches(|r| cs.contains(r)),
+                (Some(cs), "lstrip") => s.trim_start_matches(|r| cs.contains(r)),
+                (Some(cs), _) => s.trim_end_matches(|r| cs.contains(r)),
+                (None, "strip") => s.trim_matches(py_is_space_rune),
+                (None, "lstrip") => s.trim_start_matches(py_is_space_rune),
+                (None, _) => s.trim_end_matches(py_is_space_rune),
             };
-            let (mut lo, mut hi) = (0usize, runes.len());
-            if name != "rstrip" {
-                while lo < hi && is_match(runes[lo]) {
-                    lo += 1;
-                }
-            }
-            if name != "lstrip" {
-                while hi > lo && is_match(runes[hi - 1]) {
-                    hi -= 1;
-                }
-            }
-            v_string(runes[lo..hi].iter().collect())
+            v_str_slice(trimmed)
         }
         "split" | "rsplit" => {
             let mut maxsplit: i64 = -1;
@@ -182,12 +174,12 @@ pub fn py_str_method(s: &str, name: &str, args: &[Value], kwargs: &Kwargs) -> Op
                 // 💡 空文字列の置換は各文字の間へ挿入する
                 let mut out = String::new();
                 let mut done: i64 = 0;
-                for r in &runes {
+                for r in s.chars() {
                     if count < 0 || done < count {
                         out.push_str(&new_str);
                         done += 1;
                     }
-                    out.push(*r);
+                    out.push(r);
                 }
                 if count < 0 || done < count {
                     out.push_str(&new_str);
@@ -200,26 +192,68 @@ pub fn py_str_method(s: &str, name: &str, args: &[Value], kwargs: &Kwargs) -> Op
             }
         }
         "startswith" | "endswith" => {
+            let prefix = name == "startswith";
+            if args.len() == 1
+                || (args.len() == 2 && args[1].is_none())
+                || (args.len() >= 3 && args[1].is_none() && args[2].is_none())
+            {
+                return Some(v_bool(py_has_affix(s, &args[0], prefix)));
+            }
+            if s.is_ascii() {
+                let len = s.len() as i64;
+                let start = py_opt_int(args, 1, 0, name);
+                let end = py_opt_int(args, 2, len, name);
+                let (start, end) = py_adjust_indices(start, end, len);
+                if start > end {
+                    return Some(v_bool(py_has_affix("", &args[0], prefix)));
+                }
+                return Some(v_bool(py_has_affix(
+                    &s[start as usize..end as usize],
+                    &args[0],
+                    prefix,
+                )));
+            }
+            let runes = py_runes(s);
             let start = py_opt_int(args, 1, 0, name);
             let end = py_opt_int(args, 2, runes.len() as i64, name);
             let (start, end) = py_adjust_indices(start, end, runes.len() as i64);
             if start > end {
                 // 💡 Pythonは空の範囲として扱い、空文字列だけ一致する
-                v_bool(py_has_affix("", &args[0], name == "startswith"))
+                v_bool(py_has_affix("", &args[0], prefix))
             } else {
                 let sub: String = runes[start as usize..end as usize].iter().collect();
-                v_bool(py_has_affix(&sub, &args[0], name == "startswith"))
+                v_bool(py_has_affix(&sub, &args[0], prefix))
             }
         }
         "find" | "rfind" | "index" | "rindex" | "count" => {
             let sub = py_method_arg_str(args, 0, name);
-            let start = py_opt_int(args, 1, 0, name);
-            let end = py_opt_int(args, 2, runes.len() as i64, name);
-            let (start, end) = py_adjust_indices(start, end, runes.len() as i64);
-            let hay: String = if start <= end {
-                runes[start as usize..end as usize].iter().collect()
+            let owned_hay: String;
+            let (start, end, hay): (i64, i64, &str) = if args.len() == 1
+                || (args.len() == 2 && args[1].is_none())
+                || (args.len() >= 3 && args[1].is_none() && args[2].is_none())
+            {
+                (0, 0, s)
+            } else if s.is_ascii() {
+                let len = s.len() as i64;
+                let st = py_opt_int(args, 1, 0, name);
+                let en = py_opt_int(args, 2, len, name);
+                let (st, en) = py_adjust_indices(st, en, len);
+                if st <= en {
+                    (st, en, &s[st as usize..en as usize])
+                } else {
+                    (st, en, "")
+                }
             } else {
-                String::new()
+                let runes = py_runes(s);
+                let st = py_opt_int(args, 1, 0, name);
+                let en = py_opt_int(args, 2, runes.len() as i64, name);
+                let (st, en) = py_adjust_indices(st, en, runes.len() as i64);
+                owned_hay = if st <= en {
+                    runes[st as usize..en as usize].iter().collect()
+                } else {
+                    String::new()
+                };
+                (st, en, owned_hay.as_str())
             };
             match name {
                 "count" => {
@@ -227,7 +261,12 @@ pub fn py_str_method(s: &str, name: &str, args: &[Value], kwargs: &Kwargs) -> Op
                         if start > end {
                             v_int(0)
                         } else {
-                            v_int(hay.chars().count() as i64 + 1)
+                            let n = if hay.is_ascii() {
+                                hay.len()
+                            } else {
+                                hay.chars().count()
+                            };
+                            v_int(n as i64 + 1)
                         }
                     } else {
                         v_int(hay.matches(&sub).count() as i64)
@@ -240,7 +279,14 @@ pub fn py_str_method(s: &str, name: &str, args: &[Value], kwargs: &Kwargs) -> Op
                         }
                         v_int(-1)
                     }
-                    Some(idx) => v_int(start + hay[..idx].chars().count() as i64),
+                    Some(idx) => {
+                        let off = if hay.is_ascii() {
+                            idx
+                        } else {
+                            hay[..idx].chars().count()
+                        };
+                        v_int(start + off as i64)
+                    }
                 },
                 _ => match hay.rfind(&sub) {
                     None => {
@@ -249,7 +295,14 @@ pub fn py_str_method(s: &str, name: &str, args: &[Value], kwargs: &Kwargs) -> Op
                         }
                         v_int(-1)
                     }
-                    Some(idx) => v_int(start + hay[..idx].chars().count() as i64),
+                    Some(idx) => {
+                        let off = if hay.is_ascii() {
+                            idx
+                        } else {
+                            hay[..idx].chars().count()
+                        };
+                        v_int(start + off as i64)
+                    }
                 },
             }
         }
@@ -280,11 +333,11 @@ pub fn py_str_method(s: &str, name: &str, args: &[Value], kwargs: &Kwargs) -> Op
         }
         "removeprefix" => {
             let p = py_method_arg_str(args, 0, name);
-            v_string(s.strip_prefix(&p).unwrap_or(s).to_string())
+            v_str_slice(s.strip_prefix(&p).unwrap_or(s))
         }
         "removesuffix" => {
             let p = py_method_arg_str(args, 0, name);
-            v_string(s.strip_suffix(&p).unwrap_or(s).to_string())
+            v_str_slice(s.strip_suffix(&p).unwrap_or(s))
         }
         "center" | "ljust" | "rjust" => {
             let width = py_arg_int(args, 0, name);
@@ -298,7 +351,11 @@ pub fn py_str_method(s: &str, name: &str, args: &[Value], kwargs: &Kwargs) -> Op
                     );
                 }
             }
-            let n = runes.len() as i64;
+            let n = if s.is_ascii() {
+                s.len() as i64
+            } else {
+                s.chars().count() as i64
+            };
             if width <= n {
                 v_string(s.to_string())
             } else {
@@ -320,16 +377,19 @@ pub fn py_str_method(s: &str, name: &str, args: &[Value], kwargs: &Kwargs) -> Op
         }
         "zfill" => {
             let width = py_arg_int(args, 0, name);
-            let n = runes.len() as i64;
+            let n = if s.is_ascii() {
+                s.len() as i64
+            } else {
+                s.chars().count() as i64
+            };
             if width <= n {
                 v_string(s.to_string())
-            } else if n > 0 && (runes[0] == '+' || runes[0] == '-') {
-                let rest: String = runes[1..].iter().collect();
+            } else if let Some(first @ ('+' | '-')) = s.chars().next() {
                 v_string(format!(
                     "{}{}{}",
-                    runes[0],
+                    first,
                     "0".repeat((width - n) as usize),
-                    rest
+                    &s[1..]
                 ))
             } else {
                 v_string(format!("{}{}", "0".repeat((width - n) as usize), s))
@@ -342,7 +402,7 @@ pub fn py_str_method(s: &str, name: &str, args: &[Value], kwargs: &Kwargs) -> Op
             }
             let mut out = String::new();
             let mut col: i64 = 0;
-            for r in &runes {
+            for r in s.chars() {
                 match r {
                     '\t' => {
                         if tabsize > 0 {
@@ -352,11 +412,11 @@ pub fn py_str_method(s: &str, name: &str, args: &[Value], kwargs: &Kwargs) -> Op
                         }
                     }
                     '\n' | '\r' => {
-                        out.push(*r);
+                        out.push(r);
                         col = 0;
                     }
                     _ => {
-                        out.push(*r);
+                        out.push(r);
                         col += 1;
                     }
                 }

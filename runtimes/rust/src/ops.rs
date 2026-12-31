@@ -273,6 +273,24 @@ pub fn py_leave() {
     PY_DEPTH.with(|depth| depth.set(depth.get() - 1));
 }
 
+// 💡 直接returnでも再帰の深さを確実に戻すガード
+pub struct PyDepthGuard;
+
+impl PyDepthGuard {
+    #[inline]
+    pub fn enter() -> Self {
+        py_enter();
+        PyDepthGuard
+    }
+}
+
+impl Drop for PyDepthGuard {
+    #[inline]
+    fn drop(&mut self) {
+        py_leave();
+    }
+}
+
 // 📌 数値変換
 // 💡 int（bool含む）かどうか
 #[inline]
@@ -1755,11 +1773,11 @@ pub fn py_subscript(obj: &Value, idx: &Value) -> Value {
                     if step == 1 {
                         // 💡 連続スライスはバイト範囲をそのまま複写する
                         if start >= stop {
-                            return v_string(String::new());
+                            return v_str("");
                         }
                         let byte_start = byte_range(start as usize).0;
                         let byte_end = byte_range(stop as usize - 1).1;
-                        return v_string(s[byte_start..byte_end].to_string());
+                        return v_str_slice(&s[byte_start..byte_end]);
                     }
                     let mut out = String::new();
                     for i in py_slice_indexes(slice, char_len) {
@@ -1769,7 +1787,28 @@ pub fn py_subscript(obj: &Value, idx: &Value) -> Value {
                     return v_string(out);
                 }
                 let (start, end) = byte_range(py_index_int(idx, char_len, "string"));
-                return v_string(s[start..end].to_string());
+                return v_str_slice(&s[start..end]);
+            }
+            // 💡 小さいASCII文字列はバイト添字で直接取る
+            if s.is_ascii() {
+                let len = s.len();
+                if let Value::Slice(slice) = idx {
+                    let (start, stop, step) = py_slice_indices(slice, len);
+                    if step == 1 {
+                        if start >= stop {
+                            return v_str("");
+                        }
+                        return v_str_slice(&s[start as usize..stop as usize]);
+                    }
+                    let bytes = s.as_bytes();
+                    let out: String = py_slice_indexes(slice, len)
+                        .into_iter()
+                        .map(|i| bytes[i] as char)
+                        .collect();
+                    return v_string(out);
+                }
+                let i = py_index_int(idx, len, "string");
+                return v_str_slice(&s[i..i + 1]);
             }
             // 💡 小さい文字列もVec<char>を作らず走査で取る
             let char_len = s.chars().count();
@@ -3029,10 +3068,15 @@ pub fn py_call(fn_value: &Value, args: &[Value], kwargs: &Kwargs) -> Value {
             )
         }
         _ => py_raise(
-            "TypeError",
-            &format!("'{}' object is not callable", py_type_name(fn_value)),
-        ),
-    }
+        "TypeError",
+        &format!("'{}' object is not callable", py_type_name(fn_value)),
+    ),
+}
+}
+
+#[inline]
+pub fn py_call_no_kw(fn_value: &Value, args: &[Value]) -> Value {
+    with_empty_kw(|kwargs| py_call(fn_value, args, kwargs))
 }
 
 // 💡 引数リスト構築（*展開を含む、Go版 pyArgPart 相当）

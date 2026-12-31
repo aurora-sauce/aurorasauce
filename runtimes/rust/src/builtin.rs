@@ -145,7 +145,7 @@ thread_local! {
         RefCell::new(HashMap::default());
     static PY_SYS_ARGV: RefCell<Vec<Value>> = RefCell::new(Vec::new());
     static PY_INIT_STATE: Cell<u8> = Cell::new(0); // 💡 0=未初期化 1=初期化中 2=完了
-    // 💡 組み込み参照の直接写像キャッシュ（64件、キー内容照合つき）。
+    // 💡 組み込み参照の直接写像キャッシュ（256件、キー内容照合つき）。
     // 💡 len()等は式の評価ごとに引かれる。登録し直しで世代を進める
     static PY_BUILTIN_CACHE: RefCell<BuiltinCache> = RefCell::new(BuiltinCache {
         generation: 0,
@@ -155,7 +155,7 @@ thread_local! {
 
 struct BuiltinCache {
     generation: u64,
-    entries: Box<[Option<(Rc<str>, u64, Option<Value>)>; 64]>,
+    entries: Box<[Option<(Rc<str>, u64, Option<Value>)>; 256]>,
 }
 
 // 💡 初期化が済んでいなければ組み込み表とモジュール表を組み立てる
@@ -206,7 +206,8 @@ pub fn py_mod_func(
 
 // 💡 組み込み値を引く
 pub fn py_builtin_lookup(name: &str) -> Option<Value> {
-    let index = fast_hash_str(name) & 63;
+    let h = fast_hash_str(name);
+    let index = (h ^ (h >> 16)) & 255;
     // 💡 キャッシュにある時点で初期化は済んでいる
     let cached = PY_BUILTIN_CACHE.with(|cache| {
         let cache = cache.borrow();

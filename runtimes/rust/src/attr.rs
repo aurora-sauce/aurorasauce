@@ -642,6 +642,113 @@ pub fn py_attr(obj: &Value, name: &str) -> Value {
     }
 }
 
+// 📌 メソッド呼び出し（bound methodのRc/クロージャ割当てを避ける）
+pub fn py_call_method(obj: &Value, name: &str, args: &[Value], kwargs: &Kwargs) -> Value {
+    match obj {
+        Value::Obj(x) => {
+            let (field, class) = {
+                let xx = x.borrow();
+                if let Some(v) = xx.fields.get(name) {
+                    (Some(v.clone()), None)
+                } else {
+                    (None, Some(xx.class.clone()))
+                }
+            };
+            if let Some(v) = field {
+                return py_call(&v, args, kwargs);
+            }
+            let class = class.unwrap();
+            if let Some(m) = py_find_method(&class, name) {
+                return match m.kind {
+                    "static" => (m.func)(v_none(), args, kwargs),
+                    "class" => (m.func)(Value::Class(class), args, kwargs),
+                    _ => (m.func)(obj.clone(), args, kwargs),
+                };
+            }
+            py_call(&py_attr(obj, name), args, kwargs)
+        }
+        Value::Class(x) => {
+            if let Some(m) = py_find_method(x, name) {
+                return match m.kind {
+                    "static" => (m.func)(v_none(), args, kwargs),
+                    "class" => (m.func)(obj.clone(), args, kwargs),
+                    _ => {
+                        if args.is_empty() {
+                            py_raise("TypeError", &format!("{}() missing self argument", name));
+                        }
+                        (m.func)(args[0].clone(), &args[1..], kwargs)
+                    }
+                };
+            }
+            py_call(&py_attr(obj, name), args, kwargs)
+        }
+        Value::Super(x) => {
+            for base in &x.class.bases {
+                if let Some(m) = py_find_method(base, name) {
+                    return (m.func)(x.self_value.clone(), args, kwargs);
+                }
+                if let Some(v) = py_find_class_var(base, name) {
+                    return py_call(&v, args, kwargs);
+                }
+            }
+            if name == "__init__" {
+                if let Value::Obj(o) = &x.self_value {
+                    o.borrow_mut()
+                        .fields
+                        .insert("args".to_string(), v_tuple(args.to_vec()));
+                }
+                return v_none();
+            }
+            py_attr_error(obj, name)
+        }
+        Value::Str(x) => {
+            if is_str_predicate(name) {
+                return v_bool(py_str_predicate_fast(x, name));
+            }
+            match py_str_method(x, name, args, kwargs) {
+                Some(r) => r,
+                None => {
+                    if name == "__class__" {
+                        py_call(&Value::Type(intern_str("str")), args, kwargs)
+                    } else {
+                        py_attr_error(obj, name)
+                    }
+                }
+            }
+        }
+        Value::List(x) => match py_list_method(x, name, args, kwargs) {
+            Some(r) => r,
+            None => py_attr_error(obj, name),
+        },
+        Value::Tuple(x) => match py_tuple_method(x, name, args) {
+            Some(r) => r,
+            None => py_attr_error(obj, name),
+        },
+        Value::Dict(x) => match py_dict_method(x, name, args, kwargs) {
+            Some(r) => r,
+            None => py_attr_error(obj, name),
+        },
+        Value::Set(x) => match py_set_method(x, name, args, kwargs) {
+            Some(r) => r,
+            None => py_attr_error(obj, name),
+        },
+        Value::Bytes(x) => match py_bytes_method(x, name, args, kwargs) {
+            Some(r) => r,
+            None => py_attr_error(obj, name),
+        },
+        Value::ByteArray(x) => match py_byte_array_method(x, name, args, kwargs) {
+            Some(r) => r,
+            None => py_attr_error(obj, name),
+        },
+        _ => py_call(&py_attr(obj, name), args, kwargs),
+    }
+}
+
+#[inline]
+pub fn py_call_method_no_kw(obj: &Value, name: &str, args: &[Value]) -> Value {
+    with_empty_kw(|kwargs| py_call_method(obj, name, args, kwargs))
+}
+
 // 📌 属性設定
 pub fn py_set_attr(obj: &Value, name: &str, value: Value) {
     match obj {

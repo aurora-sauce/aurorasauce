@@ -94,17 +94,18 @@ pub fn fast_hash_str(s: &str) -> usize {
 
 // 📌 文字列のインターン
 // 💡 文字列リテラル・メソッド名・短い計算結果は同じ内容が何度も
-// 💡 作られる。直接写像キャッシュ（128件、内容照合つき）に当たれば
+// 💡 作られる。直接写像キャッシュ（1024件、内容照合つき）に当たれば
 // 💡 Rcの参照カウント増加だけで済み、割当てと複写を避ける。
-// 💡 保持は最大128件で、衝突したら古い方を捨てるだけ（意味は不変）
+// 💡 保持は最大1024件で、衝突したら古い方を捨てるだけ（意味は不変）
 thread_local! {
-    static INTERNED: RefCell<Box<[Option<Rc<str>>; 128]>> =
+    static INTERNED: RefCell<Box<[Option<Rc<str>>; 1024]>> =
         RefCell::new(Box::new(std::array::from_fn(|_| None)));
 }
 
 // 💡 文字列をインターンする
 pub fn intern_str(s: &str) -> Rc<str> {
-    let index = fast_hash_str(s) & 127;
+    let h = fast_hash_str(s);
+    let index = (h ^ (h >> 16)) & 1023;
     INTERNED.with(|cache| {
         let mut cache = cache.borrow_mut();
         if let Some(held) = &cache[index] {
@@ -955,6 +956,16 @@ pub fn kw_get<'a>(kwargs: &'a Kwargs, name: &str) -> Option<&'a Value> {
     kwargs.iter().rev().find(|(k, _)| k == name).map(|(_, v)| v)
 }
 
+thread_local! {
+    static EMPTY_KW: Kwargs = Vec::new();
+}
+
+// 💡 キーワード引数なし呼び出しで空Vecを共有する
+#[inline]
+pub fn with_empty_kw<R>(f: impl FnOnce(&Kwargs) -> R) -> R {
+    EMPTY_KW.with(f)
+}
+
 // 💡 関数
 pub struct FuncData {
     pub name: Rc<str>,
@@ -1077,6 +1088,16 @@ pub fn v_string(s: String) -> Value {
         Value::Str(Rc::from(s.into_boxed_str()))
     }
 }
+#[inline]
+pub fn v_str_slice(s: &str) -> Value {
+    if s.is_empty() {
+        v_str("")
+    } else if s.len() <= 16 {
+        Value::Str(intern_str(s))
+    } else {
+        Value::Str(Rc::from(s))
+    }
+}
 pub fn v_bytes(data: Vec<u8>) -> Value {
     // 💡 Vecの割当てをそのままRcへ移して複写を避ける
     Value::Bytes(Rc::from(data.into_boxed_slice()))
@@ -1186,13 +1207,13 @@ pub fn signal_continue() -> ! {
 
 // 📌 モジュールグローバル表
 // 💡 生成コードのモジュール変数はここへ置く。参照は生成コードの
-// 💡 随所（式の評価ごと）に現れるため、直接写像キャッシュ（64件、
+// 💡 随所（式の評価ごと）に現れるため、直接写像キャッシュ（512件、
 // 💡 キー内容照合つき）を前に置く。g_setのたびに世代を進めて
 // 💡 キャッシュを無効化するので、書き換え後の参照も正しい
 struct GlobalsState {
     table: HashMap<String, Value, FastBuildHasher>,
     generation: u64,
-    cache: Box<[Option<(Rc<str>, u64, Value)>; 64]>,
+    cache: Box<[Option<(Rc<str>, u64, Value)>; 512]>,
 }
 
 thread_local! {
@@ -1205,7 +1226,8 @@ thread_local! {
 
 // 💡 グローバルを読む（無ければUnbound）
 pub fn g_get(key: &str) -> Value {
-    let index = fast_hash_str(key) & 63;
+    let h = fast_hash_str(key);
+    let index = (h ^ (h >> 16)) & 511;
     GLOBALS.with(|g| {
         let mut g = g.borrow_mut();
         if let Some((held, generation, value)) = &g.cache[index] {

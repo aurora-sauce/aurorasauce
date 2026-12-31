@@ -162,6 +162,81 @@ def collect_locals(body, params=()):
     return names
 
 
+def loop_crosses_try_with(stmts):
+    """💡 ループ内のbreak/continueがtry/with境界を越えるか判定する"""
+    def visit(nodes, in_boundary):
+        for node in nodes:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef,
+                                 ast.ClassDef)):
+                continue
+            if isinstance(node, (ast.Break, ast.Continue)):
+                if in_boundary:
+                    return True
+            elif isinstance(node, (ast.For, ast.AsyncFor, ast.While)):
+                # 💡 内側ループ自身のbreak/continueは外側へ影響しない
+                continue
+            elif isinstance(node, ast.Try):
+                if visit(node.body, True):
+                    return True
+                for handler in node.handlers:
+                    if visit(handler.body, True):
+                        return True
+                if visit(node.orelse, in_boundary or bool(node.finalbody)):
+                    return True
+                if visit(node.finalbody, in_boundary):
+                    return True
+            elif isinstance(node, (ast.With, ast.AsyncWith)):
+                if visit(node.body, True):
+                    return True
+            else:
+                for child in ast.iter_child_nodes(node):
+                    if isinstance(child, ast.stmt):
+                        if visit([child], in_boundary):
+                            return True
+        return False
+
+    return visit(stmts, False)
+
+
+def func_needs_signal(stmts):
+    """💡 関数内のreturnがtry/withまたはsignalループ境界を越えるか判定する"""
+    def visit(nodes, in_boundary):
+        for node in nodes:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef,
+                                 ast.ClassDef)):
+                continue
+            if isinstance(node, ast.Return):
+                if in_boundary:
+                    return True
+            elif isinstance(node, (ast.For, ast.AsyncFor, ast.While)):
+                loop_boundary = in_boundary or loop_crosses_try_with(node.body)
+                if visit(node.body, loop_boundary):
+                    return True
+                if visit(node.orelse, in_boundary):
+                    return True
+            elif isinstance(node, ast.Try):
+                if visit(node.body, True):
+                    return True
+                for handler in node.handlers:
+                    if visit(handler.body, True):
+                        return True
+                if visit(node.orelse, in_boundary or bool(node.finalbody)):
+                    return True
+                if visit(node.finalbody, in_boundary):
+                    return True
+            elif isinstance(node, (ast.With, ast.AsyncWith)):
+                if visit(node.body, True):
+                    return True
+            else:
+                for child in ast.iter_child_nodes(node):
+                    if isinstance(child, ast.stmt):
+                        if visit([child], in_boundary):
+                            return True
+        return False
+
+    return visit(stmts, False)
+
+
 class Generator:
     def __init__(self, module_name, tree):
         self.module = module_name
@@ -173,6 +248,9 @@ class Generator:
         self.module_scope = Scope("module")
         self.module_scope.locals = collect_locals(tree.body)
         self.prefix = ("init" if module_name == "__init__" else module_name)
+        self._in_direct_func = False
+        self._loop_mode = "signal"
+        self._loop_broke_var = None
 
     def emit(self, line=""):
         self.lines.append("    " * self.indent + line if line else "")
@@ -301,13 +379,24 @@ class Generator:
 
     def stmt_Return(self, node, scope):
         value = self.expr(node.value, scope) if node.value else "v_none()"
-        self.emit(f"signal_return({value});")
+        if self._in_direct_func:
+            self.emit(f"return {value};")
+        else:
+            self.emit(f"signal_return({value});")
 
     def stmt_Break(self, node, scope):
-        self.emit("signal_break();")
+        if self._loop_mode == "direct":
+            if self._loop_broke_var:
+                self.emit(f"{self._loop_broke_var} = true;")
+            self.emit("break;")
+        else:
+            self.emit("signal_break();")
 
     def stmt_Continue(self, node, scope):
-        self.emit("signal_continue();")
+        if self._loop_mode == "direct":
+            self.emit("continue;")
+        else:
+            self.emit("signal_continue();")
 
     def stmt_Assign(self, node, scope):
         value = self.expr(node.value, scope)
@@ -367,7 +456,12 @@ class Generator:
         """💡 ループ本体をクロージャ式にする"""
         temps_before = set(self.temps_defined)
         saved_lines, saved_indent = self.lines, self.indent
+        saved_ctl = (self._in_direct_func, self._loop_mode,
+                     self._loop_broke_var)
         self.lines, self.indent = [], 0
+        self._in_direct_func = False
+        self._loop_mode = "signal"
+        self._loop_broke_var = None
         self.emit("move || {")
         self.indent += 1
         self.stmts(body, scope)
@@ -375,6 +469,8 @@ class Generator:
         self.emit("}")
         code = "\n".join(self.lines)
         self.lines, self.indent = saved_lines, saved_indent
+        (self._in_direct_func, self._loop_mode,
+         self._loop_broke_var) = saved_ctl
         return self.wrap_captures(code, body, scope, temps_before)
 
     def stmt_While(self, node, scope):
@@ -383,13 +479,20 @@ class Generator:
             self.emit(f"let mut {broke} = false;")
         self.emit(f"while py_truthy(&{self.expr(node.test, scope)}) {{")
         self.indent += 1
-        code = self.new_temp("code")
-        closure = self.loop_body_closure(node.body, scope)
-        self.emit(f"let {code} = py_run_loop_body({closure});")
-        if node.orelse:
-            self.emit(f"if {code} == 1 {{ {broke} = true; break; }}")
+        if not loop_crosses_try_with(node.body):
+            saved_loop = (self._loop_mode, self._loop_broke_var)
+            self._loop_mode = "direct"
+            self._loop_broke_var = broke if node.orelse else None
+            self.stmts(node.body, scope)
+            self._loop_mode, self._loop_broke_var = saved_loop
         else:
-            self.emit(f"if {code} == 1 {{ break; }}")
+            code = self.new_temp("code")
+            closure = self.loop_body_closure(node.body, scope)
+            self.emit(f"let {code} = py_run_loop_body({closure});")
+            if node.orelse:
+                self.emit(f"if {code} == 1 {{ {broke} = true; break; }}")
+            else:
+                self.emit(f"if {code} == 1 {{ break; }}")
         self.indent -= 1
         self.emit("}")
         if node.orelse:
@@ -410,13 +513,20 @@ class Generator:
         item = self.new_temp("item")
         self.emit(f"let Some({item}) = py_iter_next(&{it}) else {{ break; }};")
         self.assign(node.target, item, scope)
-        code = self.new_temp("code")
-        closure = self.loop_body_closure(node.body, scope)
-        self.emit(f"let {code} = py_run_loop_body({closure});")
-        if node.orelse:
-            self.emit(f"if {code} == 1 {{ {broke} = true; break; }}")
+        if not loop_crosses_try_with(node.body):
+            saved_loop = (self._loop_mode, self._loop_broke_var)
+            self._loop_mode = "direct"
+            self._loop_broke_var = broke if node.orelse else None
+            self.stmts(node.body, scope)
+            self._loop_mode, self._loop_broke_var = saved_loop
         else:
-            self.emit(f"if {code} == 1 {{ break; }}")
+            code = self.new_temp("code")
+            closure = self.loop_body_closure(node.body, scope)
+            self.emit(f"let {code} = py_run_loop_body({closure});")
+            if node.orelse:
+                self.emit(f"if {code} == 1 {{ {broke} = true; break; }}")
+            else:
+                self.emit(f"if {code} == 1 {{ break; }}")
         self.indent -= 1
         self.emit("}")
         if node.orelse:
@@ -433,7 +543,12 @@ class Generator:
                             orelse=node.orelse, finalbody=[])
             temps_before = set(self.temps_defined)
             saved_lines, saved_indent = self.lines, self.indent
+            saved_ctl = (self._in_direct_func, self._loop_mode,
+                         self._loop_broke_var)
             self.lines, self.indent = [], 0
+            self._in_direct_func = False
+            self._loop_mode = "signal"
+            self._loop_broke_var = None
             self.emit("move || {")
             self.indent += 1
             self.stmt_Try(inner, scope)
@@ -441,6 +556,8 @@ class Generator:
             self.emit("}")
             body_code = "\n".join(self.lines)
             self.lines, self.indent = saved_lines, saved_indent
+            (self._in_direct_func, self._loop_mode,
+             self._loop_broke_var) = saved_ctl
             body_code = self.wrap_captures(
                 body_code, node.body + node.orelse +
                 [stmt for h in node.handlers for stmt in h.body],
@@ -463,7 +580,12 @@ class Generator:
             self.emit(f"let mut {handled} = false;")
         temps_before = set(self.temps_defined)
         saved_lines, saved_indent = self.lines, self.indent
+        saved_ctl = (self._in_direct_func, self._loop_mode,
+                     self._loop_broke_var)
         self.lines, self.indent = [], 0
+        self._in_direct_func = False
+        self._loop_mode = "signal"
+        self._loop_broke_var = None
         self.emit("move || {")
         self.indent += 1
         self.stmts(node.body, scope)
@@ -471,6 +593,8 @@ class Generator:
         self.emit("}")
         body_code = "\n".join(self.lines)
         self.lines, self.indent = saved_lines, saved_indent
+        (self._in_direct_func, self._loop_mode,
+         self._loop_broke_var) = saved_ctl
         body_code = self.wrap_captures(body_code, node.body, scope,
                                        temps_before)
         self.emit(f"let {result} = std::panic::catch_unwind("
@@ -507,7 +631,12 @@ class Generator:
                 # 💡 ハンドラ内の例外でも現在例外を戻す
                 temps_before = set(self.temps_defined)
                 saved_lines, saved_indent = self.lines, self.indent
+                saved_ctl = (self._in_direct_func, self._loop_mode,
+                             self._loop_broke_var)
                 self.lines, self.indent = [], 0
+                self._in_direct_func = False
+                self._loop_mode = "signal"
+                self._loop_broke_var = None
                 self.emit("move || {")
                 self.indent += 1
                 self.stmts(handler.body, scope)
@@ -515,6 +644,8 @@ class Generator:
                 self.emit("}")
                 handler_code = "\n".join(self.lines)
                 self.lines, self.indent = saved_lines, saved_indent
+                (self._in_direct_func, self._loop_mode,
+                 self._loop_broke_var) = saved_ctl
                 handler_code = self.wrap_captures(
                     handler_code, handler.body, scope, temps_before)
                 hresult = self.new_temp("hresult")
@@ -760,30 +891,48 @@ class Generator:
             self.emit(f"let v_{self_param} = cell(self_value.clone());")
         for name in sorted(fn_scope.locals - fn_scope.params):
             self.emit(f"let v_{name} = cell(v_unbound());")
-        temps_before = set(self.temps_defined)
-        saved2_lines, saved2_indent = self.lines, self.indent
-        self.lines, self.indent = [], 0
-        self.emit("move || {")
-        self.indent += 1
-        self.stmts(node.body, fn_scope)
-        self.indent -= 1
-        self.emit("}")
-        body_closure = "\n".join(self.lines)
-        self.lines, self.indent = saved2_lines, saved2_indent
-        # 💡 本体クロージャはローカルセルをすべて捕捉する
-        captures = [f"v_{name}" for name in sorted(fn_scope.locals)]
-        for name in sorted(set(re.findall(r"\bt\d+_[a-z_]+\b",
-                                          body_closure))):
-            if name in temps_before and name not in captures:
-                captures.append(name)
-        # 💡 外側スコープのセルも捕捉する
-        for name in self.free_cells(node.body, scope):
-            if name not in captures and \
-                    name[2:] not in fn_scope.locals:
-                captures.append(name)
-        clones = " ".join(f"let {name} = {name}.clone();"
-                          for name in captures)
-        self.emit(f"py_run_func({{ {clones} {body_closure} }})")
+        saved_ctl = (self._in_direct_func, self._loop_mode,
+                     self._loop_broke_var)
+        if not func_needs_signal(node.body):
+            self.emit("let _py_depth = PyDepthGuard::enter();")
+            self._in_direct_func = True
+            self._loop_mode = "signal"
+            self._loop_broke_var = None
+            self.stmts(node.body, fn_scope)
+            if not node.body or not isinstance(
+                node.body[-1], (ast.Return, ast.Raise)
+            ):
+                self.emit("v_none()")
+        else:
+            temps_before = set(self.temps_defined)
+            saved2_lines, saved2_indent = self.lines, self.indent
+            self.lines, self.indent = [], 0
+            self._in_direct_func = False
+            self._loop_mode = "signal"
+            self._loop_broke_var = None
+            self.emit("move || {")
+            self.indent += 1
+            self.stmts(node.body, fn_scope)
+            self.indent -= 1
+            self.emit("}")
+            body_closure = "\n".join(self.lines)
+            self.lines, self.indent = saved2_lines, saved2_indent
+            # 💡 本体クロージャはローカルセルをすべて捕捉する
+            captures = [f"v_{name}" for name in sorted(fn_scope.locals)]
+            for name in sorted(set(re.findall(r"\bt\d+_[a-z_]+\b",
+                                              body_closure))):
+                if name in temps_before and name not in captures:
+                    captures.append(name)
+            # 💡 外側スコープのセルも捕捉する
+            for name in self.free_cells(node.body, scope):
+                if name not in captures and \
+                        name[2:] not in fn_scope.locals:
+                    captures.append(name)
+            clones = " ".join(f"let {name} = {name}.clone();"
+                              for name in captures)
+            self.emit(f"py_run_func({{ {clones} {body_closure} }})")
+        (self._in_direct_func, self._loop_mode,
+         self._loop_broke_var) = saved_ctl
         code = "\n".join(self.lines)
         self.lines, self.indent = saved_lines, saved_indent
         return code
@@ -953,7 +1102,6 @@ class Generator:
                 return (f"py_super_of(&{self.load_name(scope.class_name, scope)}, "
                         f"&cell_load(&v_{scope.self_name}, "
                         f"{rust_str(scope.self_name)}))")
-        fn = self.expr(node.func, scope)
         if any(isinstance(a, ast.Starred) for a in node.args):
             parts = []
             for a in node.args:
@@ -961,12 +1109,27 @@ class Generator:
                     parts.append(f"ArgPart::Star({self.expr(a.value, scope)})")
                 else:
                     parts.append(f"ArgPart::Arg({self.expr(a, scope)})")
-            args = f"py_arg_list(vec![{', '.join(parts)}])"
+            args = f"&py_arg_list(vec![{', '.join(parts)}])"
         elif node.args:
-            args = ("vec![" +
+            args = ("&[" +
                     ", ".join(self.expr(a, scope) for a in node.args) + "]")
         else:
-            args = "Vec::new()"
+            args = "&[]"
+        if isinstance(node.func, ast.Attribute):
+            obj = self.expr(node.func.value, scope)
+            name = rust_str(node.func.attr)
+            if node.keywords:
+                pairs = []
+                for kw in node.keywords:
+                    if kw.arg is None:
+                        pairs.append(f"(None, {self.expr(kw.value, scope)})")
+                    else:
+                        pairs.append(f"(Some({rust_str(kw.arg)}), "
+                                     f"{self.expr(kw.value, scope)})")
+                kwargs = f"py_kwargs(vec![{', '.join(pairs)}])"
+                return f"py_call_method(&{obj}, {name}, {args}, &{kwargs})"
+            return f"py_call_method_no_kw(&{obj}, {name}, {args})"
+        fn = self.expr(node.func, scope)
         if node.keywords:
             pairs = []
             for kw in node.keywords:
@@ -976,9 +1139,8 @@ class Generator:
                     pairs.append(f"(Some({rust_str(kw.arg)}), "
                                  f"{self.expr(kw.value, scope)})")
             kwargs = f"py_kwargs(vec![{', '.join(pairs)}])"
-        else:
-            kwargs = "Vec::new()"
-        return f"py_call(&{fn}, &{args}, &{kwargs})"
+            return f"py_call(&{fn}, {args}, &{kwargs})"
+        return f"py_call_no_kw(&{fn}, {args})"
 
     def expr_BinOp(self, node, scope):
         op = BINOPS[type(node.op)]
