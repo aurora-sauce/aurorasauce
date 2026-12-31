@@ -4,10 +4,7 @@
 
 ## [Unreleased]
 
-- ドキュメントを日本語正本へ統一した: `CONTRIBUTING.md`・`SECURITY.md` は日本語版を正本ファイル名、英語版を `.en.md` とし、言語切替・参照リンクを更新した（旧 `.ja.md` は廃止）
-
 ### 追加
-- 📌 READMEを日本語正本に統一した（日本語を `README.md`、英語を `README.en.md` とし、相互リンクと参照を更新）。
 
 - 🍅 Python不要の単体実行系 `asl-go`（Go、標準ライブラリのみ、
   静的リンク）を `runtimes/go/` に追加した。言語コア
@@ -15,17 +12,40 @@
   基本組み込み）に対応し、examples代表8件でPython版と出力一致を
   確認済み。対応・未対応範囲は `runtimes/go/README.md` に明記。
   リリース時は単体バイナリ4種をGitHub Releaseへ添付する
+- 🔗 Markdown相対リンク切れ検査 `scripts/check_links.py` と
+  そのテストを追加し、CIにドキュメントジョブと `asl-go` の
+  Goジョブ（vet・テスト・単体バイナリのビルド確認）を追加した
+- 📝 次回リリースノートの下書き `docs/release-notes-next.md` を
+  追加し、リリースワークフローが `docs/release-notes-vX.Y.Z.md`
+  をRelease本文に使えるようにした
 
 ### 変更
 
+- 📌 ドキュメントを日本語正本へ統一した。README・CONTRIBUTING・
+  SECURITY・examples/README は日本語版を正本ファイル名、英語版を
+  `.en.md` とし、言語切替・参照リンクを更新した（旧 `.ja.md` は
+  廃止）。Issue / PRテンプレートとワークフロー名も日本語化した。
+  PyPIの説明文は日本語READMEが表示される
 - 🧩 巨大ファイル `src/asl/evaluator.py`（約1.4MB）を担当ごとの
   ミックスインモジュール `src/asl/_evaluator_*.py`（23ファイル）へ
   分割した。メソッド本文と公開API・import互換は変えていない
-- 📦 PyPI公開（2.70.1）に伴い、README（英日）の導入案内を
-  `python -m pip install aurora-sauce-language` 形式へ切り替えた
-  （git形式は開発版向けの注記として残した）
-- 📦 PUBLISHING.mdのVS Codeマーケットプレイス節を、PAT前提から
-  Trusted Publishing（OIDC）方式へ整合させた
+- 📦 PyPI公開（2.70.1）とVS Codeマーケットプレイス公開
+  （`i-mabu.aurorasauce` 0.1.1）に伴い、README（日本語正本・
+  英語版）の導入案内と `PUBLISHING.md` を公開済みの実態へ
+  切り替えた（Trusted Publishing方式、VSIXは0.1.1）
+- ⚙️ 依存関係とCIを最新化した。開発依存ロックの `coverage` を
+  7.18.1 へ更新（他は最新と一致を確認）、`actions/setup-go` を
+  v7 へ上げてGoの版は `runtimes/go/go.mod`（Go 1.26）を正本とし、
+  DependabotにGoモジュール（`runtimes/go`）を追加した。
+  `.editorconfig` / `.gitattributes` を追加し、sdist同梱文書を
+  日本語正本構成へ合わせた（分離済み `editors/` の参照を削除）
+
+### 修正
+
+- 🚀 リリースワークフローで、wheel / sdist作成前に `dist/` を
+  消していたため `asl-go` 単体バイナリ4種が消え、チェックサム
+  作成とRelease添付が失敗する不具合を修正した。成果物確認に
+  単体バイナリ4種の存在検査も追加した
 
 ## v2.70.1（2026-12-30）
 

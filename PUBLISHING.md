@@ -1,57 +1,41 @@
 # 🚀 公開手順（PyPI / VS Code マーケットプレイス）
 
-公開できる形までは整えてあります。実際のアカウント作成と認証は
-プロジェクト所有者の手作業です。秘密値（トークン等）はチャットや
+本体と VS Code 拡張は公開済みです。この文書は公開状態の正本と、
+次回以降の公開手順をまとめます。秘密値（トークン等）はチャットや
 リポジトリに書かず、各サービスの画面と Secure Vault 等で扱って
-ください。
+ください。リリース全体の手順は [RELEASE.md](RELEASE.md) です。
 
 ## 📦 PyPI（`aurora-sauce-language`）
 
-1. https://pypi.org でアカウントを作り、2 要素認証を有効にする
-2. プロジェクト名 `aurora-sauce-language` が使えるか確認する
-   （使えない場合は `pyproject.toml` の `name` を変える）
-3. PyPI の画面で Trusted Publisher（GitHub Actions 連携）を登録する
-   と、トークンなしで公開できる。登録先は
-   `aurora-sauce/aurorasauce`、ワークフローは
-   `.github/workflows/publish.yml`、Environment は `pypi`
-   （ワークフローは追加済み。タグ `v*` の push で自動実行）
-4. ⚠️ Trusted Publisher の登録が済むまでは、版タグ
-   （`v*`）を push しないでください。未登録のままタグを打つと
-   公開ワークフローが認証で失敗します
-5. 公開後は `python -m pip install aurora-sauce-language` で
-   入ることを確認し、README（英日）と公式サイトの導入手順を
-   その形へ切り替える
-
-手元から公開する場合は、ビルド済み wheel / sdist を
-`python -m twine upload dist/*` で送る（twine は開発依存に
-入れていないので、公開時だけ入れる）。
+- 状態: 公開済み（2026-12-30 に `2.70.1` を公開）。
+  `python -m pip install aurora-sauce-language` で入ります。
+- 公開経路: 版タグ `v*` の push で
+  `.github/workflows/publish.yml` が Trusted Publisher（OIDC、
+  Environment `pypi`）で自動公開します。トークンは不要です。
+- 次回公開時は、タグと `pyproject.toml` の版が一致していることを
+  ワークフローが検査してから公開します。公開済みの版は
+  上書きできないため、問題があれば次のパッチ版で直します。
+- README は日本語正本（`README.md`）が PyPI の説明文として
+  表示されます。英語版は `README.en.md` です。
 
 ## 🧩 VS Code マーケットプレイス（`i-mabu.aurorasauce`）
 
-公開は Trusted Publishing（OIDC）方式です。PAT・Azure DevOps
-組織・`VSCE_PAT` Secretは不要です。
+- 状態: 公開済み（2026-12-30 に `0.1.1` を公開し、検索表示を
+  確認済み）。拡張の正本は分離先リポジトリ
+  `aurora-sauce/vscode-aurorasauce` です。
+- 公開経路: Trusted Publishing（OIDC）方式です。PAT・Azure
+  DevOps 組織・`VSCE_PAT` Secret は不要です。拡張リポジトリの
+  Actions →「Publish VS Code extension」→ Run workflow で、
+  テスト → VSIX 作成 → `npx @vscode/vsce publish --oidc` の順に
+  実行します。
+- VSIX は拡張リポジトリの GitHub Release でも配布します
+  （「拡張機能: VSIX からインストール...」で導入可能）。
 
-### 初回だけの手作業
+## 🔍 公開後の確認
 
-1. https://marketplace.visualstudio.com/manage で発行者
-   （publisher）を作る。分離先リポジトリ
-   `aurora-sauce/vscode-aurorasauce` の `package.json` の
-   `publisher` は `i-mabu` にしてあるので、同じ ID で作る
-2. Marketplaceのpublisher管理画面で Trusted Publishing
-   ポリシーを登録する
-   - Owner: `aurora-sauce`
-   - Repository name: `vscode-aurorasauce`
-   - Workflow name: `publish-vscode.yml`
-
-### 公開のしかた
-
-- 拡張リポジトリの Actions →「Publish VS Code extension」→
-  Run workflow で実行する。テスト→VSIX作成→
-  `npx @vscode/vsce publish --oidc`（OIDC、Trusted
-  Publishing）の順
-- 公開後は README（英日）と公式サイトへマーケットプレイスの
-  リンクを足す
-
-公開しなくても、拡張リポジトリ
-（`aurora-sauce/vscode-aurorasauce`）の GitHub Release の
-VSIX を「拡張機能: VSIX からインストール...」で入れられます。
+- PyPI: まっさらな環境へ入れて `asl --version` が新しい版を
+  出すこと、説明文（日本語 README）が崩れていないこと。
+- マーケットプレイス: 公開ページと検索で拡張が見つかること、
+  README の版表記が新しい版になっていること。
+- 公式サイト（`aurora-sauce/aurorasauce-site`）の版表記と
+  導入案内が新しい版に追随していること。

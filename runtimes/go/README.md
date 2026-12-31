@@ -11,7 +11,7 @@ Go標準ライブラリのみで実装し、静的リンクしたバイナリ1�
 ./asl-go-linux-amd64 run examples/hello.asl
 ./asl-go-linux-amd64 --version
 
-# ソースからビルドする場合（Go 1.24+）
+# ソースからビルドする場合（Go 1.26+）
 cd runtimes/go
 CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o asl-go .
 ./asl-go run ../../examples/hello.asl

@@ -130,13 +130,23 @@ distributed as wheel / sdist files on
 [GitHub Releases](https://github.com/aurora-sauce/aurorasauce/releases).
 To install a development build from git instead, use
 `python -m pip install "git+https://github.com/aurora-sauce/aurorasauce.git@main"`.
-The VS Code extension is distributed as a VSIX on the
+The VS Code extension is on the
+[Marketplace](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce)
+and as a VSIX on the
 [extension repository's releases](https://github.com/aurora-sauce/vscode-aurorasauce/releases);
 see [PUBLISHING.md](PUBLISHING.md) for the publishing procedure.
+A standalone `asl-go` binary (Go, statically linked, language core)
+is attached to [GitHub Releases](https://github.com/aurora-sauce/aurorasauce/releases)
+for running `.asl` files without Python; see
+[runtimes/go/README.md](runtimes/go/README.md) for its scope
+(the Python implementation remains canonical).
 
 ## 🧩 Editor support
 
-- VS Code: install `aurorasauce-vscode-0.1.0.vsix` from the
+- VS Code: install from the
+  [Marketplace](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce)
+  (`i-mabu.aurorasauce`), or install `aurorasauce-vscode-0.1.1.vsix`
+  from the
   [extension repository's GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases)
   (**Extensions: Install from VSIX...**) for highlighting,
   snippets, completion, hover, diagnostics via `asl check`,

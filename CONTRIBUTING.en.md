@@ -3,7 +3,9 @@
 [English](CONTRIBUTING.en.md) | [日本語](CONTRIBUTING.md)
 
 This project follows the unified development workflow shared across the
-maintainer's repositories (the standard set by aegis-app/aegis-bot).
+maintainer's repositories. Japanese is the canonical documentation
+language; English versions use the `.en.md` suffix
+(`README.md` / `README.en.md`, etc.).
 
 ## Development workflow
 
@@ -80,6 +82,7 @@ Types in use: `feat`, `fix`, `docs`, `test`, `chore`, `refactor`.
 
 ## Releases
 
-Releases are cut from `main`: bump the version in `pyproject.toml`,
-tag `vX.Y.Z`, and publish a GitHub Release with the built wheel and
-sdist attached.
+Releases are cut from `main`. See [RELEASE.md](RELEASE.md) for the
+canonical procedure (version sync, GPG-signed tag, automation after
+the tag push, and recovery) and [PUBLISHING.md](PUBLISHING.md) for
+the PyPI / VS Code Marketplace publishing state.

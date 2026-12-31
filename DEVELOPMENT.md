@@ -13,6 +13,11 @@
 
 README に記載された標準検証コマンドを、変更前後で実行してください。依存関係を更新した場合は lockfile の差分もレビューします。
 
+- 本体: `python scripts/verify.py`（テスト・Lint・依存関係監査・Build）
+- ドキュメント: `python scripts/check_links.py`（Markdown 相対リンク切れ検査）
+- 単体実行系: `cd runtimes/go && go vet ./... && go test ./...`
+  （Go の版は `runtimes/go/go.mod` が正本）
+
 ## 🌿 ブランチ
 
 ```text

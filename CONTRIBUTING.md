@@ -3,7 +3,8 @@
 [English](CONTRIBUTING.en.md) | [日本語](CONTRIBUTING.md)
 
 このプロジェクトは、管理者のリポジトリ群で共通の統一開発ワークフローに
-従います（aegis-app/aegis-bot が定めた標準）。
+従います。ドキュメントは日本語を正本とし、英語版は `.en.md` とします
+（`README.md` / `README.en.md` など）。
 
 ## 開発ワークフロー
 
@@ -36,8 +37,8 @@ chore: update CI actions
 ## プロジェクトのルール
 
 - 実装とテストは同じ変更に入れます。言語の変更では `ARCHITECTURE.md`
-  （言語仕様）、サンプル、README 英日両方（`README.md` /
-  `README.md`）も同じプルリクエストで更新します。
+  （言語仕様）、サンプル、README 日本語正本と英語版（`README.md` /
+  `README.en.md`）も同じプルリクエストで更新します。
 - ユーザー向けメッセージは日本語で、既存の出力が絵文字を使っている
   箇所では意味のある絵文字を付けます。実行時エラーでユーザーに
   トレースバックを見せません。
@@ -76,6 +77,7 @@ chore: update CI actions
 
 ## リリース
 
-リリースは `main` から切ります。`pyproject.toml` のバージョンを上げ、
-`vX.Y.Z` タグを打ち、ビルドした wheel と sdist を添付して
-GitHub Release を公開します。
+リリースは `main` から切ります。手順の正本は [RELEASE.md](RELEASE.md)
+（版表記のそろえ方、GPG 署名タグ、タグ push 後の自動化、失敗時の
+戻し方）で、PyPI / VS Code マーケットプレイスの公開状態は
+[PUBLISHING.md](PUBLISHING.md) にまとめています。

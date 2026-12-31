@@ -42,8 +42,10 @@ python -m pip install "git+https://github.com/aurora-sauce/aurorasauce.git@main"
 
 ## 🧩 エディタ支援
 
-- VS Code: [拡張リポジトリの GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases) の
-  `aurorasauce-vscode-0.1.0.vsix` を
+- VS Code: [マーケットプレイス](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce)
+  （`i-mabu.aurorasauce`）から入れるか、
+  [拡張リポジトリの GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases) の
+  `aurorasauce-vscode-0.1.1.vsix` を
   「拡張機能: VSIX からインストール...」で入れると、ハイライト・
   スニペット・補完・ホバー・`asl check` による診断・整形・
   ドキュメントシンボルが使えます
@@ -53,9 +55,16 @@ python -m pip install "git+https://github.com/aurora-sauce/aurorasauce.git@main"
   `asl format --write ファイル...` でその場で書き換え
 
 本体は [PyPI](https://pypi.org/project/aurora-sauce-language/) で
-公開しています。VS Code拡張は拡張リポジトリのReleaseからVSIXで
-入手できます。公開手順は [PUBLISHING.md](PUBLISHING.md) を
-見てください。
+公開しています。VS Code拡張はマーケットプレイスと拡張リポジトリの
+Release（VSIX）で入手できます。公開手順は
+[PUBLISHING.md](PUBLISHING.md) を見てください。
+
+Pythonを入れずに実行したい場合は、単体実行系 `asl-go`
+（Go製・静的リンク、言語コア対応）も
+[GitHub Release](https://github.com/aurora-sauce/aurorasauce/releases)
+へ添付します。対応・未対応範囲は
+[runtimes/go/README.md](runtimes/go/README.md) を見てください
+（全組み込みはPython版が正本です）。
 
 サンプルの目的別読み順は
 [examples/README.md](examples/README.md) にあります（179 件）。

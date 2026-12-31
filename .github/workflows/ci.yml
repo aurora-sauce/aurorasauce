@@ -61,3 +61,45 @@ jobs:
         run: python -m pip install -e . --no-deps --no-build-isolation
       - name: 🧪 一括検証（テスト・カバレッジ・Lint・依存関係監査・Build）
         run: python scripts/verify.py
+
+  go-runtime:
+    name: 🐹 asl-go 単体実行系テスト・ビルド
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 📥 ソース取得
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 🐹 Go セットアップ（go.mod が版の正本）
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: runtimes/go/go.mod
+          cache-dependency-path: runtimes/go/go.mod
+      - name: 🧪 asl-go テスト・vet
+        working-directory: runtimes/go
+        run: |
+          go vet ./...
+          go test ./...
+      - name: 📦 asl-go 単体バイナリのビルド確認
+        working-directory: runtimes/go
+        run: |
+          CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o /tmp/asl-go .
+          /tmp/asl-go --version
+          /tmp/asl-go run ../../examples/hello.asl
+
+  docs:
+    name: 📝 ドキュメント相対リンク検査
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 📥 ソース取得
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 🐍 Python セットアップ
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: 🔗 Markdown 相対リンク切れ検査
+        run: python scripts/check_links.py

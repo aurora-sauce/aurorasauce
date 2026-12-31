@@ -1,0 +1,9 @@
+# 📌 改行コードの正本（Windows でも LF を保つ。bat のみ CRLF）
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.ico binary
+*.vsix binary
+*.whl binary
+*.tar.gz binary

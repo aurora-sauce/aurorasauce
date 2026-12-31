@@ -8,7 +8,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "aurora-sauce-language"
 version = "2.70.1"
-description = "Aurora Sauce Language, a cooking-themed programming language for learning"
+description = "オーロラソースをテーマにした学習用プログラミング言語（Aurora Sauce Language）"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
@@ -24,10 +24,12 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Topic :: Software Development :: Interpreters",
+    "Natural Language :: Japanese",
+    "Operating System :: OS Independent",
 ]
 dependencies = []
 
-keywords = ["programming-language", "interpreter", "learning", "cooking"]
+keywords = ["programming-language", "interpreter", "learning", "cooking", "japanese"]
 
 [project.urls]
 Homepage = "https://aurorasauce.vercel.app/"

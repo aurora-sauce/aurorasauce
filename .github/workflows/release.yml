@@ -1,5 +1,5 @@
 # 📌 タグpushでテスト→wheel/sdist→SHA256SUMS→GitHub Releaseを作成する
-name: Release
+name: 🚀 リリース（GitHub Release）
 
 on:
   push:
@@ -48,10 +48,11 @@ jobs:
         run: python -m pip install -e . --no-deps --no-build-isolation
       - name: 🧪 一括検証（テスト・Lint・監査・Build）
         run: python scripts/verify.py
-      - name: 🐹 Go セットアップ（単体実行系）
-        uses: actions/setup-go@v6
+      - name: 🐹 Go セットアップ（単体実行系、go.mod が版の正本）
+        uses: actions/setup-go@v7
         with:
-          go-version: "1.24"
+          go-version-file: runtimes/go/go.mod
+          cache-dependency-path: runtimes/go/go.mod
       # 📦 Python不要の単体バイナリ（静的リンク、標準ライブラリのみ）
       - name: 📦 asl-go 単体バイナリを作成
         run: |
@@ -63,11 +64,11 @@ jobs:
             GOOS=$os GOARCH=$arch CGO_ENABLED=0 go build -trimpath \
               -ldflags='-s -w' -o "../../dist/asl-go-$os-$arch$ext" .
           done
-      # 📦 wheelとsdistを作り、チェックサムを添える
+      # 📦 wheelとsdistを作り、単体バイナリと合わせてチェックサムを添える
       # 💡 VSIXは拡張リポジトリ（vscode-aurorasauce）のReleaseで配る
+      # ⚠️ dist/ は asl-go バイナリも入っているため、ここで消さない
       - name: 📦 wheelとsdistを作成
         run: |
-          rm -rf dist
           python -I -m build --wheel --sdist --outdir dist .
           cd dist && sha256sum *.whl *.tar.gz asl-go-* > SHA256SUMS && cat SHA256SUMS
       # 💡 成果物がそろっていなければ公開前に止める
@@ -77,13 +78,23 @@ jobs:
           import glob
           wheels = glob.glob("dist/*.whl")
           sdists = glob.glob("dist/*.tar.gz")
+          binaries = glob.glob("dist/asl-go-*")
           assert len(wheels) == 1 and len(sdists) == 1, (wheels, sdists)
-          print("artifacts ok:", wheels[0], sdists[0])
+          assert len(binaries) == 4, binaries
+          print("artifacts ok:", wheels[0], sdists[0], sorted(binaries))
           PY
       - name: 🚀 GitHub Releaseを作成
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$TAG" dist/*.whl dist/*.tar.gz dist/asl-go-* dist/SHA256SUMS \
-            --title "$TAG" --generate-notes
+          # 💡 docs/release-notes-<tag>.md があればそれを本文に使う
+          #    （下書きは docs/release-notes-next.md。手順は RELEASE.md）
+          notes="docs/release-notes-${TAG}.md"
+          if [ -f "$notes" ]; then
+            gh release create "$TAG" dist/*.whl dist/*.tar.gz dist/asl-go-* dist/SHA256SUMS \
+              --title "$TAG" --notes-file "$notes"
+          else
+            gh release create "$TAG" dist/*.whl dist/*.tar.gz dist/asl-go-* dist/SHA256SUMS \
+              --title "$TAG" --generate-notes
+          fi

@@ -1,7 +1,6 @@
-# 📌 タグpushでPyPIへ公開する（Trusted Publisher前提）
-# ⚠️ PyPI側のTrusted Publisher登録が済むまではタグを打たないこと
-#    （未登録のまま実行すると認証で失敗する。手順はPUBLISHING.md）
-name: Publish to PyPI
+# 📌 タグpushでPyPIへ公開する（Trusted Publisher前提、登録済み）
+# 💡 公開状態と手順はPUBLISHING.md、リリース全体はRELEASE.md
+name: 🚀 PyPIへ公開
 
 on:
   push:

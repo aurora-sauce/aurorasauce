@@ -1,6 +1,7 @@
 # 📦 sdist にサンプルを含める（wheel には入れない）。
 recursive-include examples *.asl
-# 📦 sdist にエディタ支援と公開手順も含める。
-recursive-include editors *.json *.js *.md
-include PUBLISHING.md
+# 📦 sdist に日本語正本ドキュメントと英語版・公開手順も含める。
+include README.en.md CHANGELOG.md CONTRIBUTING.md CONTRIBUTING.en.md
+include SECURITY.md SECURITY.en.md RELEASE.md PUBLISHING.md
 include examples/README.md examples/README.en.md
+include runtimes/go/README.md
