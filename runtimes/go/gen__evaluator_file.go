@@ -217,8 +217,10 @@ func aslInit__evaluator_file() {
 							pyCurrentExc = append(pyCurrentExc, t17_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							v_error = t17_exc
+							defer func() {
+								v_error = pyUnbound
+							}()
 							pyRaise(pyCall(pyLoadGlobal(asl__evaluator_file_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": ", pyFStrValue(v_name, 0, ""), " のフォルダを確かめられません (", pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""), ")")}, nil))
-							v_error = pyUnbound
 							return
 						}
 						panic(t17_exc)
@@ -246,7 +248,6 @@ func aslInit__evaluator_file() {
 							pyCurrentExc = append(pyCurrentExc, t19_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							panic(pyReturnSignal{value: false})
-							return
 						}
 						panic(t19_exc)
 					}()
@@ -264,7 +265,6 @@ func aslInit__evaluator_file() {
 							pyCurrentExc = append(pyCurrentExc, t21_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							panic(pyReturnSignal{value: false})
-							return
 						}
 						panic(t21_exc)
 					}()
@@ -399,8 +399,10 @@ func aslInit__evaluator_file() {
 							pyCurrentExc = append(pyCurrentExc, t28_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							v_error = t28_exc
+							defer func() {
+								v_error = pyUnbound
+							}()
 							pyRaise(pyCall(pyLoadGlobal(asl__evaluator_file_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": ", pyFStrValue(pyCall(pyAttr(v_self, "_file_error"), []any{"更新日時を読めません", pyLoadLocal(v_path_text, "path_text"), pyLoadLocal(v_error, "error")}, nil), 0, ""))}, nil))
-							v_error = pyUnbound
 							return
 						}
 						panic(t28_exc)
@@ -424,8 +426,10 @@ func aslInit__evaluator_file() {
 							pyCurrentExc = append(pyCurrentExc, t30_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							v_error = t30_exc
+							defer func() {
+								v_error = pyUnbound
+							}()
 							pyRaise(pyCall(pyLoadGlobal(asl__evaluator_file_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": ", pyFStrValue(pyCall(pyAttr(v_self, "_file_error"), []any{"削除できません", pyLoadLocal(v_path_text, "path_text"), pyLoadLocal(v_error, "error")}, nil), 0, ""))}, nil))
-							v_error = pyUnbound
 							return
 						}
 						panic(t30_exc)
@@ -446,8 +450,10 @@ func aslInit__evaluator_file() {
 							pyCurrentExc = append(pyCurrentExc, t32_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							v_error = t32_exc
+							defer func() {
+								v_error = pyUnbound
+							}()
 							pyRaise(pyCall(pyLoadGlobal(asl__evaluator_file_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": ", pyFStrValue(pyCall(pyAttr(v_self, "_file_error"), []any{"大きさを読めません", pyLoadLocal(v_path_text, "path_text"), pyLoadLocal(v_error, "error")}, nil), 0, ""))}, nil))
-							v_error = pyUnbound
 							return
 						}
 						panic(t32_exc)
@@ -469,8 +475,10 @@ func aslInit__evaluator_file() {
 							pyCurrentExc = append(pyCurrentExc, t34_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							v_error = t34_exc
+							defer func() {
+								v_error = pyUnbound
+							}()
 							pyRaise(pyCall(pyLoadGlobal(asl__evaluator_file_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": ", pyFStrValue(pyCall(pyAttr(v_self, "_file_error"), []any{"読めません", pyLoadLocal(v_path_text, "path_text"), pyLoadLocal(v_error, "error")}, nil), 0, ""))}, nil))
-							v_error = pyUnbound
 							return
 						}
 						panic(t34_exc)
@@ -515,8 +523,10 @@ func aslInit__evaluator_file() {
 						pyCurrentExc = append(pyCurrentExc, t38_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t38_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						pyRaise(pyCall(pyLoadGlobal(asl__evaluator_file_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": ", pyFStrValue(pyCall(pyAttr(v_self, "_file_error"), []any{"書けません", pyLoadLocal(v_path_text, "path_text"), pyLoadLocal(v_error, "error")}, nil), 0, ""))}, nil))
-						v_error = pyUnbound
 						return
 					}
 					panic(t38_exc)
@@ -678,8 +688,10 @@ func aslInit__evaluator_file() {
 						pyCurrentExc = append(pyCurrentExc, t58_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t58_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						pyRaise(pyCall(pyLoadGlobal(asl__evaluator_file_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": ", pyFStrValue(pyCall(pyAttr(v_self, "_file_error"), []any{"書けません", v_path_text, pyLoadLocal(v_error, "error")}, nil), 0, ""))}, nil))
-						v_error = pyUnbound
 						return
 					}
 					panic(t58_exc)
@@ -775,8 +787,10 @@ func aslInit__evaluator_file() {
 						pyCurrentExc = append(pyCurrentExc, t67_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t67_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						pyRaise(pyCall(pyLoadGlobal(asl__evaluator_file_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": フォルダの一覧を読めません: ", pyFStrValue(v_path_text, 0, ""), " (", pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""), ")")}, nil))
-						v_error = pyUnbound
 						return
 					}
 					panic(t67_exc)
@@ -858,8 +872,10 @@ func aslInit__evaluator_file() {
 						pyCurrentExc = append(pyCurrentExc, t72_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t72_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						pyRaise(pyCall(pyLoadGlobal(asl__evaluator_file_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": ", pyFStrValue(pyCall(pyAttr(v_self, "_folder_error"), []any{v_path_text, pyLoadLocal(v_error, "error")}, nil), 0, ""))}, nil))
-						v_error = pyUnbound
 						return
 					}
 					panic(t72_exc)
@@ -902,8 +918,10 @@ func aslInit__evaluator_file() {
 						pyCurrentExc = append(pyCurrentExc, t75_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t75_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						pyRaise(pyCall(pyLoadGlobal(asl__evaluator_file_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": ", pyFStrValue(pyCall(pyAttr(v_self, "_file_error"), []any{"用意できません", v_path_text, pyLoadLocal(v_error, "error")}, nil), 0, ""))}, nil))
-						v_error = pyUnbound
 						return
 					}
 					panic(t75_exc)
@@ -943,8 +961,10 @@ func aslInit__evaluator_file() {
 						pyCurrentExc = append(pyCurrentExc, t78_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t78_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						pyRaise(pyCall(pyLoadGlobal(asl__evaluator_file_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": ", pyFStrValue(pyCall(pyAttr(v_self, "_folder_error"), []any{v_path_text, pyLoadLocal(v_error, "error")}, nil), 0, ""))}, nil))
-						v_error = pyUnbound
 						return
 					}
 					panic(t78_exc)
@@ -989,6 +1009,9 @@ func aslInit__evaluator_file() {
 						pyCurrentExc = append(pyCurrentExc, t81_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t81_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						func() {
 							defer func() {
 								t83_exc := recover()
@@ -1009,7 +1032,6 @@ func aslInit__evaluator_file() {
 							pyRaise(pyCall(pyLoadGlobal(asl__evaluator_file_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": フォルダを削除できません（中身があります）: ", pyFStrValue(v_path_text, 0, ""))}, nil))
 						}
 						pyRaise(pyCall(pyLoadGlobal(asl__evaluator_file_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": フォルダを削除できません: ", pyFStrValue(v_path_text, 0, ""), " (", pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""), ")")}, nil))
-						v_error = pyUnbound
 						return
 					}
 					panic(t81_exc)
@@ -1175,8 +1197,10 @@ func aslInit__evaluator_file() {
 										pyCurrentExc = append(pyCurrentExc, t111_exc)
 										defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 										v_error = t111_exc
+										defer func() {
+											v_error = pyUnbound
+										}()
 										_ = pyCall(pyLoadLocal(v__fail, "_fail"), []any{pyLoadLocal(v_error, "error")}, nil)
-										v_error = pyUnbound
 										return
 									}
 									panic(t111_exc)
@@ -1585,7 +1609,6 @@ func aslInit__evaluator_file() {
 							pyCurrentExc = append(pyCurrentExc, t137_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							panic(pyReturnSignal{value: false})
-							return
 						}
 						panic(t137_exc)
 					}()
@@ -1860,8 +1883,10 @@ func aslInit__evaluator_file() {
 						pyCurrentExc = append(pyCurrentExc, t147_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t147_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						pyRaise(pyCall(pyLoadGlobal(asl__evaluator_file_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": フォルダの一覧を読めません: ", pyFStrValue(v_path_text, 0, ""), " (", pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""), ")")}, nil))
-						v_error = pyUnbound
 						return
 					}
 					panic(t147_exc)
@@ -1988,7 +2013,6 @@ func aslInit__evaluator_file() {
 							pyCurrentExc = append(pyCurrentExc, t154_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							panic(pyReturnSignal{value: false})
-							return
 						}
 						panic(t154_exc)
 					}()
@@ -2011,7 +2035,6 @@ func aslInit__evaluator_file() {
 							pyCurrentExc = append(pyCurrentExc, t156_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							panic(pyReturnSignal{value: false})
-							return
 						}
 						panic(t156_exc)
 					}()
@@ -2035,8 +2058,10 @@ func aslInit__evaluator_file() {
 							pyCurrentExc = append(pyCurrentExc, t158_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							v_error = t158_exc
+							defer func() {
+								v_error = pyUnbound
+							}()
 							pyRaise(pyCall(pyLoadGlobal(asl__evaluator_file_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": リンク先を読めません: ", pyFStrValue(v_path_text, 0, ""), " (", pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""), ")")}, nil))
-							v_error = pyUnbound
 							return
 						}
 						panic(t158_exc)
@@ -2060,8 +2085,10 @@ func aslInit__evaluator_file() {
 						pyCurrentExc = append(pyCurrentExc, t160_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t160_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						pyRaise(pyCall(pyLoadGlobal(asl__evaluator_file_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": フォルダの一覧を読めません: ", pyFStrValue(v_path_text, 0, ""), " (", pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""), ")")}, nil))
-						v_error = pyUnbound
 						return
 					}
 					panic(t160_exc)
@@ -2097,8 +2124,10 @@ func aslInit__evaluator_file() {
 						pyCurrentExc = append(pyCurrentExc, t165_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t165_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						pyRaise(pyCall(pyLoadGlobal(asl__evaluator_file_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": ファイルの情報を読めません: ", pyFStrValue(v_path_text, 0, ""), " (", pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""), ")")}, nil))
-						v_error = pyUnbound
 						return
 					}
 					panic(t165_exc)

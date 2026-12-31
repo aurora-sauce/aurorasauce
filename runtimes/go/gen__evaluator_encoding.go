@@ -458,7 +458,6 @@ func aslInit__evaluator_encoding() {
 							pyCurrentExc = append(pyCurrentExc, t31_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							panic(pyReturnSignal{value: false})
-							return
 						}
 						panic(t31_exc)
 					}()
@@ -968,7 +967,6 @@ func aslInit__evaluator_encoding() {
 							pyCurrentExc = append(pyCurrentExc, t59_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							panic(pyReturnSignal{value: false})
-							return
 						}
 						panic(t59_exc)
 					}()

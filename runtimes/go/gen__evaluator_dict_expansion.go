@@ -1624,7 +1624,7 @@ func aslInit__evaluator_dict_expansion() {
 				v_numbers = pyCall(pyAttr(v_self, "_numeric_dict_values"), []any{pyLoadLocal(v_target, "target"), v_line, v_name}, nil)
 				v_ordered = pyCall(pyBuiltin("list"), []any{pyCall(pyAttr(pyLoadLocal(v_numbers, "numbers"), "values"), nil, nil)}, nil)
 				v_differences = &pyList{items: []any{}}
-				t172_iter := pyIterate(pyCall(pyBuiltin("zip"), []any{pyLoadLocal(v_ordered, "ordered"), pySubscript(pyLoadLocal(v_ordered, "ordered"), &pySlice{start: pyInt(1), stop: nil, step: nil})}, nil))
+				t172_iter := pyIterate(pyCall(pyBuiltin("zip"), []any{pyLoadLocal(v_ordered, "ordered"), pySubscript(pyLoadLocal(v_ordered, "ordered"), &pySlice{start: pyInt(1), stop: nil, step: nil})}, pyKwargs("strict", false)))
 				for {
 					t174_item, t175_ok := t172_iter.next()
 					if !t175_ok {
@@ -2002,7 +2002,7 @@ func aslInit__evaluator_dict_expansion() {
 				v_numbers = pyCall(pyAttr(v_self, "_numeric_dict_values"), []any{pyLoadLocal(v_target, "target"), v_line, v_name}, nil)
 				v_ordered = pyCall(pyBuiltin("list"), []any{pyCall(pyAttr(pyLoadLocal(v_numbers, "numbers"), "values"), nil, nil)}, nil)
 				v_averages = &pyList{items: []any{}}
-				t210_iter := pyIterate(pyCall(pyBuiltin("zip"), []any{pyLoadLocal(v_ordered, "ordered"), pySubscript(pyLoadLocal(v_ordered, "ordered"), &pySlice{start: pyInt(1), stop: nil, step: nil})}, nil))
+				t210_iter := pyIterate(pyCall(pyBuiltin("zip"), []any{pyLoadLocal(v_ordered, "ordered"), pySubscript(pyLoadLocal(v_ordered, "ordered"), &pySlice{start: pyInt(1), stop: nil, step: nil})}, pyKwargs("strict", false)))
 				for {
 					t212_item, t213_ok := t210_iter.next()
 					if !t213_ok {
@@ -2069,7 +2069,7 @@ func aslInit__evaluator_dict_expansion() {
 					var v_before any = pyUnbound
 					_ = v_before
 					var items []any
-					t222_iter := pyIterate(pyCall(pyBuiltin("zip"), []any{pyLoadLocal(v_ordered, "ordered"), pySubscript(pyLoadLocal(v_ordered, "ordered"), &pySlice{start: pyInt(1), stop: nil, step: nil})}, nil))
+					t222_iter := pyIterate(pyCall(pyBuiltin("zip"), []any{pyLoadLocal(v_ordered, "ordered"), pySubscript(pyLoadLocal(v_ordered, "ordered"), &pySlice{start: pyInt(1), stop: nil, step: nil})}, pyKwargs("strict", false)))
 					for {
 						t223_item, t224_ok := t222_iter.next()
 						if !t224_ok {

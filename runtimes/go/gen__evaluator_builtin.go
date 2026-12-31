@@ -1814,7 +1814,7 @@ func aslInit__evaluator_builtin() {
 					var it0 *pyIter
 					innerActive0 := false
 					_ = innerActive0
-					it0 = pyIterate(pyCall(pyBuiltin("zip"), []any{pyLoadLocal(v_text, "text"), pyLoadLocal(v_other, "other")}, nil))
+					it0 = pyIterate(pyCall(pyBuiltin("zip"), []any{pyLoadLocal(v_text, "text"), pyLoadLocal(v_other, "other")}, pyKwargs("strict", true)))
 					done := false
 					var pull func(level int) (any, bool)
 					pull = func(level int) (any, bool) {
@@ -3526,7 +3526,7 @@ func aslInit__evaluator_builtin() {
 					}
 					return &pyList{items: items}
 				}()
-				v_pairs = pyCall(pyBuiltin("list"), []any{pyCall(pyBuiltin("zip"), []any{pyLoadLocal(v_lengths, "lengths"), pySubscript(pyLoadLocal(v_lengths, "lengths"), &pySlice{start: pyInt(1), stop: nil, step: nil})}, nil)}, nil)
+				v_pairs = pyCall(pyBuiltin("list"), []any{pyCall(pyBuiltin("zip"), []any{pyLoadLocal(v_lengths, "lengths"), pySubscript(pyLoadLocal(v_lengths, "lengths"), &pySlice{start: pyInt(1), stop: nil, step: nil})}, pyKwargs("strict", false))}, nil)
 				if pyTruthy(pyEq(pyLoadLocal(v_name, "name"), "adjacent_word_length_maxima")) {
 					panic(pyReturnSignal{value: func() any {
 						var v_after any = pyUnbound
@@ -3849,7 +3849,7 @@ func aslInit__evaluator_builtin() {
 					}
 					return &pyList{items: items}
 				}()
-				v_pairs = pyCall(pyBuiltin("list"), []any{pyCall(pyBuiltin("zip"), []any{pyLoadLocal(v_lengths, "lengths"), pySubscript(pyLoadLocal(v_lengths, "lengths"), &pySlice{start: pyInt(1), stop: nil, step: nil})}, nil)}, nil)
+				v_pairs = pyCall(pyBuiltin("list"), []any{pyCall(pyBuiltin("zip"), []any{pyLoadLocal(v_lengths, "lengths"), pySubscript(pyLoadLocal(v_lengths, "lengths"), &pySlice{start: pyInt(1), stop: nil, step: nil})}, pyKwargs("strict", false))}, nil)
 				if pyTruthy(pyEq(pyLoadLocal(v_name, "name"), "adjacent_line_length_maxima")) {
 					panic(pyReturnSignal{value: func() any {
 						var v_after any = pyUnbound
@@ -4099,7 +4099,7 @@ func aslInit__evaluator_builtin() {
 						return &pyList{items: items}
 					}()
 				}
-				v_pairs = pyCall(pyBuiltin("list"), []any{pyCall(pyBuiltin("zip"), []any{pyLoadLocal(v_lengths, "lengths"), pySubscript(pyLoadLocal(v_lengths, "lengths"), &pySlice{start: pyInt(1), stop: nil, step: nil})}, nil)}, nil)
+				v_pairs = pyCall(pyBuiltin("list"), []any{pyCall(pyBuiltin("zip"), []any{pyLoadLocal(v_lengths, "lengths"), pySubscript(pyLoadLocal(v_lengths, "lengths"), &pySlice{start: pyInt(1), stop: nil, step: nil})}, pyKwargs("strict", false))}, nil)
 				if pyTruthy(pyEq(pyLoadLocal(v_name, "name"), "adjacent_line_length_differences")) {
 					panic(pyReturnSignal{value: func() any {
 						var v_after any = pyUnbound
@@ -4244,7 +4244,7 @@ func aslInit__evaluator_builtin() {
 						return &pyList{items: items}
 					}()
 				}
-				v_pairs = pyCall(pyBuiltin("list"), []any{pyCall(pyBuiltin("zip"), []any{pyLoadLocal(v_lengths, "lengths"), pySubscript(pyLoadLocal(v_lengths, "lengths"), &pySlice{start: pyInt(1), stop: nil, step: nil})}, nil)}, nil)
+				v_pairs = pyCall(pyBuiltin("list"), []any{pyCall(pyBuiltin("zip"), []any{pyLoadLocal(v_lengths, "lengths"), pySubscript(pyLoadLocal(v_lengths, "lengths"), &pySlice{start: pyInt(1), stop: nil, step: nil})}, pyKwargs("strict", false))}, nil)
 				panic(pyReturnSignal{value: func() any {
 					var v_after any = pyUnbound
 					_ = v_after
