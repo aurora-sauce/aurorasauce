@@ -18,6 +18,11 @@ jobs:
     name: 🦀 asl-rust 単体バイナリ（${{ matrix.artifact }}）
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    env:
+      # 💡 Windowsは生成コードのリンクでメモリ上限に当たりやすいため、
+      #    LTOを切って並列度を下げる（他プラットフォームは従来どおり）
+      CARGO_PROFILE_RELEASE_LTO: ${{ matrix.os == 'windows-latest' && 'false' || 'thin' }}
+      CARGO_BUILD_JOBS: ${{ matrix.os == 'windows-latest' && '2' || '4' }}
     strategy:
       fail-fast: false
       matrix:
