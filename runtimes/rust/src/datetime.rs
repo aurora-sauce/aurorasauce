@@ -592,6 +592,9 @@ mod local_time {
         tm_sec: i32, tm_min: i32, tm_hour: i32, tm_mday: i32, tm_mon: i32,
         tm_year: i32, tm_wday: i32, tm_yday: i32, tm_isdst: i32,
     }
+    // 💡 localtime_s / gmtime_s はUCRT側にあるため明示的にリンクする
+    //    （既定のmsvcrtだけでは未解決シンボルになる）
+    #[link(name = "ucrt")]
     extern "C" {
         // 💡 環境変数TZとレジストリのタイムゾーン設定を読み直す
         fn _tzset();

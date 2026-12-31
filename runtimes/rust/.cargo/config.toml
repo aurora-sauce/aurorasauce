@@ -1,5 +1,0 @@
-# 📌 Windows (MSVC) のリンク設定
-# 💡 生成コードが大きく MSVC リンカーのメモリ上限に当たりやすいため、
-#    Rust 同梱の rust-lld を使う
-[target.x86_64-pc-windows-msvc]
-linker = "rust-lld"

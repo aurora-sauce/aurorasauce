@@ -110,11 +110,6 @@ jobs:
       contents: read
       # 💡 ビルド失敗の末尾をPRコメントへ出すため
       pull-requests: write
-    env:
-      # 💡 Windowsは生成コードのリンクでメモリ上限に当たりやすいため、
-      #    LTOを切って並列度を下げる（他プラットフォームは従来どおり）
-      CARGO_PROFILE_RELEASE_LTO: ${{ matrix.os == 'windows-latest' && 'false' || 'thin' }}
-      CARGO_BUILD_JOBS: ${{ matrix.os == 'windows-latest' && '2' || '4' }}
     strategy:
       fail-fast: false
       matrix:
