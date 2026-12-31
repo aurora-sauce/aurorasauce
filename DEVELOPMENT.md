@@ -1,5 +1,7 @@
 # 🛠️ 開発ガイド
 
+![aurorasauce 説明画像：オーロラ色の鍋と幾何学図形](assets/aurorasauce-docs.jpg)
+
 ## 🧭 開発の基本
 
 - 小さく変更し、変更理由と検証結果を同じ Pull Request に記録します。

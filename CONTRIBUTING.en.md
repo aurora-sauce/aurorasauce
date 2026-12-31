@@ -1,5 +1,7 @@
 # Contributing
 
+![aurorasauce illustration: aurora-colored pot with geometric shapes](assets/aurorasauce-docs.jpg)
+
 [English](CONTRIBUTING.en.md) | [日本語](CONTRIBUTING.md)
 
 This project follows the unified development workflow shared across the
