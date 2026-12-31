@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- READMEへ生成バナー画像を追加しました。
+
 ### 追加
 
 - 🍅 Python不要の単体実行系 `asl-go`（Go、標準ライブラリのみ、

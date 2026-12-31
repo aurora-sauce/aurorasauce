@@ -1,3 +1,5 @@
+![aurorasauce バナー：オーロラ色の湯気が立つソースの器とトマト](assets/aurorasauce-banner.jpg)
+
 # 🍅 Aurora Sauce Language
 
 [日本語](README.md) | [English](README.en.md)
