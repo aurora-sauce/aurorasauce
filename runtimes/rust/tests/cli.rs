@@ -15,7 +15,12 @@ fn run_cli(stdin: &str, args: &[&str]) -> (i32, String, String) {
         .env("ASL_TEST_ENV", "あり")
         .spawn()
         .unwrap();
-    child.stdin.take().unwrap().write_all(stdin.as_bytes()).unwrap();
+    child
+        .stdin
+        .take()
+        .unwrap()
+        .write_all(stdin.as_bytes())
+        .unwrap();
     let output = child.wait_with_output().unwrap();
     (
         output.status.code().unwrap_or(-1),
@@ -25,7 +30,7 @@ fn run_cli(stdin: &str, args: &[&str]) -> (i32, String, String) {
 }
 
 // 💡 一時フォルダへファイルを作る
-fn write_file(dir: &PathBuf, name: &str, content: &str) -> String {
+fn write_file(dir: &std::path::Path, name: &str, content: &str) -> String {
     let path = dir.join(name);
     std::fs::write(&path, content).unwrap();
     path.to_string_lossy().to_string()
@@ -33,11 +38,7 @@ fn write_file(dir: &PathBuf, name: &str, content: &str) -> String {
 
 // 💡 テスト用の一時フォルダ
 fn temp_dir(tag: &str) -> PathBuf {
-    let dir = std::env::temp_dir().join(format!(
-        "asl-rust-test-{}-{}",
-        std::process::id(),
-        tag
-    ));
+    let dir = std::env::temp_dir().join(format!("asl-rust-test-{}-{}", std::process::id(), tag));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     dir
@@ -54,7 +55,11 @@ fn version() {
 fn no_args() {
     let (code, _, err) = run_cli("", &[]);
     assert_eq!(code, 2);
-    assert!(err.contains("asl: error: the following arguments are required: command"), "{}", err);
+    assert!(
+        err.contains("asl: error: the following arguments are required: command"),
+        "{}",
+        err
+    );
 }
 
 #[test]
@@ -97,7 +102,10 @@ fn format() {
     assert_ne!(code, 0);
     let (code, _, _) = run_cli("", &["format", "--write", &file]);
     assert_eq!(code, 0);
-    assert_eq!(std::fs::read_to_string(&file).unwrap(), "if true {\n  say 1;\n}\n");
+    assert_eq!(
+        std::fs::read_to_string(&file).unwrap(),
+        "if true {\n  say 1;\n}\n"
+    );
     let (code, _, _) = run_cli("", &["format", "--check", &file]);
     assert_eq!(code, 0);
     // 💡 --checkと--writeは排他
@@ -140,7 +148,11 @@ fn lsp_initialize() {
     ];
     let mut input = String::new();
     for message in messages {
-        input.push_str(&format!("Content-Length: {}\r\n\r\n{}", message.len(), message));
+        input.push_str(&format!(
+            "Content-Length: {}\r\n\r\n{}",
+            message.len(),
+            message
+        ));
     }
     let (code, out, _) = run_cli(&input, &["lsp"]);
     assert_eq!(code, 0);
@@ -152,7 +164,10 @@ fn lsp_initialize() {
 #[test]
 fn extended_builtins() {
     let dir = temp_dir("builtins");
-    let file = write_file(&dir, "a.asl", r#"
+    let file = write_file(
+        &dir,
+        "a.asl",
+        r#"
 seed(42);
 say random_discrete_uniform(1, 100);
 say average([10, 20, 30]);
@@ -168,7 +183,8 @@ say normalize_text("ｶﾀｶﾅ", "NFKC");
 say log(1.6);
 say sqrt(2);
 say parse_toml("a = 1");
-"#);
+"#,
+    );
     let (code, out, err) = run_cli("", &["run", &file]);
     assert_eq!(code, 0, "{}", err);
     let want = "AURORA: 14\n\

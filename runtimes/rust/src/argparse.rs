@@ -1090,10 +1090,7 @@ pub fn subparsers_attr(obj: &Rc<RefCell<ObjData>>, name: &str) -> Option<Value> 
             Some(Value::ArgParser(parser)) => parser.clone(),
             _ => return None,
         };
-        let index = match obj.fields.get("__subparsers_action__") {
-            Some(value) => py_to_int64(value) as usize,
-            None => return None,
-        };
+        let index = py_to_int64(obj.fields.get("__subparsers_action__")?) as usize;
         (parser, index)
     };
     Some(py_bound_method(name, move |args, kwargs| {
@@ -1145,10 +1142,7 @@ pub fn mutex_group_attr(obj: &Rc<RefCell<ObjData>>, name: &str) -> Option<Value>
             Some(Value::ArgParser(parser)) => parser.clone(),
             _ => return None,
         };
-        let index = match obj.fields.get("__mutex_index__") {
-            Some(value) => py_to_int64(value),
-            None => return None,
-        };
+        let index = py_to_int64(obj.fields.get("__mutex_index__")?);
         (parser, index)
     };
     Some(py_bound_method(name, move |args, kwargs| {

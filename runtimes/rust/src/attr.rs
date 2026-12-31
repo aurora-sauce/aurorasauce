@@ -136,13 +136,73 @@ pub const PY_BYTE_ARRAY_METHODS: &[&str] = &[
 // 💡 PY_STR_METHODSの所属判定（線形探索ではなくmatchで引く）
 #[inline]
 fn is_str_method(name: &str) -> bool {
-    matches!(name, "capitalize" | "casefold" | "center" | "count" | "encode" | "endswith" | "expandtabs" | "find" | "format" | "format_map" | "index" | "join" | "ljust" | "lower" | "lstrip" | "partition" | "removeprefix" | "removesuffix" | "replace" | "rfind" | "rindex" | "rjust" | "rpartition" | "rsplit" | "rstrip" | "split" | "splitlines" | "startswith" | "strip" | "swapcase" | "title" | "upper" | "zfill" | "isalnum" | "isalpha" | "isascii" | "isdecimal" | "isdigit" | "isidentifier" | "islower" | "isnumeric" | "isprintable" | "isspace" | "istitle" | "isupper")
+    matches!(
+        name,
+        "capitalize"
+            | "casefold"
+            | "center"
+            | "count"
+            | "encode"
+            | "endswith"
+            | "expandtabs"
+            | "find"
+            | "format"
+            | "format_map"
+            | "index"
+            | "join"
+            | "ljust"
+            | "lower"
+            | "lstrip"
+            | "partition"
+            | "removeprefix"
+            | "removesuffix"
+            | "replace"
+            | "rfind"
+            | "rindex"
+            | "rjust"
+            | "rpartition"
+            | "rsplit"
+            | "rstrip"
+            | "split"
+            | "splitlines"
+            | "startswith"
+            | "strip"
+            | "swapcase"
+            | "title"
+            | "upper"
+            | "zfill"
+            | "isalnum"
+            | "isalpha"
+            | "isascii"
+            | "isdecimal"
+            | "isdigit"
+            | "isidentifier"
+            | "islower"
+            | "isnumeric"
+            | "isprintable"
+            | "isspace"
+            | "istitle"
+            | "isupper"
+    )
 }
 
 // 💡 PY_LIST_METHODSの所属判定（線形探索ではなくmatchで引く）
 #[inline]
 fn is_list_method(name: &str) -> bool {
-    matches!(name, "append" | "clear" | "copy" | "count" | "extend" | "index" | "insert" | "pop" | "remove" | "reverse" | "sort")
+    matches!(
+        name,
+        "append"
+            | "clear"
+            | "copy"
+            | "count"
+            | "extend"
+            | "index"
+            | "insert"
+            | "pop"
+            | "remove"
+            | "reverse"
+            | "sort"
+    )
 }
 
 // 💡 PY_TUPLE_METHODSの所属判定（線形探索ではなくmatchで引く）
@@ -154,25 +214,100 @@ fn is_tuple_method(name: &str) -> bool {
 // 💡 PY_DICT_METHODSの所属判定（線形探索ではなくmatchで引く）
 #[inline]
 fn is_dict_method(name: &str) -> bool {
-    matches!(name, "clear" | "copy" | "fromkeys" | "get" | "items" | "keys" | "pop" | "popitem" | "setdefault" | "update" | "values")
+    matches!(
+        name,
+        "clear"
+            | "copy"
+            | "fromkeys"
+            | "get"
+            | "items"
+            | "keys"
+            | "pop"
+            | "popitem"
+            | "setdefault"
+            | "update"
+            | "values"
+    )
 }
 
 // 💡 PY_SET_METHODSの所属判定（線形探索ではなくmatchで引く）
 #[inline]
 fn is_set_method(name: &str) -> bool {
-    matches!(name, "add" | "clear" | "copy" | "difference" | "difference_update" | "discard" | "intersection" | "intersection_update" | "isdisjoint" | "issubset" | "issuperset" | "pop" | "remove" | "symmetric_difference" | "symmetric_difference_update" | "union" | "update")
+    matches!(
+        name,
+        "add"
+            | "clear"
+            | "copy"
+            | "difference"
+            | "difference_update"
+            | "discard"
+            | "intersection"
+            | "intersection_update"
+            | "isdisjoint"
+            | "issubset"
+            | "issuperset"
+            | "pop"
+            | "remove"
+            | "symmetric_difference"
+            | "symmetric_difference_update"
+            | "union"
+            | "update"
+    )
 }
 
 // 💡 PY_BYTES_METHODSの所属判定（線形探索ではなくmatchで引く）
 #[inline]
 fn is_bytes_method(name: &str) -> bool {
-    matches!(name, "capitalize" | "center" | "count" | "decode" | "endswith" | "find" | "fromhex" | "hex" | "index" | "join" | "ljust" | "lower" | "lstrip" | "partition" | "removeprefix" | "removesuffix" | "replace" | "rfind" | "rindex" | "rjust" | "rpartition" | "rsplit" | "rstrip" | "split" | "splitlines" | "startswith" | "strip" | "title" | "upper" | "zfill" | "isalnum" | "isalpha" | "isascii" | "isdigit" | "islower" | "isspace" | "istitle" | "isupper")
+    matches!(
+        name,
+        "capitalize"
+            | "center"
+            | "count"
+            | "decode"
+            | "endswith"
+            | "find"
+            | "fromhex"
+            | "hex"
+            | "index"
+            | "join"
+            | "ljust"
+            | "lower"
+            | "lstrip"
+            | "partition"
+            | "removeprefix"
+            | "removesuffix"
+            | "replace"
+            | "rfind"
+            | "rindex"
+            | "rjust"
+            | "rpartition"
+            | "rsplit"
+            | "rstrip"
+            | "split"
+            | "splitlines"
+            | "startswith"
+            | "strip"
+            | "title"
+            | "upper"
+            | "zfill"
+            | "isalnum"
+            | "isalpha"
+            | "isascii"
+            | "isdigit"
+            | "islower"
+            | "isspace"
+            | "istitle"
+            | "isupper"
+    )
 }
 
 // 💡 PY_BYTE_ARRAY_METHODSの所属判定（線形探索ではなくmatchで引く）
 #[inline]
 fn is_byte_array_method(name: &str) -> bool {
-    matches!(name, "append" | "clear" | "copy" | "extend" | "insert" | "pop" | "remove" | "reverse")
+    matches!(
+        name,
+        "append" | "clear" | "copy" | "extend" | "insert" | "pop" | "remove" | "reverse"
+    )
 }
 
 // 💡 文字列述語メソッドかどうか
@@ -976,7 +1111,7 @@ pub fn py_list_method(
 }
 
 // 💡 安定ソート（key・reverse対応、比較はPythonの順序）
-pub fn py_sort_items(items: &mut Vec<Value>, kwargs: &Kwargs) {
+pub fn py_sort_items(items: &mut [Value], kwargs: &Kwargs) {
     let key_fn = kw_get(kwargs, "key").cloned();
     let reverse = match kw_get(kwargs, "reverse") {
         Some(v) => py_truthy(v),
@@ -1045,10 +1180,7 @@ pub fn py_environ_method(name: &str) -> Value {
         };
         if let Some(r) = py_dict_method(&dict, &name_owned, args, kwargs) {
             // 💡 書き換え系は実環境へ反映する
-            if matches!(
-                &*name_owned,
-                "pop" | "clear" | "update" | "setdefault"
-            ) {
+            if matches!(&*name_owned, "pop" | "clear" | "update" | "setdefault") {
                 for (k, _) in std::env::vars_os() {
                     std::env::remove_var(&k);
                 }
@@ -1109,18 +1241,16 @@ pub fn py_dict_method(
     kwargs: &Kwargs,
 ) -> Option<Value> {
     let result: Value = match name {
-        "get" => {
-            match with_key_id(&args[0], |id| x.borrow().vals.get(id).cloned()) {
-                Some(v) => v,
-                None => {
-                    if args.len() > 1 {
-                        args[1].clone()
-                    } else {
-                        v_none()
-                    }
+        "get" => match with_key_id(&args[0], |id| x.borrow().vals.get(id).cloned()) {
+            Some(v) => v,
+            None => {
+                if args.len() > 1 {
+                    args[1].clone()
+                } else {
+                    v_none()
                 }
             }
-        }
+        },
         "keys" => Value::DictView(Rc::new(DictViewData {
             dict: x.clone(),
             kind: "keys",
@@ -1157,8 +1287,7 @@ pub fn py_dict_method(
                 }
                 xx.keys[xx.keys.len() - 1].clone()
             };
-            let v = with_key_id(&k, |id| x.borrow().vals.get(id).cloned())
-                .unwrap_or_else(v_none);
+            let v = with_key_id(&k, |id| x.borrow().vals.get(id).cloned()).unwrap_or_else(v_none);
             py_del_item(&Value::Dict(x.clone()), &k);
             v_tuple(vec![k, v])
         }
@@ -1186,7 +1315,8 @@ pub fn py_dict_method(
                             s.keys
                                 .iter()
                                 .filter_map(|k| {
-                                    with_key_id(k, |id| s.vals.get(id).cloned()).map(|v| (k.clone(), v))
+                                    with_key_id(k, |id| s.vals.get(id).cloned())
+                                        .map(|v| (k.clone(), v))
                                 })
                                 .collect()
                         };
@@ -1224,7 +1354,9 @@ pub fn py_dict_method(
                 let xx = x.borrow();
                 xx.keys
                     .iter()
-                    .filter_map(|k| with_key_id(k, |id| xx.vals.get(id).cloned()).map(|v| (k.clone(), v)))
+                    .filter_map(|k| {
+                        with_key_id(k, |id| xx.vals.get(id).cloned()).map(|v| (k.clone(), v))
+                    })
                     .collect()
             };
             {
@@ -1798,7 +1930,7 @@ pub fn split_bytes_n(x: &[u8], sep: &[u8], n: i64) -> Vec<Vec<u8>> {
 // 💡 16進文字列からバイト列へ
 pub fn py_bytes_from_hex(s: &str) -> Vec<u8> {
     let s = s.replace(' ', "");
-    if s.len() % 2 != 0 {
+    if !s.len().is_multiple_of(2) {
         py_raise(
             "ValueError",
             "non-hexadecimal number found in fromhex() arg",
@@ -1895,35 +2027,31 @@ pub fn py_byte_array_method(
         }
         _ => {
             let data = x.borrow().clone();
-            match py_bytes_method(&data, name, args, kwargs) {
-                Some(r) => {
-                    if let Value::Bytes(b) = &r {
-                        // 💡 変換系はbytearrayを返す
-                        if matches!(
-                            name,
-                            "strip"
-                                | "lstrip"
-                                | "rstrip"
-                                | "replace"
-                                | "upper"
-                                | "lower"
-                                | "title"
-                                | "capitalize"
-                                | "zfill"
-                                | "center"
-                                | "ljust"
-                                | "rjust"
-                                | "removeprefix"
-                                | "removesuffix"
-                        ) {
-                            return Some(Value::ByteArray(Rc::new(RefCell::new(
-                                b.as_ref().to_vec(),
-                            ))));
-                        }
+            {
+                let r = py_bytes_method(&data, name, args, kwargs)?;
+                if let Value::Bytes(b) = &r {
+                    // 💡 変換系はbytearrayを返す
+                    if matches!(
+                        name,
+                        "strip"
+                            | "lstrip"
+                            | "rstrip"
+                            | "replace"
+                            | "upper"
+                            | "lower"
+                            | "title"
+                            | "capitalize"
+                            | "zfill"
+                            | "center"
+                            | "ljust"
+                            | "rjust"
+                            | "removeprefix"
+                            | "removesuffix"
+                    ) {
+                        return Some(Value::ByteArray(Rc::new(RefCell::new(b.as_ref().to_vec()))));
                     }
-                    return Some(r);
                 }
-                None => return None,
+                return Some(r);
             }
         }
     };
@@ -2309,7 +2437,9 @@ pub fn py_str_maketrans(args: &[Value], _kwargs: &Kwargs) -> Value {
                 let dd = d.borrow();
                 dd.keys
                     .iter()
-                    .filter_map(|k| with_key_id(k, |id| dd.vals.get(id).cloned()).map(|v| (k.clone(), v)))
+                    .filter_map(|k| {
+                        with_key_id(k, |id| dd.vals.get(id).cloned()).map(|v| (k.clone(), v))
+                    })
                     .collect()
             };
             {
@@ -2768,7 +2898,8 @@ pub fn py_construct_builtin_type(name: &str, args: &[Value], kwargs: &Kwargs) ->
                             s.keys
                                 .iter()
                                 .filter_map(|k| {
-                                    with_key_id(k, |id| s.vals.get(id).cloned()).map(|v| (k.clone(), v))
+                                    with_key_id(k, |id| s.vals.get(id).cloned())
+                                        .map(|v| (k.clone(), v))
                                 })
                                 .collect()
                         };

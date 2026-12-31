@@ -83,10 +83,12 @@ def rust_str(s):
             out.append("\\r")
         elif ch == "\t":
             out.append("\\t")
-        elif o < 0x20 or o == 0x7F:
-            out.append(f"\\u{{{o:x}}}")
-        elif o in (0xFEFF, 0x200B, 0x200C, 0x200D, 0x2060) or \
-                0x202A <= o <= 0x202E:
+        elif (
+            o < 0x20
+            or o == 0x7F
+            or o in (0xFEFF, 0x200B, 0x200C, 0x200D, 0x2060)
+            or 0x202A <= o <= 0x202E
+        ):
             out.append(f"\\u{{{o:x}}}")
         else:
             out.append(ch)
@@ -190,9 +192,10 @@ def loop_crosses_try_with(stmts):
                     return True
             else:
                 for child in ast.iter_child_nodes(node):
-                    if isinstance(child, ast.stmt):
-                        if visit([child], in_boundary):
-                            return True
+                    if isinstance(child, ast.stmt) and visit(
+                        [child], in_boundary
+                    ):
+                        return True
         return False
 
     return visit(stmts, False)
@@ -229,9 +232,10 @@ def func_needs_signal(stmts):
                     return True
             else:
                 for child in ast.iter_child_nodes(node):
-                    if isinstance(child, ast.stmt):
-                        if visit([child], in_boundary):
-                            return True
+                    if isinstance(child, ast.stmt) and visit(
+                        [child], in_boundary
+                    ):
+                        return True
         return False
 
     return visit(stmts, False)
@@ -342,7 +346,20 @@ class Generator:
     def generate(self):
         self.emit("// 📌 生成コード: src/asl/" + self.module +
                   ".py から gen.py で変換（手編集しない）")
-        self.emit("#![allow(unused_variables, unused_mut, dead_code)]")
+        allows = [
+            "unused_variables",
+            "unused_mut",
+            "dead_code",
+        ]
+        # 💡 gen__evaluator_* は main.rs の mod 宣言側で non_snake_case を許可済み
+        if not self.module.startswith("_"):
+            allows.append("non_snake_case")
+        allows.extend([
+            "clippy::type_complexity",
+            "clippy::never_loop",
+            "clippy::needless_return",
+        ])
+        self.emit(f"#![allow({', '.join(allows)})]")
         self.emit("use crate::*;")
         self.emit()
         init_name = "asl_init_" + self.prefix
@@ -1160,9 +1177,12 @@ class Generator:
         result_node = values[-1]
         for value in reversed(values[:-1]):
             helper = "py_and" if isinstance(node.op, ast.And) else "py_or"
-            closure = f"move || {result}"
-            closure = self.wrap_captures(closure, [result_node], scope,
-                                         temps_before)
+            if result == "v_none()":
+                closure = "v_none"
+            else:
+                closure = self.wrap_captures(
+                    f"move || {result}", [result_node], scope, temps_before
+                )
             temps_before = set(self.temps_defined)
             result = (f"{helper}(&{self.expr(value, scope)}, {closure})")
             result_node = value
@@ -1171,12 +1191,22 @@ class Generator:
     def expr_IfExp(self, node, scope):
         temps_before = set(self.temps_defined)
         body_code = self.expr(node.body, scope)
-        body_closure = self.wrap_captures(
-            f"move || {body_code}", [node.body], scope, temps_before)
+        body_closure = (
+            "v_none"
+            if body_code == "v_none()"
+            else self.wrap_captures(
+                f"move || {body_code}", [node.body], scope, temps_before
+            )
+        )
         temps_before = set(self.temps_defined)
         else_code = self.expr(node.orelse, scope)
-        else_closure = self.wrap_captures(
-            f"move || {else_code}", [node.orelse], scope, temps_before)
+        else_closure = (
+            "v_none"
+            if else_code == "v_none()"
+            else self.wrap_captures(
+                f"move || {else_code}", [node.orelse], scope, temps_before
+            )
+        )
         return (f"py_cond(py_truthy(&{self.expr(node.test, scope)}), "
                 f"{body_closure}, {else_closure})")
 
@@ -1185,15 +1215,15 @@ class Generator:
         if name == "==":
             return f"py_eq(&{left}, &{right})"
         if name == "!=":
-            return f"(!py_eq(&{left}, &{right}))"
+            return f"!py_eq(&{left}, &{right})"
         if name == "in":
             return f"py_contains(&{right}, &{left})"
         if name == "not in":
-            return f"(!py_contains(&{right}, &{left}))"
+            return f"!py_contains(&{right}, &{left})"
         if name == "is":
             return f"py_is(&{left}, &{right})"
         if name == "is not":
-            return f"(!py_is(&{left}, &{right}))"
+            return f"!py_is(&{left}, &{right})"
         return f"py_compare_op({rust_str(name)}, &{left}, &{right})"
 
     def expr_Compare(self, node, scope):
@@ -1209,7 +1239,7 @@ class Generator:
         self.emit(f"let {prev} = {self.expr(node.left, scope)};")
         result = self.new_temp("cmp_result")
         self.emit(f"let mut {result} = true;")
-        for op, comparator in zip(node.ops, node.comparators):
+        for op, comparator in zip(node.ops, node.comparators, strict=True):
             cur = self.new_temp("cmp")
             self.emit(f"let {cur} = if {result} {{ "
                       f"{self.expr(comparator, scope)} }} else {{ v_none() }};")
@@ -1253,7 +1283,7 @@ class Generator:
 
     def expr_Dict(self, node, scope):
         pairs = []
-        for key, value in zip(node.keys, node.values):
+        for key, value in zip(node.keys, node.values, strict=True):
             if key is None:
                 pairs.append(f"(None, {self.expr(value, scope)})")
             else:

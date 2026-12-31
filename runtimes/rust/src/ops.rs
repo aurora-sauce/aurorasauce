@@ -507,7 +507,7 @@ pub fn py_float_repr(f: f64) -> String {
     while digits.len() > 1 && digits.ends_with('0') {
         digits.pop();
     }
-    let out = if exp < -4 || exp >= 16 {
+    let out = if !(-4..16).contains(&exp) {
         // 💡 指数表記（仮数は1桁.残り、指数は符号＋2桁以上）
         let mut m = digits[..1].to_string();
         if digits.len() > 1 {
@@ -659,14 +659,9 @@ pub fn py_repr(v: &Value) -> String {
         }
         Value::Range(r) => {
             if r.step.cmp_big(&BigInt::from_i64(1)) == Ordering::Equal {
-                format!("range({}, {})", r.start.to_string(), r.stop.to_string())
+                format!("range({}, {})", r.start, r.stop)
             } else {
-                format!(
-                    "range({}, {}, {})",
-                    r.start.to_string(),
-                    r.stop.to_string(),
-                    r.step.to_string()
-                )
+                format!("range({}, {}, {})", r.start, r.stop, r.step)
             }
         }
         Value::Obj(obj) => {
@@ -768,11 +763,11 @@ pub fn py_key_id(v: &Value) -> String {
         Value::None => "none:".to_string(),
         Value::Bool(true) => "num:1".to_string(),
         Value::Bool(false) => "num:0".to_string(),
-        Value::Int(n) => format!("num:{}", n.to_string()),
+        Value::Int(n) => format!("num:{}", n),
         Value::Float(f) => {
             if *f == f.trunc() && f.is_finite() {
                 if let Some(n) = float_to_big_exact(*f) {
-                    return format!("num:{}", n.to_string());
+                    return format!("num:{}", n);
                 }
             }
             format!("float:{:x}", f.to_bits())
@@ -813,12 +808,7 @@ pub fn py_key_id(v: &Value) -> String {
         Value::Delta(d) => format!("delta:{}", delta_micros_string(d)),
         Value::Decimal(d) => format!("dec:{}", decimal_normalized_key(d)),
         Value::Path(p) => format!("path:{}", p),
-        Value::Range(r) => format!(
-            "range:{},{},{}",
-            r.start.to_string(),
-            r.stop.to_string(),
-            r.step.to_string()
-        ),
+        Value::Range(r) => format!("range:{},{},{}", r.start, r.stop, r.step),
         Value::Func(f) => format!("func:{:p}", Rc::as_ptr(f)),
         Value::Module(m) => format!("module:{:p}", Rc::as_ptr(m)),
         Value::Ellipsis => "ellipsis:".to_string(),
@@ -1333,13 +1323,13 @@ pub fn py_is(a: &Value, b: &Value) -> bool {
 // ポインタをキーに文字境界表（各文字の開始バイト位置＋末尾）を
 // 保持し、長さ・添字・スライスを定数時間（スライスは結果分）に
 // する。エントリがRc<str>自体を保持するためアドレス再利用による
+type StrCharCache = Box<[Option<(Rc<str>, Option<Rc<Vec<usize>>>)>; 16]>;
 // 誤ヒットは起きず、件数が増えたら丸ごと捨てる。NoneはASCII
 // （文字数＝バイト数、添字＝バイト位置）の印。
 thread_local! {
     // 💡 直接写像16件（ポインタで引き、Rc同一性で照合する）
-    static PY_STR_CHAR_CACHE: RefCell<
-        Box<[Option<(Rc<str>, Option<Rc<Vec<usize>>>)>; 16]>,
-    > = RefCell::new(Box::new(std::array::from_fn(|_| None)));
+    static PY_STR_CHAR_CACHE: RefCell<StrCharCache> =
+        RefCell::new(Box::new(std::array::from_fn(|_| None)));
 }
 
 // 💡 大きな文字列の文字境界表（小さい文字列はNoneで従来経路）
@@ -2798,11 +2788,7 @@ pub fn py_unary(op: &str, a: &Value) -> Value {
             Value::Decimal(_) | Value::Delta(_) => return a.clone(),
             _ => {}
         },
-        "~" => {
-            if py_is_int(a) {
-                return v_int_big(py_to_big(a).bit_not());
-            }
-        }
+        "~" if py_is_int(a) => return v_int_big(py_to_big(a).bit_not()),
         _ => {}
     }
     py_raise(
@@ -3045,7 +3031,7 @@ pub fn py_call(fn_value: &Value, args: &[Value], kwargs: &Kwargs) -> Value {
             // どちらもこの名前のFuncはmath moduleのものだけ。
             match &*f.name {
                 "fsum" => match (f.func)(args, kwargs) {
-                    Value::Float(x) if x == 0.0 => v_float(0.0),
+                    Value::Float(0.0) => v_float(0.0),
                     other => other,
                 },
                 "hypot" => {
@@ -3068,10 +3054,10 @@ pub fn py_call(fn_value: &Value, args: &[Value], kwargs: &Kwargs) -> Value {
             )
         }
         _ => py_raise(
-        "TypeError",
-        &format!("'{}' object is not callable", py_type_name(fn_value)),
-    ),
-}
+            "TypeError",
+            &format!("'{}' object is not callable", py_type_name(fn_value)),
+        ),
+    }
 }
 
 #[inline]
@@ -3122,10 +3108,8 @@ pub fn py_kwargs(pairs: Vec<(Option<&str>, Value)>) -> Kwargs {
                         for k in keys {
                             match &k {
                                 Value::Str(ks) => {
-                                    let v = with_key_id(&k, |id| {
-                                        d.borrow().vals.get(id).cloned()
-                                    })
-                                    .unwrap_or(Value::None);
+                                    let v = with_key_id(&k, |id| d.borrow().vals.get(id).cloned())
+                                        .unwrap_or(Value::None);
                                     out.push((ks.to_string(), v));
                                 }
                                 _ => py_raise("TypeError", "keywords must be strings"),
@@ -3638,8 +3622,7 @@ pub fn py_make_class(
             _ => {}
         }
     }
-    let mut method_map: HashMap<String, MethodData> =
-        HashMap::with_capacity(methods.len());
+    let mut method_map: HashMap<String, MethodData> = HashMap::with_capacity(methods.len());
     for (method_name, method) in methods {
         method_map.insert(method_name.to_string(), method);
     }

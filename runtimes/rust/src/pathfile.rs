@@ -1,19 +1,36 @@
 // 📌 pathlib.Path / os 相当（POSIX中心、Windowsは区切りとドライブ対応）
 use crate::*;
-use std::rc::Rc;
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::io::{Read, Seek, SeekFrom, Write};
+use std::rc::Rc;
 
-pub fn py_is_windows() -> bool { cfg!(windows) }
-pub fn py_path_sep() -> &'static str { if cfg!(windows) { "\\" } else { "/" } }
+pub fn py_is_windows() -> bool {
+    cfg!(windows)
+}
+pub fn py_path_sep() -> &'static str {
+    if cfg!(windows) {
+        "\\"
+    } else {
+        "/"
+    }
+}
 
 // 💡 Path生成時の正規化（空は.、重複区切りと.要素の除去）
 pub fn py_new_path(s: &str) -> String {
-    if s.is_empty() { return ".".to_string(); }
-    let s = if cfg!(windows) { s.replace('/', "\\") } else { s.to_string() };
+    if s.is_empty() {
+        return ".".to_string();
+    }
+    let s = if cfg!(windows) {
+        s.replace('/', "\\")
+    } else {
+        s.to_string()
+    };
     let (drive, root, parts) = py_split_path(&s);
-    let kept: Vec<String> = parts.into_iter().filter(|p| p != "." && !p.is_empty()).collect();
+    let kept: Vec<String> = parts
+        .into_iter()
+        .filter(|p| p != "." && !p.is_empty())
+        .collect();
     py_join_path_parts(&drive, &root, &kept)
 }
 // 💡 パスをドライブ・ルート・要素へ分ける
@@ -34,8 +51,17 @@ pub fn py_split_path(s: &str) -> (String, String, Vec<String>) {
                 drive = format!("\\\\{}\\{}", segs[0], segs[1]);
                 root = "\\".to_string();
                 rest = segs[2..].join("\\");
-                if rest.is_empty() { return (drive, root, Vec::new()); }
-                return (drive, root, rest.split('\\').filter(|p| !p.is_empty()).map(|p| p.to_string()).collect());
+                if rest.is_empty() {
+                    return (drive, root, Vec::new());
+                }
+                return (
+                    drive,
+                    root,
+                    rest.split('\\')
+                        .filter(|p| !p.is_empty())
+                        .map(|p| p.to_string())
+                        .collect(),
+                );
             }
         }
     }
@@ -46,8 +72,14 @@ pub fn py_split_path(s: &str) -> (String, String, Vec<String>) {
         }
         rest = rest.trim_start_matches(sep).to_string();
     }
-    if rest.is_empty() { return (drive, root, Vec::new()); }
-    let parts = rest.split(sep).filter(|p| !p.is_empty()).map(|p| p.to_string()).collect();
+    if rest.is_empty() {
+        return (drive, root, Vec::new());
+    }
+    let parts = rest
+        .split(sep)
+        .filter(|p| !p.is_empty())
+        .map(|p| p.to_string())
+        .collect();
     (drive, root, parts)
 }
 pub fn py_join_path_parts(drive: &str, root: &str, parts: &[String]) -> String {
@@ -74,7 +106,9 @@ pub fn py_path_name(s: &str) -> String {
 }
 pub fn py_path_parent(s: &str) -> String {
     let (drive, root, mut parts) = py_split_path(s);
-    if parts.is_empty() { return s.to_string(); }
+    if parts.is_empty() {
+        return s.to_string();
+    }
     parts.pop();
     py_join_path_parts(&drive, &root, &parts)
 }
@@ -96,7 +130,10 @@ pub fn py_path_suffixes(s: &str) -> Vec<String> {
             Some(idx) => {
                 rest = &rest[idx..];
                 match rest[1..].find('.') {
-                    None => { out.push(rest.to_string()); break; }
+                    None => {
+                        out.push(rest.to_string());
+                        break;
+                    }
                     Some(next) => {
                         out.push(rest[..next + 1].to_string());
                         rest = &rest[next + 1..];
@@ -116,19 +153,34 @@ pub fn py_path_anchor(s: &str) -> String {
     let (drive, root, _) = py_split_path(s);
     format!("{}{}", drive, root)
 }
-pub fn py_path_drive(s: &str) -> String { py_split_path(s).0 }
-pub fn py_path_root(s: &str) -> String { py_split_path(s).1 }
+pub fn py_path_drive(s: &str) -> String {
+    py_split_path(s).0
+}
+pub fn py_path_root(s: &str) -> String {
+    py_split_path(s).1
+}
 pub fn py_path_is_absolute(s: &str) -> bool {
     let (drive, root, _) = py_split_path(s);
-    if cfg!(windows) { !drive.is_empty() && !root.is_empty() } else { !root.is_empty() }
+    if cfg!(windows) {
+        !drive.is_empty() && !root.is_empty()
+    } else {
+        !root.is_empty()
+    }
 }
 pub fn py_path_join_str(p: &str, other: &str) -> String {
     let other_path = py_new_path(other);
-    if py_path_is_absolute(&other_path) { return other_path; }
-    if cfg!(windows) && !py_path_drive(&other_path).is_empty() && py_path_drive(&other_path) != py_path_drive(p) {
+    if py_path_is_absolute(&other_path) {
         return other_path;
     }
-    if p == "." { return other_path; }
+    if cfg!(windows)
+        && !py_path_drive(&other_path).is_empty()
+        && py_path_drive(&other_path) != py_path_drive(p)
+    {
+        return other_path;
+    }
+    if p == "." {
+        return other_path;
+    }
     if p.ends_with(py_path_sep()) {
         py_new_path(&format!("{}{}", p, other))
     } else {
@@ -164,10 +216,17 @@ pub fn py_path_relative_to(s: &str, other: &str) -> String {
     let parts = py_path_parts(s);
     let other_parts = py_path_parts(other);
     if parts.len() < other_parts.len() || parts[..other_parts.len()] != other_parts[..] {
-        py_raise("ValueError", &format!("'{}' is not in the subpath of '{}'", s, other));
+        py_raise(
+            "ValueError",
+            &format!("'{}' is not in the subpath of '{}'", s, other),
+        );
     }
     let rest = &parts[other_parts.len()..];
-    if rest.is_empty() { ".".to_string() } else { rest.join(py_path_sep()) }
+    if rest.is_empty() {
+        ".".to_string()
+    } else {
+        rest.join(py_path_sep())
+    }
 }
 pub fn py_path_resolve(s: &str) -> String {
     if let Ok(abs) = std::fs::canonicalize(s) {
@@ -182,7 +241,9 @@ pub fn py_path_resolve(s: &str) -> String {
             return format!("{}{}", resolved.to_string_lossy(), rest);
         }
         let parent = py_path_parent(&cur);
-        if parent == cur { return abs; }
+        if parent == cur {
+            return abs;
+        }
         rest = format!("{}{}{}", py_path_sep(), py_path_name(&cur), rest);
         cur = parent;
     }
@@ -191,7 +252,10 @@ pub fn py_to_path_str(v: &Value) -> String {
     match v {
         Value::Path(p) => p.to_string(),
         Value::Str(s) => py_new_path(s),
-        _ => py_raise("TypeError", &format!("expected str or Path, not {}", py_type_name(v))),
+        _ => py_raise(
+            "TypeError",
+            &format!("expected str or Path, not {}", py_type_name(v)),
+        ),
     }
 }
 // 📌 OSErrorの生成
@@ -238,11 +302,18 @@ pub fn py_raise_os_error(err: &std::io::Error, path: &str) -> ! {
             // 💡 RustのDisplay末尾「 (os error N)」と文末のピリオドを落として
             // 💡 Python版のメッセージ（FormatMessage由来）に寄せる
             let raw = err.to_string();
-            let msg = raw.split(" (os error ").next().unwrap_or(&raw).trim_end_matches('.');
+            let msg = raw
+                .split(" (os error ")
+                .next()
+                .unwrap_or(&raw)
+                .trim_end_matches('.');
             if path.is_empty() {
                 py_raise(class, &format!("[WinError {}] {}", winerror, msg));
             } else {
-                py_raise(class, &format!("[WinError {}] {}: {}", winerror, msg, py_str_repr(path)));
+                py_raise(
+                    class,
+                    &format!("[WinError {}] {}: {}", winerror, msg, py_str_repr(path)),
+                );
             }
         }
     }
@@ -260,7 +331,10 @@ pub fn py_raise_os_error(err: &std::io::Error, path: &str) -> ! {
     if path.is_empty() {
         py_raise(class, &format!("[Errno {}] {}", errno, msg));
     } else {
-        py_raise(class, &format!("[Errno {}] {}: {}", errno, msg, py_str_repr(path)));
+        py_raise(
+            class,
+            &format!("[Errno {}] {}: {}", errno, msg, py_str_repr(path)),
+        );
     }
 }
 // 📌 stat結果
@@ -414,14 +488,27 @@ mod win_stat {
             ) != 0;
             CloseHandle(handle);
             if !ok {
-                return (0, 0, 0, if tag_ok { tag_info.reparse_tag as i64 } else { 0 });
+                return (
+                    0,
+                    0,
+                    0,
+                    if tag_ok {
+                        tag_info.reparse_tag as i64
+                    } else {
+                        0
+                    },
+                );
             }
             let ino = ((info.file_index_high as u64) << 32) | info.file_index_low as u64;
             (
                 info.volume_serial_number as i64,
                 ino as i64,
                 info.number_of_links as i64,
-                if tag_ok { tag_info.reparse_tag as i64 } else { 0 },
+                if tag_ok {
+                    tag_info.reparse_tag as i64
+                } else {
+                    0
+                },
             )
         }
     }
@@ -453,10 +540,16 @@ mod win_stat {
         } else {
             0o100000
         };
-        mode |= if file_attributes & FILE_ATTRIBUTE_READONLY != 0 { 0o444 } else { 0o666 };
+        mode |= if file_attributes & FILE_ATTRIBUTE_READONLY != 0 {
+            0o444
+        } else {
+            0o666
+        };
         let lower = path.to_lowercase();
         let executable = is_dir
-            || [".exe", ".com", ".bat", ".cmd"].iter().any(|ext| lower.ends_with(ext));
+            || [".exe", ".com", ".bat", ".cmd"]
+                .iter()
+                .any(|ext| lower.ends_with(ext));
         if executable {
             mode |= 0o111;
         }
@@ -473,7 +566,11 @@ mod win_stat {
 
 #[allow(unused_mut)]
 pub fn py_stat_of(path: &str, follow: bool) -> StatData {
-    let meta = if follow { std::fs::metadata(path) } else { std::fs::symlink_metadata(path) };
+    let meta = if follow {
+        std::fs::metadata(path)
+    } else {
+        std::fs::symlink_metadata(path)
+    };
     let meta = match meta {
         Ok(m) => m,
         Err(e) => py_raise_os_error(&e, path),
@@ -481,15 +578,24 @@ pub fn py_stat_of(path: &str, follow: bool) -> StatData {
     let mtime = time_to_f64(meta.modified());
     let atime = time_to_f64(meta.accessed());
     // 💡 既定値（Unix/Windows以外）。各OSのブロックで実値へ差し替える
+    #[allow(unused_assignments)]
     let mut ctime = mtime;
     let mut mtime_ns = (mtime * 1e9) as i64;
+    #[allow(unused_assignments)]
     let mut atime_ns = (atime * 1e9) as i64;
+    #[allow(unused_assignments)]
     let mut ctime_ns = mtime_ns;
+    #[allow(unused_assignments)]
     let mut dev = 0i64;
+    #[allow(unused_assignments)]
     let mut ino = 0i64;
+    #[allow(unused_assignments)]
     let mut mode = 0i64;
+    #[allow(unused_assignments)]
     let mut nlink = 1i64;
+    #[allow(unused_assignments)]
     let mut uid = 0i64;
+    #[allow(unused_assignments)]
     let mut gid = 0i64;
     let mut file_attributes = 0i64;
     let mut reparse_tag = 0i64;
@@ -541,7 +647,12 @@ pub fn py_stat_of(path: &str, follow: bool) -> StatData {
         mtime_ns,
         atime_ns,
         ctime_ns,
-        dev, ino, mode, nlink, uid, gid,
+        dev,
+        ino,
+        mode,
+        nlink,
+        uid,
+        gid,
         file_attributes,
         reparse_tag,
         is_dir: meta.is_dir(),
@@ -562,8 +673,15 @@ pub fn py_same_file(a: &str, b: &str) -> bool {
             .map(|x| x.to_string_lossy().to_string())
             .unwrap_or_else(|_| py_abs_path(p));
         // 💡 Windowsのcanonicalizeは \\?\ 前置を返すことがある
-        let stripped = resolved.strip_prefix("\\\\?\\").unwrap_or(&resolved).to_string();
-        if cfg!(windows) { stripped.to_lowercase() } else { stripped }
+        let stripped = resolved
+            .strip_prefix("\\\\?\\")
+            .unwrap_or(&resolved)
+            .to_string();
+        if cfg!(windows) {
+            stripped.to_lowercase()
+        } else {
+            stripped
+        }
     };
     canon(a) == canon(b)
 }
@@ -621,22 +739,46 @@ pub struct FileData {
     pub append: bool,
 }
 impl FileData {
-    pub fn is_stdin(&self) -> bool { matches!(self.kind, FileKind::Stdin) }
-    pub fn is_stdout(&self) -> bool { matches!(self.kind, FileKind::Stdout) }
-    pub fn is_stderr(&self) -> bool { matches!(self.kind, FileKind::Stderr) }
-    pub fn is_mem(&self) -> bool { matches!(self.kind, FileKind::Mem) }
+    pub fn is_stdin(&self) -> bool {
+        matches!(self.kind, FileKind::Stdin)
+    }
+    pub fn is_stdout(&self) -> bool {
+        matches!(self.kind, FileKind::Stdout)
+    }
+    pub fn is_stderr(&self) -> bool {
+        matches!(self.kind, FileKind::Stderr)
+    }
+    pub fn is_mem(&self) -> bool {
+        matches!(self.kind, FileKind::Mem)
+    }
 }
-pub fn file_value(f: FileData) -> Value { Value::File(Rc::new(RefCell::new(f))) }
-pub fn py_open_file(path: &str, mode: &str, encoding: &str, errors: &str, newline: Option<String>) -> Value {
+pub fn file_value(f: FileData) -> Value {
+    Value::File(Rc::new(RefCell::new(f)))
+}
+pub fn py_open_file(
+    path: &str,
+    mode: &str,
+    encoding: &str,
+    errors: &str,
+    newline: Option<String>,
+) -> Value {
     let binary = mode.contains('b');
     let plus = mode.contains('+');
     let mut opts = std::fs::OpenOptions::new();
     let append = mode.starts_with('a');
     match mode.chars().next() {
-        Some('r') => { opts.read(true).write(plus); }
-        Some('w') => { opts.write(true).read(plus).create(true).truncate(true); }
-        Some('a') => { opts.append(true).read(plus).create(true); }
-        Some('x') => { opts.write(true).read(plus).create_new(true); }
+        Some('r') => {
+            opts.read(true).write(plus);
+        }
+        Some('w') => {
+            opts.write(true).read(plus).create(true).truncate(true);
+        }
+        Some('a') => {
+            opts.append(true).read(plus).create(true);
+        }
+        Some('x') => {
+            opts.write(true).read(plus).create_new(true);
+        }
         _ => py_raise("ValueError", &format!("invalid mode: '{}'", mode)),
     }
     let file = match opts.open(path) {
@@ -646,8 +788,16 @@ pub fn py_open_file(path: &str, mode: &str, encoding: &str, errors: &str, newlin
     file_value(FileData {
         kind: FileKind::Real(file),
         binary,
-        encoding: if encoding.is_empty() { "utf-8".into() } else { encoding.into() },
-        errors: if errors.is_empty() { "strict".into() } else { errors.into() },
+        encoding: if encoding.is_empty() {
+            "utf-8".into()
+        } else {
+            encoding.into()
+        },
+        errors: if errors.is_empty() {
+            "strict".into()
+        } else {
+            errors.into()
+        },
         newline,
         closed: false,
         name: path.to_string(),
@@ -660,34 +810,64 @@ pub fn py_open_file(path: &str, mode: &str, encoding: &str, errors: &str, newlin
 }
 pub fn py_string_io(initial: &str) -> Value {
     file_value(FileData {
-        kind: FileKind::Mem, binary: false, encoding: "utf-8".into(), errors: "strict".into(),
-        newline: Some("\n".into()), closed: false, name: "<StringIO>".into(), mode: "r+".into(),
-        mem_data: initial.as_bytes().to_vec(), mem_pos: 0, pending: Vec::new(), append: false,
+        kind: FileKind::Mem,
+        binary: false,
+        encoding: "utf-8".into(),
+        errors: "strict".into(),
+        newline: Some("\n".into()),
+        closed: false,
+        name: "<StringIO>".into(),
+        mode: "r+".into(),
+        mem_data: initial.as_bytes().to_vec(),
+        mem_pos: 0,
+        pending: Vec::new(),
+        append: false,
     })
 }
 pub fn py_bytes_io(initial: &[u8]) -> Value {
     file_value(FileData {
-        kind: FileKind::Mem, binary: true, encoding: "utf-8".into(), errors: "strict".into(),
-        newline: None, closed: false, name: "<BytesIO>".into(), mode: "rb+".into(),
-        mem_data: initial.to_vec(), mem_pos: 0, pending: Vec::new(), append: false,
+        kind: FileKind::Mem,
+        binary: true,
+        encoding: "utf-8".into(),
+        errors: "strict".into(),
+        newline: None,
+        closed: false,
+        name: "<BytesIO>".into(),
+        mode: "rb+".into(),
+        mem_data: initial.to_vec(),
+        mem_pos: 0,
+        pending: Vec::new(),
+        append: false,
     })
 }
 fn check_open(f: &FileData) {
-    if f.closed { py_raise("ValueError", "I/O operation on closed file"); }
+    if f.closed {
+        py_raise("ValueError", "I/O operation on closed file");
+    }
 }
 pub fn file_read_bytes(f: &mut FileData, n: i64) -> Vec<u8> {
     check_open(f);
     let mut out: Vec<u8> = Vec::new();
     if !f.pending.is_empty() {
-        let take = if n < 0 { f.pending.len() } else { (n as usize).min(f.pending.len()) };
+        let take = if n < 0 {
+            f.pending.len()
+        } else {
+            (n as usize).min(f.pending.len())
+        };
         out.extend_from_slice(&f.pending[..take]);
         f.pending.drain(..take);
-        if n >= 0 && out.len() >= n as usize { return out; }
+        if n >= 0 && out.len() >= n as usize {
+            return out;
+        }
     }
     match &mut f.kind {
         FileKind::Mem => {
             if f.mem_pos < f.mem_data.len() {
-                let end = if n < 0 { f.mem_data.len() } else { (f.mem_pos + n as usize - out.len()).min(f.mem_data.len()) };
+                let end = if n < 0 {
+                    f.mem_data.len()
+                } else {
+                    (f.mem_pos + n as usize - out.len()).min(f.mem_data.len())
+                };
                 out.extend_from_slice(&f.mem_data[f.mem_pos..end]);
                 f.mem_pos = end;
             }
@@ -695,7 +875,9 @@ pub fn file_read_bytes(f: &mut FileData, n: i64) -> Vec<u8> {
         }
         FileKind::Real(file) => {
             if n < 0 {
-                if let Err(e) = file.read_to_end(&mut out) { py_raise_os_error(&e, &f.name.clone()); }
+                if let Err(e) = file.read_to_end(&mut out) {
+                    py_raise_os_error(&e, &f.name.clone());
+                }
             } else {
                 let want = n as usize - out.len();
                 let mut buf = vec![0u8; want];
@@ -758,12 +940,21 @@ pub fn file_read_text(f: &mut FileData, n: i64) -> String {
             let mut count = 0;
             let mut byte_end = bytes.len();
             for (idx, _) in text.char_indices() {
-                if count == n as usize { byte_end = idx; break; }
+                if count == n as usize {
+                    byte_end = idx;
+                    break;
+                }
                 count += 1;
             }
-            if count < n as usize { byte_end = bytes.len(); }
+            if count < n as usize {
+                byte_end = bytes.len();
+            }
             // 💡 エンコーディングがutf-8以外では近似
-            let head = py_decode_bytes(&bytes[..byte_end.min(bytes.len())], &f.encoding.clone(), &f.errors.clone());
+            let head = py_decode_bytes(
+                &bytes[..byte_end.min(bytes.len())],
+                &f.encoding.clone(),
+                &f.errors.clone(),
+            );
             let rest = bytes[byte_end.min(bytes.len())..].to_vec();
             let mut new_pending = rest;
             new_pending.extend_from_slice(&f.pending);
@@ -783,12 +974,18 @@ pub fn file_read_line(f: &mut FileData) -> Option<Value> {
     let mut bytes: Vec<u8> = Vec::new();
     loop {
         let chunk = file_read_bytes(f, 1);
-        if chunk.is_empty() { break; }
+        if chunk.is_empty() {
+            break;
+        }
         let b = chunk[0];
         bytes.push(b);
-        if b == b'\n' { break; }
+        if b == b'\n' {
+            break;
+        }
     }
-    if bytes.is_empty() { return None; }
+    if bytes.is_empty() {
+        return None;
+    }
     if f.binary {
         Some(v_bytes(bytes))
     } else {
@@ -801,7 +998,9 @@ pub fn file_write_bytes(f: &mut FileData, data: &[u8]) -> usize {
     match &mut f.kind {
         FileKind::Mem => {
             let end = f.mem_pos + data.len();
-            if end > f.mem_data.len() { f.mem_data.resize(end, 0); }
+            if end > f.mem_data.len() {
+                f.mem_data.resize(end, 0);
+            }
             f.mem_data[f.mem_pos..end].copy_from_slice(data);
             f.mem_pos = end;
             data.len()
@@ -848,48 +1047,71 @@ pub fn file_write_text(f: &mut FileData, text: &str) -> usize {
 }
 pub fn file_flush(f: &mut FileData) {
     match &mut f.kind {
-        FileKind::Real(file) => { let _ = file.flush(); }
-        FileKind::Stdout => { let _ = std::io::stdout().flush(); }
-        FileKind::Stderr => { let _ = std::io::stderr().flush(); }
+        FileKind::Real(file) => {
+            let _ = file.flush();
+        }
+        FileKind::Stdout => {
+            let _ = std::io::stdout().flush();
+        }
+        FileKind::Stderr => {
+            let _ = std::io::stderr().flush();
+        }
         _ => {}
     }
 }
 pub fn file_close(f: &mut FileData) {
-    if f.closed { return; }
+    if f.closed {
+        return;
+    }
     file_flush(f);
     f.closed = true;
 }
 // 💡 標準入出力（sys.stdin/stdout/stderr）
 thread_local! {
-    static STDIN_VALUE: RefCell<Option<Value>> = RefCell::new(None);
-    static STDOUT_VALUE: RefCell<Option<Value>> = RefCell::new(None);
-    static STDERR_VALUE: RefCell<Option<Value>> = RefCell::new(None);
+    static STDIN_VALUE: RefCell<Option<Value>> = const { RefCell::new(None) };
+    static STDOUT_VALUE: RefCell<Option<Value>> = const { RefCell::new(None) };
+    static STDERR_VALUE: RefCell<Option<Value>> = const { RefCell::new(None) };
 }
 fn make_stdio(kind: FileKind, name: &str, mode: &str, binary: bool) -> Value {
     file_value(FileData {
-        kind, binary, encoding: "utf-8".into(), errors: "strict".into(),
-        newline: None, closed: false, name: name.into(), mode: mode.into(),
-        mem_data: Vec::new(), mem_pos: 0, pending: Vec::new(), append: false,
+        kind,
+        binary,
+        encoding: "utf-8".into(),
+        errors: "strict".into(),
+        newline: None,
+        closed: false,
+        name: name.into(),
+        mode: mode.into(),
+        mem_data: Vec::new(),
+        mem_pos: 0,
+        pending: Vec::new(),
+        append: false,
     })
 }
 pub fn py_stdin_value() -> Value {
     STDIN_VALUE.with(|v| {
         let mut v = v.borrow_mut();
-        if v.is_none() { *v = Some(make_stdio(FileKind::Stdin, "<stdin>", "r", false)); }
+        if v.is_none() {
+            *v = Some(make_stdio(FileKind::Stdin, "<stdin>", "r", false));
+        }
         v.clone().unwrap()
     })
 }
 pub fn py_stdout_value() -> Value {
     STDOUT_VALUE.with(|v| {
         let mut v = v.borrow_mut();
-        if v.is_none() { *v = Some(make_stdio(FileKind::Stdout, "<stdout>", "w", false)); }
+        if v.is_none() {
+            *v = Some(make_stdio(FileKind::Stdout, "<stdout>", "w", false));
+        }
         v.clone().unwrap()
     })
 }
 pub fn py_stderr_value() -> Value {
     STDERR_VALUE.with(|v| {
         let mut v = v.borrow_mut();
-        if v.is_none() { *v = Some(make_stdio(FileKind::Stderr, "<stderr>", "w", false)); }
+        if v.is_none() {
+            *v = Some(make_stdio(FileKind::Stderr, "<stderr>", "w", false));
+        }
         v.clone().unwrap()
     })
 }
@@ -899,8 +1121,12 @@ pub fn py_set_stdio_for_test(stdin: Option<Value>, stdout: Option<Value>, stderr
     STDERR_VALUE.with(|v| *v.borrow_mut() = stderr);
 }
 pub fn py_flush_stdio() {
-    if let Value::File(f) = py_stdout_value() { file_flush(&mut f.borrow_mut()); }
-    if let Value::File(f) = py_stderr_value() { file_flush(&mut f.borrow_mut()); }
+    if let Value::File(f) = py_stdout_value() {
+        file_flush(&mut f.borrow_mut());
+    }
+    if let Value::File(f) = py_stderr_value() {
+        file_flush(&mut f.borrow_mut());
+    }
 }
 // 💡 環境変数
 pub fn py_environ_get(name: &str) -> Option<String> {
@@ -915,7 +1141,9 @@ pub fn py_environ_dict() -> Value {
 }
 // 💡 os.path相当
 pub fn py_norm_path(path: &str) -> String {
-    if path.is_empty() { return ".".to_string(); }
+    if path.is_empty() {
+        return ".".to_string();
+    }
     let (drive, root, parts) = py_split_path(path);
     let prefix = format!("{}{}", drive, root);
     let mut out: Vec<String> = Vec::new();
@@ -933,7 +1161,9 @@ pub fn py_norm_path(path: &str) -> String {
         }
     }
     if out.is_empty() {
-        if !prefix.is_empty() { return prefix; }
+        if !prefix.is_empty() {
+            return prefix;
+        }
         return ".".to_string();
     }
     format!("{}{}", prefix, out.join(py_path_sep()))
@@ -958,7 +1188,9 @@ pub fn py_cwd() -> String {
     }
 }
 pub fn py_abs_path(path: &str) -> String {
-    if py_path_is_absolute(path) { return py_norm_path(path); }
+    if py_path_is_absolute(path) {
+        return py_norm_path(path);
+    }
     let cwd = py_cwd();
     py_norm_path(&format!("{}{}{}", cwd, py_path_sep(), path))
 }
@@ -968,13 +1200,21 @@ pub fn py_rel_path(path: &str, start: &str) -> String {
     let (_, _, path_parts) = py_split_path(&abs_path);
     let (_, _, start_parts) = py_split_path(&abs_start);
     let mut i = 0;
-    while i < path_parts.len() && i < start_parts.len() && path_parts[i] == start_parts[i] { i += 1; }
+    while i < path_parts.len() && i < start_parts.len() && path_parts[i] == start_parts[i] {
+        i += 1;
+    }
     let mut out: Vec<String> = vec!["..".to_string(); start_parts.len() - i];
     out.extend_from_slice(&path_parts[i..]);
-    if out.is_empty() { ".".to_string() } else { out.join(py_path_sep()) }
+    if out.is_empty() {
+        ".".to_string()
+    } else {
+        out.join(py_path_sep())
+    }
 }
 pub fn py_common_path(paths: &[String]) -> String {
-    if paths.is_empty() { py_raise("ValueError", "commonpath() arg is an empty sequence"); }
+    if paths.is_empty() {
+        py_raise("ValueError", "commonpath() arg is an empty sequence");
+    }
     let mut split: Vec<Vec<String>> = Vec::new();
     let mut drive_root = (String::new(), String::new());
     for (i, p) in paths.iter().enumerate() {
@@ -989,7 +1229,10 @@ pub fn py_common_path(paths: &[String]) -> String {
     let mut common: Vec<String> = Vec::new();
     for i in 0..split[0].len() {
         let part = &split[0][i];
-        if split[1..].iter().all(|parts| i < parts.len() && &parts[i] == part) {
+        if split[1..]
+            .iter()
+            .all(|parts| i < parts.len() && &parts[i] == part)
+        {
             common.push(part.clone());
         } else {
             break;
@@ -1001,9 +1244,8 @@ pub fn py_common_path(paths: &[String]) -> String {
 // 💡 Windows: USERPROFILE → HOMEDRIVE+HOMEPATH（HOMEは使わない）
 // 💡 Unix: HOME（pwdフォールバックは未実装で、無ければNone）
 pub fn py_home_dir() -> Option<String> {
-    let non_empty = |name: &str| -> Option<String> {
-        std::env::var(name).ok().filter(|v| !v.is_empty())
-    };
+    let non_empty =
+        |name: &str| -> Option<String> { std::env::var(name).ok().filter(|v| !v.is_empty()) };
     if cfg!(windows) {
         if let Some(profile) = non_empty("USERPROFILE") {
             return Some(profile);
@@ -1018,14 +1260,24 @@ pub fn py_home_dir() -> Option<String> {
     }
 }
 pub fn py_expand_user(s: &str) -> String {
-    let Some(rest) = s.strip_prefix('~') else { return s.to_string() };
+    let Some(rest) = s.strip_prefix('~') else {
+        return s.to_string();
+    };
     let is_sep = |c: char| c == '/' || (cfg!(windows) && c == '\\');
     if rest.is_empty() || rest.starts_with(is_sep) {
         // 💡 os.path.expanduserは解決できなければ入力をそのまま返す
         if let Some(home) = py_home_dir() {
             let trimmed = home.trim_end_matches(['/', '\\']);
-            let home = if trimmed.is_empty() { home.as_str() } else { trimmed };
-            let rest = if cfg!(windows) { rest.replace('/', "\\") } else { rest.to_string() };
+            let home = if trimmed.is_empty() {
+                home.as_str()
+            } else {
+                trimmed
+            };
+            let rest = if cfg!(windows) {
+                rest.replace('/', "\\")
+            } else {
+                rest.to_string()
+            };
             if rest.is_empty() {
                 return home.to_string();
             }
@@ -1056,22 +1308,34 @@ pub fn py_fn_match(name: &str, pattern: &str) -> bool {
     let n: Vec<char> = name.chars().collect();
     let p: Vec<char> = pattern.chars().collect();
     fn inner(n: &[char], p: &[char]) -> bool {
-        if p.is_empty() { return n.is_empty(); }
+        if p.is_empty() {
+            return n.is_empty();
+        }
         match p[0] {
             '*' => {
                 for i in 0..=n.len() {
-                    if inner(&n[i..], &p[1..]) { return true; }
+                    if inner(&n[i..], &p[1..]) {
+                        return true;
+                    }
                 }
                 false
             }
             '?' => !n.is_empty() && inner(&n[1..], &p[1..]),
             '[' => {
-                if n.is_empty() { return false; }
+                if n.is_empty() {
+                    return false;
+                }
                 let mut j = 1;
                 let negate = j < p.len() && (p[j] == '!' || p[j] == '^');
-                if negate { j += 1; }
-                if j < p.len() && p[j] == ']' { j += 1; }
-                while j < p.len() && p[j] != ']' { j += 1; }
+                if negate {
+                    j += 1;
+                }
+                if j < p.len() && p[j] == ']' {
+                    j += 1;
+                }
+                while j < p.len() && p[j] != ']' {
+                    j += 1;
+                }
                 if j >= p.len() {
                     return n[0] == '[' && inner(&n[1..], &p[1..]);
                 }
@@ -1080,10 +1344,14 @@ pub fn py_fn_match(name: &str, pattern: &str) -> bool {
                 let mut k = start;
                 while k < j {
                     if k + 2 < j && p[k + 1] == '-' {
-                        if p[k] <= n[0] && n[0] <= p[k + 2] { matched = true; }
+                        if p[k] <= n[0] && n[0] <= p[k + 2] {
+                            matched = true;
+                        }
                         k += 3;
                     } else {
-                        if p[k] == n[0] { matched = true; }
+                        if p[k] == n[0] {
+                            matched = true;
+                        }
                         k += 1;
                     }
                 }
@@ -1108,7 +1376,17 @@ pub fn py_path_glob(base: &str, pattern: &str) -> Vec<String> {
             if let Ok(entries) = std::fs::read_dir(dir) {
                 for e in entries.flatten() {
                     if e.file_type().map(|t| t.is_dir()).unwrap_or(false) {
-                        walk(&format!("{}{}{}", dir, py_path_sep(), e.file_name().to_string_lossy()), parts, idx, out);
+                        walk(
+                            &format!(
+                                "{}{}{}",
+                                dir,
+                                py_path_sep(),
+                                e.file_name().to_string_lossy()
+                            ),
+                            parts,
+                            idx,
+                            out,
+                        );
                     }
                 }
             }
@@ -1118,7 +1396,12 @@ pub fn py_path_glob(base: &str, pattern: &str) -> Vec<String> {
             for e in entries.flatten() {
                 let name = e.file_name().to_string_lossy().to_string();
                 if py_fn_match(&name, part) {
-                    walk(&format!("{}{}{}", dir, py_path_sep(), name), parts, idx + 1, out);
+                    walk(
+                        &format!("{}{}{}", dir, py_path_sep(), name),
+                        parts,
+                        idx + 1,
+                        out,
+                    );
                 }
             }
         }
@@ -1129,14 +1412,23 @@ pub fn py_path_glob(base: &str, pattern: &str) -> Vec<String> {
 // 📌 Path属性
 pub fn path_attr(path: &Rc<str>, name: &str) -> Option<Value> {
     let s = path.to_string();
-    let method = |n: &'static str, f: Box<dyn Fn(&str, &[Value], &Kwargs) -> Value>| -> Value {
+    type PathMethod = Box<dyn Fn(&str, &[Value], &Kwargs) -> Value>;
+    let method = |n: &'static str, f: PathMethod| -> Value {
         let ss = s.clone();
-        v_func(n, Rc::new(move |args: &[Value], kw: &Kwargs| f(&ss, args, kw)))
+        v_func(
+            n,
+            Rc::new(move |args: &[Value], kw: &Kwargs| f(&ss, args, kw)),
+        )
     };
     Some(match name {
         "name" => v_str_owned(&py_path_name(&s)),
         "suffix" => v_str_owned(&py_path_suffix(&s)),
-        "suffixes" => v_list(py_path_suffixes(&s).iter().map(|x| v_str_owned(x)).collect()),
+        "suffixes" => v_list(
+            py_path_suffixes(&s)
+                .iter()
+                .map(|x| v_str_owned(x))
+                .collect(),
+        ),
         "stem" => v_str_owned(&py_path_stem(&s)),
         "parent" => Value::Path(Rc::from(py_path_parent(&s).as_str())),
         "parents" => {
@@ -1145,7 +1437,9 @@ pub fn path_attr(path: &Rc<str>, name: &str) -> Option<Value> {
             loop {
                 out.push(Value::Path(Rc::from(cur.as_str())));
                 let next = py_path_parent(&cur);
-                if next == cur { break; }
+                if next == cur {
+                    break;
+                }
                 cur = next;
             }
             v_tuple(out)
@@ -1154,173 +1448,345 @@ pub fn path_attr(path: &Rc<str>, name: &str) -> Option<Value> {
         "anchor" => v_str_owned(&py_path_anchor(&s)),
         "drive" => v_str_owned(&py_path_drive(&s)),
         "root" => v_str_owned(&py_path_root(&s)),
-        "is_absolute" => method("is_absolute", Box::new(|s, _a, _k| Value::Bool(py_path_is_absolute(s)))),
-        "with_name" => method("with_name", Box::new(|s, args, _k| {
-            Value::Path(Rc::from(py_path_with_name(s, &py_arg_str(&args[0])).as_str()))
-        })),
-        "with_suffix" => method("with_suffix", Box::new(|s, args, _k| {
-            Value::Path(Rc::from(py_path_with_suffix(s, &py_arg_str(&args[0])).as_str()))
-        })),
-        "with_stem" => method("with_stem", Box::new(|s, args, _k| {
-            Value::Path(Rc::from(py_path_with_name(s, &format!("{}{}", py_arg_str(&args[0]), py_path_suffix(s))).as_str()))
-        })),
-        "joinpath" => method("joinpath", Box::new(|s, args, _k| {
-            let mut out = s.to_string();
-            for a in args { out = py_path_join_str(&out, &py_to_path_str(a)); }
-            Value::Path(Rc::from(out.as_str()))
-        })),
-        "relative_to" => method("relative_to", Box::new(|s, args, _k| {
-            Value::Path(Rc::from(py_path_relative_to(s, &py_to_path_str(&args[0])).as_str()))
-        })),
-        "is_relative_to" => method("is_relative_to", Box::new(|s, args, _k| {
-            let parts = py_path_parts(s);
-            let other = py_path_parts(&py_to_path_str(&args[0]));
-            Value::Bool(parts.len() >= other.len() && parts[..other.len()] == other[..])
-        })),
-        "resolve" => method("resolve", Box::new(|s, _a, _k| Value::Path(Rc::from(py_path_resolve(s).as_str())))),
-        "absolute" => method("absolute", Box::new(|s, _a, _k| {
-            if py_path_is_absolute(s) { return Value::Path(Rc::from(s)); }
-            Value::Path(Rc::from(py_path_join_str(&py_cwd(), s).as_str()))
-        })),
-        "exists" => method("exists", Box::new(|s, _a, _k| Value::Bool(std::fs::metadata(s).is_ok()))),
-        "is_dir" => method("is_dir", Box::new(|s, _a, _k| Value::Bool(std::fs::metadata(s).map(|m| m.is_dir()).unwrap_or(false)))),
-        "is_file" => method("is_file", Box::new(|s, _a, _k| Value::Bool(std::fs::metadata(s).map(|m| m.is_file()).unwrap_or(false)))),
-        "is_symlink" => method("is_symlink", Box::new(|s, _a, _k| {
-            Value::Bool(std::fs::symlink_metadata(s).map(|m| m.file_type().is_symlink()).unwrap_or(false))
-        })),
-        "stat" => method("stat", Box::new(|s, _a, _k| Value::Stat(Rc::new(py_stat_of(s, true))))),
-        "lstat" => method("lstat", Box::new(|s, _a, _k| Value::Stat(Rc::new(py_stat_of(s, false))))),
-        "iterdir" => method("iterdir", Box::new(|s, _a, _k| {
-            match std::fs::read_dir(s) {
-                Ok(entries) => v_list(entries.flatten().map(|e| {
-                    Value::Path(Rc::from(py_path_join_str(s, &e.file_name().to_string_lossy()).as_str()))
-                }).collect()),
-                Err(e) => py_raise_os_error(&e, s),
-            }
-        })),
-        "mkdir" => method("mkdir", Box::new(|s, _args, kw| {
-            let parents = kw_get(kw, "parents").map(py_truthy).unwrap_or(false);
-            let exist_ok = kw_get(kw, "exist_ok").map(py_truthy).unwrap_or(false);
-            let result = if parents { std::fs::create_dir_all(s) } else { std::fs::create_dir(s) };
-            match result {
-                Ok(()) => Value::None,
-                Err(e) if exist_ok && e.kind() == std::io::ErrorKind::AlreadyExists => Value::None,
-                Err(e) => py_raise_os_error(&e, s),
-            }
-        })),
-        "rmdir" => method("rmdir", Box::new(|s, _a, _k| {
-            match std::fs::remove_dir(s) {
-                Ok(()) => Value::None,
-                Err(e) => py_raise_os_error(&e, s),
-            }
-        })),
-        "unlink" => method("unlink", Box::new(|s, _args, kw| {
-            let missing_ok = kw_get(kw, "missing_ok").map(py_truthy).unwrap_or(false);
-            match std::fs::remove_file(s) {
-                Ok(()) => Value::None,
-                Err(e) if missing_ok && e.kind() == std::io::ErrorKind::NotFound => Value::None,
-                Err(e) => py_raise_os_error(&e, s),
-            }
-        })),
-        "touch" => method("touch", Box::new(|s, _args, kw| {
-            let exist_ok = kw_get(kw, "exist_ok").map(py_truthy).unwrap_or(true);
-            if !exist_ok && std::fs::metadata(s).is_ok() {
-                py_raise("FileExistsError", &format!("[Errno 17] File exists: {}", py_str_repr(s)));
-            }
-            match std::fs::OpenOptions::new().create(true).write(true).open(s) {
-                Ok(_) => Value::None,
-                Err(e) => py_raise_os_error(&e, s),
-            }
-        })),
-        "read_text" => method("read_text", Box::new(|s, _args, kw| {
-            let encoding = kw_get(kw, "encoding").filter(|v| !v.is_none()).map(py_arg_str).unwrap_or_else(|| "utf-8".into());
-            let errors = kw_get(kw, "errors").filter(|v| !v.is_none()).map(py_arg_str).unwrap_or_else(|| "strict".into());
-            match std::fs::read(s) {
-                Ok(data) => {
-                    let text = py_decode_bytes(&data, &encoding, &errors);
-                    v_str_owned(&text.replace("\r\n", "\n").replace('\r', "\n"))
+        "is_absolute" => method(
+            "is_absolute",
+            Box::new(|s, _a, _k| Value::Bool(py_path_is_absolute(s))),
+        ),
+        "with_name" => method(
+            "with_name",
+            Box::new(|s, args, _k| {
+                Value::Path(Rc::from(
+                    py_path_with_name(s, &py_arg_str(&args[0])).as_str(),
+                ))
+            }),
+        ),
+        "with_suffix" => method(
+            "with_suffix",
+            Box::new(|s, args, _k| {
+                Value::Path(Rc::from(
+                    py_path_with_suffix(s, &py_arg_str(&args[0])).as_str(),
+                ))
+            }),
+        ),
+        "with_stem" => method(
+            "with_stem",
+            Box::new(|s, args, _k| {
+                Value::Path(Rc::from(
+                    py_path_with_name(s, &format!("{}{}", py_arg_str(&args[0]), py_path_suffix(s)))
+                        .as_str(),
+                ))
+            }),
+        ),
+        "joinpath" => method(
+            "joinpath",
+            Box::new(|s, args, _k| {
+                let mut out = s.to_string();
+                for a in args {
+                    out = py_path_join_str(&out, &py_to_path_str(a));
                 }
+                Value::Path(Rc::from(out.as_str()))
+            }),
+        ),
+        "relative_to" => method(
+            "relative_to",
+            Box::new(|s, args, _k| {
+                Value::Path(Rc::from(
+                    py_path_relative_to(s, &py_to_path_str(&args[0])).as_str(),
+                ))
+            }),
+        ),
+        "is_relative_to" => method(
+            "is_relative_to",
+            Box::new(|s, args, _k| {
+                let parts = py_path_parts(s);
+                let other = py_path_parts(&py_to_path_str(&args[0]));
+                Value::Bool(parts.len() >= other.len() && parts[..other.len()] == other[..])
+            }),
+        ),
+        "resolve" => method(
+            "resolve",
+            Box::new(|s, _a, _k| Value::Path(Rc::from(py_path_resolve(s).as_str()))),
+        ),
+        "absolute" => method(
+            "absolute",
+            Box::new(|s, _a, _k| {
+                if py_path_is_absolute(s) {
+                    return Value::Path(Rc::from(s));
+                }
+                Value::Path(Rc::from(py_path_join_str(&py_cwd(), s).as_str()))
+            }),
+        ),
+        "exists" => method(
+            "exists",
+            Box::new(|s, _a, _k| Value::Bool(std::fs::metadata(s).is_ok())),
+        ),
+        "is_dir" => method(
+            "is_dir",
+            Box::new(|s, _a, _k| {
+                Value::Bool(std::fs::metadata(s).map(|m| m.is_dir()).unwrap_or(false))
+            }),
+        ),
+        "is_file" => method(
+            "is_file",
+            Box::new(|s, _a, _k| {
+                Value::Bool(std::fs::metadata(s).map(|m| m.is_file()).unwrap_or(false))
+            }),
+        ),
+        "is_symlink" => method(
+            "is_symlink",
+            Box::new(|s, _a, _k| {
+                Value::Bool(
+                    std::fs::symlink_metadata(s)
+                        .map(|m| m.file_type().is_symlink())
+                        .unwrap_or(false),
+                )
+            }),
+        ),
+        "stat" => method(
+            "stat",
+            Box::new(|s, _a, _k| Value::Stat(Rc::new(py_stat_of(s, true)))),
+        ),
+        "lstat" => method(
+            "lstat",
+            Box::new(|s, _a, _k| Value::Stat(Rc::new(py_stat_of(s, false)))),
+        ),
+        "iterdir" => method(
+            "iterdir",
+            Box::new(|s, _a, _k| match std::fs::read_dir(s) {
+                Ok(entries) => v_list(
+                    entries
+                        .flatten()
+                        .map(|e| {
+                            Value::Path(Rc::from(
+                                py_path_join_str(s, &e.file_name().to_string_lossy()).as_str(),
+                            ))
+                        })
+                        .collect(),
+                ),
                 Err(e) => py_raise_os_error(&e, s),
-            }
-        })),
-        "read_bytes" => method("read_bytes", Box::new(|s, _a, _k| {
-            match std::fs::read(s) {
+            }),
+        ),
+        "mkdir" => method(
+            "mkdir",
+            Box::new(|s, _args, kw| {
+                let parents = kw_get(kw, "parents").map(py_truthy).unwrap_or(false);
+                let exist_ok = kw_get(kw, "exist_ok").map(py_truthy).unwrap_or(false);
+                let result = if parents {
+                    std::fs::create_dir_all(s)
+                } else {
+                    std::fs::create_dir(s)
+                };
+                match result {
+                    Ok(()) => Value::None,
+                    Err(e) if exist_ok && e.kind() == std::io::ErrorKind::AlreadyExists => {
+                        Value::None
+                    }
+                    Err(e) => py_raise_os_error(&e, s),
+                }
+            }),
+        ),
+        "rmdir" => method(
+            "rmdir",
+            Box::new(|s, _a, _k| match std::fs::remove_dir(s) {
+                Ok(()) => Value::None,
+                Err(e) => py_raise_os_error(&e, s),
+            }),
+        ),
+        "unlink" => method(
+            "unlink",
+            Box::new(|s, _args, kw| {
+                let missing_ok = kw_get(kw, "missing_ok").map(py_truthy).unwrap_or(false);
+                match std::fs::remove_file(s) {
+                    Ok(()) => Value::None,
+                    Err(e) if missing_ok && e.kind() == std::io::ErrorKind::NotFound => Value::None,
+                    Err(e) => py_raise_os_error(&e, s),
+                }
+            }),
+        ),
+        "touch" => method(
+            "touch",
+            Box::new(|s, _args, kw| {
+                let exist_ok = kw_get(kw, "exist_ok").map(py_truthy).unwrap_or(true);
+                if !exist_ok && std::fs::metadata(s).is_ok() {
+                    py_raise(
+                        "FileExistsError",
+                        &format!("[Errno 17] File exists: {}", py_str_repr(s)),
+                    );
+                }
+                match std::fs::OpenOptions::new()
+                    .create(true)
+                    .write(true)
+                    .truncate(false)
+                    .open(s)
+                {
+                    Ok(_) => Value::None,
+                    Err(e) => py_raise_os_error(&e, s),
+                }
+            }),
+        ),
+        "read_text" => method(
+            "read_text",
+            Box::new(|s, _args, kw| {
+                let encoding = kw_get(kw, "encoding")
+                    .filter(|v| !v.is_none())
+                    .map(py_arg_str)
+                    .unwrap_or_else(|| "utf-8".into());
+                let errors = kw_get(kw, "errors")
+                    .filter(|v| !v.is_none())
+                    .map(py_arg_str)
+                    .unwrap_or_else(|| "strict".into());
+                match std::fs::read(s) {
+                    Ok(data) => {
+                        let text = py_decode_bytes(&data, &encoding, &errors);
+                        v_str_owned(&text.replace("\r\n", "\n").replace('\r', "\n"))
+                    }
+                    Err(e) => py_raise_os_error(&e, s),
+                }
+            }),
+        ),
+        "read_bytes" => method(
+            "read_bytes",
+            Box::new(|s, _a, _k| match std::fs::read(s) {
                 Ok(data) => v_bytes(data),
                 Err(e) => py_raise_os_error(&e, s),
-            }
-        })),
-        "write_text" => method("write_text", Box::new(|s, args, kw| {
-            let encoding = kw_get(kw, "encoding").filter(|v| !v.is_none()).map(py_arg_str).unwrap_or_else(|| "utf-8".into());
-            let errors = kw_get(kw, "errors").filter(|v| !v.is_none()).map(py_arg_str).unwrap_or_else(|| "strict".into());
-            let text = py_arg_str(&args[0]);
-            let count = text.chars().count();
-            match std::fs::write(s, py_encode_str(&text, &encoding, &errors)) {
-                Ok(()) => v_int(count as i64),
-                Err(e) => py_raise_os_error(&e, s),
-            }
-        })),
-        "write_bytes" => method("write_bytes", Box::new(|s, args, _k| {
-            let data = py_arg_bytes(&args[0]);
-            let count = data.len();
-            match std::fs::write(s, data) {
-                Ok(()) => v_int(count as i64),
-                Err(e) => py_raise_os_error(&e, s),
-            }
-        })),
-        "open" => method("open", Box::new(|s, args, kw| {
-            let mode = kw_get(kw, "mode").map(py_arg_str)
-                .or_else(|| args.first().map(py_arg_str)).unwrap_or_else(|| "r".into());
-            let encoding = kw_get(kw, "encoding").filter(|v| !v.is_none()).map(py_arg_str).unwrap_or_default();
-            let errors = kw_get(kw, "errors").filter(|v| !v.is_none()).map(py_arg_str).unwrap_or_default();
-            let newline = kw_get(kw, "newline").map(|v| if v.is_none() { String::new() } else { py_arg_str(v) });
-            py_open_file(s, &mode, &encoding, &errors, newline)
-        })),
-        "rename" | "replace" => method("rename", Box::new(|s, args, _k| {
-            let target = py_to_path_str(&args[0]);
-            match std::fs::rename(s, &target) {
-                Ok(()) => Value::Path(Rc::from(target.as_str())),
-                Err(e) => py_raise_os_error(&e, s),
-            }
-        })),
-        "samefile" => method("samefile", Box::new(|s, args, _k| {
-            Value::Bool(py_same_file(s, &py_to_path_str(&args[0])))
-        })),
-        "expanduser" => method("expanduser", Box::new(|s, _a, _k| {
-            // 💡 Path.expanduserは解決できない場合RuntimeError
-            // 💡 （os.path.expanduserはそのまま返す点が違う）
-            if s.starts_with('~') && py_home_dir().is_none() {
-                py_raise("RuntimeError", "Can't determine home directory");
-            }
-            Value::Path(Rc::from(py_new_path(&py_expand_user(s)).as_str()))
-        })),
-        "glob" => method("glob", Box::new(|s, args, _k| {
-            v_list(py_path_glob(s, &py_arg_str(&args[0])).iter().map(|p| Value::Path(Rc::from(p.as_str()))).collect())
-        })),
-        "rglob" => method("rglob", Box::new(|s, args, _k| {
-            v_list(py_path_glob(s, &format!("**/{}", py_arg_str(&args[0]))).iter().map(|p| Value::Path(Rc::from(p.as_str()))).collect())
-        })),
-        "home" => method("home", Box::new(|_s, _a, _k| {
-            match py_home_dir() {
+            }),
+        ),
+        "write_text" => method(
+            "write_text",
+            Box::new(|s, args, kw| {
+                let encoding = kw_get(kw, "encoding")
+                    .filter(|v| !v.is_none())
+                    .map(py_arg_str)
+                    .unwrap_or_else(|| "utf-8".into());
+                let errors = kw_get(kw, "errors")
+                    .filter(|v| !v.is_none())
+                    .map(py_arg_str)
+                    .unwrap_or_else(|| "strict".into());
+                let text = py_arg_str(&args[0]);
+                let count = text.chars().count();
+                match std::fs::write(s, py_encode_str(&text, &encoding, &errors)) {
+                    Ok(()) => v_int(count as i64),
+                    Err(e) => py_raise_os_error(&e, s),
+                }
+            }),
+        ),
+        "write_bytes" => method(
+            "write_bytes",
+            Box::new(|s, args, _k| {
+                let data = py_arg_bytes(&args[0]);
+                let count = data.len();
+                match std::fs::write(s, data) {
+                    Ok(()) => v_int(count as i64),
+                    Err(e) => py_raise_os_error(&e, s),
+                }
+            }),
+        ),
+        "open" => method(
+            "open",
+            Box::new(|s, args, kw| {
+                let mode = kw_get(kw, "mode")
+                    .map(py_arg_str)
+                    .or_else(|| args.first().map(py_arg_str))
+                    .unwrap_or_else(|| "r".into());
+                let encoding = kw_get(kw, "encoding")
+                    .filter(|v| !v.is_none())
+                    .map(py_arg_str)
+                    .unwrap_or_default();
+                let errors = kw_get(kw, "errors")
+                    .filter(|v| !v.is_none())
+                    .map(py_arg_str)
+                    .unwrap_or_default();
+                let newline = kw_get(kw, "newline").map(|v| {
+                    if v.is_none() {
+                        String::new()
+                    } else {
+                        py_arg_str(v)
+                    }
+                });
+                py_open_file(s, &mode, &encoding, &errors, newline)
+            }),
+        ),
+        "rename" | "replace" => method(
+            "rename",
+            Box::new(|s, args, _k| {
+                let target = py_to_path_str(&args[0]);
+                match std::fs::rename(s, &target) {
+                    Ok(()) => Value::Path(Rc::from(target.as_str())),
+                    Err(e) => py_raise_os_error(&e, s),
+                }
+            }),
+        ),
+        "samefile" => method(
+            "samefile",
+            Box::new(|s, args, _k| Value::Bool(py_same_file(s, &py_to_path_str(&args[0])))),
+        ),
+        "expanduser" => method(
+            "expanduser",
+            Box::new(|s, _a, _k| {
+                // 💡 Path.expanduserは解決できない場合RuntimeError
+                // 💡 （os.path.expanduserはそのまま返す点が違う）
+                if s.starts_with('~') && py_home_dir().is_none() {
+                    py_raise("RuntimeError", "Can't determine home directory");
+                }
+                Value::Path(Rc::from(py_new_path(&py_expand_user(s)).as_str()))
+            }),
+        ),
+        "glob" => method(
+            "glob",
+            Box::new(|s, args, _k| {
+                v_list(
+                    py_path_glob(s, &py_arg_str(&args[0]))
+                        .iter()
+                        .map(|p| Value::Path(Rc::from(p.as_str())))
+                        .collect(),
+                )
+            }),
+        ),
+        "rglob" => method(
+            "rglob",
+            Box::new(|s, args, _k| {
+                v_list(
+                    py_path_glob(s, &format!("**/{}", py_arg_str(&args[0])))
+                        .iter()
+                        .map(|p| Value::Path(Rc::from(p.as_str())))
+                        .collect(),
+                )
+            }),
+        ),
+        "home" => method(
+            "home",
+            Box::new(|_s, _a, _k| match py_home_dir() {
                 Some(home) => Value::Path(Rc::from(py_new_path(&home).as_str())),
                 None => py_raise("RuntimeError", "Can't determine home directory"),
-            }
-        })),
-        "cwd" => method("cwd", Box::new(|_s, _a, _k| {
-            Value::Path(Rc::from(py_new_path(&py_cwd()).as_str()))
-        })),
-        "as_posix" => method("as_posix", Box::new(|s, _a, _k| v_str_owned(&s.replace('\\', "/")))),
-        "match" => method("match", Box::new(|s, args, _k| {
-            Value::Bool(py_fn_match(&py_path_name(s), &py_arg_str(&args[0])))
-        })),
+            }),
+        ),
+        "cwd" => method(
+            "cwd",
+            Box::new(|_s, _a, _k| Value::Path(Rc::from(py_new_path(&py_cwd()).as_str()))),
+        ),
+        "as_posix" => method(
+            "as_posix",
+            Box::new(|s, _a, _k| v_str_owned(&s.replace('\\', "/"))),
+        ),
+        "match" => method(
+            "match",
+            Box::new(|s, args, _k| {
+                Value::Bool(py_fn_match(&py_path_name(s), &py_arg_str(&args[0])))
+            }),
+        ),
         _ => return None,
     })
 }
 // 📌 ファイル属性
 pub fn file_attr(f: &Rc<RefCell<FileData>>, name: &str) -> Option<Value> {
     let f2 = f.clone();
-    let method = |n: &'static str, func: Box<dyn Fn(&mut FileData, &[Value], &Kwargs) -> Value>| -> Value {
+    type FileMethod = Box<dyn Fn(&mut FileData, &[Value], &Kwargs) -> Value>;
+    let method = |n: &'static str, func: FileMethod| -> Value {
         let ff = f2.clone();
-        v_func(n, Rc::new(move |args: &[Value], kw: &Kwargs| func(&mut ff.borrow_mut(), args, kw)))
+        v_func(
+            n,
+            Rc::new(move |args: &[Value], kw: &Kwargs| func(&mut ff.borrow_mut(), args, kw)),
+        )
     };
     Some(match name {
         "closed" => Value::Bool(f.borrow().closed),
@@ -1328,153 +1794,253 @@ pub fn file_attr(f: &Rc<RefCell<FileData>>, name: &str) -> Option<Value> {
         "mode" => v_str_owned(&f.borrow().mode),
         "encoding" => {
             let fb = f.borrow();
-            if fb.binary { Value::None } else { v_str_owned(&fb.encoding) }
+            if fb.binary {
+                Value::None
+            } else {
+                v_str_owned(&fb.encoding)
+            }
         }
         "buffer" => {
             let fb = f.borrow();
-            if fb.binary { return None; }
+            if fb.binary {
+                return None;
+            }
             let kind = match &fb.kind {
                 FileKind::Stdin => FileKind::Stdin,
                 FileKind::Stdout => FileKind::Stdout,
                 FileKind::Stderr => FileKind::Stderr,
                 _ => return None,
             };
-            make_stdio(kind, &fb.name.clone(), if fb.mode.starts_with('r') { "rb" } else { "wb" }, true)
+            make_stdio(
+                kind,
+                &fb.name.clone(),
+                if fb.mode.starts_with('r') { "rb" } else { "wb" },
+                true,
+            )
         }
-        "read" => method("read", Box::new(|f, args, _kw| {
-            let n = args.first().filter(|v| !v.is_none()).map(|v| py_to_i64_value(v)).unwrap_or(-1);
-            if f.binary { v_bytes(file_read_bytes(f, n)) } else { v_str_owned(&file_read_text(f, n)) }
-        })),
-        "readline" => method("readline", Box::new(|f, args, _kw| {
-            let _ = args;
-            match file_read_line(f) {
-                Some(v) => v,
-                None => if f.binary { v_bytes(vec![]) } else { v_str("") },
-            }
-        })),
-        "readlines" => method("readlines", Box::new(|f, _args, _kw| {
-            let mut out = Vec::new();
-            while let Some(line) = file_read_line(f) { out.push(line); }
-            v_list(out)
-        })),
-        "write" => method("write", Box::new(|f, args, _kw| {
-            if f.binary {
-                v_int(file_write_bytes(f, &py_arg_bytes(&args[0])) as i64)
-            } else {
-                v_int(file_write_text(f, &py_arg_str(&args[0])) as i64)
-            }
-        })),
-        "writelines" => method("writelines", Box::new(|f, args, _kw| {
-            for line in py_iter_items(&args[0]) {
+        "read" => method(
+            "read",
+            Box::new(|f, args, _kw| {
+                let n = args
+                    .first()
+                    .filter(|v| !v.is_none())
+                    .map(py_to_i64_value)
+                    .unwrap_or(-1);
                 if f.binary {
-                    file_write_bytes(f, &py_arg_bytes(&line));
+                    v_bytes(file_read_bytes(f, n))
                 } else {
-                    file_write_text(f, &py_arg_str(&line));
+                    v_str_owned(&file_read_text(f, n))
                 }
-            }
-            Value::None
-        })),
-        "flush" => method("flush", Box::new(|f, _a, _k| { file_flush(f); Value::None })),
-        "close" => method("close", Box::new(|f, _a, _k| { file_close(f); Value::None })),
-        "seek" => method("seek", Box::new(|f, args, _kw| {
-            check_open(f);
-            let offset = py_to_i64_value(&args[0]);
-            let whence = args.get(1).map(|v| py_to_i64_value(v)).unwrap_or(0);
-            f.pending.clear();
-            match &mut f.kind {
-                FileKind::Mem => {
-                    f.mem_pos = match whence {
-                        0 => offset as usize,
-                        1 => (f.mem_pos as i64 + offset) as usize,
-                        2 => (f.mem_data.len() as i64 + offset) as usize,
-                        _ => py_raise("ValueError", "invalid whence"),
-                    };
-                    v_int(f.mem_pos as i64)
-                }
-                FileKind::Real(file) => {
-                    let pos = match whence {
-                        0 => SeekFrom::Start(offset as u64),
-                        1 => SeekFrom::Current(offset),
-                        2 => SeekFrom::End(offset),
-                        _ => py_raise("ValueError", "invalid whence"),
-                    };
-                    match file.seek(pos) {
-                        Ok(p) => v_int(p as i64),
-                        Err(e) => py_raise_os_error(&e, &f.name.clone()),
+            }),
+        ),
+        "readline" => method(
+            "readline",
+            Box::new(|f, args, _kw| {
+                let _ = args;
+                match file_read_line(f) {
+                    Some(v) => v,
+                    None => {
+                        if f.binary {
+                            v_bytes(vec![])
+                        } else {
+                            v_str("")
+                        }
                     }
                 }
-                _ => py_raise("OSError", "not seekable"),
-            }
-        })),
-        "tell" => method("tell", Box::new(|f, _a, _k| {
-            check_open(f);
-            match &mut f.kind {
-                FileKind::Mem => v_int(f.mem_pos as i64),
-                FileKind::Real(file) => {
-                    match file.seek(SeekFrom::Current(0)) {
+            }),
+        ),
+        "readlines" => method(
+            "readlines",
+            Box::new(|f, _args, _kw| {
+                let mut out = Vec::new();
+                while let Some(line) = file_read_line(f) {
+                    out.push(line);
+                }
+                v_list(out)
+            }),
+        ),
+        "write" => method(
+            "write",
+            Box::new(|f, args, _kw| {
+                if f.binary {
+                    v_int(file_write_bytes(f, &py_arg_bytes(&args[0])) as i64)
+                } else {
+                    v_int(file_write_text(f, &py_arg_str(&args[0])) as i64)
+                }
+            }),
+        ),
+        "writelines" => method(
+            "writelines",
+            Box::new(|f, args, _kw| {
+                for line in py_iter_items(&args[0]) {
+                    if f.binary {
+                        file_write_bytes(f, &py_arg_bytes(&line));
+                    } else {
+                        file_write_text(f, &py_arg_str(&line));
+                    }
+                }
+                Value::None
+            }),
+        ),
+        "flush" => method(
+            "flush",
+            Box::new(|f, _a, _k| {
+                file_flush(f);
+                Value::None
+            }),
+        ),
+        "close" => method(
+            "close",
+            Box::new(|f, _a, _k| {
+                file_close(f);
+                Value::None
+            }),
+        ),
+        "seek" => method(
+            "seek",
+            Box::new(|f, args, _kw| {
+                check_open(f);
+                let offset = py_to_i64_value(&args[0]);
+                let whence = args.get(1).map(py_to_i64_value).unwrap_or(0);
+                f.pending.clear();
+                match &mut f.kind {
+                    FileKind::Mem => {
+                        f.mem_pos = match whence {
+                            0 => offset as usize,
+                            1 => (f.mem_pos as i64 + offset) as usize,
+                            2 => (f.mem_data.len() as i64 + offset) as usize,
+                            _ => py_raise("ValueError", "invalid whence"),
+                        };
+                        v_int(f.mem_pos as i64)
+                    }
+                    FileKind::Real(file) => {
+                        let pos = match whence {
+                            0 => SeekFrom::Start(offset as u64),
+                            1 => SeekFrom::Current(offset),
+                            2 => SeekFrom::End(offset),
+                            _ => py_raise("ValueError", "invalid whence"),
+                        };
+                        match file.seek(pos) {
+                            Ok(p) => v_int(p as i64),
+                            Err(e) => py_raise_os_error(&e, &f.name.clone()),
+                        }
+                    }
+                    _ => py_raise("OSError", "not seekable"),
+                }
+            }),
+        ),
+        "tell" => method(
+            "tell",
+            Box::new(|f, _a, _k| {
+                check_open(f);
+                match &mut f.kind {
+                    FileKind::Mem => v_int(f.mem_pos as i64),
+                    FileKind::Real(file) => match file.stream_position() {
                         Ok(p) => v_int(p as i64 - f.pending.len() as i64),
                         Err(e) => py_raise_os_error(&e, &f.name.clone()),
+                    },
+                    _ => py_raise("OSError", "not seekable"),
+                }
+            }),
+        ),
+        "truncate" => method(
+            "truncate",
+            Box::new(|f, args, _kw| {
+                check_open(f);
+                let size_arg = args.first().filter(|v| !v.is_none()).map(py_to_i64_value);
+                match &mut f.kind {
+                    FileKind::Mem => {
+                        let size = size_arg.unwrap_or(f.mem_pos as i64);
+                        f.mem_data.resize(size as usize, 0);
+                        v_int(size)
                     }
-                }
-                _ => py_raise("OSError", "not seekable"),
-            }
-        })),
-        "truncate" => method("truncate", Box::new(|f, args, _kw| {
-            check_open(f);
-            let size_arg = args.first().filter(|v| !v.is_none()).map(|v| py_to_i64_value(v));
-            match &mut f.kind {
-                FileKind::Mem => {
-                    let size = size_arg.unwrap_or(f.mem_pos as i64);
-                    f.mem_data.resize(size as usize, 0);
-                    v_int(size)
-                }
-                FileKind::Real(file) => {
-                    let size = match size_arg {
-                        Some(s) => s,
-                        None => file.seek(SeekFrom::Current(0)).unwrap_or(0) as i64,
-                    };
-                    match file.set_len(size as u64) {
-                        Ok(()) => v_int(size),
-                        Err(e) => py_raise_os_error(&e, &f.name.clone()),
+                    FileKind::Real(file) => {
+                        let size = match size_arg {
+                            Some(s) => s,
+                            None => file.stream_position().unwrap_or(0) as i64,
+                        };
+                        match file.set_len(size as u64) {
+                            Ok(()) => v_int(size),
+                            Err(e) => py_raise_os_error(&e, &f.name.clone()),
+                        }
                     }
+                    _ => py_raise("OSError", "not writable"),
                 }
-                _ => py_raise("OSError", "not writable"),
-            }
-        })),
-        "readable" => method("readable", Box::new(|f, _a, _k| {
-            Value::Bool(f.mode.contains('r') || f.mode.contains('+') || f.is_stdin())
-        })),
-        "writable" => method("writable", Box::new(|f, _a, _k| {
-            Value::Bool(f.mode.chars().any(|c| "wax+".contains(c)) || f.is_stdout() || f.is_stderr())
-        })),
-        "seekable" => method("seekable", Box::new(|f, _a, _k| {
-            Value::Bool(!f.is_stdin() && !f.is_stdout() && !f.is_stderr())
-        })),
-        "isatty" => method("isatty", Box::new(|f, _a, _k| {
-            // 💡 簡略化: 標準入出力が端末かどうかは環境変数で判定しない
-            let _ = f;
-            Value::Bool(false)
-        })),
-        "reconfigure" => method("reconfigure", Box::new(|f, _args, kw| {
-            if let Some(v) = kw_get(kw, "encoding").filter(|v| !v.is_none()) { f.encoding = py_arg_str(v); }
-            if let Some(v) = kw_get(kw, "errors").filter(|v| !v.is_none()) { f.errors = py_arg_str(v); }
-            if let Some(v) = kw_get(kw, "newline") {
-                f.newline = Some(if v.is_none() { String::new() } else { py_arg_str(v) });
-            }
-            Value::None
-        })),
-        "getvalue" => method("getvalue", Box::new(|f, _a, _k| {
-            if f.binary {
-                v_bytes(f.mem_data.clone())
-            } else {
-                v_str_owned(&py_decode_bytes(&f.mem_data.clone(), &f.encoding.clone(), &f.errors.clone()))
-            }
-        })),
+            }),
+        ),
+        "readable" => method(
+            "readable",
+            Box::new(|f, _a, _k| {
+                Value::Bool(f.mode.contains('r') || f.mode.contains('+') || f.is_stdin())
+            }),
+        ),
+        "writable" => method(
+            "writable",
+            Box::new(|f, _a, _k| {
+                Value::Bool(
+                    f.mode.chars().any(|c| "wax+".contains(c)) || f.is_stdout() || f.is_stderr(),
+                )
+            }),
+        ),
+        "seekable" => method(
+            "seekable",
+            Box::new(|f, _a, _k| Value::Bool(!f.is_stdin() && !f.is_stdout() && !f.is_stderr())),
+        ),
+        "isatty" => method(
+            "isatty",
+            Box::new(|f, _a, _k| {
+                // 💡 簡略化: 標準入出力が端末かどうかは環境変数で判定しない
+                let _ = f;
+                Value::Bool(false)
+            }),
+        ),
+        "reconfigure" => method(
+            "reconfigure",
+            Box::new(|f, _args, kw| {
+                if let Some(v) = kw_get(kw, "encoding").filter(|v| !v.is_none()) {
+                    f.encoding = py_arg_str(v);
+                }
+                if let Some(v) = kw_get(kw, "errors").filter(|v| !v.is_none()) {
+                    f.errors = py_arg_str(v);
+                }
+                if let Some(v) = kw_get(kw, "newline") {
+                    f.newline = Some(if v.is_none() {
+                        String::new()
+                    } else {
+                        py_arg_str(v)
+                    });
+                }
+                Value::None
+            }),
+        ),
+        "getvalue" => method(
+            "getvalue",
+            Box::new(|f, _a, _k| {
+                if f.binary {
+                    v_bytes(f.mem_data.clone())
+                } else {
+                    v_str_owned(&py_decode_bytes(
+                        &f.mem_data.clone(),
+                        &f.encoding.clone(),
+                        &f.errors.clone(),
+                    ))
+                }
+            }),
+        ),
         "__enter__" => {
             let ff = f.clone();
-            v_func("__enter__", Rc::new(move |_a: &[Value], _k: &Kwargs| Value::File(ff.clone())))
+            v_func(
+                "__enter__",
+                Rc::new(move |_a: &[Value], _k: &Kwargs| Value::File(ff.clone())),
+            )
         }
-        "__exit__" => method("__exit__", Box::new(|f, _a, _k| { file_close(f); Value::Bool(false) })),
+        "__exit__" => method(
+            "__exit__",
+            Box::new(|f, _a, _k| {
+                file_close(f);
+                Value::Bool(false)
+            }),
+        ),
         _ => return None,
     })
 }
@@ -1503,272 +2069,610 @@ pub fn py_register_os_module(attrs: &mut HashMap<String, Value>) {
     attrs.insert("W_OK".into(), v_int(2));
     attrs.insert("X_OK".into(), v_int(1));
     attrs.insert("F_OK".into(), v_int(0));
-    attrs.insert("getcwd".into(), v_func("getcwd", Rc::new(|_a: &[Value], _k: &Kwargs| {
-        v_str_owned(&py_cwd())
-    })));
-    attrs.insert("chdir".into(), v_func("chdir", Rc::new(|args: &[Value], _k: &Kwargs| {
-        let path = py_to_path_str(&args[0]);
-        match std::env::set_current_dir(&path) {
-            Ok(()) => Value::None,
-            Err(e) => py_raise_os_error(&e, &path),
-        }
-    })));
-    attrs.insert("listdir".into(), v_func("listdir", Rc::new(|args: &[Value], _k: &Kwargs| {
-        let path = args.first().filter(|v| !v.is_none()).map(py_to_path_str).unwrap_or_else(|| ".".into());
-        match std::fs::read_dir(&path) {
-            Ok(entries) => v_list(entries.flatten().map(|e| v_str_owned(&e.file_name().to_string_lossy())).collect()),
-            Err(e) => py_raise_os_error(&e, &path),
-        }
-    })));
-    attrs.insert("walk".into(), v_func("walk", Rc::new(|args: &[Value], kw: &Kwargs| {
-        let top = py_to_path_str(&args[0]);
-        let topdown = kw_get(kw, "topdown").map(py_truthy).unwrap_or(true);
-        let onerror = kw_get(kw, "onerror").cloned();
-        let mut out: Vec<Value> = Vec::new();
-        fn walk(dir: &str, topdown: bool, onerror: &Option<Value>, out: &mut Vec<Value>) {
-            let entries = match std::fs::read_dir(dir) {
-                Ok(e) => e,
-                Err(err) => {
-                    if let Some(cb) = onerror {
-                        let _ = err;
-                        py_call(cb, &[py_exc("OSError", &format!("[Errno 2] No such file or directory: {}", py_str_repr(dir)))], &Vec::new());
+    attrs.insert(
+        "getcwd".into(),
+        v_func(
+            "getcwd",
+            Rc::new(|_a: &[Value], _k: &Kwargs| v_str_owned(&py_cwd())),
+        ),
+    );
+    attrs.insert(
+        "chdir".into(),
+        v_func(
+            "chdir",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                let path = py_to_path_str(&args[0]);
+                match std::env::set_current_dir(&path) {
+                    Ok(()) => Value::None,
+                    Err(e) => py_raise_os_error(&e, &path),
+                }
+            }),
+        ),
+    );
+    attrs.insert(
+        "listdir".into(),
+        v_func(
+            "listdir",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                let path = args
+                    .first()
+                    .filter(|v| !v.is_none())
+                    .map(py_to_path_str)
+                    .unwrap_or_else(|| ".".into());
+                match std::fs::read_dir(&path) {
+                    Ok(entries) => v_list(
+                        entries
+                            .flatten()
+                            .map(|e| v_str_owned(&e.file_name().to_string_lossy()))
+                            .collect(),
+                    ),
+                    Err(e) => py_raise_os_error(&e, &path),
+                }
+            }),
+        ),
+    );
+    attrs.insert(
+        "walk".into(),
+        v_func(
+            "walk",
+            Rc::new(|args: &[Value], kw: &Kwargs| {
+                let top = py_to_path_str(&args[0]);
+                let topdown = kw_get(kw, "topdown").map(py_truthy).unwrap_or(true);
+                let onerror = kw_get(kw, "onerror").cloned();
+                let mut out: Vec<Value> = Vec::new();
+                fn walk(dir: &str, topdown: bool, onerror: &Option<Value>, out: &mut Vec<Value>) {
+                    let entries = match std::fs::read_dir(dir) {
+                        Ok(e) => e,
+                        Err(err) => {
+                            if let Some(cb) = onerror {
+                                let _ = err;
+                                py_call(
+                                    cb,
+                                    &[py_exc(
+                                        "OSError",
+                                        &format!(
+                                            "[Errno 2] No such file or directory: {}",
+                                            py_str_repr(dir)
+                                        ),
+                                    )],
+                                    &Vec::new(),
+                                );
+                            }
+                            return;
+                        }
+                    };
+                    let mut dirs: Vec<Value> = Vec::new();
+                    let mut files: Vec<Value> = Vec::new();
+                    let mut dir_names: Vec<String> = Vec::new();
+                    for e in entries.flatten() {
+                        let name = e.file_name().to_string_lossy().to_string();
+                        if e.file_type().map(|t| t.is_dir()).unwrap_or(false) {
+                            dir_names.push(name.clone());
+                            dirs.push(v_str_owned(&name));
+                        } else {
+                            files.push(v_str_owned(&name));
+                        }
                     }
-                    return;
+                    let entry = v_tuple(vec![v_str_owned(dir), v_list(dirs), v_list(files)]);
+                    if topdown {
+                        out.push(entry.clone());
+                    }
+                    for d in dir_names {
+                        walk(
+                            &format!("{}{}{}", dir, py_path_sep(), d),
+                            topdown,
+                            onerror,
+                            out,
+                        );
+                    }
+                    if !topdown {
+                        out.push(entry);
+                    }
                 }
-            };
-            let mut dirs: Vec<Value> = Vec::new();
-            let mut files: Vec<Value> = Vec::new();
-            let mut dir_names: Vec<String> = Vec::new();
-            for e in entries.flatten() {
-                let name = e.file_name().to_string_lossy().to_string();
-                if e.file_type().map(|t| t.is_dir()).unwrap_or(false) {
-                    dir_names.push(name.clone());
-                    dirs.push(v_str_owned(&name));
-                } else {
-                    files.push(v_str_owned(&name));
+                walk(&top, topdown, &onerror, &mut out);
+                v_list(out)
+            }),
+        ),
+    );
+    attrs.insert(
+        "access".into(),
+        v_func(
+            "access",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                let path = py_to_path_str(&args[0]);
+                let mode = py_to_i64_value(&args[1]);
+                let meta = match std::fs::metadata(&path) {
+                    Ok(m) => m,
+                    Err(_) => return Value::Bool(false),
+                };
+                if mode == 0 {
+                    return Value::Bool(true);
                 }
-            }
-            let entry = v_tuple(vec![v_str_owned(dir), v_list(dirs), v_list(files)]);
-            if topdown { out.push(entry.clone()); }
-            for d in dir_names {
-                walk(&format!("{}{}{}", dir, py_path_sep(), d), topdown, onerror, out);
-            }
-            if !topdown { out.push(entry); }
-        }
-        walk(&top, topdown, &onerror, &mut out);
-        v_list(out)
-    })));
-    attrs.insert("access".into(), v_func("access", Rc::new(|args: &[Value], _k: &Kwargs| {
-        let path = py_to_path_str(&args[0]);
-        let mode = py_to_i64_value(&args[1]);
-        let meta = match std::fs::metadata(&path) {
-            Ok(m) => m,
-            Err(_) => return Value::Bool(false),
-        };
-        if mode == 0 { return Value::Bool(true); }
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            let perm = meta.permissions().mode();
-            if mode & 4 != 0 && perm & 0o400 == 0 { return Value::Bool(false); }
-            if mode & 2 != 0 && perm & 0o200 == 0 { return Value::Bool(false); }
-            if mode & 1 != 0 && perm & 0o100 == 0 { return Value::Bool(false); }
-        }
-        #[cfg(not(unix))]
-        {
-            if mode & 2 != 0 && meta.permissions().readonly() { return Value::Bool(false); }
-        }
-        Value::Bool(true)
-    })));
+                #[cfg(unix)]
+                {
+                    use std::os::unix::fs::PermissionsExt;
+                    let perm = meta.permissions().mode();
+                    if mode & 4 != 0 && perm & 0o400 == 0 {
+                        return Value::Bool(false);
+                    }
+                    if mode & 2 != 0 && perm & 0o200 == 0 {
+                        return Value::Bool(false);
+                    }
+                    if mode & 1 != 0 && perm & 0o100 == 0 {
+                        return Value::Bool(false);
+                    }
+                }
+                #[cfg(not(unix))]
+                {
+                    if mode & 2 != 0 && meta.permissions().readonly() {
+                        return Value::Bool(false);
+                    }
+                }
+                Value::Bool(true)
+            }),
+        ),
+    );
     let two_path = |name: &'static str, f: fn(&str, &str) -> std::io::Result<()>| -> Value {
-        v_func(name, Rc::new(move |args: &[Value], _k: &Kwargs| {
-            let src = py_to_path_str(&args[0]);
-            let dst = py_to_path_str(&args[1]);
-            match f(&src, &dst) {
-                Ok(()) => Value::None,
-                Err(e) => py_raise_os_error(&e, &src),
-            }
-        }))
+        v_func(
+            name,
+            Rc::new(move |args: &[Value], _k: &Kwargs| {
+                let src = py_to_path_str(&args[0]);
+                let dst = py_to_path_str(&args[1]);
+                match f(&src, &dst) {
+                    Ok(()) => Value::None,
+                    Err(e) => py_raise_os_error(&e, &src),
+                }
+            }),
+        )
     };
-    attrs.insert("link".into(), two_path("link", |a, b| std::fs::hard_link(a, b)));
+    attrs.insert(
+        "link".into(),
+        two_path("link", |a, b| std::fs::hard_link(a, b)),
+    );
     #[cfg(unix)]
-    attrs.insert("symlink".into(), two_path("symlink", |a, b| std::os::unix::fs::symlink(a, b)));
+    attrs.insert(
+        "symlink".into(),
+        two_path("symlink", |a, b| std::os::unix::fs::symlink(a, b)),
+    );
     #[cfg(not(unix))]
-    attrs.insert("symlink".into(), two_path("symlink", |a, b| std::os::windows::fs::symlink_file(a, b)));
-    attrs.insert("replace".into(), two_path("replace", |a, b| std::fs::rename(a, b)));
-    attrs.insert("rename".into(), two_path("rename", |a, b| std::fs::rename(a, b)));
-    attrs.insert("readlink".into(), v_func("readlink", Rc::new(|args: &[Value], _k: &Kwargs| {
-        let path = py_to_path_str(&args[0]);
-        match std::fs::read_link(&path) {
-            Ok(p) => v_str_owned(&p.to_string_lossy()),
-            Err(e) => py_raise_os_error(&e, &path),
-        }
-    })));
+    attrs.insert(
+        "symlink".into(),
+        two_path("symlink", |a, b| std::os::windows::fs::symlink_file(a, b)),
+    );
+    attrs.insert(
+        "replace".into(),
+        two_path("replace", |a, b| std::fs::rename(a, b)),
+    );
+    attrs.insert(
+        "rename".into(),
+        two_path("rename", |a, b| std::fs::rename(a, b)),
+    );
+    attrs.insert(
+        "readlink".into(),
+        v_func(
+            "readlink",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                let path = py_to_path_str(&args[0]);
+                match std::fs::read_link(&path) {
+                    Ok(p) => v_str_owned(&p.to_string_lossy()),
+                    Err(e) => py_raise_os_error(&e, &path),
+                }
+            }),
+        ),
+    );
     let one_path = |name: &'static str, f: fn(&str) -> std::io::Result<()>| -> Value {
-        v_func(name, Rc::new(move |args: &[Value], _k: &Kwargs| {
-            let path = py_to_path_str(&args[0]);
-            match f(&path) {
-                Ok(()) => Value::None,
-                Err(e) => py_raise_os_error(&e, &path),
-            }
-        }))
+        v_func(
+            name,
+            Rc::new(move |args: &[Value], _k: &Kwargs| {
+                let path = py_to_path_str(&args[0]);
+                match f(&path) {
+                    Ok(()) => Value::None,
+                    Err(e) => py_raise_os_error(&e, &path),
+                }
+            }),
+        )
     };
-    attrs.insert("remove".into(), one_path("remove", |p| std::fs::remove_file(p)));
-    attrs.insert("unlink".into(), one_path("unlink", |p| std::fs::remove_file(p)));
-    attrs.insert("mkdir".into(), one_path("mkdir", |p| std::fs::create_dir(p)));
-    attrs.insert("rmdir".into(), one_path("rmdir", |p| std::fs::remove_dir(p)));
-    attrs.insert("makedirs".into(), v_func("makedirs", Rc::new(|args: &[Value], kw: &Kwargs| {
-        let path = py_to_path_str(&args[0]);
-        let exist_ok = kw_get(kw, "exist_ok").map(py_truthy).unwrap_or(false);
-        match std::fs::create_dir_all(&path) {
-            Ok(()) => Value::None,
-            Err(e) if exist_ok && e.kind() == std::io::ErrorKind::AlreadyExists => Value::None,
-            Err(e) => py_raise_os_error(&e, &path),
-        }
-    })));
-    attrs.insert("stat".into(), v_func("stat", Rc::new(|args: &[Value], _k: &Kwargs| {
-        Value::Stat(Rc::new(py_stat_of(&py_to_path_str(&args[0]), true)))
-    })));
-    attrs.insert("lstat".into(), v_func("lstat", Rc::new(|args: &[Value], _k: &Kwargs| {
-        Value::Stat(Rc::new(py_stat_of(&py_to_path_str(&args[0]), false)))
-    })));
-    attrs.insert("getenv".into(), v_func("getenv", Rc::new(|args: &[Value], _k: &Kwargs| {
-        match py_environ_get(&py_arg_str(&args[0])) {
-            Some(v) => v_str_owned(&v),
-            None => args.get(1).cloned().unwrap_or(Value::None),
-        }
-    })));
-    attrs.insert("putenv".into(), v_func("putenv", Rc::new(|args: &[Value], _k: &Kwargs| {
-        std::env::set_var(py_arg_str(&args[0]), py_arg_str(&args[1]));
-        Value::None
-    })));
-    attrs.insert("unsetenv".into(), v_func("unsetenv", Rc::new(|args: &[Value], _k: &Kwargs| {
-        std::env::remove_var(py_arg_str(&args[0]));
-        Value::None
-    })));
-    attrs.insert("urandom".into(), v_func("urandom", Rc::new(|args: &[Value], _k: &Kwargs| {
-        v_bytes(py_os_random_bytes(py_to_i64_value(&args[0]) as usize))
-    })));
-    attrs.insert("getpid".into(), v_func("getpid", Rc::new(|_a: &[Value], _k: &Kwargs| {
-        v_int(std::process::id() as i64)
-    })));
+    attrs.insert(
+        "remove".into(),
+        one_path("remove", |p| std::fs::remove_file(p)),
+    );
+    attrs.insert(
+        "unlink".into(),
+        one_path("unlink", |p| std::fs::remove_file(p)),
+    );
+    attrs.insert(
+        "mkdir".into(),
+        one_path("mkdir", |p| std::fs::create_dir(p)),
+    );
+    attrs.insert(
+        "rmdir".into(),
+        one_path("rmdir", |p| std::fs::remove_dir(p)),
+    );
+    attrs.insert(
+        "makedirs".into(),
+        v_func(
+            "makedirs",
+            Rc::new(|args: &[Value], kw: &Kwargs| {
+                let path = py_to_path_str(&args[0]);
+                let exist_ok = kw_get(kw, "exist_ok").map(py_truthy).unwrap_or(false);
+                match std::fs::create_dir_all(&path) {
+                    Ok(()) => Value::None,
+                    Err(e) if exist_ok && e.kind() == std::io::ErrorKind::AlreadyExists => {
+                        Value::None
+                    }
+                    Err(e) => py_raise_os_error(&e, &path),
+                }
+            }),
+        ),
+    );
+    attrs.insert(
+        "stat".into(),
+        v_func(
+            "stat",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                Value::Stat(Rc::new(py_stat_of(&py_to_path_str(&args[0]), true)))
+            }),
+        ),
+    );
+    attrs.insert(
+        "lstat".into(),
+        v_func(
+            "lstat",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                Value::Stat(Rc::new(py_stat_of(&py_to_path_str(&args[0]), false)))
+            }),
+        ),
+    );
+    attrs.insert(
+        "getenv".into(),
+        v_func(
+            "getenv",
+            Rc::new(
+                |args: &[Value], _k: &Kwargs| match py_environ_get(&py_arg_str(&args[0])) {
+                    Some(v) => v_str_owned(&v),
+                    None => args.get(1).cloned().unwrap_or(Value::None),
+                },
+            ),
+        ),
+    );
+    attrs.insert(
+        "putenv".into(),
+        v_func(
+            "putenv",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                std::env::set_var(py_arg_str(&args[0]), py_arg_str(&args[1]));
+                Value::None
+            }),
+        ),
+    );
+    attrs.insert(
+        "unsetenv".into(),
+        v_func(
+            "unsetenv",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                std::env::remove_var(py_arg_str(&args[0]));
+                Value::None
+            }),
+        ),
+    );
+    attrs.insert(
+        "urandom".into(),
+        v_func(
+            "urandom",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                v_bytes(py_os_random_bytes(py_to_i64_value(&args[0]) as usize))
+            }),
+        ),
+    );
+    attrs.insert(
+        "getpid".into(),
+        v_func(
+            "getpid",
+            Rc::new(|_a: &[Value], _k: &Kwargs| v_int(std::process::id() as i64)),
+        ),
+    );
     // 💡 os.pathサブモジュールはbuiltin担当が別途登録する想定だが、属性としても持つ
     let mut path_attrs: HashMap<String, Value> = HashMap::new();
     py_register_os_path_module(&mut path_attrs);
-    attrs.insert("path".into(), Value::Module(Rc::new(RefCell::new(ModuleData { name: "os.path".to_string(), attrs: path_attrs }))));
+    attrs.insert(
+        "path".into(),
+        Value::Module(Rc::new(RefCell::new(ModuleData {
+            name: "os.path".to_string(),
+            attrs: path_attrs,
+        }))),
+    );
 }
 pub fn py_register_os_path_module(attrs: &mut HashMap<String, Value>) {
-    attrs.insert("normpath".into(), v_func("normpath", Rc::new(|args: &[Value], _k: &Kwargs| {
-        v_str_owned(&py_norm_path(&py_to_path_str(&args[0])))
-    })));
-    attrs.insert("abspath".into(), v_func("abspath", Rc::new(|args: &[Value], _k: &Kwargs| {
-        v_str_owned(&py_abs_path(&py_to_path_str(&args[0])))
-    })));
-    attrs.insert("relpath".into(), v_func("relpath", Rc::new(|args: &[Value], _k: &Kwargs| {
-        let start = args.get(1).map(py_to_path_str).unwrap_or_else(|| ".".into());
-        v_str_owned(&py_rel_path(&py_to_path_str(&args[0]), &start))
-    })));
-    attrs.insert("commonpath".into(), v_func("commonpath", Rc::new(|args: &[Value], _k: &Kwargs| {
-        let paths: Vec<String> = py_iter_items(&args[0]).iter().map(py_to_path_str).collect();
-        v_str_owned(&py_common_path(&paths))
-    })));
-    attrs.insert("join".into(), v_func("join", Rc::new(|args: &[Value], _k: &Kwargs| {
-        let mut result = py_to_path_str(&args[0]);
-        for a in &args[1..] { result = py_path_join_str(&result, &py_to_path_str(a)); }
-        v_str_owned(&result)
-    })));
-    attrs.insert("dirname".into(), v_func("dirname", Rc::new(|args: &[Value], _k: &Kwargs| {
-        let p = py_to_path_str(&args[0]);
-        let parent = py_path_parent(&p);
-        if parent == "." && !p.contains(py_path_sep()) { v_str("") } else { v_str_owned(&parent) }
-    })));
-    attrs.insert("basename".into(), v_func("basename", Rc::new(|args: &[Value], _k: &Kwargs| {
-        v_str_owned(&py_path_name(&py_to_path_str(&args[0])))
-    })));
-    attrs.insert("split".into(), v_func("split", Rc::new(|args: &[Value], _k: &Kwargs| {
-        let p = py_to_path_str(&args[0]);
-        let parent = py_path_parent(&p);
-        let head = if parent == "." && !p.contains(py_path_sep()) { String::new() } else { parent };
-        v_tuple(vec![v_str_owned(&head), v_str_owned(&py_path_name(&p))])
-    })));
-    attrs.insert("splitext".into(), v_func("splitext", Rc::new(|args: &[Value], _k: &Kwargs| {
-        let p = py_to_path_str(&args[0]);
-        let suffix = py_path_suffix(&p);
-        v_tuple(vec![v_str_owned(&p[..p.len() - suffix.len()]), v_str_owned(&suffix)])
-    })));
-    attrs.insert("exists".into(), v_func("exists", Rc::new(|args: &[Value], _k: &Kwargs| {
-        Value::Bool(std::fs::metadata(py_to_path_str(&args[0])).is_ok())
-    })));
-    attrs.insert("isdir".into(), v_func("isdir", Rc::new(|args: &[Value], _k: &Kwargs| {
-        Value::Bool(std::fs::metadata(py_to_path_str(&args[0])).map(|m| m.is_dir()).unwrap_or(false))
-    })));
-    attrs.insert("isfile".into(), v_func("isfile", Rc::new(|args: &[Value], _k: &Kwargs| {
-        Value::Bool(std::fs::metadata(py_to_path_str(&args[0])).map(|m| m.is_file()).unwrap_or(false))
-    })));
-    attrs.insert("islink".into(), v_func("islink", Rc::new(|args: &[Value], _k: &Kwargs| {
-        Value::Bool(std::fs::symlink_metadata(py_to_path_str(&args[0])).map(|m| m.file_type().is_symlink()).unwrap_or(false))
-    })));
-    attrs.insert("isabs".into(), v_func("isabs", Rc::new(|args: &[Value], _k: &Kwargs| {
-        Value::Bool(py_path_is_absolute(&py_to_path_str(&args[0])))
-    })));
-    attrs.insert("getsize".into(), v_func("getsize", Rc::new(|args: &[Value], _k: &Kwargs| {
-        v_int(py_stat_of(&py_to_path_str(&args[0]), true).size)
-    })));
-    attrs.insert("getmtime".into(), v_func("getmtime", Rc::new(|args: &[Value], _k: &Kwargs| {
-        Value::Float(py_stat_of(&py_to_path_str(&args[0]), true).mtime)
-    })));
-    attrs.insert("getatime".into(), v_func("getatime", Rc::new(|args: &[Value], _k: &Kwargs| {
-        Value::Float(py_stat_of(&py_to_path_str(&args[0]), true).atime)
-    })));
-    attrs.insert("getctime".into(), v_func("getctime", Rc::new(|args: &[Value], _k: &Kwargs| {
-        Value::Float(py_stat_of(&py_to_path_str(&args[0]), true).ctime)
-    })));
-    attrs.insert("samefile".into(), v_func("samefile", Rc::new(|args: &[Value], _k: &Kwargs| {
-        Value::Bool(py_same_file(&py_to_path_str(&args[0]), &py_to_path_str(&args[1])))
-    })));
-    attrs.insert("expanduser".into(), v_func("expanduser", Rc::new(|args: &[Value], _k: &Kwargs| {
-        v_str_owned(&py_expand_user(&py_to_path_str(&args[0])))
-    })));
-    attrs.insert("expandvars".into(), v_func("expandvars", Rc::new(|args: &[Value], _k: &Kwargs| {
-        let s = py_to_path_str(&args[0]);
-        // 💡 $VAR / ${VAR} 展開
-        let mut out = String::new();
-        let chars: Vec<char> = s.chars().collect();
-        let mut i = 0;
-        while i < chars.len() {
-            if chars[i] == '$' && i + 1 < chars.len() {
-                if chars[i + 1] == '{' {
-                    if let Some(end) = chars[i + 2..].iter().position(|&c| c == '}') {
-                        let name: String = chars[i + 2..i + 2 + end].iter().collect();
-                        out.push_str(&std::env::var(&name).unwrap_or_else(|_| format!("${{{}}}", name)));
-                        i += 3 + end;
-                        continue;
-                    }
-                } else if chars[i + 1].is_alphanumeric() || chars[i + 1] == '_' {
-                    let mut j = i + 1;
-                    while j < chars.len() && (chars[j].is_alphanumeric() || chars[j] == '_') { j += 1; }
-                    let name: String = chars[i + 1..j].iter().collect();
-                    out.push_str(&std::env::var(&name).unwrap_or_else(|_| format!("${}", name)));
-                    i = j;
-                    continue;
+    attrs.insert(
+        "normpath".into(),
+        v_func(
+            "normpath",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                v_str_owned(&py_norm_path(&py_to_path_str(&args[0])))
+            }),
+        ),
+    );
+    attrs.insert(
+        "abspath".into(),
+        v_func(
+            "abspath",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                v_str_owned(&py_abs_path(&py_to_path_str(&args[0])))
+            }),
+        ),
+    );
+    attrs.insert(
+        "relpath".into(),
+        v_func(
+            "relpath",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                let start = args
+                    .get(1)
+                    .map(py_to_path_str)
+                    .unwrap_or_else(|| ".".into());
+                v_str_owned(&py_rel_path(&py_to_path_str(&args[0]), &start))
+            }),
+        ),
+    );
+    attrs.insert(
+        "commonpath".into(),
+        v_func(
+            "commonpath",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                let paths: Vec<String> =
+                    py_iter_items(&args[0]).iter().map(py_to_path_str).collect();
+                v_str_owned(&py_common_path(&paths))
+            }),
+        ),
+    );
+    attrs.insert(
+        "join".into(),
+        v_func(
+            "join",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                let mut result = py_to_path_str(&args[0]);
+                for a in &args[1..] {
+                    result = py_path_join_str(&result, &py_to_path_str(a));
                 }
-            }
-            out.push(chars[i]);
-            i += 1;
-        }
-        v_str_owned(&out)
-    })));
-    attrs.insert("realpath".into(), v_func("realpath", Rc::new(|args: &[Value], _k: &Kwargs| {
-        v_str_owned(&py_path_resolve(&py_to_path_str(&args[0])))
-    })));
+                v_str_owned(&result)
+            }),
+        ),
+    );
+    attrs.insert(
+        "dirname".into(),
+        v_func(
+            "dirname",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                let p = py_to_path_str(&args[0]);
+                let parent = py_path_parent(&p);
+                if parent == "." && !p.contains(py_path_sep()) {
+                    v_str("")
+                } else {
+                    v_str_owned(&parent)
+                }
+            }),
+        ),
+    );
+    attrs.insert(
+        "basename".into(),
+        v_func(
+            "basename",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                v_str_owned(&py_path_name(&py_to_path_str(&args[0])))
+            }),
+        ),
+    );
+    attrs.insert(
+        "split".into(),
+        v_func(
+            "split",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                let p = py_to_path_str(&args[0]);
+                let parent = py_path_parent(&p);
+                let head = if parent == "." && !p.contains(py_path_sep()) {
+                    String::new()
+                } else {
+                    parent
+                };
+                v_tuple(vec![v_str_owned(&head), v_str_owned(&py_path_name(&p))])
+            }),
+        ),
+    );
+    attrs.insert(
+        "splitext".into(),
+        v_func(
+            "splitext",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                let p = py_to_path_str(&args[0]);
+                let suffix = py_path_suffix(&p);
+                v_tuple(vec![
+                    v_str_owned(&p[..p.len() - suffix.len()]),
+                    v_str_owned(&suffix),
+                ])
+            }),
+        ),
+    );
+    attrs.insert(
+        "exists".into(),
+        v_func(
+            "exists",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                Value::Bool(std::fs::metadata(py_to_path_str(&args[0])).is_ok())
+            }),
+        ),
+    );
+    attrs.insert(
+        "isdir".into(),
+        v_func(
+            "isdir",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                Value::Bool(
+                    std::fs::metadata(py_to_path_str(&args[0]))
+                        .map(|m| m.is_dir())
+                        .unwrap_or(false),
+                )
+            }),
+        ),
+    );
+    attrs.insert(
+        "isfile".into(),
+        v_func(
+            "isfile",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                Value::Bool(
+                    std::fs::metadata(py_to_path_str(&args[0]))
+                        .map(|m| m.is_file())
+                        .unwrap_or(false),
+                )
+            }),
+        ),
+    );
+    attrs.insert(
+        "islink".into(),
+        v_func(
+            "islink",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                Value::Bool(
+                    std::fs::symlink_metadata(py_to_path_str(&args[0]))
+                        .map(|m| m.file_type().is_symlink())
+                        .unwrap_or(false),
+                )
+            }),
+        ),
+    );
+    attrs.insert(
+        "isabs".into(),
+        v_func(
+            "isabs",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                Value::Bool(py_path_is_absolute(&py_to_path_str(&args[0])))
+            }),
+        ),
+    );
+    attrs.insert(
+        "getsize".into(),
+        v_func(
+            "getsize",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                v_int(py_stat_of(&py_to_path_str(&args[0]), true).size)
+            }),
+        ),
+    );
+    attrs.insert(
+        "getmtime".into(),
+        v_func(
+            "getmtime",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                Value::Float(py_stat_of(&py_to_path_str(&args[0]), true).mtime)
+            }),
+        ),
+    );
+    attrs.insert(
+        "getatime".into(),
+        v_func(
+            "getatime",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                Value::Float(py_stat_of(&py_to_path_str(&args[0]), true).atime)
+            }),
+        ),
+    );
+    attrs.insert(
+        "getctime".into(),
+        v_func(
+            "getctime",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                Value::Float(py_stat_of(&py_to_path_str(&args[0]), true).ctime)
+            }),
+        ),
+    );
+    attrs.insert(
+        "samefile".into(),
+        v_func(
+            "samefile",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                Value::Bool(py_same_file(
+                    &py_to_path_str(&args[0]),
+                    &py_to_path_str(&args[1]),
+                ))
+            }),
+        ),
+    );
+    attrs.insert(
+        "expanduser".into(),
+        v_func(
+            "expanduser",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                v_str_owned(&py_expand_user(&py_to_path_str(&args[0])))
+            }),
+        ),
+    );
+    attrs.insert(
+        "expandvars".into(),
+        v_func(
+            "expandvars",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                let s = py_to_path_str(&args[0]);
+                // 💡 $VAR / ${VAR} 展開
+                let mut out = String::new();
+                let chars: Vec<char> = s.chars().collect();
+                let mut i = 0;
+                while i < chars.len() {
+                    if chars[i] == '$' && i + 1 < chars.len() {
+                        if chars[i + 1] == '{' {
+                            if let Some(end) = chars[i + 2..].iter().position(|&c| c == '}') {
+                                let name: String = chars[i + 2..i + 2 + end].iter().collect();
+                                out.push_str(
+                                    &std::env::var(&name)
+                                        .unwrap_or_else(|_| format!("${{{}}}", name)),
+                                );
+                                i += 3 + end;
+                                continue;
+                            }
+                        } else if chars[i + 1].is_alphanumeric() || chars[i + 1] == '_' {
+                            let mut j = i + 1;
+                            while j < chars.len() && (chars[j].is_alphanumeric() || chars[j] == '_')
+                            {
+                                j += 1;
+                            }
+                            let name: String = chars[i + 1..j].iter().collect();
+                            out.push_str(
+                                &std::env::var(&name).unwrap_or_else(|_| format!("${}", name)),
+                            );
+                            i = j;
+                            continue;
+                        }
+                    }
+                    out.push(chars[i]);
+                    i += 1;
+                }
+                v_str_owned(&out)
+            }),
+        ),
+    );
+    attrs.insert(
+        "realpath".into(),
+        v_func(
+            "realpath",
+            Rc::new(|args: &[Value], _k: &Kwargs| {
+                v_str_owned(&py_path_resolve(&py_to_path_str(&args[0])))
+            }),
+        ),
+    );
 }
 pub fn py_register_pathlib_module(attrs: &mut HashMap<String, Value>) {
-    let path_fn = v_func("Path", Rc::new(|args: &[Value], _kw: &Kwargs| {
-        if args.is_empty() { return Value::Path(Rc::from(".")); }
-        let mut result = py_to_path_str(&args[0]);
-        for a in &args[1..] { result = py_path_join_str(&result, &py_to_path_str(a)); }
-        Value::Path(Rc::from(result.as_str()))
-    }));
+    let path_fn = v_func(
+        "Path",
+        Rc::new(|args: &[Value], _kw: &Kwargs| {
+            if args.is_empty() {
+                return Value::Path(Rc::from("."));
+            }
+            let mut result = py_to_path_str(&args[0]);
+            for a in &args[1..] {
+                result = py_path_join_str(&result, &py_to_path_str(a));
+            }
+            Value::Path(Rc::from(result.as_str()))
+        }),
+    );
     attrs.insert("Path".into(), path_fn.clone());
     attrs.insert("PosixPath".into(), path_fn.clone());
     attrs.insert("PurePath".into(), path_fn.clone());
@@ -1777,28 +2681,72 @@ pub fn py_register_pathlib_module(attrs: &mut HashMap<String, Value>) {
     attrs.insert("PureWindowsPath".into(), path_fn);
 }
 pub fn py_register_io_module(attrs: &mut HashMap<String, Value>) {
-    attrs.insert("StringIO".into(), v_func("StringIO", Rc::new(|args: &[Value], kw: &Kwargs| {
-        let initial = args.first().filter(|v| !v.is_none()).map(py_arg_str).unwrap_or_default();
-        let value = py_string_io(&initial);
-        if let Value::File(f) = &value {
-            let mut fb = f.borrow_mut();
-            if let Some(v) = kw_get(kw, "newline") {
-                fb.newline = Some(if v.is_none() { String::new() } else { py_arg_str(v) });
-            }
-        }
-        value
-    })));
-    attrs.insert("BytesIO".into(), v_func("BytesIO", Rc::new(|args: &[Value], _kw: &Kwargs| {
-        let initial = args.first().filter(|v| !v.is_none()).map(py_arg_bytes).unwrap_or_default();
-        py_bytes_io(&initial)
-    })));
-    attrs.insert("open".into(), v_func("open", Rc::new(|args: &[Value], kw: &Kwargs| {
-        let path = py_to_path_str(&args[0]);
-        let mode = kw_get(kw, "mode").map(py_arg_str)
-            .or_else(|| args.get(1).map(py_arg_str)).unwrap_or_else(|| "r".into());
-        let encoding = kw_get(kw, "encoding").filter(|v| !v.is_none()).map(py_arg_str).unwrap_or_default();
-        let errors = kw_get(kw, "errors").filter(|v| !v.is_none()).map(py_arg_str).unwrap_or_default();
-        let newline = kw_get(kw, "newline").map(|v| if v.is_none() { String::new() } else { py_arg_str(v) });
-        py_open_file(&path, &mode, &encoding, &errors, newline)
-    })));
+    attrs.insert(
+        "StringIO".into(),
+        v_func(
+            "StringIO",
+            Rc::new(|args: &[Value], kw: &Kwargs| {
+                let initial = args
+                    .first()
+                    .filter(|v| !v.is_none())
+                    .map(py_arg_str)
+                    .unwrap_or_default();
+                let value = py_string_io(&initial);
+                if let Value::File(f) = &value {
+                    let mut fb = f.borrow_mut();
+                    if let Some(v) = kw_get(kw, "newline") {
+                        fb.newline = Some(if v.is_none() {
+                            String::new()
+                        } else {
+                            py_arg_str(v)
+                        });
+                    }
+                }
+                value
+            }),
+        ),
+    );
+    attrs.insert(
+        "BytesIO".into(),
+        v_func(
+            "BytesIO",
+            Rc::new(|args: &[Value], _kw: &Kwargs| {
+                let initial = args
+                    .first()
+                    .filter(|v| !v.is_none())
+                    .map(py_arg_bytes)
+                    .unwrap_or_default();
+                py_bytes_io(&initial)
+            }),
+        ),
+    );
+    attrs.insert(
+        "open".into(),
+        v_func(
+            "open",
+            Rc::new(|args: &[Value], kw: &Kwargs| {
+                let path = py_to_path_str(&args[0]);
+                let mode = kw_get(kw, "mode")
+                    .map(py_arg_str)
+                    .or_else(|| args.get(1).map(py_arg_str))
+                    .unwrap_or_else(|| "r".into());
+                let encoding = kw_get(kw, "encoding")
+                    .filter(|v| !v.is_none())
+                    .map(py_arg_str)
+                    .unwrap_or_default();
+                let errors = kw_get(kw, "errors")
+                    .filter(|v| !v.is_none())
+                    .map(py_arg_str)
+                    .unwrap_or_default();
+                let newline = kw_get(kw, "newline").map(|v| {
+                    if v.is_none() {
+                        String::new()
+                    } else {
+                        py_arg_str(v)
+                    }
+                });
+                py_open_file(&path, &mode, &encoding, &errors, newline)
+            }),
+        ),
+    );
 }

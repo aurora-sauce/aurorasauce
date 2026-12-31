@@ -623,20 +623,18 @@ pub fn py_format_value(v: &Value, spec: &str) -> String {
         return decimal_format(d, spec);
     }
     let (fill, mut align, sign, alt, zero, width, grouping, prec, typ) = py_parse_format_spec(spec);
-    if typ == "s" || typ.is_empty() {
-        if v.as_str().is_some() || typ == "s" {
-            let mut text = py_str(v);
-            if prec >= 0 {
-                let r = py_runes(&text);
-                if (prec as usize) < r.len() {
-                    text = r[..prec as usize].iter().collect();
-                }
+    if (typ == "s" || typ.is_empty()) && (v.as_str().is_some() || typ == "s") {
+        let mut text = py_str(v);
+        if prec >= 0 {
+            let r = py_runes(&text);
+            if (prec as usize) < r.len() {
+                text = r[..prec as usize].iter().collect();
             }
-            if align == 0 {
-                align = b'<';
-            }
-            return py_pad(&text, width, fill, align, "");
         }
+        if align == 0 {
+            align = b'<';
+        }
+        return py_pad(&text, width, fill, align, "");
     }
     // 💡 数値書式
     if py_is_number(v) {
@@ -1136,12 +1134,10 @@ pub fn py_format_field(
                     break 'scan;
                 }
             }
-            ':' => {
-                if depth == 0 {
-                    name_part = field[..idx].to_string();
-                    spec = field[idx + 1..].to_string();
-                    break 'scan;
-                }
+            ':' if depth == 0 => {
+                name_part = field[..idx].to_string();
+                spec = field[idx + 1..].to_string();
+                break 'scan;
             }
             _ => {}
         }
