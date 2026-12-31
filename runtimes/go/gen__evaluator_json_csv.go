@@ -60,7 +60,6 @@ func aslInit__evaluator_json_csv() {
 							pyCurrentExc = append(pyCurrentExc, t4_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							panic(pyReturnSignal{value: false})
-							return
 						}
 						panic(t4_exc)
 					}()
@@ -117,8 +116,10 @@ func aslInit__evaluator_json_csv() {
 									pyCurrentExc = append(pyCurrentExc, t12_exc)
 									defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 									v_error = t12_exc
+									defer func() {
+										v_error = pyUnbound
+									}()
 									pyRaise(pyCall(pyLoadGlobal(asl__evaluator_json_csv_AslRuntimeError, "AslRuntimeError"), []any{pyFStr(pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""), "（", pyFStrValue(pyLoadLocal(v_index, "index"), 0, ""), " 番目の要素）")}, nil))
-									v_error = pyUnbound
 									return
 								}
 								panic(t12_exc)
@@ -215,8 +216,10 @@ func aslInit__evaluator_json_csv() {
 								pyCurrentExc = append(pyCurrentExc, t23_exc)
 								defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 								v_error = t23_exc
+								defer func() {
+									v_error = pyUnbound
+								}()
 								pyRaise(pyCall(pyLoadGlobal(asl__evaluator_json_csv_AslRuntimeError, "AslRuntimeError"), []any{pyFStr(pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""), "（JSON Lines の ", pyFStrValue(pyLoadLocal(v_number, "number"), 0, ""), " 行目）")}, nil))
-								v_error = pyUnbound
 								return
 							}
 							panic(t23_exc)
@@ -255,8 +258,10 @@ func aslInit__evaluator_json_csv() {
 						pyCurrentExc = append(pyCurrentExc, t26_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t26_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						pyRaise(pyCall(pyLoadGlobal(asl__evaluator_json_csv_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": JSON として読めません（JSON の ", pyFStrValue(pyAttr(pyLoadLocal(v_error, "error"), "lineno"), 0, ""), " 行目 ", pyFStrValue(pyAttr(pyLoadLocal(v_error, "error"), "colno"), 0, ""), " 列目付近）")}, nil))
-						v_error = pyUnbound
 						return
 					}
 					if pyExcMatches(t26_exc, pyBuiltin("ValueError")) {
@@ -483,7 +488,6 @@ func aslInit__evaluator_json_csv() {
 								pyCurrentExc = append(pyCurrentExc, t45_exc)
 								defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 								panic(pyReturnSignal{value: false})
-								return
 							}
 							panic(t45_exc)
 						}()

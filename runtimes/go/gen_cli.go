@@ -169,9 +169,11 @@ func aslInit_cli() {
 								pyCurrentExc = append(pyCurrentExc, t15_exc)
 								defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 								v_error = t15_exc
+								defer func() {
+									v_error = pyUnbound
+								}()
 								_ = pyCall(pyBuiltin("print"), []any{pyFStr("❌ ファイルを開けません: ", pyFStrValue(pyLoadLocal(v_path, "path"), 0, ""), " (", pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""), ")")}, pyKwargs("file", pyAttr(pyLoadGlobal(asl_cli_sys, "sys"), "stderr")))
 								v_failed = true
-								v_error = pyUnbound
 								return
 							}
 							if pyExcMatches(t15_exc, pyBuiltin("SyntaxError")) {
@@ -179,9 +181,11 @@ func aslInit_cli() {
 								pyCurrentExc = append(pyCurrentExc, t15_exc)
 								defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 								v_error = t15_exc
+								defer func() {
+									v_error = pyUnbound
+								}()
 								_ = pyCall(pyBuiltin("print"), []any{pyFStr("❌ ", pyFStrValue(pyLoadLocal(v_path, "path"), 0, ""), ": 構文エラー: ", pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""))}, pyKwargs("file", pyAttr(pyLoadGlobal(asl_cli_sys, "sys"), "stderr")))
 								v_failed = true
-								v_error = pyUnbound
 								return
 							}
 							if pyExcMatches(t15_exc, pyBuiltin("RecursionError")) {
@@ -247,11 +251,12 @@ func aslInit_cli() {
 								pyCurrentExc = append(pyCurrentExc, t23_exc)
 								defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 								v_error = t23_exc
+								defer func() {
+									v_error = pyUnbound
+								}()
 								_ = pyCall(pyBuiltin("print"), []any{pyFStr("❌ ファイルを開けません: ", pyFStrValue(pyLoadLocal(v_path, "path"), 0, ""), " (", pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""), ")")}, pyKwargs("file", pyAttr(pyLoadGlobal(asl_cli_sys, "sys"), "stderr")))
 								v_failed = true
 								panic(pyContinueSignal{})
-								v_error = pyUnbound
-								return
 							}
 							panic(t23_exc)
 						}()
@@ -337,9 +342,10 @@ func aslInit_cli() {
 						pyCurrentExc = append(pyCurrentExc, t28_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t28_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						panic(pyReturnSignal{value: pyCall(pyAttr(pyCall(pyBuiltin("str"), []any{pyLoadLocal(v_error, "error")}, nil), "endswith"), []any{"unterminated string"}, nil)})
-						v_error = pyUnbound
-						return
 					}
 					panic(t28_exc)
 				}()
@@ -541,17 +547,20 @@ func aslInit_cli() {
 								pyCurrentExc = append(pyCurrentExc, t46_exc)
 								defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 								v_error = t46_exc
+								defer func() {
+									v_error = pyUnbound
+								}()
 								_ = pyCall(pyBuiltin("print"), []any{pyFStr("❌ 実行エラー: ", pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""))}, pyKwargs("file", pyAttr(pyLoadGlobal(asl_cli_sys, "sys"), "stderr")))
 								panic(pyReturnSignal{value: pyInt(0)})
-								v_error = pyUnbound
-								return
 							}
 							if pyExcMatches(t46_exc, pyBuiltin("SyntaxError")) {
 								pyCurrentExc = append(pyCurrentExc, t46_exc)
 								defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 								v_error = t46_exc
+								defer func() {
+									v_error = pyUnbound
+								}()
 								_ = pyCall(pyBuiltin("print"), []any{pyFStr("❌ 構文エラー: ", pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""))}, pyKwargs("file", pyAttr(pyLoadGlobal(asl_cli_sys, "sys"), "stderr")))
-								v_error = pyUnbound
 								return
 							}
 							if pyExcMatches(t46_exc, pyBuiltin("RecursionError")) {
@@ -570,21 +579,21 @@ func aslInit_cli() {
 								pyCurrentExc = append(pyCurrentExc, t46_exc)
 								defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 								panic(pyReturnSignal{value: pyInt(1)})
-								return
 							}
 							if pyExcMatches(t46_exc, pyBuiltin("UnicodeDecodeError")) {
 								pyCurrentExc = append(pyCurrentExc, t46_exc)
 								defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 								_ = pyCall(pyBuiltin("print"), []any{"❌ 入力の文字コードが UTF-8 ではありません"}, pyKwargs("file", pyAttr(pyLoadGlobal(asl_cli_sys, "sys"), "stderr")))
 								panic(pyReturnSignal{value: pyInt(1)})
-								return
 							}
 							if pyExcMatches(t46_exc, pyBuiltin("RuntimeError")) {
 								pyCurrentExc = append(pyCurrentExc, t46_exc)
 								defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 								v_error = t46_exc
+								defer func() {
+									v_error = pyUnbound
+								}()
 								_ = pyCall(pyBuiltin("print"), []any{pyFStr("❌ 実行エラー: ", pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""))}, pyKwargs("file", pyAttr(pyLoadGlobal(asl_cli_sys, "sys"), "stderr")))
-								v_error = pyUnbound
 								return
 							}
 							panic(t46_exc)
@@ -620,20 +629,17 @@ func aslInit_cli() {
 									panic(pyReturnSignal{value: pyInt(1)})
 								}
 								panic(pyReturnSignal{value: pyInt(0)})
-								return
 							}
 							if pyExcMatches(t50_exc, pyBuiltin("UnicodeDecodeError")) {
 								pyCurrentExc = append(pyCurrentExc, t50_exc)
 								defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 								_ = pyCall(pyBuiltin("print"), []any{"❌ 入力の文字コードが UTF-8 ではありません"}, pyKwargs("file", pyAttr(pyLoadGlobal(asl_cli_sys, "sys"), "stderr")))
 								panic(pyReturnSignal{value: pyInt(1)})
-								return
 							}
 							if pyExcMatches(t50_exc, pyBuiltin("BrokenPipeError")) {
 								pyCurrentExc = append(pyCurrentExc, t50_exc)
 								defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 								panic(pyReturnSignal{value: pyInt(1)})
-								return
 							}
 							if pyExcMatches(t50_exc, pyBuiltin("KeyboardInterrupt")) {
 								pyCurrentExc = append(pyCurrentExc, t50_exc)
@@ -644,7 +650,6 @@ func aslInit_cli() {
 									panic(pyContinueSignal{})
 								}
 								panic(pyReturnSignal{value: pyInt(0)})
-								return
 							}
 							panic(t50_exc)
 						}()
@@ -954,7 +959,6 @@ func aslInit_cli() {
 							pyCurrentExc = append(pyCurrentExc, t61_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							panic(pyReturnSignal{value: pyInt(1)})
-							return
 						}
 						panic(t61_exc)
 					}()
@@ -972,7 +976,6 @@ func aslInit_cli() {
 							pyCurrentExc = append(pyCurrentExc, t63_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							panic(pyReturnSignal{value: pyInt(1)})
-							return
 						}
 						panic(t63_exc)
 					}()
@@ -989,41 +992,39 @@ func aslInit_cli() {
 						pyCurrentExc = append(pyCurrentExc, t65_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						panic(pyReturnSignal{value: pyCall(pyLoadGlobal(asl_cli__fail, "_fail"), []any{pyFStr("ファイルが見つかりません: ", pyFStrValue(pyAttr(pyLoadLocal(v_args, "args"), "file"), 0, ""))}, nil)})
-						return
 					}
 					if pyExcMatches(t65_exc, pyBuiltin("IsADirectoryError")) {
 						pyCurrentExc = append(pyCurrentExc, t65_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						panic(pyReturnSignal{value: pyCall(pyLoadGlobal(asl_cli__fail, "_fail"), []any{pyFStr("ファイルを開けません（ディレクトリです）: ", pyFStrValue(pyAttr(pyLoadLocal(v_args, "args"), "file"), 0, ""))}, nil)})
-						return
 					}
 					if pyExcMatches(t65_exc, pyBuiltin("UnicodeDecodeError")) {
 						pyCurrentExc = append(pyCurrentExc, t65_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						panic(pyReturnSignal{value: pyCall(pyLoadGlobal(asl_cli__fail, "_fail"), []any{pyFStr("ファイルの文字コードが UTF-8 ではありません: ", pyFStrValue(pyAttr(pyLoadLocal(v_args, "args"), "file"), 0, ""))}, nil)})
-						return
 					}
 					if pyExcMatches(t65_exc, pyBuiltin("OSError")) {
 						pyCurrentExc = append(pyCurrentExc, t65_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t65_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						panic(pyReturnSignal{value: pyCall(pyLoadGlobal(asl_cli__fail, "_fail"), []any{pyFStr("ファイルを開けません: ", pyFStrValue(pyAttr(pyLoadLocal(v_args, "args"), "file"), 0, ""), " (", pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""), ")")}, nil)})
-						v_error = pyUnbound
-						return
 					}
 					if pyExcMatches(t65_exc, pyBuiltin("SyntaxError")) {
 						pyCurrentExc = append(pyCurrentExc, t65_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t65_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						panic(pyReturnSignal{value: pyCall(pyLoadGlobal(asl_cli__fail, "_fail"), []any{pyFStr("構文エラー: ", pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""))}, nil)})
-						v_error = pyUnbound
-						return
 					}
 					if pyExcMatches(t65_exc, pyBuiltin("RecursionError")) {
 						pyCurrentExc = append(pyCurrentExc, t65_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						panic(pyReturnSignal{value: pyCall(pyLoadGlobal(asl_cli__fail, "_fail"), []any{"入れ子が深すぎます"}, nil)})
-						return
 					}
 					panic(t65_exc)
 				}()
@@ -1056,49 +1057,48 @@ func aslInit_cli() {
 							pySetAttr(pyLoadGlobal(asl_cli_sys, "sys"), "stdout", pyLoadLocal(v_devnull, "devnull"))
 						}()
 						panic(pyReturnSignal{value: pyInt(1)})
-						return
 					}
 					if pyExcMatches(t67_exc, pyBuiltin("UnicodeDecodeError")) {
 						pyCurrentExc = append(pyCurrentExc, t67_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						panic(pyReturnSignal{value: pyCall(pyLoadGlobal(asl_cli__fail, "_fail"), []any{"入力の文字コードが UTF-8 ではありません"}, nil)})
-						return
 					}
 					if pyExcMatches(t67_exc, pyBuiltin("SyntaxError")) {
 						pyCurrentExc = append(pyCurrentExc, t67_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t67_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						panic(pyReturnSignal{value: pyCall(pyLoadGlobal(asl_cli__fail, "_fail"), []any{pyFStr("構文エラー: ", pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""))}, nil)})
-						v_error = pyUnbound
-						return
 					}
 					if pyExcMatches(t67_exc, pyBuiltin("RecursionError")) {
 						pyCurrentExc = append(pyCurrentExc, t67_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						panic(pyReturnSignal{value: pyCall(pyLoadGlobal(asl_cli__fail, "_fail"), []any{"入れ子が深すぎます"}, nil)})
-						return
 					}
 					if pyExcMatches(t67_exc, pyBuiltin("KeyboardInterrupt")) {
 						pyCurrentExc = append(pyCurrentExc, t67_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						panic(pyReturnSignal{value: pyCall(pyLoadGlobal(asl_cli__fail, "_fail"), []any{"中断しました"}, nil)})
-						return
 					}
 					if pyExcMatches(t67_exc, pyBuiltin("OSError")) {
 						pyCurrentExc = append(pyCurrentExc, t67_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t67_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						panic(pyReturnSignal{value: pyCall(pyLoadGlobal(asl_cli__fail, "_fail"), []any{pyFStr("実行中に入出力エラーが起きました (", pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""), ")")}, nil)})
-						v_error = pyUnbound
-						return
 					}
 					if pyExcMatches(t67_exc, pyBuiltin("RuntimeError")) {
 						pyCurrentExc = append(pyCurrentExc, t67_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t67_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						panic(pyReturnSignal{value: pyCall(pyLoadGlobal(asl_cli__fail, "_fail"), []any{pyFStr("実行エラー: ", pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""))}, nil)})
-						v_error = pyUnbound
-						return
 					}
 					panic(t67_exc)
 				}()

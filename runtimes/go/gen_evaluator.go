@@ -288,16 +288,20 @@ func aslInit_evaluator() {
 						pyCurrentExc = append(pyCurrentExc, t5_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_signal = t5_exc
+						defer func() {
+							v_signal = pyUnbound
+						}()
 						pyRaise(pyCall(pyLoadGlobal(asl_evaluator_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(pyAttr(pyLoadLocal(v_signal, "signal"), "line"), 0, ""), ": break / continue は繰り返し（repeat / while）の中で使ってください")}, nil))
-						v_signal = pyUnbound
 						return
 					}
 					if pyExcMatches(t5_exc, pyLoadGlobal(asl_evaluator__ServeSignal, "_ServeSignal")) {
 						pyCurrentExc = append(pyCurrentExc, t5_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_signal = t5_exc
+						defer func() {
+							v_signal = pyUnbound
+						}()
 						pyRaise(pyCall(pyLoadGlobal(asl_evaluator_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(pyAttr(pyLoadLocal(v_signal, "signal"), "line"), 0, ""), ": serve はレシピの中で使ってください")}, nil))
-						v_signal = pyUnbound
 						return
 					}
 					panic(t5_exc)
@@ -468,8 +472,10 @@ func aslInit_evaluator() {
 						pyCurrentExc = append(pyCurrentExc, t18_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t18_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						_ = pyCall(pyAttr(v_self, "_execute_rescue"), []any{v_statement, v_env, pyLoadLocal(v_error, "error")}, nil)
-						v_error = pyUnbound
 						return
 					}
 					panic(t18_exc)
@@ -642,8 +648,10 @@ func aslInit_evaluator() {
 						pyCurrentExc = append(pyCurrentExc, t30_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t30_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						pyRaise(pyCall(pyLoadGlobal(asl_evaluator_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(pyLoadLocal(v_line, "line"), 0, ""), ": 取り込むファイルを開けません: ", pyFStrValue(pyAttr(v_statement, "path"), 0, ""), " (", pyFStrValue(pyLoadLocal(v_error, "error"), 0, ""), ")")}, nil))
-						v_error = pyUnbound
 						return
 					}
 					panic(t30_exc)
@@ -661,8 +669,10 @@ func aslInit_evaluator() {
 						pyCurrentExc = append(pyCurrentExc, t32_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t32_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						pyRaise(pyCall(pyBuiltin("SyntaxError"), []any{pyCall(pyAttr(v_self, "_with_source"), []any{pyCall(pyBuiltin("str"), []any{pyLoadLocal(v_error, "error")}, nil), pyLoadLocal(v_display, "display")}, nil)}, nil))
-						v_error = pyUnbound
 						return
 					}
 					panic(t32_exc)
@@ -691,6 +701,9 @@ func aslInit_evaluator() {
 						pyCurrentExc = append(pyCurrentExc, t34_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t34_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						_ = pyCall(pyAttr(pyAttr(v_env, "bindings"), "clear"), nil, nil)
 						_ = pyCall(pyAttr(pyAttr(v_env, "bindings"), "update"), []any{pyLoadLocal(v_saved_bindings, "saved_bindings")}, nil)
 						_ = pyCall(pyAttr(pyAttr(v_self, "recipes"), "clear"), nil, nil)
@@ -705,7 +718,6 @@ func aslInit_evaluator() {
 						v_wrapped = pyCall(pyCall(pyBuiltin("type"), []any{pyLoadLocal(v_error, "error")}, nil), []any{pyCall(pyAttr(v_self, "_with_source"), []any{pyCall(pyBuiltin("str"), []any{pyLoadLocal(v_error, "error")}, nil), pyLoadLocal(v_display, "display")}, nil)}, nil)
 						pySetAttr(pyLoadLocal(v_wrapped, "wrapped"), "source_attributed", true)
 						pyRaise(pyLoadLocal(v_wrapped, "wrapped"))
-						v_error = pyUnbound
 						return
 					}
 					if pyExcMatches(t34_exc, pyBuiltin("BaseException")) {
@@ -747,7 +759,6 @@ func aslInit_evaluator() {
 						pyCurrentExc = append(pyCurrentExc, t37_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						panic(pyReturnSignal{value: &pyTuple{items: []any{"path", pyCall(pyBuiltin("str"), []any{v_path}, nil)}}})
-						return
 					}
 					panic(t37_exc)
 				}()
@@ -772,7 +783,6 @@ func aslInit_evaluator() {
 						pyCurrentExc = append(pyCurrentExc, t40_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						panic(pyReturnSignal{value: pyCall(pyBuiltin("str"), []any{v_resolved}, nil)})
-						return
 					}
 					panic(t40_exc)
 				}()
@@ -864,11 +874,13 @@ func aslInit_evaluator() {
 							pyCurrentExc = append(pyCurrentExc, t46_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							v_error = t46_exc
+							defer func() {
+								v_error = pyUnbound
+							}()
 							if pyTruthy((!pyContains(pyCall(pyBuiltin("str"), []any{pyLoadLocal(v_error, "error")}, nil), "Exceeds the limit"))) {
 								pyReraise()
 							}
 							pyRaise(pyCall(pyLoadGlobal(asl_evaluator_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(pyAttr(v_call, "line"), 0, ""), ": 桁数が大きすぎて表示できません（4300 桁を超える整数です）")}, nil))
-							v_error = pyUnbound
 							return
 						}
 						panic(t46_exc)
@@ -924,27 +936,32 @@ func aslInit_evaluator() {
 						pyCurrentExc = append(pyCurrentExc, t57_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t57_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						v_wrapped = pyCall(pyCall(pyBuiltin("type"), []any{pyLoadLocal(v_error, "error")}, nil), []any{pyCall(pyAttr(v_self, "_with_source"), []any{pyCall(pyBuiltin("str"), []any{pyLoadLocal(v_error, "error")}, nil), pyCall(pyAttr(pyAttr(v_self, "_recipe_sources"), "get"), []any{pyAttr(v_call, "name")}, nil)}, nil)}, nil)
 						pySetAttr(pyLoadLocal(v_wrapped, "wrapped"), "source_attributed", true)
 						pyRaise(pyLoadLocal(v_wrapped, "wrapped"))
-						v_error = pyUnbound
 						return
 					}
 					if pyExcMatches(t57_exc, &pyTuple{items: []any{pyLoadGlobal(asl_evaluator__BreakSignal, "_BreakSignal"), pyLoadGlobal(asl_evaluator__ContinueSignal, "_ContinueSignal")}}) {
 						pyCurrentExc = append(pyCurrentExc, t57_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_signal = t57_exc
+						defer func() {
+							v_signal = pyUnbound
+						}()
 						pyRaise(pyCall(pyLoadGlobal(asl_evaluator_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(pyAttr(pyLoadLocal(v_signal, "signal"), "line"), 0, ""), ": break / continue は繰り返し（repeat / while）の中で使ってください")}, nil))
-						v_signal = pyUnbound
 						return
 					}
 					if pyExcMatches(t57_exc, pyLoadGlobal(asl_evaluator__ServeSignal, "_ServeSignal")) {
 						pyCurrentExc = append(pyCurrentExc, t57_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_signal = t57_exc
+						defer func() {
+							v_signal = pyUnbound
+						}()
 						panic(pyReturnSignal{value: pyAttr(pyLoadLocal(v_signal, "signal"), "value")})
-						v_signal = pyUnbound
-						return
 					}
 					panic(t57_exc)
 				}()
@@ -1909,13 +1926,11 @@ func aslInit_evaluator() {
 								pyCurrentExc = append(pyCurrentExc, t111_exc)
 								defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 								panic(pyContinueSignal{})
-								return
 							}
 							if pyExcMatches(t111_exc, pyLoadGlobal(asl_evaluator__BreakSignal, "_BreakSignal")) {
 								pyCurrentExc = append(pyCurrentExc, t111_exc)
 								defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 								panic(pyBreakSignal{})
-								return
 							}
 							panic(t111_exc)
 						}()
@@ -1969,13 +1984,11 @@ func aslInit_evaluator() {
 								pyCurrentExc = append(pyCurrentExc, t116_exc)
 								defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 								panic(pyContinueSignal{})
-								return
 							}
 							if pyExcMatches(t116_exc, pyLoadGlobal(asl_evaluator__BreakSignal, "_BreakSignal")) {
 								pyCurrentExc = append(pyCurrentExc, t116_exc)
 								defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 								panic(pyReturnSignal{value: nil})
-								return
 							}
 							panic(t116_exc)
 						}()
