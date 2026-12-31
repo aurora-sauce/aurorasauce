@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+import contextlib
 import re
 import sys
 from pathlib import Path
@@ -26,10 +27,8 @@ INLINE_CODE_RE = re.compile(r"`[^`]*`")
 def _configure_streams() -> None:
     # ⚙️ Windows コンソールでも日本語メッセージで落ちないようにする。
     for stream in (sys.stdout, sys.stderr):
-        try:
+        with contextlib.suppress(AttributeError, ValueError, OSError):
             stream.reconfigure(encoding="utf-8", errors="replace")
-        except (AttributeError, ValueError, OSError):
-            pass
 
 
 def iter_markdown_files() -> list[Path]:

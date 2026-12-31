@@ -762,7 +762,7 @@ class _DictExpansionMixin:
             numbers = self._numeric_dict_values(target, line, name)
             ordered = list(numbers.values())
             differences: list[object] = []
-            for before, after in zip(ordered, ordered[1:]):
+            for before, after in zip(ordered, ordered[1:], strict=False):
                 difference = abs(after - before)
                 if isinstance(difference, float) and not (
                     math.isfinite(difference)
@@ -890,7 +890,7 @@ class _DictExpansionMixin:
             numbers = self._numeric_dict_values(target, line, name)
             ordered = list(numbers.values())
             averages: list[object] = []
-            for before, after in zip(ordered, ordered[1:]):
+            for before, after in zip(ordered, ordered[1:], strict=False):
                 try:
                     value = (
                         self._sum_statistic([before, after]) / 2
@@ -922,7 +922,7 @@ class _DictExpansionMixin:
             )
             return [
                 pick(before, after)
-                for before, after in zip(ordered, ordered[1:])
+                for before, after in zip(ordered, ordered[1:], strict=False)
             ]
         # 📖 count_values_at_least / count_values_at_most /
         # entries_above_values / entries_below_values /

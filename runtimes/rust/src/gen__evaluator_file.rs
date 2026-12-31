@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/_evaluator_file.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init__evaluator_file() {
@@ -20,7 +20,7 @@ let v_result = cell(t3_bound[0].clone());
 let v_cls = cell(self_value.clone());
 let _py_depth = PyDepthGuard::enter();
 if py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_result, "result"), py_builtin("str")])) {
-    if py_truthy(&v_bool((!py_eq(&py_attr(&py_load_global(&g_get("_evaluator_file.os"), "os"), "name"), &v_str("nt"))))) {
+    if py_truthy(&v_bool(!py_eq(&py_attr(&py_load_global(&g_get("_evaluator_file.os"), "os"), "name"), &v_str("nt")))) {
         return cell_load(&v_result, "result");
     }
     return py_call_method_no_kw(&py_call_method_no_kw(&cell_load(&v_result, "result"), "replace", &[v_str("\\"), v_str("/")]), "removeprefix", &[v_str("//?/")]);
@@ -94,7 +94,7 @@ py_run_func({ let v_data = v_data.clone(); let v_error = v_error.clone(); let v_
             signal_return(py_call_method_no_kw(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file._path_suffix"), "_path_suffix"), &[cell_load(&v_target, "target")]), "removeprefix", &[v_str(".")]));
         }
         if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("path_stem")))) {
-            if py_truthy(&py_and(&v_bool(!py_truthy(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file._path_suffix"), "_path_suffix"), &[cell_load(&v_target, "target")]))), { let v_target = v_target.clone(); move || py_and(&py_call_method_no_kw(&py_attr(&cell_load(&v_target, "target"), "name"), "endswith", &[v_str(".")]), { let v_target = v_target.clone(); move || v_bool((!py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &py_attr(&cell_load(&v_target, "target"), "name")))) }) })) {
+            if py_truthy(&py_and(&v_bool(!py_truthy(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file._path_suffix"), "_path_suffix"), &[cell_load(&v_target, "target")]))), { let v_target = v_target.clone(); move || py_and(&py_call_method_no_kw(&py_attr(&cell_load(&v_target, "target"), "name"), "endswith", &[v_str(".")]), { let v_target = v_target.clone(); move || v_bool(!py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &py_attr(&cell_load(&v_target, "target"), "name"))) }) })) {
                 signal_return(py_subscript(&py_attr(&cell_load(&v_target, "target"), "name"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))));
             }
             signal_return(py_attr(&cell_load(&v_target, "target"), "stem"));
@@ -712,7 +712,7 @@ let t80_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_n
         let _ = py_call_method_no_kw(&cell_load(&v_file, "file"), "seek", &[v_int(0), v_int(2)]);
         if py_truthy(&v_bool(py_compare_op(">", &py_call_method_no_kw(&cell_load(&v_file, "file"), "tell", &[]), &v_int(0)))) {
             let _ = py_call_method_no_kw(&cell_load(&v_file, "file"), "seek", &[py_unary("-", &v_int(1)), v_int(2)]);
-            if py_truthy(&v_bool((!py_contains(&v_tuple(vec![v_bytes(vec![10]), v_bytes(vec![13])]), &py_call_method_no_kw(&cell_load(&v_file, "file"), "read", &[v_int(1)]))))) {
+            if py_truthy(&v_bool(!py_contains(&v_tuple(vec![v_bytes(vec![10]), v_bytes(vec![13])]), &py_call_method_no_kw(&cell_load(&v_file, "file"), "read", &[v_int(1)])))) {
                 let _ = py_call_method_no_kw(&cell_load(&v_file, "file"), "write", &[v_bytes(vec![10])]);
             }
         }
@@ -1207,7 +1207,7 @@ if py_truthy(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": replace_extension の拡張子は文字列で書いてください"]))]));
 }
 cell_store(&v_extension, py_call_method_no_kw(&cell_load(&v_extension, "extension"), "removeprefix", &[v_str(".")]));
-if py_truthy(&py_or(&v_bool((!py_eq(&cell_load(&v_extension, "extension"), &py_call_method_no_kw(&cell_load(&v_extension, "extension"), "strip", &[])))), { let v_extension = v_extension.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_extension = v_extension.clone(); {
+if py_truthy(&py_or(&v_bool(!py_eq(&cell_load(&v_extension, "extension"), &py_call_method_no_kw(&cell_load(&v_extension, "extension"), "strip", &[]))), { let v_extension = v_extension.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_extension = v_extension.clone(); {
     let v_mark = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
@@ -1245,7 +1245,7 @@ if py_truthy(&py_or(&v_bool(!py_truthy(&py_attr(&cell_load(&v_target, "target"),
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": replace_extension のパスには名前が必要です"]))]));
 }
 cell_store(&v_stem, py_attr(&cell_load(&v_target, "target"), "stem"));
-if py_truthy(&py_and(&v_bool(!py_truthy(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file._path_suffix"), "_path_suffix"), &[cell_load(&v_target, "target")]))), { let v_target = v_target.clone(); move || py_and(&py_call_method_no_kw(&py_attr(&cell_load(&v_target, "target"), "name"), "endswith", &[v_str(".")]), { let v_target = v_target.clone(); move || v_bool((!py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &py_attr(&cell_load(&v_target, "target"), "name")))) }) })) {
+if py_truthy(&py_and(&v_bool(!py_truthy(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file._path_suffix"), "_path_suffix"), &[cell_load(&v_target, "target")]))), { let v_target = v_target.clone(); move || py_and(&py_call_method_no_kw(&py_attr(&cell_load(&v_target, "target"), "name"), "endswith", &[v_str(".")]), { let v_target = v_target.clone(); move || v_bool(!py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &py_attr(&cell_load(&v_target, "target"), "name"))) }) })) {
     cell_store(&v_stem, py_subscript(&py_attr(&cell_load(&v_target, "target"), "name"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))));
 }
 cell_store(&v_new_name, py_cond(py_truthy(&cell_load(&v_extension, "extension")), { let v_stem = v_stem.clone(); let v_extension = v_extension.clone(); move || v_string(py_fstr(&[&py_fstr_value(&cell_load(&v_stem, "stem"), 0, ""), ".", &py_fstr_value(&cell_load(&v_extension, "extension"), 0, "")])) }, { let v_stem = v_stem.clone(); move || cell_load(&v_stem, "stem") }));
@@ -1264,7 +1264,7 @@ let v_target_text = cell(v_unbound());
 py_run_func({ let v_line = v_line.clone(); let v_self = v_self.clone(); let v_start_text = v_start_text.clone(); let v_target_text = v_target_text.clone(); let v_values = v_values.clone(); move || {
     cell_store(&v_target_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), v_str("relative_path")]));
     cell_store(&v_start_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), v_str("relative_path")]));
-    if py_truthy(&v_bool((!py_eq(&py_call_method_no_kw(&cell_load(&v_self, "self"), "_is_absolute_path_text", &[cell_load(&v_target_text, "target_text")]), &py_call_method_no_kw(&cell_load(&v_self, "self"), "_is_absolute_path_text", &[cell_load(&v_start_text, "start_text")]))))) {
+    if py_truthy(&v_bool(!py_eq(&py_call_method_no_kw(&cell_load(&v_self, "self"), "_is_absolute_path_text", &[cell_load(&v_target_text, "target_text")]), &py_call_method_no_kw(&cell_load(&v_self, "self"), "_is_absolute_path_text", &[cell_load(&v_start_text, "start_text")])))) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": relative_path は絶対パス同士か相対パス同士で書いてください"]))]));
     }
     let t158_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_target_text = v_target_text.clone(); let v_start_text = v_start_text.clone(); move || {
@@ -1346,7 +1346,7 @@ py_run_func({ let v_common = v_common.clone(); let v_extension = v_extension.clo
     loop {
         let Some(t166_item) = py_iter_next(&t165_iter) else { break; };
         cell_store(&v_part, t166_item);
-        if py_truthy(&v_bool((!py_eq(&cell_load(&v_part, "part"), &py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor"))))) {
+        if py_truthy(&v_bool(!py_eq(&cell_load(&v_part, "part"), &py_attr(&cell_load(&v_normalized_path, "normalized_path"), "anchor")))) {
             items.push(cell_load(&v_part, "part"));
         }
     }
@@ -1361,7 +1361,7 @@ py_run_func({ let v_common = v_common.clone(); let v_extension = v_extension.clo
     loop {
         let Some(t168_item) = py_iter_next(&t167_iter) else { break; };
         cell_store(&v_suffix, t168_item);
-        if py_truthy(&v_bool((!py_eq(&cell_load(&v_suffix, "suffix"), &v_str("."))))) {
+        if py_truthy(&v_bool(!py_eq(&cell_load(&v_suffix, "suffix"), &v_str(".")))) {
             items.push(py_call_method_no_kw(&cell_load(&v_suffix, "suffix"), "removeprefix", &[v_str(".")]));
         }
     }
@@ -1376,7 +1376,7 @@ py_run_func({ let v_common = v_common.clone(); let v_extension = v_extension.clo
         while py_truthy(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file._path_suffix"), "_path_suffix"), &[cell_load(&v_stripped, "stripped")])) {
             cell_store(&v_stripped, py_call_method_no_kw(&cell_load(&v_stripped, "stripped"), "with_suffix", &[v_str("")]));
         }
-        if py_truthy(&py_and(&py_call_method_no_kw(&py_attr(&cell_load(&v_stripped, "stripped"), "name"), "endswith", &[v_str(".")]), { let v_stripped = v_stripped.clone(); move || v_bool((!py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &py_attr(&cell_load(&v_stripped, "stripped"), "name")))) })) {
+        if py_truthy(&py_and(&py_call_method_no_kw(&py_attr(&cell_load(&v_stripped, "stripped"), "name"), "endswith", &[v_str(".")]), { let v_stripped = v_stripped.clone(); move || v_bool(!py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &py_attr(&cell_load(&v_stripped, "stripped"), "name"))) })) {
             cell_store(&v_stripped, py_call_method_no_kw(&cell_load(&v_stripped, "stripped"), "with_name", &[py_subscript(&py_attr(&cell_load(&v_stripped, "stripped"), "name"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() })))]));
         }
         cell_store(&v_parent, py_call_no_kw(&py_builtin("str"), &[py_attr(&cell_load(&v_stripped, "stripped"), "parent")]));
@@ -1404,7 +1404,7 @@ py_run_func({ let v_common = v_common.clone(); let v_extension = v_extension.clo
                     return None;
                 };
                 cell_store(&v_part, t171_item);
-                return Some(py_and(&py_call_method_no_kw(&cell_load(&v_part, "part"), "startswith", &[v_str(".")]), { let v_part = v_part.clone(); move || v_bool((!py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &cell_load(&v_part, "part")))) }));
+                return Some(py_and(&py_call_method_no_kw(&cell_load(&v_part, "part"), "startswith", &[v_str(".")]), { let v_part = v_part.clone(); move || v_bool(!py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &cell_load(&v_part, "part"))) }));
             }
         }
         _ => None,
@@ -1428,7 +1428,7 @@ py_run_func({ let v_common = v_common.clone(); let v_extension = v_extension.clo
             py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": has_extension の拡張子は文字列で書いてください"]))]));
         }
         cell_store(&v_extension, py_call_method_no_kw(&cell_load(&v_extension, "extension"), "removeprefix", &[v_str(".")]));
-        if py_truthy(&py_or(&v_bool(!py_truthy(&cell_load(&v_extension, "extension"))), { let v_extension = v_extension.clone(); move || py_or(&v_bool((!py_eq(&cell_load(&v_extension, "extension"), &py_call_method_no_kw(&cell_load(&v_extension, "extension"), "strip", &[])))), { let v_extension = v_extension.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_extension = v_extension.clone(); {
+        if py_truthy(&py_or(&v_bool(!py_truthy(&cell_load(&v_extension, "extension"))), { let v_extension = v_extension.clone(); move || py_or(&v_bool(!py_eq(&cell_load(&v_extension, "extension"), &py_call_method_no_kw(&cell_load(&v_extension, "extension"), "strip", &[]))), { let v_extension = v_extension.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_extension = v_extension.clone(); {
     let v_mark = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
@@ -1468,7 +1468,7 @@ py_run_func({ let v_common = v_common.clone(); let v_extension = v_extension.clo
         cell_store(&v_other_text, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_path", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
         cell_store(&v_other_normalized, py_call_method_no_kw(&py_attr(&py_load_global(&g_get("_evaluator_file.os"), "os"), "path"), "normpath", &[cell_load(&v_other_text, "other_text")]));
         if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("common_path")))) {
-            if py_truthy(&v_bool((!py_eq(&py_call_method_no_kw(&cell_load(&v_self, "self"), "_is_absolute_path_text", &[cell_load(&v_target_text, "target_text")]), &py_call_method_no_kw(&cell_load(&v_self, "self"), "_is_absolute_path_text", &[cell_load(&v_other_text, "other_text")]))))) {
+            if py_truthy(&v_bool(!py_eq(&py_call_method_no_kw(&cell_load(&v_self, "self"), "_is_absolute_path_text", &[cell_load(&v_target_text, "target_text")]), &py_call_method_no_kw(&cell_load(&v_self, "self"), "_is_absolute_path_text", &[cell_load(&v_other_text, "other_text")])))) {
                 py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_file.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": common_path は絶対パス同士か相対パス同士で書いてください"]))]));
             }
             let t175_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_common = v_common.clone(); let v_normalized = v_normalized.clone(); let v_other_normalized = v_other_normalized.clone(); move || {
@@ -1500,7 +1500,7 @@ py_run_func({ let v_common = v_common.clone(); let v_extension = v_extension.clo
             }
             signal_return(py_or(&cell_load(&v_common, "common"), move || v_str(".")));
         }
-        if py_truthy(&v_bool((!py_eq(&py_call_method_no_kw(&cell_load(&v_self, "self"), "_is_absolute_path_text", &[cell_load(&v_target_text, "target_text")]), &py_call_method_no_kw(&cell_load(&v_self, "self"), "_is_absolute_path_text", &[cell_load(&v_other_text, "other_text")]))))) {
+        if py_truthy(&v_bool(!py_eq(&py_call_method_no_kw(&cell_load(&v_self, "self"), "_is_absolute_path_text", &[cell_load(&v_target_text, "target_text")]), &py_call_method_no_kw(&cell_load(&v_self, "self"), "_is_absolute_path_text", &[cell_load(&v_other_text, "other_text")])))) {
             signal_return(v_bool(false));
         }
         if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_same_path")))) {
@@ -1537,7 +1537,7 @@ py_run_func({ let v_common = v_common.clone(); let v_extension = v_extension.clo
             }
         }
         if py_truthy(&v_bool(py_eq(&cell_load(&v_other_normalized, "other_normalized"), &v_str(".")))) {
-            signal_return(py_and(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_normalized, "normalized"), "startswith", &[py_bin_op("+", &v_str(".."), &py_attr(&py_load_global(&g_get("_evaluator_file.os"), "os"), "sep"))]))), { let v_normalized = v_normalized.clone(); move || v_bool((!py_eq(&cell_load(&v_normalized, "normalized"), &v_str("..")))) }));
+            signal_return(py_and(&v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_normalized, "normalized"), "startswith", &[py_bin_op("+", &v_str(".."), &py_attr(&py_load_global(&g_get("_evaluator_file.os"), "os"), "sep"))]))), { let v_normalized = v_normalized.clone(); move || v_bool(!py_eq(&cell_load(&v_normalized, "normalized"), &v_str(".."))) }));
         }
         signal_return(v_bool(py_eq(&cell_load(&v_common, "common"), &cell_load(&v_other_normalized, "other_normalized"))));
     }
@@ -1629,7 +1629,7 @@ py_run_func({ let v_common = v_common.clone(); let v_extension = v_extension.clo
     }
     cell_store(&v_stem, py_attr(&cell_load(&v_target, "target"), "stem"));
     cell_store(&v_extension, py_call_no_kw(&py_load_global(&g_get("_evaluator_file._path_suffix"), "_path_suffix"), &[cell_load(&v_target, "target")]));
-    if py_truthy(&py_and(&v_bool(!py_truthy(&cell_load(&v_extension, "extension"))), { let v_target = v_target.clone(); move || py_and(&py_call_method_no_kw(&py_attr(&cell_load(&v_target, "target"), "name"), "endswith", &[v_str(".")]), { let v_target = v_target.clone(); move || v_bool((!py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &py_attr(&cell_load(&v_target, "target"), "name")))) }) })) {
+    if py_truthy(&py_and(&v_bool(!py_truthy(&cell_load(&v_extension, "extension"))), { let v_target = v_target.clone(); move || py_and(&py_call_method_no_kw(&py_attr(&cell_load(&v_target, "target"), "name"), "endswith", &[v_str(".")]), { let v_target = v_target.clone(); move || v_bool(!py_contains(&v_tuple(vec![v_str("."), v_str("..")]), &py_attr(&cell_load(&v_target, "target"), "name"))) }) })) {
         cell_store(&v_stem, py_subscript(&py_attr(&cell_load(&v_target, "target"), "name"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: py_unary("-", &v_int(1)), step: v_none() }))));
     }
     cell_store(&v_new_name, v_string(py_fstr(&[&py_fstr_value(&cell_load(&v_stem, "stem"), 0, ""), &py_fstr_value(&cell_load(&v_suffix_text, "suffix_text"), 0, ""), &py_fstr_value(&cell_load(&v_extension, "extension"), 0, "")])));

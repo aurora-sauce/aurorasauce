@@ -195,7 +195,6 @@ func aslInit__evaluator_statistics_calc() {
 						}
 						v_largest = pyCall(pyBuiltin("max"), []any{pyLoadLocal(v_items, "items")}, pyKwargs("key", pyBuiltin("abs")))
 						panic(pyReturnSignal{value: pyCall(pyAttr(pyLoadGlobal(asl__evaluator_statistics_calc_math, "math"), "copysign"), []any{pyAttr(pyLoadGlobal(asl__evaluator_statistics_calc_math, "math"), "inf"), pyLoadLocal(v_largest, "largest")}, nil)})
-						return
 					}
 					panic(t14_exc)
 				}()

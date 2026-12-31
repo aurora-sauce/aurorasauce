@@ -16,7 +16,7 @@ pub fn py_version() -> &'static str {
 
 // 📌 関数値の生成
 // 💡 クロージャをValue::Funcへ包む（担当Dのモジュール登録でも使う）
-pub fn v_func(name: &str, func: Rc<dyn Fn(&[Value], &Kwargs) -> Value>) -> Value {
+pub fn v_func(name: &str, func: PyFunc) -> Value {
     Value::Func(Rc::new(FuncData {
         name: intern_str(name),
         func,
@@ -143,8 +143,8 @@ thread_local! {
         RefCell::new(HashMap::default());
     static PY_BUILTINS: RefCell<HashMap<String, Value, FastBuildHasher>> =
         RefCell::new(HashMap::default());
-    static PY_SYS_ARGV: RefCell<Vec<Value>> = RefCell::new(Vec::new());
-    static PY_INIT_STATE: Cell<u8> = Cell::new(0); // 💡 0=未初期化 1=初期化中 2=完了
+    static PY_SYS_ARGV: RefCell<Vec<Value>> = const { RefCell::new(Vec::new()) };
+    static PY_INIT_STATE: Cell<u8> = const { Cell::new(0) }; // 💡 0=未初期化 1=初期化中 2=完了
     // 💡 組み込み参照の直接写像キャッシュ（256件、キー内容照合つき）。
     // 💡 len()等は式の評価ごとに引かれる。登録し直しで世代を進める
     static PY_BUILTIN_CACHE: RefCell<BuiltinCache> = RefCell::new(BuiltinCache {
@@ -153,9 +153,10 @@ thread_local! {
     });
 }
 
+type BuiltinCacheEntries = Box<[Option<(Rc<str>, u64, Option<Value>)>; 256]>;
 struct BuiltinCache {
     generation: u64,
-    entries: Box<[Option<(Rc<str>, u64, Option<Value>)>; 256]>,
+    entries: BuiltinCacheEntries,
 }
 
 // 💡 初期化が済んでいなければ組み込み表とモジュール表を組み立てる
@@ -196,11 +197,7 @@ pub fn py_module_lookup(name: &str) -> Option<Value> {
 }
 
 // 💡 モジュールへ関数を登録する（Go版pyModFunc相当）
-pub fn py_mod_func(
-    attrs: &mut HashMap<String, Value>,
-    name: &str,
-    func: Rc<dyn Fn(&[Value], &Kwargs) -> Value>,
-) {
+pub fn py_mod_func(attrs: &mut HashMap<String, Value>, name: &str, func: PyFunc) {
     attrs.insert(name.to_string(), v_func(name, func));
 }
 
@@ -243,7 +240,7 @@ fn py_builtin_cache_invalidate() {
 }
 
 // 💡 組み込み関数を登録する（初期化後に上書きもできる）
-pub fn py_register_builtin(name: &str, func: Rc<dyn Fn(&[Value], &Kwargs) -> Value>) {
+pub fn py_register_builtin(name: &str, func: PyFunc) {
     py_ensure_init();
     PY_BUILTINS.with(|builtins| {
         builtins
@@ -1126,13 +1123,7 @@ fn py_init_sys_module() {
                 .iter()
                 .map(|name| name.to_string())
                 .collect(),
-            items: vec![
-                v_int(3),
-                v_int(12),
-                v_int(0),
-                v_str("final"),
-                v_int(0),
-            ],
+            items: vec![v_int(3), v_int(12), v_int(0), v_str("final"), v_int(0)],
         })),
     );
     attrs.insert("hexversion".to_string(), v_int(0x030c_00f0));

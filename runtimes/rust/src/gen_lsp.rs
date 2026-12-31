@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/lsp.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, non_snake_case, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init_lsp() {
@@ -118,7 +118,7 @@ loop {
     cell_store(&v_name, t25_unpack[0].clone());
     cell_store(&v__, t25_unpack[1].clone());
     cell_store(&v_kind, t25_unpack[2].clone());
-    if py_truthy(&v_bool((!py_contains(&cell_load(&v_seen, "seen"), &cell_load(&v_name, "name"))))) {
+    if py_truthy(&v_bool(!py_contains(&cell_load(&v_seen, "seen"), &cell_load(&v_name, "name")))) {
         let _ = py_call_method_no_kw(&cell_load(&v_seen, "seen"), "add", &[cell_load(&v_name, "name")]);
         let _ = py_call_method_no_kw(&cell_load(&v_items, "items"), "append", &[py_dict_literal(vec![(Some(v_str("label")), cell_load(&v_name, "name")), (Some(v_str("kind")), py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_kind, "kind"), &v_str("recipe")))), move || v_int(3), move || v_int(6))), (Some(v_str("detail")), py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_kind, "kind"), &v_str("recipe")))), move || v_str("レシピ"), move || v_str("変数")))])]);
     }
@@ -128,7 +128,7 @@ let t26_iter = py_iterate(&py_call_no_kw(&py_builtin("sorted"), &[cell_load(&v__
 loop {
     let Some(t28_item) = py_iter_next(&t26_iter) else { break; };
     cell_store(&v_name, t28_item);
-    if py_truthy(&v_bool((!py_contains(&cell_load(&v_seen, "seen"), &cell_load(&v_name, "name"))))) {
+    if py_truthy(&v_bool(!py_contains(&cell_load(&v_seen, "seen"), &cell_load(&v_name, "name")))) {
         let _ = py_call_method_no_kw(&cell_load(&v_items, "items"), "append", &[py_dict_literal(vec![(Some(v_str("label")), cell_load(&v_name, "name")), (Some(v_str("kind")), v_int(3)), (Some(v_str("detail")), v_str("組み込み"))])]);
     }
 }
@@ -182,7 +182,7 @@ loop {
     }
     result
 } });
-            if py_truthy(&v_bool((!py_contains(&cell_load(&v_kinds, "kinds"), &cell_load(&v_word, "word"))))) {
+            if py_truthy(&v_bool(!py_contains(&cell_load(&v_kinds, "kinds"), &cell_load(&v_word, "word")))) {
                 return v_none();
             }
             cell_store(&v_text, py_bin_op("+", &v_string(py_fstr(&["**", &py_fstr_value(&cell_load(&v_word, "word"), 0, ""), "** — "])), &py_cond(py_truthy(&v_bool(py_eq(&py_subscript(&cell_load(&v_kinds, "kinds"), &cell_load(&v_word, "word")), &v_str("recipe")))), move || v_str("レシピ"), move || v_str("変数"))));
@@ -326,7 +326,7 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_method, "method"), &v_str("initialize")
                             if py_truthy(&v_bool(py_eq(&cell_load(&v_method, "method"), &v_str("textDocument/formatting")))) {
                                 cell_store(&v_formatted, py_call_no_kw(&py_load_global(&g_get("lsp.format_source"), "format_source"), &[cell_load(&v_source, "source")]));
                                 cell_store(&v_lines, py_call_method_no_kw(&cell_load(&v_source, "source"), "splitlines", &[]));
-                                cell_store(&v_result, py_cond(py_truthy(&v_bool((!py_eq(&cell_load(&v_formatted, "formatted"), &cell_load(&v_source, "source"))))), { let v_lines = v_lines.clone(); let v_formatted = v_formatted.clone(); move || v_list(vec![py_dict_literal(vec![(Some(v_str("range")), py_dict_literal(vec![(Some(v_str("start")), py_dict_literal(vec![(Some(v_str("line")), v_int(0)), (Some(v_str("character")), v_int(0))])), (Some(v_str("end")), py_dict_literal(vec![(Some(v_str("line")), py_call_no_kw(&py_builtin("len"), &[cell_load(&v_lines, "lines")])), (Some(v_str("character")), v_int(0))]))])), (Some(v_str("newText")), cell_load(&v_formatted, "formatted"))])]) }, move || v_list(vec![])));
+                                cell_store(&v_result, py_cond(py_truthy(&v_bool(!py_eq(&cell_load(&v_formatted, "formatted"), &cell_load(&v_source, "source")))), { let v_lines = v_lines.clone(); let v_formatted = v_formatted.clone(); move || v_list(vec![py_dict_literal(vec![(Some(v_str("range")), py_dict_literal(vec![(Some(v_str("start")), py_dict_literal(vec![(Some(v_str("line")), v_int(0)), (Some(v_str("character")), v_int(0))])), (Some(v_str("end")), py_dict_literal(vec![(Some(v_str("line")), py_call_no_kw(&py_builtin("len"), &[cell_load(&v_lines, "lines")])), (Some(v_str("character")), v_int(0))]))])), (Some(v_str("newText")), cell_load(&v_formatted, "formatted"))])]) }, move || v_list(vec![])));
                             } else {
                                 cell_store(&v_result, v_none());
                             }
@@ -337,7 +337,7 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_method, "method"), &v_str("initialize")
         }
     }
 }
-if py_truthy(&v_bool((!py_is(&cell_load(&v_request_id, "request_id"), &v_none())))) {
+if py_truthy(&v_bool(!py_is(&cell_load(&v_request_id, "request_id"), &v_none()))) {
     let _ = py_call_method_no_kw(&cell_load(&v_self, "self"), "_send", &[py_dict_literal(vec![(Some(v_str("jsonrpc")), v_str("2.0")), (Some(v_str("id")), cell_load(&v_request_id, "request_id")), (Some(v_str("result")), cell_load(&v_result, "result"))])]);
 }
 return v_bool(true);

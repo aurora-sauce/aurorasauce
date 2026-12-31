@@ -98,9 +98,9 @@ class Scope:
     def __init__(self, kind, parent=None):
         self.kind = kind
         self.parent = parent
-        self.locals = set()  # ローカル変数名
+        self.locals = set()  # 💡 ローカル変数名
         self.params = set()
-        self.class_name = None  # メソッド内のsuper()用
+        self.class_name = None  # 💡 メソッド内のsuper()用
         self.self_name = None
         self.class_vars_name = "classVars"
 
@@ -225,6 +225,8 @@ class Generator:
             self.emit("_ = 0")
         for stmt in body:
             self.stmt(stmt, scope)
+            if isinstance(stmt, (ast.Return, ast.Break, ast.Continue)):
+                break
 
     def stmt_Expr(self, node, scope):
         # 💡 docstringは読み飛ばす
@@ -391,11 +393,21 @@ class Generator:
                           "pyCurrentExc[:len(pyCurrentExc)-1] }()")
                 if handler.name:
                     self.store_name(handler.name, exc, scope)
-                self.stmts(handler.body, scope)
-                if handler.name:
-                    # 💡 except節を抜けると名前は消える
+                    # 💡 except節を抜けると名前は消える（panic離脱時も実行）
+                    self.emit("defer func() {")
+                    self.indent += 1
                     self.store_name(handler.name, "pyUnbound", scope)
-                self.emit("return")
+                    self.indent -= 1
+                    self.emit("}()")
+                self.stmts(handler.body, scope)
+                if not (
+                    handler.body
+                    and isinstance(
+                        handler.body[-1],
+                        (ast.Return, ast.Break, ast.Continue),
+                    )
+                ):
+                    self.emit("return")
                 self.indent -= 1
                 self.emit("}")
             self.emit(f"panic({exc})")
@@ -902,7 +914,7 @@ class Generator:
         self.indent += 1
         prev = self.new_temp("cmp")
         self.emit(f"{prev} := {self.expr(node.left, scope)}")
-        for op, comparator in zip(node.ops, node.comparators):
+        for op, comparator in zip(node.ops, node.comparators, strict=True):
             cur = self.new_temp("cmp")
             self.emit(f"{cur} := {self.expr(comparator, scope)}")
             self.emit(f"if !{self.compare_one(op, prev, cur)} "
@@ -945,7 +957,7 @@ class Generator:
 
     def expr_Dict(self, node, scope):
         pairs = []
-        for key, value in zip(node.keys, node.values):
+        for key, value in zip(node.keys, node.values, strict=True):
             if key is None:
                 pairs.append("nil")
             else:

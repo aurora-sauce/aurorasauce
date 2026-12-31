@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/_evaluator_common.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init__evaluator_common() {
@@ -29,7 +29,7 @@ let v_self = cell(self_value.clone());
 let v_names = cell(v_unbound());
 let _py_depth = PyDepthGuard::enter();
 cell_store(&v_names, py_call_no_kw(&py_builtin("list"), &[py_attr(&cell_load(&v_self, "self"), "bindings")]));
-if py_truthy(&v_bool((!py_is(&py_attr(&cell_load(&v_self, "self"), "parent"), &v_none())))) {
+if py_truthy(&v_bool(!py_is(&py_attr(&cell_load(&v_self, "self"), "parent"), &v_none()))) {
     let _ = py_call_method_no_kw(&cell_load(&v_names, "names"), "extend", &[py_call_method_no_kw(&py_attr(&cell_load(&v_self, "self"), "parent"), "names", &[])]);
 }
 return cell_load(&v_names, "names");
@@ -62,7 +62,7 @@ let _py_depth = PyDepthGuard::enter();
 if py_truthy(&v_bool(py_contains(&py_attr(&cell_load(&v_self, "self"), "bindings"), &cell_load(&v_name, "name")))) {
     return v_none();
 }
-if py_truthy(&py_and(&v_bool((!py_is(&py_attr(&cell_load(&v_self, "self"), "parent"), &v_none()))), { let v_name = v_name.clone(); let v_self = v_self.clone(); move || v_bool(py_contains(&py_attr(&py_attr(&cell_load(&v_self, "self"), "parent"), "bindings"), &cell_load(&v_name, "name"))) })) {
+if py_truthy(&py_and(&v_bool(!py_is(&py_attr(&cell_load(&v_self, "self"), "parent"), &v_none())), { let v_name = v_name.clone(); let v_self = v_self.clone(); move || v_bool(py_contains(&py_attr(&py_attr(&cell_load(&v_self, "self"), "parent"), "bindings"), &cell_load(&v_name, "name"))) })) {
     return v_none();
 }
 py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_common.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": 変数 '", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), "' は定義されていません", &py_fstr_value(&py_call_no_kw(&py_load_global(&g_get("_evaluator_common._suggestion"), "_suggestion"), &[cell_load(&v_name, "name"), v_list(py_arg_list(vec![ArgPart::Star(py_call_method_no_kw(&cell_load(&v_self, "self"), "names", &[])), ArgPart::Star(py_load_global(&g_get("_evaluator_common.KEYWORDS"), "KEYWORDS"))]))]), 0, "")]))]));
@@ -77,7 +77,7 @@ if py_truthy(&v_bool(py_contains(&py_attr(&cell_load(&v_self, "self"), "bindings
     py_set_item(&py_attr(&cell_load(&v_self, "self"), "bindings"), &cell_load(&v_name, "name"), &cell_load(&v_value, "value"));
     return v_none();
 }
-if py_truthy(&py_and(&v_bool((!py_is(&py_attr(&cell_load(&v_self, "self"), "parent"), &v_none()))), { let v_name = v_name.clone(); let v_self = v_self.clone(); move || v_bool(py_contains(&py_attr(&py_attr(&cell_load(&v_self, "self"), "parent"), "bindings"), &cell_load(&v_name, "name"))) })) {
+if py_truthy(&py_and(&v_bool(!py_is(&py_attr(&cell_load(&v_self, "self"), "parent"), &v_none())), { let v_name = v_name.clone(); let v_self = v_self.clone(); move || v_bool(py_contains(&py_attr(&py_attr(&cell_load(&v_self, "self"), "parent"), "bindings"), &cell_load(&v_name, "name"))) })) {
     py_set_item(&py_attr(&cell_load(&v_self, "self"), "bindings"), &cell_load(&v_name, "name"), &cell_load(&v_value, "value"));
     return v_none();
 }
@@ -93,7 +93,7 @@ if py_truthy(&v_bool(py_contains(&py_attr(&cell_load(&v_self, "self"), "bindings
     return py_subscript(&py_attr(&cell_load(&v_self, "self"), "bindings"), &cell_load(&v_name, "name"));
 }
 cell_store(&v_scope, py_attr(&cell_load(&v_self, "self"), "parent"));
-while py_truthy(&v_bool((!py_is(&cell_load(&v_scope, "scope"), &v_none())))) {
+while py_truthy(&v_bool(!py_is(&cell_load(&v_scope, "scope"), &v_none()))) {
     if py_truthy(&v_bool(py_contains(&py_attr(&cell_load(&v_scope, "scope"), "bindings"), &cell_load(&v_name, "name")))) {
         return py_subscript(&py_attr(&cell_load(&v_scope, "scope"), "bindings"), &cell_load(&v_name, "name"));
     }

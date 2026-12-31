@@ -130,7 +130,10 @@ pub struct BigInt {
 impl BigInt {
     // 💡 0を作る
     pub fn zero() -> BigInt {
-        BigInt { sign: 0, mag: Vec::new() }
+        BigInt {
+            sign: 0,
+            mag: Vec::new(),
+        }
     }
 
     // 💡 64ビット整数から作る
@@ -144,7 +147,10 @@ impl BigInt {
             mag.push((x & 0xffff_ffff) as u32);
             x >>= 32;
         }
-        BigInt { sign: if v < 0 { -1 } else { 1 }, mag }
+        BigInt {
+            sign: if v < 0 { -1 } else { 1 },
+            mag,
+        }
     }
 
     // 💡 符号なし64ビットから作る
@@ -170,11 +176,14 @@ impl BigInt {
             mag.push((x & 0xffff_ffff) as u32);
             x >>= 32;
         }
-        BigInt { sign: if v < 0 { -1 } else { 1 }, mag }
+        BigInt {
+            sign: if v < 0 { -1 } else { 1 },
+            mag,
+        }
     }
 
     // 💡 10進文字列から作る（不正ならNone）
-    pub fn from_str(s: &str) -> Option<BigInt> {
+    pub fn parse_decimal(s: &str) -> Option<BigInt> {
         let t = s.trim();
         if t.is_empty() {
             return None;
@@ -248,12 +257,18 @@ impl BigInt {
 
     // 💡 絶対値
     pub fn abs(&self) -> BigInt {
-        BigInt { sign: if self.sign == 0 { 0 } else { 1 }, mag: self.mag.clone() }
+        BigInt {
+            sign: if self.sign == 0 { 0 } else { 1 },
+            mag: self.mag.clone(),
+        }
     }
 
     // 💡 符号反転
     pub fn neg(&self) -> BigInt {
-        BigInt { sign: -self.sign, mag: self.mag.clone() }
+        BigInt {
+            sign: -self.sign,
+            mag: self.mag.clone(),
+        }
     }
 
     // 💡 大きさだけの比較
@@ -280,7 +295,11 @@ impl BigInt {
             return Equal;
         }
         let ord = self.cmp_mag(other);
-        if self.sign < 0 { ord.reverse() } else { ord }
+        if self.sign < 0 {
+            ord.reverse()
+        } else {
+            ord
+        }
     }
 
     // 💡 大きさ同士の加算
@@ -329,12 +348,24 @@ impl BigInt {
             return self.clone();
         }
         if self.sign == other.sign {
-            return BigInt { sign: self.sign, mag: self.add_mag(other) }.normalized();
+            return BigInt {
+                sign: self.sign,
+                mag: self.add_mag(other),
+            }
+            .normalized();
         }
         match self.cmp_mag(other) {
             Equal => BigInt::zero(),
-            Greater => BigInt { sign: self.sign, mag: self.sub_mag(other) }.normalized(),
-            Less => BigInt { sign: other.sign, mag: other.sub_mag(self) }.normalized(),
+            Greater => BigInt {
+                sign: self.sign,
+                mag: self.sub_mag(other),
+            }
+            .normalized(),
+            Less => BigInt {
+                sign: other.sign,
+                mag: other.sub_mag(self),
+            }
+            .normalized(),
         }
     }
 
@@ -358,7 +389,11 @@ impl BigInt {
         if carry > 0 {
             out.push(carry as u32);
         }
-        BigInt { sign: self.sign, mag: out }.normalized()
+        BigInt {
+            sign: self.sign,
+            mag: out,
+        }
+        .normalized()
     }
 
     // 💡 小さい数の加算（符号は保つ、0なら正）
@@ -371,7 +406,11 @@ impl BigInt {
         }
         if self.sign > 0 {
             let other = BigInt::from_u64(a as u64);
-            return BigInt { sign: 1, mag: self.add_mag(&other) }.normalized();
+            return BigInt {
+                sign: 1,
+                mag: self.add_mag(&other),
+            }
+            .normalized();
         }
         self.add(&BigInt::from_u64(a as u64))
     }
@@ -398,7 +437,11 @@ impl BigInt {
                 idx += 1;
             }
         }
-        BigInt { sign: self.sign * other.sign, mag: out }.normalized()
+        BigInt {
+            sign: self.sign * other.sign,
+            mag: out,
+        }
+        .normalized()
     }
 
     // 💡 小さい数での除算（商と余り、符号はselfに合わせる）
@@ -410,7 +453,14 @@ impl BigInt {
             out[i] = (cur / d as u64) as u32;
             rem = cur % d as u64;
         }
-        (BigInt { sign: self.sign, mag: out }.normalized(), rem as u32)
+        (
+            BigInt {
+                sign: self.sign,
+                mag: out,
+            }
+            .normalized(),
+            rem as u32,
+        )
     }
 
     // 💡 大きさ同士の除算（商と余り、どちらも非負）
@@ -439,9 +489,7 @@ impl BigInt {
             let mut qhat = hi / d_top;
             let mut rhat = hi % d_top;
             loop {
-                if qhat >= (1 << 32)
-                    || qhat * d_next > ((rhat << 32) | rem[j + n - 2] as u64)
-                {
+                if qhat >= (1 << 32) || qhat * d_next > ((rhat << 32) | rem[j + n - 2] as u64) {
                     qhat -= 1;
                     rhat += d_top;
                     if rhat < (1 << 32) {
@@ -482,8 +530,14 @@ impl BigInt {
             }
             quotient[j] = qhat as u32;
         }
-        let q = BigInt { sign: 1, mag: quotient }.normalized();
-        let r = BigInt { sign: 1, mag: rem }.normalized().shr_bits(shift as usize);
+        let q = BigInt {
+            sign: 1,
+            mag: quotient,
+        }
+        .normalized();
+        let r = BigInt { sign: 1, mag: rem }
+            .normalized()
+            .shr_bits(shift as usize);
         (q, r)
     }
 
@@ -555,7 +609,11 @@ impl BigInt {
                 out.push(carry);
             }
         }
-        BigInt { sign: self.sign, mag: out }.normalized()
+        BigInt {
+            sign: self.sign,
+            mag: out,
+        }
+        .normalized()
     }
 
     // 💡 左シフト（別名）
@@ -613,10 +671,18 @@ impl BigInt {
     // 💡 2の補数表現から戻す
     fn from_twos_complement(digits: Vec<u32>, negative: bool) -> BigInt {
         if !negative {
-            return BigInt { sign: 1, mag: digits }.normalized();
+            return BigInt {
+                sign: 1,
+                mag: digits,
+            }
+            .normalized();
         }
         let inverted: Vec<u32> = digits.iter().map(|d| !d).collect();
-        let value = BigInt { sign: 1, mag: inverted }.normalized();
+        let value = BigInt {
+            sign: 1,
+            mag: inverted,
+        }
+        .normalized();
         value.add(&BigInt::from_i64(1)).neg()
     }
 
@@ -674,32 +740,6 @@ impl BigInt {
         a
     }
 
-    // 💡 10進文字列
-    pub fn to_string(&self) -> String {
-        if self.sign == 0 {
-            return "0".to_string();
-        }
-        let mut chunks: Vec<u32> = Vec::new();
-        let mut current = self.abs();
-        while current.sign != 0 {
-            let (q, r) = current.divmod_small(1_000_000_000);
-            chunks.push(r);
-            current = q;
-        }
-        let mut out = String::new();
-        if self.sign < 0 {
-            out.push('-');
-        }
-        for (i, chunk) in chunks.iter().rev().enumerate() {
-            if i == 0 {
-                out.push_str(&chunk.to_string());
-            } else {
-                out.push_str(&format!("{:09}", chunk));
-            }
-        }
-        out
-    }
-
     // 💡 基数付き文字列（2〜36、小文字）
     pub fn to_string_radix(&self, radix: u32) -> String {
         if self.sign == 0 {
@@ -753,7 +793,11 @@ impl BigInt {
             (value as f64, shift as i32)
         };
         let result = mantissa * 2f64.powi(exp);
-        if self.sign < 0 { -result } else { result }
+        if self.sign < 0 {
+            -result
+        } else {
+            result
+        }
     }
 
     // 💡 i64へ変換（範囲外はNone）
@@ -862,7 +906,27 @@ impl BigInt {
 
 impl std::fmt::Display for BigInt {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.to_string())
+        if self.sign == 0 {
+            return f.write_str("0");
+        }
+        let mut chunks: Vec<u32> = Vec::new();
+        let mut current = self.abs();
+        while current.sign != 0 {
+            let (q, r) = current.divmod_small(1_000_000_000);
+            chunks.push(r);
+            current = q;
+        }
+        if self.sign < 0 {
+            f.write_str("-")?;
+        }
+        for (i, chunk) in chunks.iter().rev().enumerate() {
+            if i == 0 {
+                write!(f, "{chunk}")?;
+            } else {
+                write!(f, "{chunk:09}")?;
+            }
+        }
+        Ok(())
     }
 }
 
@@ -957,7 +1021,7 @@ pub fn kw_get<'a>(kwargs: &'a Kwargs, name: &str) -> Option<&'a Value> {
 }
 
 thread_local! {
-    static EMPTY_KW: Kwargs = Vec::new();
+    static EMPTY_KW: Kwargs = const { Vec::new() };
 }
 
 // 💡 キーワード引数なし呼び出しで空Vecを共有する
@@ -967,21 +1031,27 @@ pub fn with_empty_kw<R>(f: impl FnOnce(&Kwargs) -> R) -> R {
 }
 
 // 💡 関数
+pub type PyFunc = Rc<dyn Fn(&[Value], &Kwargs) -> Value>;
+pub type PyMethodFunc = Rc<dyn Fn(Value, &[Value], &Kwargs) -> Value>;
+type GlobalsCache = Box<[Option<(Rc<str>, u64, Value)>; 512]>;
 pub struct FuncData {
     pub name: Rc<str>,
-    pub func: Rc<dyn Fn(&[Value], &Kwargs) -> Value>,
+    pub func: PyFunc,
 }
 
 // 💡 メソッド（instance / static / class）
 pub struct MethodData {
     // 💡 "instance" / "static" / "class" の静的文字列のみ
     pub kind: &'static str,
-    pub func: Rc<dyn Fn(Value, &[Value], &Kwargs) -> Value>,
+    pub func: PyMethodFunc,
 }
 
 impl Clone for MethodData {
     fn clone(&self) -> Self {
-        MethodData { kind: self.kind, func: self.func.clone() }
+        MethodData {
+            kind: self.kind,
+            func: self.func.clone(),
+        }
     }
 }
 
@@ -1064,11 +1134,14 @@ pub fn v_int_big(v: BigInt) -> Value {
     Value::Int(Rc::new(v))
 }
 pub fn v_int_str(s: &str) -> Value {
-    match BigInt::from_str(s) {
+    match BigInt::parse_decimal(s) {
         Some(n) => v_int_big(n),
         None => crate::py_raise(
             "ValueError",
-            &format!("invalid literal for int() with base 10: {}", crate::py_str_repr(s)),
+            &format!(
+                "invalid literal for int() with base 10: {}",
+                crate::py_str_repr(s)
+            ),
         ),
     }
 }
@@ -1172,7 +1245,10 @@ pub fn cell_load(cell: &Cell, name: &str) -> Value {
         drop(borrowed);
         crate::py_raise(
             "UnboundLocalError",
-            &format!("cannot access local variable '{}' where it is not associated with a value", name),
+            &format!(
+                "cannot access local variable '{}' where it is not associated with a value",
+                name
+            ),
         );
     }
     borrowed.clone()
@@ -1213,7 +1289,7 @@ pub fn signal_continue() -> ! {
 struct GlobalsState {
     table: HashMap<String, Value, FastBuildHasher>,
     generation: u64,
-    cache: Box<[Option<(Rc<str>, u64, Value)>; 512]>,
+    cache: GlobalsCache,
 }
 
 thread_local! {

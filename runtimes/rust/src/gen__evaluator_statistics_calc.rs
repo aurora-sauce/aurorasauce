@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/_evaluator_statistics_calc.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init__evaluator_statistics_calc() {
@@ -246,7 +246,7 @@ py_run_func({ let v_divisor = v_divisor.clone(); let v_line = v_line.clone(); le
     if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("kolmogorov_smirnov_statistic"), v_str("wasserstein_distance")]), &cell_load(&v_name, "name")))) {
         signal_return(py_call_method_no_kw(&cell_load(&v_self, "self"), "_distribution_distance", &[cell_load(&v_name, "name"), cell_load(&v_target, "target"), cell_load(&v_other, "other"), cell_load(&v_line, "line")]));
     }
-    if py_truthy(&v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_target, "target")]), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_other, "other")]))))) {
+    if py_truthy(&v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_target, "target")]), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_other, "other")])))) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_statistics_calc.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の 2 つのリストは同じ長さにしてください"]))]));
     }
     if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("dot_product"), v_str("euclidean_distance"), v_str("manhattan_distance"), v_str("cosine_similarity"), v_str("chebyshev_distance")]), &cell_load(&v_name, "name")))) {
@@ -305,7 +305,7 @@ py_run_func({ let v_divisor = v_divisor.clone(); let v_line = v_line.clone(); le
         value
     })))
 } }]));
-    if py_truthy(&v_bool((!py_eq(&cell_load(&v_name, "name"), &v_str("correlation"))))) {
+    if py_truthy(&v_bool(!py_eq(&cell_load(&v_name, "name"), &v_str("correlation")))) {
         cell_store(&v_divisor, py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("sample_covariance")))), { let v_target = v_target.clone(); move || py_bin_op("-", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_target, "target")]), &v_int(1)) }, { let v_target = v_target.clone(); move || py_call_no_kw(&py_builtin("len"), &[cell_load(&v_target, "target")]) }));
         signal_return(py_call_method_no_kw(&cell_load(&v_self, "self"), "_finite_statistic", &[py_bin_op("/", &cell_load(&v_paired, "paired"), &cell_load(&v_divisor, "divisor")), cell_load(&v_line, "line")]));
     }
@@ -1471,7 +1471,7 @@ let t133_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_
                     return None;
                 };
                 cell_store(&v_second, t139_item);
-                if !(py_truthy(&v_bool((!py_eq(&py_subscript(&cell_load(&v_target, "target"), &cell_load(&v_second, "second")), &py_subscript(&cell_load(&v_target, "target"), &cell_load(&v_first, "first"))))))) { continue; }
+                if !(py_truthy(&v_bool(!py_eq(&py_subscript(&cell_load(&v_target, "target"), &cell_load(&v_second, "second")), &py_subscript(&cell_load(&v_target, "target"), &cell_load(&v_first, "first")))))) { continue; }
                 return Some(py_bin_op("/", &py_bin_op("-", &py_subscript(&cell_load(&v_other, "other"), &cell_load(&v_second, "second")), &py_subscript(&cell_load(&v_other, "other"), &cell_load(&v_first, "first"))), &py_bin_op("-", &py_subscript(&cell_load(&v_target, "target"), &cell_load(&v_second, "second")), &py_subscript(&cell_load(&v_target, "target"), &cell_load(&v_first, "first")))));
             }
         }
@@ -1528,7 +1528,7 @@ let v_other = cell(v_unbound());
 let v_scaled = cell(v_unbound());
 py_run_func({ let v_differences = v_differences.clone(); let v_exponent = v_exponent.clone(); let v_largest = v_largest.clone(); let v_line = v_line.clone(); let v_other = v_other.clone(); let v_other_value = v_other_value.clone(); let v_scaled = v_scaled.clone(); let v_self = v_self.clone(); let v_target = v_target.clone(); move || {
     cell_store(&v_other, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_numeric_list", &[cell_load(&v_other_value, "other_value"), cell_load(&v_line, "line"), v_str("minkowski_distance")]));
-    if py_truthy(&v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_target, "target")]), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_other, "other")]))))) {
+    if py_truthy(&v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_target, "target")]), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_other, "other")])))) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_statistics_calc.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": minkowski_distance の 2 つのリストは同じ長さにしてください"]))]));
     }
     if py_truthy(&py_or(&v_bool(!py_truthy(&py_call_no_kw(&py_load_global(&g_get("_evaluator_statistics_calc._is_number"), "_is_number"), &[cell_load(&v_exponent, "exponent")]))), { let v_exponent = v_exponent.clone(); move || py_and(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_exponent, "exponent"), py_builtin("float")]), { let v_exponent = v_exponent.clone(); move || v_bool(!py_truthy(&py_call_method_no_kw(&py_load_global(&g_get("_evaluator_statistics_calc.math"), "math"), "isfinite", &[cell_load(&v_exponent, "exponent")]))) }) })) {
@@ -1711,7 +1711,7 @@ let v_slope = cell(v_unbound());
 let v_spread = cell(v_unbound());
 py_run_func({ let v_line = v_line.clone(); let v_mean = v_mean.clone(); let v_other = v_other.clone(); let v_other_mean = v_other_mean.clone(); let v_other_value = v_other_value.clone(); let v_paired = v_paired.clone(); let v_self = v_self.clone(); let v_slope = v_slope.clone(); let v_spread = v_spread.clone(); let v_target = v_target.clone(); let v_value = v_value.clone(); move || {
     cell_store(&v_other, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_numeric_list", &[cell_load(&v_other_value, "other_value"), cell_load(&v_line, "line"), v_str("linear_predict")]));
-    if py_truthy(&v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_target, "target")]), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_other, "other")]))))) {
+    if py_truthy(&v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_target, "target")]), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_other, "other")])))) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_statistics_calc.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": linear_predict の 2 つのリストは同じ長さにしてください"]))]));
     }
     if py_truthy(&py_or(&v_bool(!py_truthy(&py_call_no_kw(&py_load_global(&g_get("_evaluator_statistics_calc._is_number"), "_is_number"), &[cell_load(&v_value, "value")]))), { let v_value = v_value.clone(); move || py_and(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_value, "value"), py_builtin("float")]), { let v_value = v_value.clone(); move || v_bool(!py_truthy(&py_call_method_no_kw(&py_load_global(&g_get("_evaluator_statistics_calc.math"), "math"), "isfinite", &[cell_load(&v_value, "value")]))) }) })) {

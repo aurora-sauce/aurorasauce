@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/_evaluator_date.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init__evaluator_date() {
@@ -190,7 +190,7 @@ py_run_func({ let v__ = v__.clone(); let v_age = v_age.clone(); let v_amount = v
                 }
             }
         }
-        if py_truthy(&py_or(&cell_load(&v_has_time, "has_time"), { let v_unit = v_unit.clone(); move || v_bool((!py_contains(&v_tuple(vec![v_str("days"), v_str("weeks")]), &cell_load(&v_unit, "unit")))) })) {
+        if py_truthy(&py_or(&cell_load(&v_has_time, "has_time"), { let v_unit = v_unit.clone(); move || v_bool(!py_contains(&v_tuple(vec![v_str("days"), v_str("weeks")]), &cell_load(&v_unit, "unit"))) })) {
             signal_return(py_call_method_no_kw(&cell_load(&v_self, "self"), "_format_moment", &[cell_load(&v_shifted, "shifted")]));
         }
         signal_return(py_call_method_no_kw(&py_call_method_no_kw(&cell_load(&v_shifted, "shifted"), "date", &[]), "isoformat", &[]));
@@ -348,7 +348,7 @@ py_run_func({ let v__ = v__.clone(); let v_age = v_age.clone(); let v_amount = v
         if py_truthy(&v_bool(py_is(&cell_load(&v_matched, "matched"), &v_none()))) {
             signal_return(v_bool(false));
         }
-        if py_truthy(&v_bool((!py_eq(&v_bool((!py_is(&py_subscript(&py_call_method_no_kw(&cell_load(&v_matched, "matched"), "groups", &[]), &v_int(3)), &v_none()))), &v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_valid_datetime"))))))) {
+        if py_truthy(&v_bool(!py_eq(&v_bool(!py_is(&py_subscript(&py_call_method_no_kw(&cell_load(&v_matched, "matched"), "groups", &[]), &v_int(3)), &v_none())), &v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_valid_datetime")))))) {
             signal_return(v_bool(false));
         }
         let t28_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_self = v_self.clone(); let v_text = v_text.clone(); let v_line = v_line.clone(); let v_name = v_name.clone(); move || {
@@ -782,7 +782,7 @@ py_run_func({ let v__ = v__.clone(); let v_age = v_age.clone(); let v_amount = v
                     return None;
                 };
                 cell_store(&v_group, t102_item);
-                return Some(py_cond(py_truthy(&v_bool((!py_is(&cell_load(&v_group, "group"), &v_none())))), { let v_group = v_group.clone(); move || py_call_no_kw(&py_builtin("int"), &[cell_load(&v_group, "group")]) }, move || v_int(0)));
+                return Some(py_cond(py_truthy(&v_bool(!py_is(&cell_load(&v_group, "group"), &v_none()))), { let v_group = v_group.clone(); move || py_call_no_kw(&py_builtin("int"), &[cell_load(&v_group, "group")]) }, move || v_int(0)));
             }
         }
         _ => None,
@@ -1944,7 +1944,7 @@ py_run_func({ let v__ = v__.clone(); let v_age = v_age.clone(); let v_amount = v
             cell_store(&v_elapsed, py_attr(&py_bin_op("-", &py_call_method_no_kw(&cell_load(&v_moment, "moment"), "date", &[]), &cell_load(&v_first, "first")), "days"));
             signal_return(py_bin_op("-", &py_bin_op("-", &cell_load(&v_period_days, "period_days"), &v_int(1)), &cell_load(&v_elapsed, "elapsed")));
         }
-        if py_truthy(&v_bool((!py_is(&cell_load(&v_weekday, "weekday"), &v_none())))) {
+        if py_truthy(&v_bool(!py_is(&cell_load(&v_weekday, "weekday"), &v_none()))) {
             cell_store(&v_offset, py_bin_op("%", &py_bin_op("-", &cell_load(&v_weekday, "weekday"), &py_call_method_no_kw(&cell_load(&v_first, "first"), "isoweekday", &[])), &v_int(7)));
             signal_return(py_bin_op("+", &py_bin_op("//", &py_bin_op("-", &py_bin_op("-", &cell_load(&v_period_days, "period_days"), &v_int(1)), &cell_load(&v_offset, "offset")), &v_int(7)), &v_int(1)));
         }
@@ -2065,7 +2065,7 @@ py_run_func({ let v__ = v__.clone(); let v_age = v_age.clone(); let v_amount = v
         if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("days_remaining_in_decade")))) {
             signal_return(py_attr(&py_bin_op("-", &cell_load(&v_last, "last"), &py_call_method_no_kw(&cell_load(&v_moment, "moment"), "date", &[])), "days"));
         }
-        if py_truthy(&v_bool((!py_is(&cell_load(&v_weekday, "weekday"), &v_none())))) {
+        if py_truthy(&v_bool(!py_is(&cell_load(&v_weekday, "weekday"), &v_none()))) {
             cell_store(&v_offset, py_bin_op("%", &py_bin_op("-", &cell_load(&v_weekday, "weekday"), &py_call_method_no_kw(&cell_load(&v_first, "first"), "isoweekday", &[])), &v_int(7)));
             signal_return(py_bin_op("+", &py_bin_op("//", &py_bin_op("-", &py_bin_op("-", &cell_load(&v_period_days, "period_days"), &v_int(1)), &cell_load(&v_offset, "offset")), &v_int(7)), &v_int(1)));
         }
@@ -2172,7 +2172,7 @@ py_run_func({ let v__ = v__.clone(); let v_age = v_age.clone(); let v_amount = v
         if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("days_remaining_in_century")))) {
             signal_return(py_attr(&py_bin_op("-", &cell_load(&v_last, "last"), &py_call_method_no_kw(&cell_load(&v_moment, "moment"), "date", &[])), "days"));
         }
-        if py_truthy(&v_bool((!py_is(&cell_load(&v_weekday, "weekday"), &v_none())))) {
+        if py_truthy(&v_bool(!py_is(&cell_load(&v_weekday, "weekday"), &v_none()))) {
             cell_store(&v_offset, py_bin_op("%", &py_bin_op("-", &cell_load(&v_weekday, "weekday"), &py_call_method_no_kw(&cell_load(&v_first, "first"), "isoweekday", &[])), &v_int(7)));
             signal_return(py_bin_op("+", &py_bin_op("//", &py_bin_op("-", &py_bin_op("-", &cell_load(&v_period_days, "period_days"), &v_int(1)), &cell_load(&v_offset, "offset")), &v_int(7)), &v_int(1)));
         }
@@ -2282,7 +2282,7 @@ py_run_func({ let v__ = v__.clone(); let v_age = v_age.clone(); let v_amount = v
         if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("days_remaining_in_millennium")))) {
             signal_return(py_attr(&py_bin_op("-", &cell_load(&v_last, "last"), &py_call_method_no_kw(&cell_load(&v_moment, "moment"), "date", &[])), "days"));
         }
-        if py_truthy(&v_bool((!py_is(&cell_load(&v_weekday, "weekday"), &v_none())))) {
+        if py_truthy(&v_bool(!py_is(&cell_load(&v_weekday, "weekday"), &v_none()))) {
             cell_store(&v_offset, py_bin_op("%", &py_bin_op("-", &cell_load(&v_weekday, "weekday"), &py_call_method_no_kw(&cell_load(&v_first, "first"), "isoweekday", &[])), &v_int(7)));
             signal_return(py_bin_op("+", &py_bin_op("//", &py_bin_op("-", &py_bin_op("-", &cell_load(&v_period_days, "period_days"), &v_int(1)), &cell_load(&v_offset, "offset")), &v_int(7)), &v_int(1)));
         }
@@ -2394,7 +2394,7 @@ return py_bin_op("+", &py_bin_op("-", &py_bin_op("//", &cell_load(&v_year, "year
 let t268_bound = py_bind("is_leap_year", &["year"], vec![], &[], vec![], args, kwargs);
 let v_year = cell(t268_bound[0].clone());
 let _py_depth = PyDepthGuard::enter();
-return py_and(&v_bool(py_eq(&py_bin_op("%", &cell_load(&v_year, "year"), &v_int(4)), &v_int(0))), { let v_year = v_year.clone(); move || py_or(&v_bool((!py_eq(&py_bin_op("%", &cell_load(&v_year, "year"), &v_int(100)), &v_int(0)))), { let v_year = v_year.clone(); move || v_bool(py_eq(&py_bin_op("%", &cell_load(&v_year, "year"), &v_int(400)), &v_int(0))) }) });
+return py_and(&v_bool(py_eq(&py_bin_op("%", &cell_load(&v_year, "year"), &v_int(4)), &v_int(0))), { let v_year = v_year.clone(); move || py_or(&v_bool(!py_eq(&py_bin_op("%", &cell_load(&v_year, "year"), &v_int(100)), &v_int(0))), { let v_year = v_year.clone(); move || v_bool(py_eq(&py_bin_op("%", &cell_load(&v_year, "year"), &v_int(400)), &v_int(0))) }) });
 }));
         if py_truthy(&py_call_method_no_kw(&cell_load(&v_name, "name"), "startswith", &[v_str("first_leap_year_in_")])) {
             let t269_iter = py_iterate(&py_call_no_kw(&py_builtin("range"), &[cell_load(&v_start_year, "start_year"), py_bin_op("+", &cell_load(&v_end_year, "end_year"), &v_int(1))]));
@@ -2511,7 +2511,7 @@ let v_moment = cell(v_unbound());
 let _py_depth = PyDepthGuard::enter();
 cell_store(&v_moment, py_call_method_no_kw(&cell_load(&v_self, "self"), "_clock", &[]));
 if py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_moment, "moment"), py_attr(&py_load_global(&g_get("_evaluator_date.datetime"), "datetime"), "datetime")])) {
-    if py_truthy(&v_bool((!py_is(&py_attr(&cell_load(&v_moment, "moment"), "tzinfo"), &v_none())))) {
+    if py_truthy(&v_bool(!py_is(&py_attr(&cell_load(&v_moment, "moment"), "tzinfo"), &v_none()))) {
         cell_store(&v_moment, py_call_method(&py_call_method_no_kw(&cell_load(&v_moment, "moment"), "astimezone", &[]), "replace", &[], &py_kwargs(vec![(Some("tzinfo"), v_none())])));
     }
     return py_call_method(&cell_load(&v_moment, "moment"), "replace", &[], &py_kwargs(vec![(Some("microsecond"), v_int(0))]));
@@ -2582,7 +2582,7 @@ return cell_load(&v_result, "result");
 let t292_bound = py_bind("_is_leap_year", &["year"], vec![], &[], vec![], args, kwargs);
 let v_year = cell(t292_bound[0].clone());
 let _py_depth = PyDepthGuard::enter();
-return py_and(&v_bool(py_eq(&py_bin_op("%", &cell_load(&v_year, "year"), &v_int(4)), &v_int(0))), { let v_year = v_year.clone(); move || py_or(&v_bool((!py_eq(&py_bin_op("%", &cell_load(&v_year, "year"), &v_int(100)), &v_int(0)))), { let v_year = v_year.clone(); move || v_bool(py_eq(&py_bin_op("%", &cell_load(&v_year, "year"), &v_int(400)), &v_int(0))) }) });
+return py_and(&v_bool(py_eq(&py_bin_op("%", &cell_load(&v_year, "year"), &v_int(4)), &v_int(0))), { let v_year = v_year.clone(); move || py_or(&v_bool(!py_eq(&py_bin_op("%", &cell_load(&v_year, "year"), &v_int(100)), &v_int(0))), { let v_year = v_year.clone(); move || v_bool(py_eq(&py_bin_op("%", &cell_load(&v_year, "year"), &v_int(400)), &v_int(0))) }) });
 })), ("_duration_text", py_method("static", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
 let t293_bound = py_bind("_duration_text", &["seconds"], vec![], &[], vec![], args, kwargs);
 let v_seconds = cell(t293_bound[0].clone());

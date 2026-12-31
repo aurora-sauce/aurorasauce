@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/parser.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, non_snake_case, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init_parser() {
@@ -74,7 +74,7 @@ if py_truthy(&py_call_method_no_kw(&cell_load(&v_self, "self"), "_at", &[py_attr
     if py_truthy(&py_and(&v_bool(py_is(&py_call_method_no_kw(&cell_load(&v_self, "self"), "_peek_type", &[]), &py_attr(&py_load_global(&g_get("parser.TokenType"), "TokenType"), "LBRACKET"))), { let v_self = v_self.clone(); move || py_or(&v_bool(!py_truthy(&py_attr(&cell_load(&v_self, "self"), "expression_statements"))), { let v_self = v_self.clone(); move || py_call_method_no_kw(&cell_load(&v_self, "self"), "_is_index_assignment", &[]) }) })) {
         return py_call_method_no_kw(&cell_load(&v_self, "self"), "_index_assign", &[]);
     }
-    if py_truthy(&py_and(&py_attr(&cell_load(&v_self, "self"), "expression_statements"), { let v_self = v_self.clone(); move || v_bool((!py_is(&py_call_method_no_kw(&cell_load(&v_self, "self"), "_peek_type", &[]), &py_attr(&py_load_global(&g_get("parser.TokenType"), "TokenType"), "ASSIGN")))) })) {
+    if py_truthy(&py_and(&py_attr(&cell_load(&v_self, "self"), "expression_statements"), { let v_self = v_self.clone(); move || v_bool(!py_is(&py_call_method_no_kw(&cell_load(&v_self, "self"), "_peek_type", &[]), &py_attr(&py_load_global(&g_get("parser.TokenType"), "TokenType"), "ASSIGN"))) })) {
         cell_store(&v_value, py_call_method_no_kw(&cell_load(&v_self, "self"), "_expression", &[]));
         let _ = py_call_method_no_kw(&cell_load(&v_self, "self"), "_semicolon", &[]);
         return py_call_no_kw(&py_load_global(&g_get("parser.ExprStatement"), "ExprStatement"), &[cell_load(&v_value, "value")]);

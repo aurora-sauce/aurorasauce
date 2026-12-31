@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/_evaluator_collection.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init__evaluator_collection() {
@@ -172,7 +172,7 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("chunk")))) {
 }
 if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("zip_lists")))) {
     cell_store(&v_other, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_list", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
-    if py_truthy(&v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_target, "target")]), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_other, "other")]))))) {
+    if py_truthy(&v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_target, "target")]), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_other, "other")])))) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_collection.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": zip_lists の 2 つのリストは同じ長さで書いてください（", &py_fstr_value(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_target, "target")]), 0, ""), " 個と ", &py_fstr_value(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_other, "other")]), 0, ""), " 個です）"]))]));
     }
     return { let v_target = v_target.clone(); let v_other = v_other.clone(); {
@@ -286,7 +286,7 @@ loop {
     if py_truthy(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_item, "item"), py_builtin("dict")])))) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_collection.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": pluck できるのは辞書だけのリストです"]))]));
     }
-    if py_truthy(&v_bool((!py_contains(&cell_load(&v_item, "item"), &cell_load(&v_key, "key"))))) {
+    if py_truthy(&v_bool(!py_contains(&cell_load(&v_item, "item"), &cell_load(&v_key, "key")))) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_collection.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": キー '", &py_fstr_value(&cell_load(&v_key, "key"), 0, ""), "' は辞書にありません", &py_fstr_value(&py_call_no_kw(&py_load_global(&g_get("_evaluator_collection._suggestion"), "_suggestion"), &[cell_load(&v_key, "key"), cell_load(&v_item, "item")]), 0, "")]))]));
     }
     let _ = py_call_method_no_kw(&cell_load(&v_plucked, "plucked"), "append", &[py_subscript(&cell_load(&v_item, "item"), &cell_load(&v_key, "key"))]);
@@ -342,7 +342,7 @@ py_run_func({ let v_difference = v_difference.clone(); let v_differences = v_dif
     }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("filter_list_type")))) {
         cell_store(&v_type_name, py_subscript(&cell_load(&v_values, "values"), &v_int(1)));
-        if py_truthy(&v_bool((!py_contains(&v_tuple(vec![v_str("数値"), v_str("文字列"), v_str("真偽値"), v_str("リスト"), v_str("辞書")]), &cell_load(&v_type_name, "type_name"))))) {
+        if py_truthy(&v_bool(!py_contains(&v_tuple(vec![v_str("数値"), v_str("文字列"), v_str("真偽値"), v_str("リスト"), v_str("辞書")]), &cell_load(&v_type_name, "type_name")))) {
             py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_collection.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": filter_list_type の型は \"数値\" / \"文字列\" / \"真偽値\" / \"リスト\" / \"辞書\" のどれかで書いてください"]))]));
         }
         signal_return({ let v_target = v_target.clone(); let v_self = v_self.clone(); let v_type_name = v_type_name.clone(); {
@@ -429,7 +429,7 @@ py_run_func({ let v_difference = v_difference.clone(); let v_differences = v_dif
             if py_truthy(&v_bool(py_is(&cell_load(&v_width, "width"), &v_none()))) {
                 cell_store(&v_width, py_call_no_kw(&py_builtin("len"), &[cell_load(&v_item, "item")]));
             } else {
-                if py_truthy(&v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_item, "item")]), &cell_load(&v_width, "width"))))) {
+                if py_truthy(&v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_item, "item")]), &cell_load(&v_width, "width")))) {
                     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_collection.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": transpose の行の長さはそろえて書いてください（1 番目は ", &py_fstr_value(&cell_load(&v_width, "width"), 0, ""), " 個、", &py_fstr_value(&cell_load(&v_index, "index"), 0, ""), " 番目は ", &py_fstr_value(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_item, "item")]), 0, ""), " 個です）"]))]));
                 }
             }
@@ -469,7 +469,7 @@ py_run_func({ let v_difference = v_difference.clone(); let v_differences = v_dif
             let t48_unpack = py_unpack(&t47_item, 2);
             cell_store(&v_index, t48_unpack[0].clone());
             cell_store(&v_item, t48_unpack[1].clone());
-            if py_truthy(&py_or(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_item, "item"), py_builtin("list")]))), { let v_item = v_item.clone(); move || v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_item, "item")]), &v_int(2)))) })) {
+            if py_truthy(&py_or(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_item, "item"), py_builtin("list")]))), { let v_item = v_item.clone(); move || v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_item, "item")]), &v_int(2))) })) {
                 py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_collection.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": unzip_lists の ", &py_fstr_value(&cell_load(&v_index, "index"), 0, ""), " 番目は2 個のリストで書いてください"]))]));
             }
             let _ = py_call_method_no_kw(&cell_load(&v_lefts, "lefts"), "append", &[py_subscript(&cell_load(&v_item, "item"), &v_int(0))]);
@@ -576,7 +576,7 @@ let v_index = cell(v_unbound());
 let v_item = cell(v_unbound());
 let v_result = cell(v_unbound());
 let _py_depth = PyDepthGuard::enter();
-if py_truthy(&v_bool((!py_contains(&v_tuple(vec![v_str("text"), v_str("number"), v_str("upper"), v_str("lower"), v_str("trim"), v_str("abs"), v_str("negate")]), &cell_load(&v_operation, "operation"))))) {
+if py_truthy(&v_bool(!py_contains(&v_tuple(vec![v_str("text"), v_str("number"), v_str("upper"), v_str("lower"), v_str("trim"), v_str("abs"), v_str("negate")]), &cell_load(&v_operation, "operation")))) {
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_collection.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": map_list の変換は \"text\" / \"number\" / \"upper\" / \"lower\" / \"trim\" / \"abs\" / \"negate\" のどれかで書いてください"]))]));
 }
 cell_store(&v_result, v_list(vec![]));
@@ -912,7 +912,7 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pair_up")))) {
 }
 if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_sorted_list")))) {
     cell_store(&v_direction, py_cond(py_truthy(&v_bool(py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_values, "values")]), &v_int(2)))), { let v_values = v_values.clone(); move || py_subscript(&cell_load(&v_values, "values"), &v_int(1)) }, move || v_str("asc")));
-    if py_truthy(&v_bool((!py_contains(&v_tuple(vec![v_str("asc"), v_str("desc")]), &cell_load(&v_direction, "direction"))))) {
+    if py_truthy(&v_bool(!py_contains(&v_tuple(vec![v_str("asc"), v_str("desc")]), &cell_load(&v_direction, "direction")))) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_collection.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の向きは \"asc\" か \"desc\" で書いてください"]))]));
     }
     let _ = py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_orderable", &[cell_load(&v_target, "target"), cell_load(&v_line, "line"), cell_load(&v_name, "name")]);
@@ -1813,7 +1813,7 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("expand_runs"))))
     loop {
         let Some(t192_item) = py_iter_next(&t190_iter) else { break; };
         cell_store(&v_item, t192_item);
-        if py_truthy(&py_or(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_item, "item"), py_builtin("list")]))), { let v_item = v_item.clone(); move || v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_item, "item")]), &v_int(2)))) })) {
+        if py_truthy(&py_or(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_item, "item"), py_builtin("list")]))), { let v_item = v_item.clone(); move || v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_item, "item")]), &v_int(2))) })) {
             py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_collection.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": expand_runs の要素は [値, 個数] の組で書いてください"]))]));
         }
         cell_store(&v_count, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_item, "item"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("個数")]));

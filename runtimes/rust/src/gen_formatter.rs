@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/formatter.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, non_snake_case, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init_formatter() {
@@ -21,7 +21,7 @@ loop {
     cell_store(&v_raw, t4_item);
     cell_store(&v_text, py_call_method_no_kw(&cell_load(&v_raw, "raw"), "strip", &[]));
     if py_truthy(&v_bool(!py_truthy(&cell_load(&v_text, "text")))) {
-        if py_truthy(&py_and(&cell_load(&v_lines, "lines"), { let v_lines = v_lines.clone(); move || v_bool((!py_eq(&py_subscript(&cell_load(&v_lines, "lines"), &py_unary("-", &v_int(1))), &v_str("")))) })) {
+        if py_truthy(&py_and(&cell_load(&v_lines, "lines"), { let v_lines = v_lines.clone(); move || v_bool(!py_eq(&py_subscript(&cell_load(&v_lines, "lines"), &py_unary("-", &v_int(1))), &v_str(""))) })) {
             let _ = py_call_method_no_kw(&cell_load(&v_lines, "lines"), "append", &[v_str("")]);
         }
         continue;

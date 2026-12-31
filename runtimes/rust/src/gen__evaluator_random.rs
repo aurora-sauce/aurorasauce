@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/_evaluator_random.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init__evaluator_random() {
@@ -593,7 +593,7 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("random_extract")
         let t61_unpack = py_unpack(&t60_item, 2);
         cell_store(&v_index, t61_unpack[0].clone());
         cell_store(&v_item, t61_unpack[1].clone());
-        if py_truthy(&v_bool((!py_contains(&cell_load(&v_taken_set, "taken_set"), &cell_load(&v_index, "index"))))) {
+        if py_truthy(&v_bool(!py_contains(&cell_load(&v_taken_set, "taken_set"), &cell_load(&v_index, "index")))) {
             items.push(cell_load(&v_item, "item"));
         }
     }
@@ -626,7 +626,7 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("random_remove_ma
         let t68_unpack = py_unpack(&t67_item, 2);
         cell_store(&v_index, t68_unpack[0].clone());
         cell_store(&v_item, t68_unpack[1].clone());
-        if py_truthy(&v_bool((!py_contains(&cell_load(&v_removed_set, "removed_set"), &cell_load(&v_index, "index"))))) {
+        if py_truthy(&v_bool(!py_contains(&cell_load(&v_removed_set, "removed_set"), &cell_load(&v_index, "index")))) {
             items.push(cell_load(&v_item, "item"));
         }
     }
@@ -927,7 +927,7 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("random_derangeme
 } });
     if py_truthy(&v_bool(py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_fixed, "fixed")]), &v_int(1)))) {
         cell_store(&v_target, py_subscript(&cell_load(&v_fixed, "fixed"), &v_int(0)));
-        cell_store(&v_other, py_cond(py_truthy(&v_bool((!py_eq(&cell_load(&v_target, "target"), &v_int(0))))), move || v_int(0), move || v_int(1)));
+        cell_store(&v_other, py_cond(py_truthy(&v_bool(!py_eq(&cell_load(&v_target, "target"), &v_int(0)))), move || v_int(0), move || v_int(1)));
         let t129_unpack = py_unpack(&v_tuple(vec![py_subscript(&cell_load(&v_positions, "positions"), &cell_load(&v_other, "other")), py_subscript(&cell_load(&v_positions, "positions"), &cell_load(&v_target, "target"))]), 2);
         py_set_item(&cell_load(&v_positions, "positions"), &cell_load(&v_target, "target"), &t129_unpack[0].clone());
         py_set_item(&cell_load(&v_positions, "positions"), &cell_load(&v_other, "other"), &t129_unpack[1].clone());
@@ -1171,7 +1171,7 @@ let _py_depth = PyDepthGuard::enter();
 if py_truthy(&v_bool(!py_truthy(&cell_load(&v_items, "items")))) {
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_random.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の空のリストからは選べません"]))]));
 }
-if py_truthy(&v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_weights, "weights")]), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_items, "items")]))))) {
+if py_truthy(&v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_weights, "weights")]), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_items, "items")])))) {
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_random.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の重みは候補と同じ個数で書いてください"]))]));
 }
 cell_store(&v_checked, v_list(vec![]));

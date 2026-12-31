@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/_evaluator_pattern.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init__evaluator_pattern() {
@@ -150,7 +150,7 @@ return py_subscript(&cell_load(&v_item, "item"), &v_int(1));
     }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_matches_empty")))) {
         cell_store(&v_pattern, py_call_method_no_kw(&cell_load(&v_self, "self"), "_compile_pattern", &[cell_load(&v_name, "name"), py_subscript(&cell_load(&v_values, "values"), &v_int(0)), py_subscript(&cell_load(&v_values, "values"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_int(1), stop: v_none(), step: v_none() }))), cell_load(&v_line, "line")]));
-        signal_return(v_bool((!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "search", &[v_str("")]), &v_none()))));
+        signal_return(v_bool(!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "search", &[v_str("")]), &v_none())));
     }
     cell_store(&v_text, py_subscript(&cell_load(&v_values, "values"), &v_int(0)));
     if py_truthy(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_text, "text"), py_builtin("str")])))) {
@@ -323,7 +323,7 @@ return py_subscript(&cell_load(&v_item, "item"), &v_int(1));
                                                                                     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_pattern.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の終了の何番目かは開始の何番目か以上で書いてください"]))]));
                                                                                 }
                                                                                 if py_truthy(&v_bool(py_compare_op(">", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_values, "values")]), &v_int(4)))) {
-                                                                                    if py_truthy(&py_or(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[py_subscript(&cell_load(&v_values, "values"), &v_int(4)), py_builtin("str")]))), { let v_values = v_values.clone(); move || v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[py_subscript(&cell_load(&v_values, "values"), &v_int(4))]), &v_int(1)))) })) {
+                                                                                    if py_truthy(&py_or(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[py_subscript(&cell_load(&v_values, "values"), &v_int(4)), py_builtin("str")]))), { let v_values = v_values.clone(); move || v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[py_subscript(&cell_load(&v_values, "values"), &v_int(4))]), &v_int(1))) })) {
                                                                                         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_pattern.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の伏せる文字は 1 文字で書いてください"]))]));
                                                                                     }
                                                                                     cell_store(&v_mask, py_subscript(&cell_load(&v_values, "values"), &v_int(4)));
@@ -333,7 +333,7 @@ return py_subscript(&cell_load(&v_item, "item"), &v_int(1));
                                                                                 if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_mask_nth")))) {
                                                                                     cell_store(&v_limit, py_call_method_no_kw(&cell_load(&v_self, "self"), "_pattern_limit", &[cell_load(&v_name, "name"), py_subscript(&cell_load(&v_values, "values"), &v_int(2)), v_str("何番目か"), v_int(1), cell_load(&v_line, "line")]));
                                                                                     if py_truthy(&v_bool(py_compare_op(">", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_values, "values")]), &v_int(3)))) {
-                                                                                        if py_truthy(&py_or(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[py_subscript(&cell_load(&v_values, "values"), &v_int(3)), py_builtin("str")]))), { let v_values = v_values.clone(); move || v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[py_subscript(&cell_load(&v_values, "values"), &v_int(3))]), &v_int(1)))) })) {
+                                                                                        if py_truthy(&py_or(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[py_subscript(&cell_load(&v_values, "values"), &v_int(3)), py_builtin("str")]))), { let v_values = v_values.clone(); move || v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[py_subscript(&cell_load(&v_values, "values"), &v_int(3))]), &v_int(1))) })) {
                                                                                             py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_pattern.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の伏せる文字は 1 文字で書いてください"]))]));
                                                                                         }
                                                                                         cell_store(&v_mask, py_subscript(&cell_load(&v_values, "values"), &v_int(3)));
@@ -342,7 +342,7 @@ return py_subscript(&cell_load(&v_item, "item"), &v_int(1));
                                                                                 } else {
                                                                                     if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("pattern_mask"), v_str("pattern_mask_first"), v_str("pattern_mask_last")]), &cell_load(&v_name, "name")))) {
                                                                                         if py_truthy(&v_bool(py_compare_op(">", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_values, "values")]), &v_int(2)))) {
-                                                                                            if py_truthy(&py_or(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[py_subscript(&cell_load(&v_values, "values"), &v_int(2)), py_builtin("str")]))), { let v_values = v_values.clone(); move || v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[py_subscript(&cell_load(&v_values, "values"), &v_int(2))]), &v_int(1)))) })) {
+                                                                                            if py_truthy(&py_or(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[py_subscript(&cell_load(&v_values, "values"), &v_int(2)), py_builtin("str")]))), { let v_values = v_values.clone(); move || v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[py_subscript(&cell_load(&v_values, "values"), &v_int(2))]), &v_int(1))) })) {
                                                                                                 py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_pattern.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の伏せる文字は 1 文字で書いてください"]))]));
                                                                                             }
                                                                                             cell_store(&v_mask, py_subscript(&cell_load(&v_values, "values"), &v_int(2)));
@@ -373,16 +373,16 @@ return py_subscript(&cell_load(&v_item, "item"), &v_int(1));
     }
     cell_store(&v_pattern, py_call_method(&cell_load(&v_self, "self"), "_compile_pattern", &[cell_load(&v_name, "name"), py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_flag_values, "flag_values"), cell_load(&v_line, "line")], &py_kwargs(vec![(Some("end_anchor"), v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_ends_with"))))])));
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_matches")))) {
-        signal_return(v_bool((!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "search", &[cell_load(&v_text, "text")]), &v_none()))));
+        signal_return(v_bool(!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "search", &[cell_load(&v_text, "text")]), &v_none())));
     }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_full_matches")))) {
-        signal_return(v_bool((!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "fullmatch", &[cell_load(&v_text, "text")]), &v_none()))));
+        signal_return(v_bool(!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "fullmatch", &[cell_load(&v_text, "text")]), &v_none())));
     }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_starts_with")))) {
-        signal_return(v_bool((!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "match", &[cell_load(&v_text, "text")]), &v_none()))));
+        signal_return(v_bool(!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "match", &[cell_load(&v_text, "text")]), &v_none())));
     }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_ends_with")))) {
-        signal_return(v_bool((!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "search", &[cell_load(&v_text, "text")]), &v_none()))));
+        signal_return(v_bool(!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "search", &[cell_load(&v_text, "text")]), &v_none())));
     }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_find")))) {
         cell_store(&v_found, py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "search", &[cell_load(&v_text, "text")]));
@@ -518,7 +518,7 @@ return py_subscript(&cell_load(&v_item, "item"), &v_int(1));
 } });
     }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_matches_at")))) {
-        signal_return(v_bool((!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "match", &[cell_load(&v_text, "text"), cell_load(&v_position, "position")]), &v_none()))));
+        signal_return(v_bool(!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "match", &[cell_load(&v_text, "text"), cell_load(&v_position, "position")]), &v_none())));
     }
     if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("pattern_any_line_matches"), v_str("pattern_all_lines_match")]), &cell_load(&v_name, "name")))) {
         cell_store(&v_lines, py_call_method_no_kw(&cell_load(&v_self, "self"), "_split_lines", &[cell_load(&v_text, "text")]));
@@ -544,7 +544,7 @@ return py_subscript(&cell_load(&v_item, "item"), &v_int(1));
                     return None;
                 };
                 cell_store(&v_line_text, t38_item);
-                return Some(v_bool((!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "search", &[cell_load(&v_line_text, "line_text")]), &v_none()))));
+                return Some(v_bool(!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "search", &[cell_load(&v_line_text, "line_text")]), &v_none())));
             }
         }
         _ => None,
@@ -577,7 +577,7 @@ return py_subscript(&cell_load(&v_item, "item"), &v_int(1));
                     return None;
                 };
                 cell_store(&v_line_text, t40_item);
-                return Some(v_bool((!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "search", &[cell_load(&v_line_text, "line_text")]), &v_none()))));
+                return Some(v_bool(!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "search", &[cell_load(&v_line_text, "line_text")]), &v_none())));
             }
         }
         _ => None,
@@ -621,7 +621,7 @@ return py_subscript(&cell_load(&v_item, "item"), &v_int(1));
         signal_return(cell_load(&v_result, "result"));
     }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_find_nth")))) {
-        py_assert(py_truthy(&v_bool((!py_is(&cell_load(&v_limit, "limit"), &v_none())))), &v_none());
+        py_assert(py_truthy(&v_bool(!py_is(&cell_load(&v_limit, "limit"), &v_none()))), &v_none());
         let t43_iter = py_iterate(&py_call_no_kw(&py_builtin("enumerate"), &[py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "finditer", &[cell_load(&v_text, "text")]), v_int(1)]));
         loop {
             let Some(t45_item) = py_iter_next(&t43_iter) else { break; };
@@ -855,15 +855,15 @@ return py_subscript(&cell_load(&v_item, "item"), &v_int(1));
             py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_pattern.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の結果は ", &py_fstr_value(&py_load_global(&g_get("_evaluator_pattern._PATTERN_RESULT_LIMIT"), "_PATTERN_RESULT_LIMIT"), 0, ""), " 件までです"]))]));
         }
         if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_take_matches")))) {
-            py_assert(py_truthy(&v_bool((!py_is(&cell_load(&v_limit, "limit"), &v_none())))), &v_none());
+            py_assert(py_truthy(&v_bool(!py_is(&cell_load(&v_limit, "limit"), &v_none()))), &v_none());
             signal_return(py_subscript(&cell_load(&v_matches, "matches"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: cell_load(&v_limit, "limit"), step: v_none() }))));
         }
         if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_drop_matches")))) {
-            py_assert(py_truthy(&v_bool((!py_is(&cell_load(&v_limit, "limit"), &v_none())))), &v_none());
+            py_assert(py_truthy(&v_bool(!py_is(&cell_load(&v_limit, "limit"), &v_none()))), &v_none());
             signal_return(py_subscript(&cell_load(&v_matches, "matches"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_limit, "limit"), stop: v_none(), step: v_none() }))));
         }
         if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_matches_between")))) {
-            py_assert(py_truthy(&py_and(&v_bool((!py_is(&cell_load(&v_limit, "limit"), &v_none()))), { let v_end_limit = v_end_limit.clone(); move || v_bool((!py_is(&cell_load(&v_end_limit, "end_limit"), &v_none()))) })), &v_none());
+            py_assert(py_truthy(&py_and(&v_bool(!py_is(&cell_load(&v_limit, "limit"), &v_none())), { let v_end_limit = v_end_limit.clone(); move || v_bool(!py_is(&cell_load(&v_end_limit, "end_limit"), &v_none())) })), &v_none());
             signal_return(py_subscript(&cell_load(&v_matches, "matches"), &Value::Slice(std::rc::Rc::new(SliceData { start: py_bin_op("-", &cell_load(&v_limit, "limit"), &v_int(1)), stop: cell_load(&v_end_limit, "end_limit"), step: v_none() }))));
         }
         cell_store(&v_frequencies, py_dict_literal(vec![]));
@@ -903,7 +903,7 @@ return py_subscript(&cell_load(&v_frequencies, "frequencies"), &cell_load(&v_key
     loop {
         let Some(t70_item) = py_iter_next(&t69_iter) else { break; };
         cell_store(&v_line_text, t70_item);
-        if py_truthy(&v_bool((!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "search", &[cell_load(&v_line_text, "line_text")]), &v_none())))) {
+        if py_truthy(&v_bool(!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "search", &[cell_load(&v_line_text, "line_text")]), &v_none()))) {
             items.push(cell_load(&v_line_text, "line_text"));
         }
     }
@@ -973,7 +973,7 @@ return py_subscript(&cell_load(&v_frequencies, "frequencies"), &cell_load(&v_key
     v_list(items)
 } });
         if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("pattern_has_at_least"), v_str("pattern_has_at_most"), v_str("pattern_has_exactly")]), &cell_load(&v_name, "name")))) {
-            py_assert(py_truthy(&v_bool((!py_is(&cell_load(&v_limit, "limit"), &v_none())))), &v_none());
+            py_assert(py_truthy(&v_bool(!py_is(&cell_load(&v_limit, "limit"), &v_none()))), &v_none());
             if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_has_at_least")))) {
                 signal_return(v_bool(py_compare_op(">=", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_matches, "matches")]), &cell_load(&v_limit, "limit"))));
             }
@@ -989,7 +989,7 @@ return py_subscript(&cell_load(&v_frequencies, "frequencies"), &cell_load(&v_key
             signal_return(py_subscript(&cell_load(&v_matches, "matches"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: v_none(), step: py_unary("-", &v_int(1)) }))));
         }
         if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("pattern_matches_min_length"), v_str("pattern_matches_max_length")]), &cell_load(&v_name, "name")))) {
-            py_assert(py_truthy(&v_bool((!py_is(&cell_load(&v_limit, "limit"), &v_none())))), &v_none());
+            py_assert(py_truthy(&v_bool(!py_is(&cell_load(&v_limit, "limit"), &v_none()))), &v_none());
             if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_matches_min_length")))) {
                 signal_return({ let v_matches = v_matches.clone(); let v_limit = v_limit.clone(); {
     let v_match = cell(v_unbound());
@@ -1091,7 +1091,7 @@ return py_subscript(&cell_load(&v_frequencies, "frequencies"), &cell_load(&v_key
                     return None;
                 };
                 cell_store(&v_line_text, t90_item);
-                if !(py_truthy(&v_bool((!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "search", &[cell_load(&v_line_text, "line_text")]), &v_none()))))) { continue; }
+                if !(py_truthy(&v_bool(!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "search", &[cell_load(&v_line_text, "line_text")]), &v_none())))) { continue; }
                 return Some(cell_load(&v_line_text, "line_text"));
             }
         }
@@ -1117,7 +1117,7 @@ return py_subscript(&cell_load(&v_frequencies, "frequencies"), &cell_load(&v_key
         let t93_unpack = py_unpack(&t92_item, 2);
         cell_store(&v_number, t93_unpack[0].clone());
         cell_store(&v_line_text, t93_unpack[1].clone());
-        if py_truthy(&v_bool((!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "search", &[cell_load(&v_line_text, "line_text")]), &v_none())))) {
+        if py_truthy(&v_bool(!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "search", &[cell_load(&v_line_text, "line_text")]), &v_none()))) {
             items.push(cell_load(&v_number, "number"));
         }
     }
@@ -1180,7 +1180,7 @@ return py_subscript(&cell_load(&v_frequencies, "frequencies"), &cell_load(&v_key
 } });
         }
         if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_matches_of_length")))) {
-            py_assert(py_truthy(&v_bool((!py_is(&cell_load(&v_limit, "limit"), &v_none())))), &v_none());
+            py_assert(py_truthy(&v_bool(!py_is(&cell_load(&v_limit, "limit"), &v_none()))), &v_none());
             signal_return({ let v_matches = v_matches.clone(); let v_limit = v_limit.clone(); {
     let v_match = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
@@ -1377,7 +1377,7 @@ return py_subscript(&cell_load(&v_frequencies, "frequencies"), &cell_load(&v_key
                     return None;
                 };
                 cell_store(&v_match, t118_item);
-                return Some(v_bool((!py_eq(&cell_load(&v_match, "match"), &v_str("")))));
+                return Some(v_bool(!py_eq(&cell_load(&v_match, "match"), &v_str(""))));
             }
         }
         _ => None,
@@ -1403,7 +1403,7 @@ return py_subscript(&cell_load(&v_frequencies, "frequencies"), &cell_load(&v_key
     loop {
         let Some(t120_item) = py_iter_next(&t119_iter) else { break; };
         cell_store(&v_match, t120_item);
-        if py_truthy(&v_bool((!py_contains(&cell_load(&v_match, "match"), &cell_load(&v_needle, "needle"))))) {
+        if py_truthy(&v_bool(!py_contains(&cell_load(&v_match, "match"), &cell_load(&v_needle, "needle")))) {
             items.push(cell_load(&v_match, "match"));
         }
     }
@@ -1494,7 +1494,7 @@ return py_subscript(&cell_load(&v_frequencies, "frequencies"), &cell_load(&v_key
             signal_return(py_call_no_kw(&py_builtin("len"), &[py_subscript(&cell_load(&v_matches, "matches"), &py_unary("-", &v_int(1)))]));
         }
         if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_mask_nth")))) {
-            py_assert(py_truthy(&v_bool((!py_is(&cell_load(&v_limit, "limit"), &v_none())))), &v_none());
+            py_assert(py_truthy(&v_bool(!py_is(&cell_load(&v_limit, "limit"), &v_none()))), &v_none());
             if py_truthy(&v_bool(py_compare_op(">", &cell_load(&v_limit, "limit"), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_found_matches, "found_matches")])))) {
                 signal_return(cell_load(&v_text, "text"));
             }
@@ -1541,11 +1541,11 @@ return py_subscript(&cell_load(&v_frequencies, "frequencies"), &cell_load(&v_key
             signal_return(v_list(vec![py_subscript(&cell_load(&v_matches, "matches"), &py_bin_op("-", &cell_load(&v_middle, "middle"), &v_int(1))), py_subscript(&cell_load(&v_matches, "matches"), &cell_load(&v_middle, "middle"))]));
         }
         if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_every_nth_match")))) {
-            py_assert(py_truthy(&v_bool((!py_is(&cell_load(&v_limit, "limit"), &v_none())))), &v_none());
+            py_assert(py_truthy(&v_bool(!py_is(&cell_load(&v_limit, "limit"), &v_none()))), &v_none());
             signal_return(py_subscript(&cell_load(&v_matches, "matches"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: v_none(), step: cell_load(&v_limit, "limit") }))));
         }
         if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_matches_length_between")))) {
-            py_assert(py_truthy(&py_and(&v_bool((!py_is(&cell_load(&v_limit, "limit"), &v_none()))), { let v_end_limit = v_end_limit.clone(); move || v_bool((!py_is(&cell_load(&v_end_limit, "end_limit"), &v_none()))) })), &v_none());
+            py_assert(py_truthy(&py_and(&v_bool(!py_is(&cell_load(&v_limit, "limit"), &v_none())), { let v_end_limit = v_end_limit.clone(); move || v_bool(!py_is(&cell_load(&v_end_limit, "end_limit"), &v_none())) })), &v_none());
             signal_return({ let v_matches = v_matches.clone(); let v_limit = v_limit.clone(); let v_end_limit = v_end_limit.clone(); {
     let v_match = cell(v_unbound());
     let mut items: Vec<Value> = Vec::new();
@@ -1569,7 +1569,7 @@ return py_subscript(&cell_load(&v_frequencies, "frequencies"), &cell_load(&v_key
 } });
         }
         if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_nth_from_end_match")))) {
-            py_assert(py_truthy(&v_bool((!py_is(&cell_load(&v_limit, "limit"), &v_none())))), &v_none());
+            py_assert(py_truthy(&v_bool(!py_is(&cell_load(&v_limit, "limit"), &v_none()))), &v_none());
             if py_truthy(&v_bool(py_compare_op(">", &cell_load(&v_limit, "limit"), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_matches, "matches")])))) {
                 signal_return(v_str(""));
             }
@@ -1632,7 +1632,7 @@ return py_subscript(&cell_load(&v_frequencies, "frequencies"), &cell_load(&v_key
                     return None;
                 };
                 cell_store(&v_match, t139_item);
-                if !(py_truthy(&v_bool((!py_eq(&cell_load(&v_match, "match"), &v_str("")))))) { continue; }
+                if !(py_truthy(&v_bool(!py_eq(&cell_load(&v_match, "match"), &v_str(""))))) { continue; }
                 return Some(v_int(1));
             }
         }
@@ -1717,7 +1717,7 @@ return py_subscript(&cell_load(&v_frequencies, "frequencies"), &cell_load(&v_key
             signal_return(py_call_method_no_kw(&v_str(""), "join", &[cell_load(&v_result, "result")]));
         }
         if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_mask_between")))) {
-            py_assert(py_truthy(&py_and(&v_bool((!py_is(&cell_load(&v_limit, "limit"), &v_none()))), { let v_end_limit = v_end_limit.clone(); move || v_bool((!py_is(&cell_load(&v_end_limit, "end_limit"), &v_none()))) })), &v_none());
+            py_assert(py_truthy(&py_and(&v_bool(!py_is(&cell_load(&v_limit, "limit"), &v_none())), { let v_end_limit = v_end_limit.clone(); move || v_bool(!py_is(&cell_load(&v_end_limit, "end_limit"), &v_none())) })), &v_none());
             cell_store(&v_result, v_list(vec![]));
             cell_store(&v_last, v_int(0));
             let t147_iter = py_iterate(&py_call_no_kw(&py_builtin("enumerate"), &[cell_load(&v_found_matches, "found_matches"), v_int(1)]));
@@ -1745,7 +1745,7 @@ return py_subscript(&cell_load(&v_frequencies, "frequencies"), &cell_load(&v_key
             let _ = py_call_method_no_kw(&cell_load(&v_result, "result"), "append", &[py_subscript(&cell_load(&v_text, "text"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_last, "last"), stop: v_none(), step: v_none() })))]);
             signal_return(py_call_method_no_kw(&v_str(""), "join", &[cell_load(&v_result, "result")]));
         }
-        py_assert(py_truthy(&v_bool((!py_is(&cell_load(&v_limit, "limit"), &v_none())))), &v_none());
+        py_assert(py_truthy(&v_bool(!py_is(&cell_load(&v_limit, "limit"), &v_none()))), &v_none());
         if py_truthy(&v_bool(py_compare_op(">", &cell_load(&v_limit, "limit"), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_found_matches, "found_matches")])))) {
             signal_return(cell_load(&v_text, "text"));
         }
@@ -1789,7 +1789,7 @@ return py_subscript(&cell_load(&v_frequencies, "frequencies"), &cell_load(&v_key
             signal_return(py_subscript(&cell_load(&v_matches, "matches"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_int(1), stop: v_none(), step: v_int(2) }))));
         }
         if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("pattern_matches_longer_than"), v_str("pattern_matches_shorter_than")]), &cell_load(&v_name, "name")))) {
-            py_assert(py_truthy(&v_bool((!py_is(&cell_load(&v_limit, "limit"), &v_none())))), &v_none());
+            py_assert(py_truthy(&v_bool(!py_is(&cell_load(&v_limit, "limit"), &v_none()))), &v_none());
             if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_matches_longer_than")))) {
                 signal_return({ let v_matches = v_matches.clone(); let v_limit = v_limit.clone(); {
     let v_match = cell(v_unbound());
@@ -1922,7 +1922,7 @@ return py_subscript(&cell_load(&v_frequencies, "frequencies"), &cell_load(&v_key
             signal_return(py_subscript(&cell_load(&v_matches, "matches"), &Value::Slice(std::rc::Rc::new(SliceData { start: py_subscript(&cell_load(&v_starts, "starts"), &cell_load(&v_index, "index")), stop: py_bin_op("+", &py_subscript(&cell_load(&v_starts, "starts"), &cell_load(&v_index, "index")), &py_subscript(&cell_load(&v_sizes, "sizes"), &cell_load(&v_index, "index"))), step: v_none() }))));
         }
         if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("pattern_drop_shortest_matches"), v_str("pattern_drop_longest_matches"), v_str("pattern_keep_shortest_matches"), v_str("pattern_keep_longest_matches")]), &cell_load(&v_name, "name")))) {
-            py_assert(py_truthy(&v_bool((!py_is(&cell_load(&v_limit, "limit"), &v_none())))), &v_none());
+            py_assert(py_truthy(&v_bool(!py_is(&cell_load(&v_limit, "limit"), &v_none()))), &v_none());
             if py_truthy(&v_bool(py_compare_op(">", &cell_load(&v_limit, "limit"), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_matches, "matches")])))) {
                 py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_pattern.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の個数は 0 から一致の個数（", &py_fstr_value(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_matches, "matches")]), 0, ""), " 個）までで書いてください"]))]));
             }
@@ -1957,7 +1957,7 @@ return v_tuple(vec![py_cond(py_truthy(&cell_load(&v_shortest, "shortest")), { le
         let t179_unpack = py_unpack(&t178_item, 2);
         cell_store(&v_i, t179_unpack[0].clone());
         cell_store(&v_match, t179_unpack[1].clone());
-        if py_truthy(&v_bool((!py_contains(&cell_load(&v_removed, "removed"), &cell_load(&v_i, "i"))))) {
+        if py_truthy(&v_bool(!py_contains(&cell_load(&v_removed, "removed"), &cell_load(&v_i, "i")))) {
             items.push(cell_load(&v_match, "match"));
         }
     }
@@ -1989,7 +1989,7 @@ return v_tuple(vec![py_cond(py_truthy(&cell_load(&v_shortest, "shortest")), { le
 } });
         }
         if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_reverse_sort_range_matches")))) {
-            py_assert(py_truthy(&py_and(&v_bool((!py_is(&cell_load(&v_limit, "limit"), &v_none()))), { let v_end_limit = v_end_limit.clone(); move || v_bool((!py_is(&cell_load(&v_end_limit, "end_limit"), &v_none()))) })), &v_none());
+            py_assert(py_truthy(&py_and(&v_bool(!py_is(&cell_load(&v_limit, "limit"), &v_none())), { let v_end_limit = v_end_limit.clone(); move || v_bool(!py_is(&cell_load(&v_end_limit, "end_limit"), &v_none())) })), &v_none());
             if py_truthy(&v_bool(py_compare_op(">", &cell_load(&v_end_limit, "end_limit"), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_matches, "matches")])))) {
                 py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_pattern.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の終了位置 ", &py_fstr_value(&cell_load(&v_end_limit, "end_limit"), 0, ""), " は範囲外です（一致は ", &py_fstr_value(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_matches, "matches")]), 0, ""), " 件です）"]))]));
             }
@@ -1998,7 +1998,7 @@ return v_tuple(vec![py_cond(py_truthy(&cell_load(&v_shortest, "shortest")), { le
             signal_return(cell_load(&v_changed, "changed"));
         }
         if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("pattern_count_matches_longer_than"), v_str("pattern_count_matches_shorter_than")]), &cell_load(&v_name, "name")))) {
-            py_assert(py_truthy(&v_bool((!py_is(&cell_load(&v_limit, "limit"), &v_none())))), &v_none());
+            py_assert(py_truthy(&v_bool(!py_is(&cell_load(&v_limit, "limit"), &v_none()))), &v_none());
             if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_count_matches_longer_than")))) {
                 signal_return(py_call_no_kw(&py_builtin("sum"), &[{ let v_matches = v_matches.clone(); let v_limit = v_limit.clone(); {
     let v_match = cell(v_unbound());
@@ -2131,7 +2131,7 @@ return v_tuple(vec![py_cond(py_truthy(&cell_load(&v_shortest, "shortest")), { le
     loop {
         let Some(t194_item) = py_iter_next(&t193_iter) else { break; };
         cell_store(&v_line_text, t194_item);
-        if py_truthy(&v_bool((!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "search", &[cell_load(&v_line_text, "line_text")]), &v_none())))) {
+        if py_truthy(&v_bool(!py_is(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern"), "search", &[cell_load(&v_line_text, "line_text")]), &v_none()))) {
             items.push(cell_load(&v_line_text, "line_text"));
         }
     }
@@ -2169,7 +2169,7 @@ return v_tuple(vec![py_cond(py_truthy(&cell_load(&v_shortest, "shortest")), { le
         loop {
             let Some(t200_item) = py_iter_next(&t198_iter) else { break; };
             cell_store(&v_found, t200_item);
-            if py_truthy(&py_and(&v_bool((!py_is(&cell_load(&v_limit, "limit"), &v_none()))), { let v_result = v_result.clone(); let v_limit = v_limit.clone(); move || v_bool(py_compare_op(">=", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_result, "result")]), &py_bin_op("-", &cell_load(&v_limit, "limit"), &v_int(1)))) })) {
+            if py_truthy(&py_and(&v_bool(!py_is(&cell_load(&v_limit, "limit"), &v_none())), { let v_result = v_result.clone(); let v_limit = v_limit.clone(); move || v_bool(py_compare_op(">=", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_result, "result")]), &py_bin_op("-", &cell_load(&v_limit, "limit"), &v_int(1)))) })) {
                 break;
             }
             let _ = py_call_method_no_kw(&cell_load(&v_result, "result"), "append", &[py_subscript(&cell_load(&v_text, "text"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_last, "last"), stop: py_call_method_no_kw(&cell_load(&v_found, "found"), "start", &[]), step: v_none() })))]);
@@ -2182,7 +2182,7 @@ return v_tuple(vec![py_cond(py_truthy(&cell_load(&v_shortest, "shortest")), { le
         signal_return(cell_load(&v_result, "result"));
     }
     if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("pattern_remove_first"), v_str("pattern_remove_last")]), &cell_load(&v_name, "name")))) {
-        signal_return(py_call_method(&cell_load(&v_self, "self"), "_pattern_replace", &[cell_load(&v_pattern, "pattern"), cell_load(&v_text, "text"), v_str(""), cell_load(&v_name, "name"), cell_load(&v_line, "line"), py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_remove_first")))), move || v_int(1), move || v_none())], &py_kwargs(vec![(Some("last"), v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_remove_last"))))])));
+        signal_return(py_call_method(&cell_load(&v_self, "self"), "_pattern_replace", &[cell_load(&v_pattern, "pattern"), cell_load(&v_text, "text"), v_str(""), cell_load(&v_name, "name"), cell_load(&v_line, "line"), py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_remove_first")))), move || v_int(1), v_none)], &py_kwargs(vec![(Some("last"), v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_remove_last"))))])));
     }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_wrap_matches")))) {
         let t201_unpack = py_unpack(&v_tuple(vec![py_subscript(&cell_load(&v_values, "values"), &v_int(2)), py_subscript(&cell_load(&v_values, "values"), &v_int(3))]), 2);
@@ -2228,7 +2228,7 @@ return v_tuple(vec![py_cond(py_truthy(&cell_load(&v_shortest, "shortest")), { le
         let _ = py_call_method_no_kw(&cell_load(&v_result, "result"), "append", &[py_subscript(&cell_load(&v_text, "text"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_last, "last"), stop: v_none(), step: v_none() })))]);
         signal_return(py_call_method_no_kw(&v_str(""), "join", &[cell_load(&v_result, "result")]));
     }
-    py_assert(py_truthy(&v_bool((!py_is(&cell_load(&v_replacement, "replacement"), &v_none())))), &v_none());
+    py_assert(py_truthy(&v_bool(!py_is(&cell_load(&v_replacement, "replacement"), &v_none()))), &v_none());
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_replace_group")))) {
         signal_return(py_call_method_no_kw(&cell_load(&v_self, "self"), "_pattern_replace_group", &[cell_load(&v_pattern, "pattern"), cell_load(&v_text, "text"), cell_load(&v_group_value, "group_value"), cell_load(&v_replacement, "replacement"), cell_load(&v_name, "name"), cell_load(&v_line, "line")]));
     }
@@ -2240,7 +2240,7 @@ return v_tuple(vec![py_cond(py_truthy(&cell_load(&v_shortest, "shortest")), { le
             cell_store(&v_times, cell_load(&v_limit, "limit"));
         }
     }
-    signal_return(py_call_method(&cell_load(&v_self, "self"), "_pattern_replace", &[cell_load(&v_pattern, "pattern"), cell_load(&v_text, "text"), cell_load(&v_replacement, "replacement"), cell_load(&v_name, "name"), cell_load(&v_line, "line"), cell_load(&v_times, "times")], &py_kwargs(vec![(Some("last"), v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_replace_last")))), (Some("nth"), py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_replace_nth")))), { let v_limit = v_limit.clone(); move || cell_load(&v_limit, "limit") }, move || v_none()))])));
+    signal_return(py_call_method(&cell_load(&v_self, "self"), "_pattern_replace", &[cell_load(&v_pattern, "pattern"), cell_load(&v_text, "text"), cell_load(&v_replacement, "replacement"), cell_load(&v_name, "name"), cell_load(&v_line, "line"), cell_load(&v_times, "times")], &py_kwargs(vec![(Some("last"), v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_replace_last")))), (Some("nth"), py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("pattern_replace_nth")))), { let v_limit = v_limit.clone(); move || cell_load(&v_limit, "limit") }, v_none))])));
 } })
 })), ("_pattern_limit", py_method("static", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
 let t208_bound = py_bind("_pattern_limit", &["name", "value", "label", "minimum", "line"], vec![], &[], vec![], args, kwargs);
@@ -2323,7 +2323,7 @@ if py_truthy(&cell_load(&v_flag_values, "flag_values")) {
     loop {
         let Some(t214_item) = py_iter_next(&t212_iter) else { break; };
         cell_store(&v_char, t214_item);
-        if py_truthy(&v_bool((!py_contains(&cell_load(&v_known, "known"), &cell_load(&v_char, "char"))))) {
+        if py_truthy(&v_bool(!py_contains(&cell_load(&v_known, "known"), &cell_load(&v_char, "char")))) {
             py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_pattern.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の指定 '", &py_fstr_value(&cell_load(&v_char, "char"), 0, ""), "' は使えません（i / m / s だけです）"]))]));
         }
         if py_truthy(&py_bin_op("&", &cell_load(&v_flags, "flags"), &py_subscript(&cell_load(&v_known, "known"), &cell_load(&v_char, "char")))) {
@@ -2397,7 +2397,7 @@ while py_truthy(&v_bool(true)) {
     loop {
         let Some(t225_item) = py_iter_next(&t223_iter) else { break; };
         cell_store(&v_char, t225_item);
-        if py_truthy(&v_bool((!py_contains(&cell_load(&v_flag_chars, "flag_chars"), &cell_load(&v_char, "char"))))) {
+        if py_truthy(&v_bool(!py_contains(&cell_load(&v_flag_chars, "flag_chars"), &cell_load(&v_char, "char")))) {
             let _ = py_call_method_no_kw(&cell_load(&v_flag_chars, "flag_chars"), "append", &[cell_load(&v_char, "char")]);
         }
     }
@@ -2490,7 +2490,7 @@ while py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_position, "position"), 
     }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_char, "char"), &v_str("{")))) {
         cell_store(&v_bounds, py_call_method_no_kw(&py_load_global(&g_get("_evaluator_pattern.re"), "re"), "match", &[v_str("\\{([0-9]*)(?:,([0-9]*))?\\}"), py_subscript(&cell_load(&v_pattern, "pattern"), &Value::Slice(std::rc::Rc::new(SliceData { start: cell_load(&v_position, "position"), stop: v_none(), step: v_none() })))]));
-        if py_truthy(&py_and(&v_bool((!py_is(&cell_load(&v_bounds, "bounds"), &v_none()))), { let v_bounds = v_bounds.clone(); move || py_or(&py_call_method_no_kw(&cell_load(&v_bounds, "bounds"), "group", &[v_int(1)]), { let v_bounds = v_bounds.clone(); move || py_call_method_no_kw(&cell_load(&v_bounds, "bounds"), "group", &[v_int(2)]) }) })) {
+        if py_truthy(&py_and(&v_bool(!py_is(&cell_load(&v_bounds, "bounds"), &v_none())), { let v_bounds = v_bounds.clone(); move || py_or(&py_call_method_no_kw(&cell_load(&v_bounds, "bounds"), "group", &[v_int(1)]), { let v_bounds = v_bounds.clone(); move || py_call_method_no_kw(&cell_load(&v_bounds, "bounds"), "group", &[v_int(2)]) }) })) {
             let t229_iter = py_iterate(&py_call_method_no_kw(&cell_load(&v_bounds, "bounds"), "groups", &[]));
             loop {
                 let Some(t231_item) = py_iter_next(&t229_iter) else { break; };
@@ -2501,7 +2501,7 @@ while py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_position, "position"), 
             }
             cell_store(&v_upper, py_call_method_no_kw(&cell_load(&v_bounds, "bounds"), "group", &[v_int(2)]));
             if py_truthy(&v_bool(py_contains(&py_call_method_no_kw(&cell_load(&v_bounds, "bounds"), "group", &[v_int(0)]), &v_str(",")))) {
-                cell_store(&v_repeats, py_cond(py_truthy(&cell_load(&v_upper, "upper")), { let v_upper = v_upper.clone(); move || py_call_no_kw(&py_builtin("int"), &[cell_load(&v_upper, "upper")]) }, move || v_none()));
+                cell_store(&v_repeats, py_cond(py_truthy(&cell_load(&v_upper, "upper")), { let v_upper = v_upper.clone(); move || py_call_no_kw(&py_builtin("int"), &[cell_load(&v_upper, "upper")]) }, v_none));
             } else {
                 cell_store(&v_repeats, py_call_no_kw(&py_builtin("int"), &[py_call_method_no_kw(&cell_load(&v_bounds, "bounds"), "group", &[v_int(1)])]));
             }
@@ -2525,7 +2525,7 @@ let v_group = cell(t232_bound[0].clone());
 let v_name = cell(t232_bound[1].clone());
 let v_line = cell(t232_bound[2].clone());
 let _py_depth = PyDepthGuard::enter();
-if py_truthy(&py_and(&v_bool((!py_is(&cell_load(&v_group, "group"), &v_none()))), { let v_group = v_group.clone(); move || py_or(&py_subscript(&cell_load(&v_group, "group"), &v_int(0)), { let v_group = v_group.clone(); move || py_subscript(&cell_load(&v_group, "group"), &v_int(1)) }) })) {
+if py_truthy(&py_and(&v_bool(!py_is(&cell_load(&v_group, "group"), &v_none())), { let v_group = v_group.clone(); move || py_or(&py_subscript(&cell_load(&v_group, "group"), &v_int(0)), { let v_group = v_group.clone(); move || py_subscript(&cell_load(&v_group, "group"), &v_int(1)) }) })) {
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_pattern.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " のパターンは重すぎるため使えません（2 回以上繰り返すグループの中に繰り返しや | は書けません）"]))]));
 }
 v_none()
@@ -2581,7 +2581,7 @@ if py_truthy(&py_call_method_no_kw(&cell_load(&v_rest, "rest"), "startswith", &[
     return v_tuple(vec![py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_end, "end"), &py_unary("-", &v_int(1))))), { let v_pattern = v_pattern.clone(); move || py_call_no_kw(&py_builtin("len"), &[cell_load(&v_pattern, "pattern")]) }, { let v_end = v_end.clone(); move || py_bin_op("+", &cell_load(&v_end, "end"), &v_int(1)) }), v_bool(false)]);
 }
 cell_store(&v_flags_only, py_call_method_no_kw(&py_load_global(&g_get("_evaluator_pattern.re"), "re"), "match", &[v_str("\\(\\?[aiLmsux-]+\\)"), cell_load(&v_rest, "rest")]));
-if py_truthy(&v_bool((!py_is(&cell_load(&v_flags_only, "flags_only"), &v_none())))) {
+if py_truthy(&v_bool(!py_is(&cell_load(&v_flags_only, "flags_only"), &v_none()))) {
     return v_tuple(vec![py_bin_op("+", &cell_load(&v_position, "position"), &py_call_method_no_kw(&cell_load(&v_flags_only, "flags_only"), "end", &[])), v_bool(false)]);
 }
 let t240_iter = py_iterate(&v_tuple(vec![v_str("(?:"), v_str("(?>"), v_str("(?P<"), v_str("(?<")]));
@@ -2600,7 +2600,7 @@ loop {
     }
 }
 cell_store(&v_scoped, py_call_method_no_kw(&py_load_global(&g_get("_evaluator_pattern.re"), "re"), "match", &[v_str("\\(\\?[aiLmsux-]+:"), cell_load(&v_rest, "rest")]));
-if py_truthy(&v_bool((!py_is(&cell_load(&v_scoped, "scoped"), &v_none())))) {
+if py_truthy(&v_bool(!py_is(&cell_load(&v_scoped, "scoped"), &v_none()))) {
     return v_tuple(vec![py_bin_op("+", &cell_load(&v_position, "position"), &py_call_method_no_kw(&cell_load(&v_scoped, "scoped"), "end", &[])), v_bool(true)]);
 }
 return v_tuple(vec![py_bin_op("+", &cell_load(&v_position, "position"), &v_int(1)), v_bool(true)]);
@@ -2654,15 +2654,15 @@ let t247_iter = py_iterate(&py_call_method_no_kw(&cell_load(&v_pattern, "pattern
 loop {
     let Some(t249_item) = py_iter_next(&t247_iter) else { break; };
     cell_store(&v_found, t249_item);
-    if py_truthy(&py_and(&v_bool((!py_is(&cell_load(&v_times, "times"), &v_none()))), { let v_done = v_done.clone(); let v_times = v_times.clone(); move || v_bool(py_compare_op(">=", &cell_load(&v_done, "done"), &cell_load(&v_times, "times"))) })) {
+    if py_truthy(&py_and(&v_bool(!py_is(&cell_load(&v_times, "times"), &v_none())), { let v_done = v_done.clone(); let v_times = v_times.clone(); move || v_bool(py_compare_op(">=", &cell_load(&v_done, "done"), &cell_load(&v_times, "times"))) })) {
         break;
     }
     cell_store(&v_done, py_aug_assign("+", &cell_load(&v_done, "done"), &v_int(1)));
     cell_store(&v_selected, v_bool(true));
-    if py_truthy(&py_and(&v_bool((!py_is(&cell_load(&v_nth, "nth"), &v_none()))), { let v_done = v_done.clone(); let v_nth = v_nth.clone(); move || v_bool((!py_eq(&cell_load(&v_done, "done"), &cell_load(&v_nth, "nth")))) })) {
+    if py_truthy(&py_and(&v_bool(!py_is(&cell_load(&v_nth, "nth"), &v_none())), { let v_done = v_done.clone(); let v_nth = v_nth.clone(); move || v_bool(!py_eq(&cell_load(&v_done, "done"), &cell_load(&v_nth, "nth"))) })) {
         cell_store(&v_selected, v_bool(false));
     }
-    if py_truthy(&py_and(&v_bool((!py_is(&cell_load(&v_range_start, "range_start"), &v_none()))), { let v_range_start = v_range_start.clone(); let v_done = v_done.clone(); let v_range_end = v_range_end.clone(); move || v_bool(!py_truthy(&{
+    if py_truthy(&py_and(&v_bool(!py_is(&cell_load(&v_range_start, "range_start"), &v_none())), { let v_range_start = v_range_start.clone(); let v_done = v_done.clone(); let v_range_end = v_range_end.clone(); move || v_bool(!py_truthy(&{
     let t250_cmp = cell_load(&v_range_start, "range_start");
     let mut t251_cmp_result = true;
     let t252_cmp = if t251_cmp_result { cell_load(&v_done, "done") } else { v_none() };
@@ -2791,7 +2791,7 @@ cell_store(&v_pieces, v_list(vec![]));
 cell_store(&v_position, v_int(0));
 while py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_position, "position"), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_replacement, "replacement")])))) {
     cell_store(&v_char, py_subscript(&cell_load(&v_replacement, "replacement"), &cell_load(&v_position, "position")));
-    if py_truthy(&v_bool((!py_eq(&cell_load(&v_char, "char"), &v_str("$"))))) {
+    if py_truthy(&v_bool(!py_eq(&cell_load(&v_char, "char"), &v_str("$")))) {
         let _ = py_call_method_no_kw(&cell_load(&v_pieces, "pieces"), "append", &[cell_load(&v_char, "char")]);
         cell_store(&v_position, py_aug_assign("+", &cell_load(&v_position, "position"), &v_int(1)));
         continue;

@@ -10,31 +10,54 @@ mod attr;
 mod builtin;
 mod datetime;
 mod decimal;
+#[allow(non_snake_case)]
+mod gen__evaluator_arity;
+#[allow(non_snake_case)]
+mod gen__evaluator_builtin;
+#[allow(non_snake_case)]
+mod gen__evaluator_builtin_groups;
+#[allow(non_snake_case)]
+mod gen__evaluator_collection;
+#[allow(non_snake_case)]
+mod gen__evaluator_common;
+#[allow(non_snake_case)]
+mod gen__evaluator_data_format;
+#[allow(non_snake_case)]
+mod gen__evaluator_date;
+#[allow(non_snake_case)]
+mod gen__evaluator_dict;
+#[allow(non_snake_case)]
+mod gen__evaluator_dict_expansion;
+#[allow(non_snake_case)]
+mod gen__evaluator_encoding;
+#[allow(non_snake_case)]
+mod gen__evaluator_file;
+#[allow(non_snake_case)]
+mod gen__evaluator_file_expansion;
+#[allow(non_snake_case)]
+mod gen__evaluator_json_csv;
+#[allow(non_snake_case)]
+mod gen__evaluator_list;
+#[allow(non_snake_case)]
+mod gen__evaluator_list_expansion;
+#[allow(non_snake_case)]
+mod gen__evaluator_numeric;
+#[allow(non_snake_case)]
+mod gen__evaluator_numeric_expansion;
+#[allow(non_snake_case)]
+mod gen__evaluator_pattern;
+#[allow(non_snake_case)]
+mod gen__evaluator_random;
+#[allow(non_snake_case)]
+mod gen__evaluator_random_distribution;
+#[allow(non_snake_case)]
+mod gen__evaluator_statistics;
+#[allow(non_snake_case)]
+mod gen__evaluator_statistics_calc;
+#[allow(non_snake_case)]
+mod gen__evaluator_string;
 mod gen_ast;
 mod gen_cli;
-mod gen__evaluator_common;
-mod gen__evaluator_arity;
-mod gen__evaluator_builtin_groups;
-mod gen__evaluator_builtin;
-mod gen__evaluator_collection;
-mod gen__evaluator_data_format;
-mod gen__evaluator_date;
-mod gen__evaluator_dict;
-mod gen__evaluator_dict_expansion;
-mod gen__evaluator_encoding;
-mod gen__evaluator_file;
-mod gen__evaluator_file_expansion;
-mod gen__evaluator_json_csv;
-mod gen__evaluator_list;
-mod gen__evaluator_list_expansion;
-mod gen__evaluator_numeric;
-mod gen__evaluator_numeric_expansion;
-mod gen__evaluator_pattern;
-mod gen__evaluator_random;
-mod gen__evaluator_random_distribution;
-mod gen__evaluator_statistics;
-mod gen__evaluator_statistics_calc;
-mod gen__evaluator_string;
 mod gen_evaluator;
 mod gen_formatter;
 mod gen_init;
@@ -137,9 +160,7 @@ fn traceback_class_name(class_name: &str) -> String {
     match class_name {
         "AslRuntimeError" | "InputEndedError" | "_BreakSignal" | "_ContinueSignal"
         | "_ServeSignal" => format!("asl.evaluator.{}", class_name),
-        "PackageNotFoundError" => {
-            "importlib.metadata.PackageNotFoundError".to_string()
-        }
+        "PackageNotFoundError" => "importlib.metadata.PackageNotFoundError".to_string(),
         _ => class_name.to_string(),
     }
 }
@@ -284,11 +305,7 @@ mod tests {
         match result {
             Ok(()) => Ok(output),
             Err(payload) => match payload.downcast::<Value>() {
-                Ok(boxed) => Err(format!(
-                    "{}: {}",
-                    py_type_name(&boxed),
-                    py_exc_msg(&boxed)
-                )),
+                Ok(boxed) => Err(format!("{}: {}", py_type_name(&boxed), py_exc_msg(&boxed))),
                 Err(payload) => std::panic::resume_unwind(payload),
             },
         }

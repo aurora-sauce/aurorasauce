@@ -225,10 +225,9 @@ class _NumericExpansionMixin:
         if name in ("percent_to_per_mille", "per_mille_to_percent"):
             value = self._finite_number(values[0], line, name)
             # 🔢 パーミルは 1000 分率（12.5% は 125‰）。
-            if name == "percent_to_per_mille":
-                result = value * 10
-            else:
-                result = value / 10
+            result = (
+                value * 10 if name == "percent_to_per_mille" else value / 10
+            )
             if not math.isfinite(result):
                 raise AslRuntimeError(
                     f"line {line}: 計算結果が大きすぎます"
@@ -604,10 +603,9 @@ class _NumericExpansionMixin:
                 divisor = math.gcd(numerator, denominator)
                 return [numerator // divisor, denominator // divisor]
             # 🔢 比 0.0125 は 125 ベーシスポイントになる。
-            if name == "ratio_to_basis_points":
-                result = value * 10000
-            else:
-                result = value / 10000
+            result = (
+                value * 10000 if name == "ratio_to_basis_points" else value / 10000
+            )
             if not math.isfinite(result):
                 raise AslRuntimeError(
                     f"line {line}: 計算結果が大きすぎます"
@@ -824,9 +822,7 @@ class _NumericExpansionMixin:
                         power_sum += power
                     divisor_sum *= power_sum
                 divisor += 1 if divisor == 2 else 2
-            if rest > 1 and rest > divisor_sum + 1:
-                return False
-            return True
+            return not (rest > 1 and rest > divisor_sum + 1)
         # 🔢 数列の計算は、結果が大きくなりすぎない範囲に限る。
         limits = {
             "hendecagonal_number": 1000000,

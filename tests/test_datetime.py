@@ -61,7 +61,7 @@ def test_clock_accepts_date_and_aware_datetime(capsys):
     assert capsys.readouterr().out == "AURORA: 2026-01-02 00:00:00\n"
 
     aware = datetime.datetime(
-        2026, 12, 23, 13, 5, 9, tzinfo=datetime.timezone.utc
+        2026, 12, 23, 13, 5, 9, tzinfo=datetime.UTC
     )
     Evaluator(clock=lambda: aware).evaluate(_parse("say today();"))
     out = capsys.readouterr().out

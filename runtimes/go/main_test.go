@@ -1,3 +1,4 @@
+// 📌 asl-go 単体実行系の基本動作テスト
 package main
 
 import (

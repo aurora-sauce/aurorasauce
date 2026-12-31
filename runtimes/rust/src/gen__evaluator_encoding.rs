@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/_evaluator_encoding.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init__evaluator_encoding() {
@@ -144,7 +144,7 @@ return py_call_method_no_kw(&py_load_global(&g_get("_evaluator_encoding.hashlib"
             cell_store(&v_digest, t15_unpack[0].clone());
             cell_store(&v_digits, t15_unpack[1].clone());
             cell_store(&v_expected, py_call_method_no_kw(&py_call_method_no_kw(&py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_string", &[py_subscript(&cell_load(&v_values, "values"), &v_int(2)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]), "strip", &[]), "lower", &[]));
-            if py_truthy(&py_or(&v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_expected, "expected")]), &cell_load(&v_digits, "digits")))), { let v_expected = v_expected.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_expected = v_expected.clone(); {
+            if py_truthy(&py_or(&v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_expected, "expected")]), &cell_load(&v_digits, "digits"))), { let v_expected = v_expected.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_expected = v_expected.clone(); {
     let v_char = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
@@ -162,7 +162,7 @@ return py_call_method_no_kw(&py_load_global(&g_get("_evaluator_encoding.hashlib"
                     return None;
                 };
                 cell_store(&v_char, t17_item);
-                return Some(v_bool((!py_contains(&v_str("0123456789abcdef"), &cell_load(&v_char, "char")))));
+                return Some(v_bool(!py_contains(&v_str("0123456789abcdef"), &cell_load(&v_char, "char"))));
             }
         }
         _ => None,
@@ -200,7 +200,7 @@ return py_call_method_no_kw(&py_load_global(&g_get("_evaluator_encoding.hashlib"
             cell_store(&v_kind, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_string", &[py_subscript(&cell_load(&v_values, "values"), &v_int(2)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
         }
         cell_store(&v_limits, py_dict_literal(vec![(Some(v_str("crc32")), v_int(4294967295)), (Some(v_str("adler32")), v_int(4294967295)), (Some(v_str("fnv1a32")), v_int(4294967295)), (Some(v_str("fnv1a64")), v_int_str("18446744073709551615")), (Some(v_str("djb2")), v_int(4294967295)), (Some(v_str("fnv132")), v_int(4294967295)), (Some(v_str("fnv164")), v_int_str("18446744073709551615")), (Some(v_str("sdbm")), v_int(4294967295)), (Some(v_str("jenkins32")), v_int(4294967295)), (Some(v_str("bkdr")), v_int(4294967295)), (Some(v_str("crc32c")), v_int(4294967295)), (Some(v_str("elf")), v_int(4294967295)), (Some(v_str("ap")), v_int(4294967295)), (Some(v_str("js")), v_int(4294967295))]));
-        if py_truthy(&v_bool((!py_contains(&cell_load(&v_limits, "limits"), &cell_load(&v_kind, "kind"))))) {
+        if py_truthy(&v_bool(!py_contains(&cell_load(&v_limits, "limits"), &cell_load(&v_kind, "kind")))) {
             py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_encoding.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の種類は \"crc32\" / \"adler32\" / \"fnv1a32\" / \"fnv1a64\" / \"djb2\" / \"fnv132\" / \"fnv164\" / \"sdbm\" / \"jenkins32\" / \"bkdr\" / \"crc32c\" / \"elf\" / \"ap\" / \"js\" のどれかで書いてください"]))]));
         }
         if py_truthy(&v_bool(!py_truthy(&{
@@ -250,7 +250,7 @@ return py_call_method_no_kw(&py_load_global(&g_get("_evaluator_encoding.hashlib"
             let t27_unpack = py_unpack(&cell_load(&v_chosen, "chosen"), 2);
             cell_store(&v_algorithm, t27_unpack[0].clone());
             cell_store(&v_digits, t27_unpack[1].clone());
-            if py_truthy(&py_or(&v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_stripped, "stripped")]), &cell_load(&v_digits, "digits")))), { let v_stripped = v_stripped.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_stripped = v_stripped.clone(); {
+            if py_truthy(&py_or(&v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_stripped, "stripped")]), &cell_load(&v_digits, "digits"))), { let v_stripped = v_stripped.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_stripped = v_stripped.clone(); {
     let v_char = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
@@ -268,7 +268,7 @@ return py_call_method_no_kw(&py_load_global(&g_get("_evaluator_encoding.hashlib"
                     return None;
                 };
                 cell_store(&v_char, t29_item);
-                return Some(v_bool((!py_contains(&v_str("0123456789abcdef"), &cell_load(&v_char, "char")))));
+                return Some(v_bool(!py_contains(&v_str("0123456789abcdef"), &cell_load(&v_char, "char"))));
             }
         }
         _ => None,
@@ -305,7 +305,7 @@ return py_call_method_no_kw(&py_load_global(&g_get("_evaluator_encoding.hashlib"
                     return None;
                 };
                 cell_store(&v_char, t31_item);
-                return Some(v_bool((!py_contains(&v_str("0123456789abcdef"), &cell_load(&v_char, "char")))));
+                return Some(v_bool(!py_contains(&v_str("0123456789abcdef"), &cell_load(&v_char, "char"))));
             }
         }
         _ => None,
@@ -1284,7 +1284,7 @@ if py_truthy(&py_call_no_kw(&py_builtin("any"), &[{ let v_stripped = v_stripped.
                     return None;
                 };
                 cell_store(&v_char, t114_item);
-                return Some(v_bool((!py_contains(&py_load_global(&g_get("_evaluator_encoding._BASE91_ALPHABET"), "_BASE91_ALPHABET"), &cell_load(&v_char, "char")))));
+                return Some(v_bool(!py_contains(&py_load_global(&g_get("_evaluator_encoding._BASE91_ALPHABET"), "_BASE91_ALPHABET"), &cell_load(&v_char, "char"))));
             }
         }
         _ => None,
@@ -1327,7 +1327,7 @@ if py_truthy(&v_bool(py_compare_op(">=", &cell_load(&v_pending, "pending"), &v_i
     let _ = py_call_method_no_kw(&cell_load(&v_data, "data"), "append", &[py_bin_op("&", &py_bin_op("|", &cell_load(&v_buffer, "buffer"), &py_bin_op("<<", &cell_load(&v_pending, "pending"), &cell_load(&v_bits, "bits"))), &v_int(255))]);
 }
 cell_store(&v_result, py_call_no_kw(&py_builtin("bytes"), &[cell_load(&v_data, "data")]));
-if py_truthy(&v_bool((!py_eq(&py_call_method_no_kw(&cell_load(&v_cls, "cls"), "_base91_encode", &[cell_load(&v_result, "result")]), &cell_load(&v_stripped, "stripped"))))) {
+if py_truthy(&v_bool(!py_eq(&py_call_method_no_kw(&cell_load(&v_cls, "cls"), "_base91_encode", &[cell_load(&v_result, "result")]), &cell_load(&v_stripped, "stripped")))) {
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_encoding.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の文字列はBase91 の形ではありません"]))]));
 }
 return cell_load(&v_result, "result");
@@ -1414,7 +1414,7 @@ loop {
     let _ = py_call_method_no_kw(&cell_load(&v_words, "words"), "append", &[py_call_method_no_kw(&v_str(""), "join", &[cell_load(&v_chars, "chars")])]);
 }
 cell_store(&v_result, py_call_method_no_kw(&v_str(" "), "join", &[cell_load(&v_words, "words")]));
-if py_truthy(&v_bool((!py_eq(&py_call_method_no_kw(&cell_load(&v_cls, "cls"), "_morse_encode", &[cell_load(&v_result, "result"), cell_load(&v_name, "name"), cell_load(&v_line, "line")]), &cell_load(&v_text, "text"))))) {
+if py_truthy(&v_bool(!py_eq(&py_call_method_no_kw(&cell_load(&v_cls, "cls"), "_morse_encode", &[cell_load(&v_result, "result"), cell_load(&v_name, "name"), cell_load(&v_line, "line")]), &cell_load(&v_text, "text")))) {
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_encoding.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の文字列はモールス信号の形ではありません"]))]));
 }
 return cell_load(&v_result, "result");
@@ -1525,7 +1525,7 @@ loop {
     }
     cell_store(&v_length, py_bin_op("-", &py_call_no_kw(&py_builtin("ord"), &[py_subscript(&cell_load(&v_row, "row"), &v_int(0))]), &v_int(32)));
     cell_store(&v_encoded, py_subscript(&cell_load(&v_row, "row"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_int(1), stop: v_none(), step: v_none() }))));
-    if py_truthy(&py_or(&v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_encoded, "encoded")]), &py_bin_op("*", &py_bin_op("//", &py_bin_op("+", &cell_load(&v_length, "length"), &v_int(2)), &v_int(3)), &v_int(4))))), { let v_encoded = v_encoded.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_encoded = v_encoded.clone(); {
+    if py_truthy(&py_or(&v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_encoded, "encoded")]), &py_bin_op("*", &py_bin_op("//", &py_bin_op("+", &cell_load(&v_length, "length"), &v_int(2)), &v_int(3)), &v_int(4)))), { let v_encoded = v_encoded.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_encoded = v_encoded.clone(); {
     let v_char = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
@@ -1593,7 +1593,7 @@ loop {
     let _ = py_call_method_no_kw(&cell_load(&v_data, "data"), "extend", &[py_subscript(&cell_load(&v_decoded, "decoded"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: cell_load(&v_length, "length"), step: v_none() })))]);
 }
 cell_store(&v_result, py_call_no_kw(&py_builtin("bytes"), &[cell_load(&v_data, "data")]));
-if py_truthy(&v_bool((!py_eq(&py_call_method_no_kw(&cell_load(&v_cls, "cls"), "_uu_encode", &[cell_load(&v_result, "result")]), &py_call_method_no_kw(&cell_load(&v_body, "body"), "replace", &[v_str(" "), v_str("`")]))))) {
+if py_truthy(&v_bool(!py_eq(&py_call_method_no_kw(&cell_load(&v_cls, "cls"), "_uu_encode", &[cell_load(&v_result, "result")]), &py_call_method_no_kw(&cell_load(&v_body, "body"), "replace", &[v_str(" "), v_str("`")])))) {
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_encoding.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の文字列はuuencode の形ではありません"]))]));
 }
 return cell_load(&v_result, "result");
@@ -1691,7 +1691,7 @@ let t175_iter = py_iterate(&py_call_method_no_kw(&cell_load(&v_body, "body"), "s
 loop {
     let Some(t177_item) = py_iter_next(&t175_iter) else { break; };
     cell_store(&v_row, t177_item);
-    if py_truthy(&py_or(&v_bool(!py_truthy(&cell_load(&v_row, "row"))), { let v_row = v_row.clone(); move || v_bool((!py_contains(&py_load_global(&g_get("_evaluator_encoding._XX_ALPHABET"), "_XX_ALPHABET"), &py_subscript(&cell_load(&v_row, "row"), &v_int(0))))) })) {
+    if py_truthy(&py_or(&v_bool(!py_truthy(&cell_load(&v_row, "row"))), { let v_row = v_row.clone(); move || v_bool(!py_contains(&py_load_global(&g_get("_evaluator_encoding._XX_ALPHABET"), "_XX_ALPHABET"), &py_subscript(&cell_load(&v_row, "row"), &v_int(0)))) })) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_encoding.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の文字列はxxencode の形ではありません"]))]));
     }
     cell_store(&v_length, py_call_method_no_kw(&py_load_global(&g_get("_evaluator_encoding._XX_ALPHABET"), "_XX_ALPHABET"), "index", &[py_subscript(&cell_load(&v_row, "row"), &v_int(0))]));
@@ -1704,7 +1704,7 @@ loop {
     let t183_cmp = if t181_cmp_result { v_int(45) } else { v_none() };
     if t181_cmp_result && !py_compare_op("<=", &t182_cmp, &t183_cmp) { t181_cmp_result = false; }
     v_bool(t181_cmp_result)
-})), { let v_encoded = v_encoded.clone(); let v_length = v_length.clone(); move || py_or(&v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_encoded, "encoded")]), &py_bin_op("*", &py_bin_op("//", &py_bin_op("+", &cell_load(&v_length, "length"), &v_int(2)), &v_int(3)), &v_int(4))))), { let v_encoded = v_encoded.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_encoded = v_encoded.clone(); {
+})), { let v_encoded = v_encoded.clone(); let v_length = v_length.clone(); move || py_or(&v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_encoded, "encoded")]), &py_bin_op("*", &py_bin_op("//", &py_bin_op("+", &cell_load(&v_length, "length"), &v_int(2)), &v_int(3)), &v_int(4)))), { let v_encoded = v_encoded.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_encoded = v_encoded.clone(); {
     let v_char = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
@@ -1722,7 +1722,7 @@ loop {
                     return None;
                 };
                 cell_store(&v_char, t179_item);
-                return Some(v_bool((!py_contains(&py_load_global(&g_get("_evaluator_encoding._XX_ALPHABET"), "_XX_ALPHABET"), &cell_load(&v_char, "char")))));
+                return Some(v_bool(!py_contains(&py_load_global(&g_get("_evaluator_encoding._XX_ALPHABET"), "_XX_ALPHABET"), &cell_load(&v_char, "char"))));
             }
         }
         _ => None,
@@ -1764,7 +1764,7 @@ loop {
     let _ = py_call_method_no_kw(&cell_load(&v_data, "data"), "extend", &[py_subscript(&cell_load(&v_decoded, "decoded"), &Value::Slice(std::rc::Rc::new(SliceData { start: v_none(), stop: cell_load(&v_length, "length"), step: v_none() })))]);
 }
 cell_store(&v_result, py_call_no_kw(&py_builtin("bytes"), &[cell_load(&v_data, "data")]));
-if py_truthy(&v_bool((!py_eq(&py_call_method_no_kw(&cell_load(&v_cls, "cls"), "_xx_encode", &[cell_load(&v_result, "result")]), &cell_load(&v_body, "body"))))) {
+if py_truthy(&v_bool(!py_eq(&py_call_method_no_kw(&cell_load(&v_cls, "cls"), "_xx_encode", &[cell_load(&v_result, "result")]), &cell_load(&v_body, "body")))) {
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_encoding.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の文字列はxxencode の形ではありません"]))]));
 }
 return cell_load(&v_result, "result");
@@ -1836,7 +1836,7 @@ match t194_result {
         }
     }
 }
-if py_truthy(&v_bool((!py_eq(&py_call_method_no_kw(&py_call_method_no_kw(&cell_load(&v_result, "result"), "encode", &[v_str("utf-7")]), "decode", &[v_str("ascii")]), &cell_load(&v_text, "text"))))) {
+if py_truthy(&v_bool(!py_eq(&py_call_method_no_kw(&py_call_method_no_kw(&cell_load(&v_result, "result"), "encode", &[v_str("utf-7")]), "decode", &[v_str("ascii")]), &cell_load(&v_text, "text")))) {
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_encoding.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の文字列はUTF-7 の形ではありません"]))]));
 }
 return cell_load(&v_result, "result");
@@ -1898,7 +1898,7 @@ if py_truthy(&py_or(&v_bool(py_contains(&v_tuple(vec![v_int(1), v_int(3), v_int(
                     return None;
                 };
                 cell_store(&v_char, t205_item);
-                return Some(v_bool((!py_contains(&py_load_global(&g_get("_evaluator_encoding._BASE32_CROCKFORD_ALPHABET"), "_BASE32_CROCKFORD_ALPHABET"), &cell_load(&v_char, "char")))));
+                return Some(v_bool(!py_contains(&py_load_global(&g_get("_evaluator_encoding._BASE32_CROCKFORD_ALPHABET"), "_BASE32_CROCKFORD_ALPHABET"), &cell_load(&v_char, "char"))));
             }
         }
         _ => None,
@@ -1987,7 +1987,7 @@ if py_truthy(&py_call_no_kw(&py_builtin("any"), &[{ let v_stripped = v_stripped.
                     return None;
                 };
                 cell_store(&v_char, t214_item);
-                return Some(v_bool((!py_contains(&py_load_global(&g_get("_evaluator_encoding._BASE36_ALPHABET"), "_BASE36_ALPHABET"), &cell_load(&v_char, "char")))));
+                return Some(v_bool(!py_contains(&py_load_global(&g_get("_evaluator_encoding._BASE36_ALPHABET"), "_BASE36_ALPHABET"), &cell_load(&v_char, "char"))));
             }
         }
         _ => None,
@@ -2072,7 +2072,7 @@ if py_truthy(&py_or(&v_bool(py_eq(&py_bin_op("%", &py_call_no_kw(&py_builtin("le
                     return None;
                 };
                 cell_store(&v_char, t224_item);
-                return Some(v_bool((!py_contains(&py_load_global(&g_get("_evaluator_encoding._BASE45_ALPHABET"), "_BASE45_ALPHABET"), &cell_load(&v_char, "char")))));
+                return Some(v_bool(!py_contains(&py_load_global(&g_get("_evaluator_encoding._BASE45_ALPHABET"), "_BASE45_ALPHABET"), &cell_load(&v_char, "char"))));
             }
         }
         _ => None,
@@ -2189,7 +2189,7 @@ if py_truthy(&py_call_no_kw(&py_builtin("any"), &[{ let v_stripped = v_stripped.
                     return None;
                 };
                 cell_store(&v_char, t234_item);
-                return Some(v_bool((!py_contains(&py_load_global(&g_get("_evaluator_encoding._BASE62_ALPHABET"), "_BASE62_ALPHABET"), &cell_load(&v_char, "char")))));
+                return Some(v_bool(!py_contains(&py_load_global(&g_get("_evaluator_encoding._BASE62_ALPHABET"), "_BASE62_ALPHABET"), &cell_load(&v_char, "char"))));
             }
         }
         _ => None,
@@ -2276,7 +2276,7 @@ if py_truthy(&py_call_no_kw(&py_builtin("any"), &[{ let v_stripped = v_stripped.
                     return None;
                 };
                 cell_store(&v_char, t243_item);
-                return Some(v_bool((!py_contains(&py_load_global(&g_get("_evaluator_encoding._BASE58_ALPHABET"), "_BASE58_ALPHABET"), &cell_load(&v_char, "char")))));
+                return Some(v_bool(!py_contains(&py_load_global(&g_get("_evaluator_encoding._BASE58_ALPHABET"), "_BASE58_ALPHABET"), &cell_load(&v_char, "char"))));
             }
         }
         _ => None,
@@ -2373,7 +2373,7 @@ if py_truthy(&py_or(&py_bin_op("%", &py_call_no_kw(&py_builtin("len"), &[cell_lo
                     return None;
                 };
                 cell_store(&v_char, t257_item);
-                return Some(v_bool((!py_contains(&py_load_global(&g_get("_evaluator_encoding._Z85_ALPHABET"), "_Z85_ALPHABET"), &cell_load(&v_char, "char")))));
+                return Some(v_bool(!py_contains(&py_load_global(&g_get("_evaluator_encoding._Z85_ALPHABET"), "_Z85_ALPHABET"), &cell_load(&v_char, "char"))));
             }
         }
         _ => None,
@@ -2470,7 +2470,7 @@ py_run_func({ let v_line = v_line.clone(); let v_name = v_name.clone(); let v_pa
                     return None;
                 };
                 cell_store(&v_char, t272_item);
-                return Some(v_bool((!py_contains(&v_str("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_="), &cell_load(&v_char, "char")))));
+                return Some(v_bool(!py_contains(&v_str("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_="), &cell_load(&v_char, "char"))));
             }
         }
         _ => None,
@@ -2534,7 +2534,7 @@ cell_store(&v_stripped, py_call_method_no_kw(&py_call_method_no_kw(&cell_load(&v
 cell_store(&v_core, py_call_method_no_kw(&cell_load(&v_stripped, "stripped"), "rstrip", &[v_str("=")]));
 cell_store(&v_padding, py_bin_op("-", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_stripped, "stripped")]), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_core, "core")])));
 cell_store(&v_expected, py_bin_op("%", &py_unary("-", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_core, "core")])), &v_int(8)));
-if py_truthy(&py_or(&v_bool(py_contains(&cell_load(&v_core, "core"), &v_str("="))), { let v_core = v_core.clone(); let v_expected = v_expected.clone(); let v_padding = v_padding.clone(); move || py_or(&v_bool(py_contains(&v_tuple(vec![v_int(1), v_int(3), v_int(6)]), &py_bin_op("%", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_core, "core")]), &v_int(8)))), { let v_padding = v_padding.clone(); let v_expected = v_expected.clone(); let v_core = v_core.clone(); move || py_or(&py_and(&cell_load(&v_padding, "padding"), { let v_padding = v_padding.clone(); let v_expected = v_expected.clone(); move || v_bool((!py_eq(&cell_load(&v_padding, "padding"), &cell_load(&v_expected, "expected")))) }), { let v_core = v_core.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_core = v_core.clone(); {
+if py_truthy(&py_or(&v_bool(py_contains(&cell_load(&v_core, "core"), &v_str("="))), { let v_core = v_core.clone(); let v_expected = v_expected.clone(); let v_padding = v_padding.clone(); move || py_or(&v_bool(py_contains(&v_tuple(vec![v_int(1), v_int(3), v_int(6)]), &py_bin_op("%", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_core, "core")]), &v_int(8)))), { let v_padding = v_padding.clone(); let v_expected = v_expected.clone(); let v_core = v_core.clone(); move || py_or(&py_and(&cell_load(&v_padding, "padding"), { let v_padding = v_padding.clone(); let v_expected = v_expected.clone(); move || v_bool(!py_eq(&cell_load(&v_padding, "padding"), &cell_load(&v_expected, "expected"))) }), { let v_core = v_core.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_core = v_core.clone(); {
     let v_char = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
@@ -2552,7 +2552,7 @@ if py_truthy(&py_or(&v_bool(py_contains(&cell_load(&v_core, "core"), &v_str("=")
                     return None;
                 };
                 cell_store(&v_char, t280_item);
-                return Some(v_bool((!py_contains(&v_str("ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"), &cell_load(&v_char, "char")))));
+                return Some(v_bool(!py_contains(&v_str("ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"), &cell_load(&v_char, "char"))));
             }
         }
         _ => None,
@@ -2595,7 +2595,7 @@ match t282_result {
         }
     }
 }
-if py_truthy(&v_bool((!py_eq(&py_call_method_no_kw(&py_call_method_no_kw(&py_call_method_no_kw(&py_load_global(&g_get("_evaluator_encoding.base64"), "base64"), "b32encode", &[cell_load(&v_data, "data")]), "decode", &[v_str("ascii")]), "rstrip", &[v_str("=")]), &cell_load(&v_core, "core"))))) {
+if py_truthy(&v_bool(!py_eq(&py_call_method_no_kw(&py_call_method_no_kw(&py_call_method_no_kw(&py_load_global(&g_get("_evaluator_encoding.base64"), "base64"), "b32encode", &[cell_load(&v_data, "data")]), "decode", &[v_str("ascii")]), "rstrip", &[v_str("=")]), &cell_load(&v_core, "core")))) {
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_encoding.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の文字列はBase32 の形ではありません"]))]));
 }
 return cell_load(&v_data, "data");
@@ -2638,7 +2638,7 @@ match t288_result {
         }
     }
 }
-if py_truthy(&v_bool((!py_eq(&py_call_method_no_kw(&py_call_method_no_kw(&py_load_global(&g_get("_evaluator_encoding.base64"), "base64"), "b85encode", &[cell_load(&v_data, "data")]), "decode", &[v_str("ascii")]), &cell_load(&v_stripped, "stripped"))))) {
+if py_truthy(&v_bool(!py_eq(&py_call_method_no_kw(&py_call_method_no_kw(&py_load_global(&g_get("_evaluator_encoding.base64"), "base64"), "b85encode", &[cell_load(&v_data, "data")]), "decode", &[v_str("ascii")]), &cell_load(&v_stripped, "stripped")))) {
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_encoding.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の文字列はBase85 の形ではありません"]))]));
 }
 return cell_load(&v_data, "data");
@@ -2720,7 +2720,7 @@ match t300_result {
         }
     }
 }
-if py_truthy(&v_bool((!py_eq(&py_call_method_no_kw(&py_call_method_no_kw(&py_load_global(&g_get("_evaluator_encoding.base64"), "base64"), "a85encode", &[cell_load(&v_data, "data")]), "decode", &[v_str("ascii")]), &cell_load(&v_stripped, "stripped"))))) {
+if py_truthy(&v_bool(!py_eq(&py_call_method_no_kw(&py_call_method_no_kw(&py_load_global(&g_get("_evaluator_encoding.base64"), "base64"), "a85encode", &[cell_load(&v_data, "data")]), "decode", &[v_str("ascii")]), &cell_load(&v_stripped, "stripped")))) {
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_encoding.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の文字列はAscii85 の形ではありません"]))]));
 }
 return cell_load(&v_data, "data");
@@ -2754,7 +2754,7 @@ return py_call_method_no_kw(&v_str(""), "join", &[{ let v_data = v_data.clone();
     let t310_cmp = if t308_cmp_result { v_int(126) } else { v_none() };
     if t308_cmp_result && !py_compare_op("<=", &t309_cmp, &t310_cmp) { t308_cmp_result = false; }
     v_bool(t308_cmp_result)
-}, { let v_byte = v_byte.clone(); move || v_bool((!py_eq(&cell_load(&v_byte, "byte"), &v_int(61)))) })), { let v_byte = v_byte.clone(); move || py_call_no_kw(&py_builtin("chr"), &[cell_load(&v_byte, "byte")]) }, { let v_byte = v_byte.clone(); move || v_string(py_fstr(&["=", &py_fstr_value(&cell_load(&v_byte, "byte"), 0, &py_str(&v_string(py_fstr(&["02X"]))))])) }));
+}, { let v_byte = v_byte.clone(); move || v_bool(!py_eq(&cell_load(&v_byte, "byte"), &v_int(61))) })), { let v_byte = v_byte.clone(); move || py_call_no_kw(&py_builtin("chr"), &[cell_load(&v_byte, "byte")]) }, { let v_byte = v_byte.clone(); move || v_string(py_fstr(&["=", &py_fstr_value(&cell_load(&v_byte, "byte"), 0, &py_str(&v_string(py_fstr(&["02X"]))))])) }));
             }
         }
         _ => None,
@@ -2838,7 +2838,7 @@ match t315_result {
         }
     }
 }
-if py_truthy(&v_bool((!py_eq(&cell_load(&v_canonical, "canonical"), &cell_load(&v_text, "text"))))) {
+if py_truthy(&v_bool(!py_eq(&cell_load(&v_canonical, "canonical"), &cell_load(&v_text, "text")))) {
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_encoding.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の文字列はPunycode の形ではありません"]))]));
 }
 return cell_load(&v_decoded, "decoded");
@@ -2856,7 +2856,7 @@ cell_store(&v_data, py_call_no_kw(&py_builtin("bytearray"), &[]));
 cell_store(&v_position, v_int(0));
 while py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_position, "position"), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_text, "text")])))) {
     cell_store(&v_char, py_subscript(&cell_load(&v_text, "text"), &cell_load(&v_position, "position")));
-    if py_truthy(&v_bool((!py_eq(&cell_load(&v_char, "char"), &v_str("="))))) {
+    if py_truthy(&v_bool(!py_eq(&cell_load(&v_char, "char"), &v_str("=")))) {
         if py_truthy(&v_bool(!py_truthy(&py_or(&{
     let t321_cmp = v_str(" ");
     let mut t322_cmp_result = true;
@@ -2873,7 +2873,7 @@ while py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_position, "position"), 
         continue;
     }
     cell_store(&v_digits, py_subscript(&cell_load(&v_text, "text"), &Value::Slice(std::rc::Rc::new(SliceData { start: py_bin_op("+", &cell_load(&v_position, "position"), &v_int(1)), stop: py_bin_op("+", &cell_load(&v_position, "position"), &v_int(3)), step: v_none() }))));
-    if py_truthy(&py_or(&v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_digits, "digits")]), &v_int(2)))), { let v_digits = v_digits.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_digits = v_digits.clone(); {
+    if py_truthy(&py_or(&v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_digits, "digits")]), &v_int(2))), { let v_digits = v_digits.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_digits = v_digits.clone(); {
     let v_digit = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
@@ -2891,7 +2891,7 @@ while py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_position, "position"), 
                     return None;
                 };
                 cell_store(&v_digit, t326_item);
-                return Some(v_bool((!py_contains(&v_str("0123456789abcdefABCDEF"), &cell_load(&v_digit, "digit")))));
+                return Some(v_bool(!py_contains(&v_str("0123456789abcdefABCDEF"), &cell_load(&v_digit, "digit"))));
             }
         }
         _ => None,
@@ -2926,7 +2926,7 @@ cell_store(&v_stripped, py_call_method_no_kw(&py_call_method_no_kw(&cell_load(&v
 cell_store(&v_core, py_call_method_no_kw(&cell_load(&v_stripped, "stripped"), "rstrip", &[v_str("=")]));
 cell_store(&v_padding, py_bin_op("-", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_stripped, "stripped")]), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_core, "core")])));
 cell_store(&v_expected, py_bin_op("%", &py_unary("-", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_core, "core")])), &v_int(8)));
-if py_truthy(&py_or(&v_bool(py_contains(&cell_load(&v_core, "core"), &v_str("="))), { let v_core = v_core.clone(); let v_expected = v_expected.clone(); let v_padding = v_padding.clone(); move || py_or(&v_bool(py_contains(&v_tuple(vec![v_int(1), v_int(3), v_int(6)]), &py_bin_op("%", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_core, "core")]), &v_int(8)))), { let v_padding = v_padding.clone(); let v_expected = v_expected.clone(); let v_core = v_core.clone(); move || py_or(&py_and(&cell_load(&v_padding, "padding"), { let v_padding = v_padding.clone(); let v_expected = v_expected.clone(); move || v_bool((!py_eq(&cell_load(&v_padding, "padding"), &cell_load(&v_expected, "expected")))) }), { let v_core = v_core.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_core = v_core.clone(); {
+if py_truthy(&py_or(&v_bool(py_contains(&cell_load(&v_core, "core"), &v_str("="))), { let v_core = v_core.clone(); let v_expected = v_expected.clone(); let v_padding = v_padding.clone(); move || py_or(&v_bool(py_contains(&v_tuple(vec![v_int(1), v_int(3), v_int(6)]), &py_bin_op("%", &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_core, "core")]), &v_int(8)))), { let v_padding = v_padding.clone(); let v_expected = v_expected.clone(); let v_core = v_core.clone(); move || py_or(&py_and(&cell_load(&v_padding, "padding"), { let v_padding = v_padding.clone(); let v_expected = v_expected.clone(); move || v_bool(!py_eq(&cell_load(&v_padding, "padding"), &cell_load(&v_expected, "expected"))) }), { let v_core = v_core.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_core = v_core.clone(); {
     let v_char = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
@@ -2944,7 +2944,7 @@ if py_truthy(&py_or(&v_bool(py_contains(&cell_load(&v_core, "core"), &v_str("=")
                     return None;
                 };
                 cell_store(&v_char, t329_item);
-                return Some(v_bool((!py_contains(&v_str("0123456789ABCDEFGHIJKLMNOPQRSTUV"), &cell_load(&v_char, "char")))));
+                return Some(v_bool(!py_contains(&v_str("0123456789ABCDEFGHIJKLMNOPQRSTUV"), &cell_load(&v_char, "char"))));
             }
         }
         _ => None,
@@ -2987,7 +2987,7 @@ match t331_result {
         }
     }
 }
-if py_truthy(&v_bool((!py_eq(&py_call_method_no_kw(&py_call_method_no_kw(&py_call_method_no_kw(&py_load_global(&g_get("_evaluator_encoding.base64"), "base64"), "b32hexencode", &[cell_load(&v_data, "data")]), "decode", &[v_str("ascii")]), "rstrip", &[v_str("=")]), &cell_load(&v_core, "core"))))) {
+if py_truthy(&v_bool(!py_eq(&py_call_method_no_kw(&py_call_method_no_kw(&py_call_method_no_kw(&py_load_global(&g_get("_evaluator_encoding.base64"), "base64"), "b32hexencode", &[cell_load(&v_data, "data")]), "decode", &[v_str("ascii")]), "rstrip", &[v_str("=")]), &cell_load(&v_core, "core")))) {
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_encoding.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の文字列はBase32hex の形ではありません"]))]));
 }
 return cell_load(&v_data, "data");
@@ -3017,7 +3017,7 @@ py_run_func({ let v_line = v_line.clone(); let v_name = v_name.clone(); let v_st
                     return None;
                 };
                 cell_store(&v_char, t337_item);
-                return Some(v_bool((!py_contains(&v_str("0123456789abcdefABCDEF"), &cell_load(&v_char, "char")))));
+                return Some(v_bool(!py_contains(&v_str("0123456789abcdefABCDEF"), &cell_load(&v_char, "char"))));
             }
         }
         _ => None,
@@ -3075,13 +3075,13 @@ cell_store(&v_data, py_call_no_kw(&py_builtin("bytearray"), &[]));
 cell_store(&v_position, v_int(0));
 while py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_position, "position"), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_text, "text")])))) {
     cell_store(&v_char, py_subscript(&cell_load(&v_text, "text"), &cell_load(&v_position, "position")));
-    if py_truthy(&v_bool((!py_eq(&cell_load(&v_char, "char"), &v_str("%"))))) {
+    if py_truthy(&v_bool(!py_eq(&cell_load(&v_char, "char"), &v_str("%")))) {
         let _ = py_call_method_no_kw(&cell_load(&v_data, "data"), "extend", &[py_call_method_no_kw(&cell_load(&v_char, "char"), "encode", &[v_str("utf-8")])]);
         cell_store(&v_position, py_aug_assign("+", &cell_load(&v_position, "position"), &v_int(1)));
         continue;
     }
     cell_store(&v_digits, py_subscript(&cell_load(&v_text, "text"), &Value::Slice(std::rc::Rc::new(SliceData { start: py_bin_op("+", &cell_load(&v_position, "position"), &v_int(1)), stop: py_bin_op("+", &cell_load(&v_position, "position"), &v_int(3)), step: v_none() }))));
-    if py_truthy(&py_or(&v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_digits, "digits")]), &v_int(2)))), { let v_digits = v_digits.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_digits = v_digits.clone(); {
+    if py_truthy(&py_or(&v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_digits, "digits")]), &v_int(2))), { let v_digits = v_digits.clone(); move || py_call_no_kw(&py_builtin("any"), &[{ let v_digits = v_digits.clone(); {
     let v_digit = cell(v_unbound());
     let it0: std::rc::Rc<std::cell::RefCell<Option<Value>>> = std::rc::Rc::new(std::cell::RefCell::new(None));
     let inner_active0: std::rc::Rc<std::cell::Cell<bool>> = std::rc::Rc::new(std::cell::Cell::new(false));
@@ -3099,7 +3099,7 @@ while py_truthy(&v_bool(py_compare_op("<", &cell_load(&v_position, "position"), 
                     return None;
                 };
                 cell_store(&v_digit, t346_item);
-                return Some(v_bool((!py_contains(&v_str("0123456789abcdefABCDEF"), &cell_load(&v_digit, "digit")))));
+                return Some(v_bool(!py_contains(&v_str("0123456789abcdefABCDEF"), &cell_load(&v_digit, "digit"))));
             }
         }
         _ => None,

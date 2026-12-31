@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/_evaluator_list.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init__evaluator_list() {
@@ -39,14 +39,14 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("sort")))) {
         if py_truthy(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_item, "item"), py_builtin("dict")])))) {
             py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_list.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": sort_by できるのは辞書だけのリストです"]))]));
         }
-        if py_truthy(&v_bool((!py_contains(&cell_load(&v_item, "item"), &cell_load(&v_key, "key"))))) {
+        if py_truthy(&v_bool(!py_contains(&cell_load(&v_item, "item"), &cell_load(&v_key, "key")))) {
             py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_list.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": キー '", &py_fstr_value(&cell_load(&v_key, "key"), 0, ""), "' は辞書にありません", &py_fstr_value(&py_call_no_kw(&py_load_global(&g_get("_evaluator_list._suggestion"), "_suggestion"), &[cell_load(&v_key, "key"), cell_load(&v_item, "item")]), 0, "")]))]));
         }
         let _ = py_call_method_no_kw(&cell_load(&v_keys, "keys"), "append", &[py_subscript(&cell_load(&v_item, "item"), &cell_load(&v_key, "key"))]);
     }
     cell_store(&v_subject, v_str("sort_by できるのは、キーの値が数値だけか文字列だけの辞書のリストです"));
 }
-if py_truthy(&v_bool((!py_contains(&v_tuple(vec![v_str("asc"), v_str("desc")]), &cell_load(&v_direction, "direction"))))) {
+if py_truthy(&v_bool(!py_contains(&v_tuple(vec![v_str("asc"), v_str("desc")]), &cell_load(&v_direction, "direction")))) {
     py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_list.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の向きは \"asc\" か \"desc\" で書いてください"]))]));
 }
 if py_truthy(&v_bool(!py_truthy(&py_or(&py_call_no_kw(&py_builtin("all"), &[{ let v_keys = v_keys.clone(); {
@@ -240,7 +240,7 @@ loop {
     if py_truthy(&v_bool(!py_truthy(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_item, "item"), py_builtin("dict")])))) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_list.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " できるのは辞書だけのリストです"]))]));
     }
-    if py_truthy(&v_bool((!py_contains(&cell_load(&v_item, "item"), &cell_load(&v_key, "key"))))) {
+    if py_truthy(&v_bool(!py_contains(&cell_load(&v_item, "item"), &cell_load(&v_key, "key")))) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_list.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": キー '", &py_fstr_value(&cell_load(&v_key, "key"), 0, ""), "' は辞書にありません", &py_fstr_value(&py_call_no_kw(&py_load_global(&g_get("_evaluator_list._suggestion"), "_suggestion"), &[cell_load(&v_key, "key"), cell_load(&v_item, "item")]), 0, "")]))]));
     }
     cell_store(&v_entry, py_call_method_no_kw(&cell_load(&v_self, "self"), "_find_entry", &[cell_load(&v_entries, "entries"), v_str("key"), py_subscript(&cell_load(&v_item, "item"), &cell_load(&v_key, "key"))]));

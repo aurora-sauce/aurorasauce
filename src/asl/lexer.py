@@ -170,7 +170,7 @@ class Lexer:
 
     def _read_string(self) -> Token:
         start_line = self.line
-        self.pos += 1  # 開く引用符を読み飛ばす
+        self.pos += 1  # 💡 開く引用符を読み飛ばす
         start = self.pos
 
         while self.pos < len(self.source):

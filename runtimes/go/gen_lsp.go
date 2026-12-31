@@ -57,14 +57,15 @@ func aslInit_lsp() {
 						pyCurrentExc = append(pyCurrentExc, t3_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t3_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						v_match = pyCall(pyAttr(pyLoadGlobal(asl_lsp_re, "re"), "match"), []any{"line (\\d+):\\s*(.*)", pyCall(pyBuiltin("str"), []any{pyLoadLocal(v_error, "error")}, nil), pyAttr(pyLoadGlobal(asl_lsp_re, "re"), "S")}, nil)
 						v_line = pyCond(pyTruthy(pyLoadLocal(v_match, "match")), func() any {
 							return pyBinOp("-", pyCall(pyBuiltin("int"), []any{pyCall(pyAttr(pyLoadLocal(v_match, "match"), "group"), []any{pyInt(1)}, nil)}, nil), pyInt(1))
 						}, func() any { return pyInt(0) })
 						v_message = pyCond(pyTruthy(pyLoadLocal(v_match, "match")), func() any { return pyCall(pyAttr(pyLoadLocal(v_match, "match"), "group"), []any{pyInt(2)}, nil) }, func() any { return pyCall(pyBuiltin("str"), []any{pyLoadLocal(v_error, "error")}, nil) })
 						panic(pyReturnSignal{value: &pyList{items: []any{pyDictLiteral("range", pyDictLiteral("start", pyDictLiteral("line", pyCall(pyBuiltin("max"), []any{pyLoadLocal(v_line, "line"), pyInt(0)}, nil), "character", pyInt(0)), "end", pyDictLiteral("line", pyCall(pyBuiltin("max"), []any{pyLoadLocal(v_line, "line"), pyInt(0)}, nil), "character", pyInt(1))), "severity", pyInt(1), "source", "asl", "message", pyLoadLocal(v_message, "message"))}}})
-						v_error = pyUnbound
-						return
 					}
 					panic(t3_exc)
 				}()

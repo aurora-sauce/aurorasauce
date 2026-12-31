@@ -10,6 +10,7 @@ count_smaller_files を、字句解析から評価・CLI・対話モード
 まで通して確認する。
 """
 
+import contextlib
 import subprocess
 import sys
 from pathlib import Path
@@ -153,10 +154,8 @@ def test_smaller_files(tmp_path, capsys):
     nested = tmp_path / "nested"
     nested.mkdir()
     (nested / "inner.txt").write_bytes(b"a")
-    try:
+    with contextlib.suppress(OSError):
         (tmp_path / "link.txt").symlink_to(tmp_path / "small.txt")
-    except OSError:
-        pass
     folder = str(tmp_path).replace("\\", "/")
     out = _run(
         f'say list_smaller_files("{folder}", 3);'

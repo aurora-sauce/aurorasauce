@@ -12,10 +12,7 @@ def ranges(pred):
     out = []
     start = None
     for cp in range(MAX_CP):
-        if 0xD800 <= cp <= 0xDFFF:
-            ok = False
-        else:
-            ok = pred(chr(cp))
+        ok = False if 0xD800 <= cp <= 0xDFFF else pred(chr(cp))
         if ok and start is None:
             start = cp
         if not ok and start is not None:

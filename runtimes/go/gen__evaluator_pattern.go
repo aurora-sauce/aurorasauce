@@ -164,7 +164,6 @@ func aslInit__evaluator_pattern() {
 							pyCurrentExc = append(pyCurrentExc, t4_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							panic(pyReturnSignal{value: false})
-							return
 						}
 						panic(t4_exc)
 					}()
@@ -2872,9 +2871,11 @@ func aslInit__evaluator_pattern() {
 						pyCurrentExc = append(pyCurrentExc, t290_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t290_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						v_position = pyBinOp("+", pyOr(pyAttr(pyLoadLocal(v_error, "error"), "pos"), func() any { return pyInt(0) }), pyInt(1))
 						pyRaise(pyCall(pyLoadGlobal(asl__evaluator_pattern_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": ", pyFStrValue(v_name, 0, ""), " のパターンが正しくありません（パターンの ", pyFStrValue(pyLoadLocal(v_position, "position"), 0, ""), " 文字目付近: ", pyFStrValue(pyAttr(pyLoadLocal(v_error, "error"), "msg"), 0, ""), "）")}, nil))
-						v_error = pyUnbound
 						return
 					}
 					panic(t290_exc)

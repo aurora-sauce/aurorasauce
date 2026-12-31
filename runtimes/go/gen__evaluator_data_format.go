@@ -2089,7 +2089,7 @@ func aslInit__evaluator_data_format() {
 						var v_column any = pyUnbound
 						_ = v_column
 						var items []any
-						t229_iter := pyIterate(pyCall(pyBuiltin("zip"), pyArgList(pyStarArg(pyLoadLocal(v_table_rows, "table_rows"))), nil))
+						t229_iter := pyIterate(pyCall(pyBuiltin("zip"), pyArgList(pyStarArg(pyLoadLocal(v_table_rows, "table_rows"))), pyKwargs("strict", false)))
 						for {
 							t230_item, t231_ok := t229_iter.next()
 							if !t231_ok {
@@ -2361,7 +2361,7 @@ func aslInit__evaluator_data_format() {
 						var v_column any = pyUnbound
 						_ = v_column
 						var items []any
-						t255_iter := pyIterate(pyCall(pyBuiltin("zip"), pyArgList(pyStarArg(pyLoadLocal(v_parsed_rows, "parsed_rows"))), nil))
+						t255_iter := pyIterate(pyCall(pyBuiltin("zip"), pyArgList(pyStarArg(pyLoadLocal(v_parsed_rows, "parsed_rows"))), pyKwargs("strict", false)))
 						for {
 							t256_item, t257_ok := t255_iter.next()
 							if !t257_ok {
@@ -2389,7 +2389,6 @@ func aslInit__evaluator_data_format() {
 							pyCurrentExc = append(pyCurrentExc, t259_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							panic(pyReturnSignal{value: false})
-							return
 						}
 						panic(t259_exc)
 					}()
@@ -2482,7 +2481,6 @@ func aslInit__evaluator_data_format() {
 							pyCurrentExc = append(pyCurrentExc, t265_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							panic(pyReturnSignal{value: false})
-							return
 						}
 						panic(t265_exc)
 					}()
@@ -3543,11 +3541,11 @@ func aslInit__evaluator_data_format() {
 				_ = pyCall(pyAttr(pyLoadLocal(v_cells, "cells"), "pop"), []any{pyInt(0)}, nil)
 			}
 			if pyTruthy(pyAnd(pyCall(pyAttr(pyLoadLocal(v_text, "text"), "endswith"), []any{"|"}, nil), func() any {
-				return (!pyTruthy(pyCall(pyAttr(pyLoadLocal(v_text, "text"), "endswith"), []any{"\\|"}, nil)))
+				return pyAnd((!pyTruthy(pyCall(pyAttr(pyLoadLocal(v_text, "text"), "endswith"), []any{"\\|"}, nil))), func() any {
+					return pyAnd(pyLoadLocal(v_cells, "cells"), func() any { return (!pyTruthy(pySubscript(pyLoadLocal(v_cells, "cells"), pyUnary("-", pyInt(1))))) })
+				})
 			})) {
-				if pyTruthy(pyAnd(pyLoadLocal(v_cells, "cells"), func() any { return (!pyTruthy(pySubscript(pyLoadLocal(v_cells, "cells"), pyUnary("-", pyInt(1))))) })) {
-					_ = pyCall(pyAttr(pyLoadLocal(v_cells, "cells"), "pop"), nil, nil)
-				}
+				_ = pyCall(pyAttr(pyLoadLocal(v_cells, "cells"), "pop"), nil, nil)
 			}
 			panic(pyReturnSignal{value: pyLoadLocal(v_cells, "cells")})
 		})
@@ -3968,13 +3966,15 @@ func aslInit__evaluator_data_format() {
 						pyCurrentExc = append(pyCurrentExc, t413_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						v_error = t413_exc
+						defer func() {
+							v_error = pyUnbound
+						}()
 						v_detail = pyCall(pyBuiltin("str"), []any{pyLoadLocal(v_error, "error")}, nil)
 						v_match = pyCall(pyAttr(pyLoadGlobal(asl__evaluator_data_format_re, "re"), "search"), []any{"\\(at line (\\d+), column (\\d+)\\)", pyLoadLocal(v_detail, "detail")}, nil)
 						v_place = pyCond(pyTruthy(pyLoadLocal(v_match, "match")), func() any {
 							return pyFStr("（TOML の ", pyFStrValue(pyCall(pyAttr(pyLoadLocal(v_match, "match"), "group"), []any{pyInt(1)}, nil), 0, ""), " 行目 ", pyFStrValue(pyCall(pyAttr(pyLoadLocal(v_match, "match"), "group"), []any{pyInt(2)}, nil), 0, ""), " 列目付近）")
 						}, func() any { return "" })
 						pyRaise(pyCall(pyLoadGlobal(asl__evaluator_data_format_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": TOML として読めません", pyFStrValue(pyLoadLocal(v_place, "place"), 0, ""))}, nil))
-						v_error = pyUnbound
 						return
 					}
 					if pyExcMatches(t413_exc, pyBuiltin("RecursionError")) {

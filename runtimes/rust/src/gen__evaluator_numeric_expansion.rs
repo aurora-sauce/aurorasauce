@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/_evaluator_numeric_expansion.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init__evaluator_numeric_expansion() {
@@ -310,11 +310,7 @@ if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("is_heptagonal_number"), v_
 }
 if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("percent_to_per_mille"), v_str("per_mille_to_percent")]), &cell_load(&v_name, "name")))) {
     cell_store(&v_value, py_call_method_no_kw(&cell_load(&v_self, "self"), "_finite_number", &[py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("percent_to_per_mille")))) {
-        cell_store(&v_result, py_bin_op("*", &cell_load(&v_value, "value"), &v_int(10)));
-    } else {
-        cell_store(&v_result, py_bin_op("/", &cell_load(&v_value, "value"), &v_int(10)));
-    }
+    cell_store(&v_result, py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("percent_to_per_mille")))), { let v_value = v_value.clone(); move || py_bin_op("*", &cell_load(&v_value, "value"), &v_int(10)) }, { let v_value = v_value.clone(); move || py_bin_op("/", &cell_load(&v_value, "value"), &v_int(10)) }));
     if py_truthy(&v_bool(!py_truthy(&py_call_method_no_kw(&py_load_global(&g_get("_evaluator_numeric_expansion.math"), "math"), "isfinite", &[cell_load(&v_result, "result")])))) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_numeric_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": 計算結果が大きすぎます"]))]));
     }
@@ -638,11 +634,7 @@ if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("ratio_to_basis_points"), v
         cell_store(&v_divisor, py_call_method_no_kw(&py_load_global(&g_get("_evaluator_numeric_expansion.math"), "math"), "gcd", &[cell_load(&v_numerator, "numerator"), cell_load(&v_denominator, "denominator")]));
         return v_list(vec![py_bin_op("//", &cell_load(&v_numerator, "numerator"), &cell_load(&v_divisor, "divisor")), py_bin_op("//", &cell_load(&v_denominator, "denominator"), &cell_load(&v_divisor, "divisor"))]);
     }
-    if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("ratio_to_basis_points")))) {
-        cell_store(&v_result, py_bin_op("*", &cell_load(&v_value, "value"), &v_int(10000)));
-    } else {
-        cell_store(&v_result, py_bin_op("/", &cell_load(&v_value, "value"), &v_int(10000)));
-    }
+    cell_store(&v_result, py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("ratio_to_basis_points")))), { let v_value = v_value.clone(); move || py_bin_op("*", &cell_load(&v_value, "value"), &v_int(10000)) }, { let v_value = v_value.clone(); move || py_bin_op("/", &cell_load(&v_value, "value"), &v_int(10000)) }));
     if py_truthy(&v_bool(!py_truthy(&py_call_method_no_kw(&py_load_global(&g_get("_evaluator_numeric_expansion.math"), "math"), "isfinite", &[cell_load(&v_result, "result")])))) {
         py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_numeric_expansion.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": 計算結果が大きすぎます"]))]));
     }
@@ -846,10 +838,7 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_practical_num
         }
         cell_store(&v_divisor, py_aug_assign("+", &cell_load(&v_divisor, "divisor"), &py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_divisor, "divisor"), &v_int(2)))), move || v_int(1), move || v_int(2))));
     }
-    if py_truthy(&py_and(&v_bool(py_compare_op(">", &cell_load(&v_rest, "rest"), &v_int(1))), { let v_rest = v_rest.clone(); let v_divisor_sum = v_divisor_sum.clone(); move || v_bool(py_compare_op(">", &cell_load(&v_rest, "rest"), &py_bin_op("+", &cell_load(&v_divisor_sum, "divisor_sum"), &v_int(1)))) })) {
-        return v_bool(false);
-    }
-    return v_bool(true);
+    return v_bool(!py_truthy(&py_and(&v_bool(py_compare_op(">", &cell_load(&v_rest, "rest"), &v_int(1))), { let v_rest = v_rest.clone(); let v_divisor_sum = v_divisor_sum.clone(); move || v_bool(py_compare_op(">", &cell_load(&v_rest, "rest"), &py_bin_op("+", &cell_load(&v_divisor_sum, "divisor_sum"), &v_int(1)))) })));
 }
 cell_store(&v_limits, py_dict_literal(vec![(Some(v_str("hendecagonal_number")), v_int(1000000)), (Some(v_str("dodecagonal_number")), v_int(1000000)), (Some(v_str("pentagonal_pyramidal_number")), v_int(1000000)), (Some(v_str("jacobsthal_lucas_number")), v_int(10000)), (Some(v_str("pell_lucas_number")), v_int(10000))]));
 cell_store(&v_limit, py_subscript(&cell_load(&v_limits, "limits"), &cell_load(&v_name, "name")));
@@ -1231,7 +1220,7 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_happy_number"
     }
     cell_store(&v_seen, py_call_no_kw(&py_builtin("set"), &[]));
     cell_store(&v_current, cell_load(&v_value, "value"));
-    while py_truthy(&py_and(&v_bool((!py_eq(&cell_load(&v_current, "current"), &v_int(1)))), { let v_current = v_current.clone(); let v_seen = v_seen.clone(); move || v_bool((!py_contains(&cell_load(&v_seen, "seen"), &cell_load(&v_current, "current")))) })) {
+    while py_truthy(&py_and(&v_bool(!py_eq(&cell_load(&v_current, "current"), &v_int(1))), { let v_current = v_current.clone(); let v_seen = v_seen.clone(); move || v_bool(!py_contains(&cell_load(&v_seen, "seen"), &cell_load(&v_current, "current"))) })) {
         let _ = py_call_method_no_kw(&cell_load(&v_seen, "seen"), "add", &[cell_load(&v_current, "current")]);
         cell_store(&v_current, py_call_no_kw(&py_builtin("sum"), &[{ let v_current = v_current.clone(); {
     let v_digit = cell(v_unbound());
@@ -1583,7 +1572,7 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_powerful_numb
     while py_truthy(&v_bool(py_compare_op("<=", &py_bin_op("*", &cell_load(&v_divisor, "divisor"), &cell_load(&v_divisor, "divisor")), &cell_load(&v_rest, "rest")))) {
         if py_truthy(&v_bool(py_eq(&py_bin_op("%", &cell_load(&v_rest, "rest"), &cell_load(&v_divisor, "divisor")), &v_int(0)))) {
             cell_store(&v_rest, py_aug_assign("//", &cell_load(&v_rest, "rest"), &cell_load(&v_divisor, "divisor")));
-            if py_truthy(&v_bool((!py_eq(&py_bin_op("%", &cell_load(&v_rest, "rest"), &cell_load(&v_divisor, "divisor")), &v_int(0))))) {
+            if py_truthy(&v_bool(!py_eq(&py_bin_op("%", &cell_load(&v_rest, "rest"), &cell_load(&v_divisor, "divisor")), &v_int(0)))) {
                 return v_bool(false);
             }
             while py_truthy(&v_bool(py_eq(&py_bin_op("%", &cell_load(&v_rest, "rest"), &cell_load(&v_divisor, "divisor")), &v_int(0)))) {
@@ -1796,7 +1785,7 @@ cell_store(&v_divisor, v_int(1));
 while py_truthy(&v_bool(py_compare_op("<=", &py_bin_op("*", &cell_load(&v_divisor, "divisor"), &cell_load(&v_divisor, "divisor")), &cell_load(&v_target, "target")))) {
     if py_truthy(&v_bool(py_eq(&py_bin_op("%", &cell_load(&v_target, "target"), &cell_load(&v_divisor, "divisor")), &v_int(0)))) {
         cell_store(&v_total, py_aug_assign("+", &cell_load(&v_total, "total"), &cell_load(&v_divisor, "divisor")));
-        if py_truthy(&v_bool((!py_eq(&py_bin_op("*", &cell_load(&v_divisor, "divisor"), &cell_load(&v_divisor, "divisor")), &cell_load(&v_target, "target"))))) {
+        if py_truthy(&v_bool(!py_eq(&py_bin_op("*", &cell_load(&v_divisor, "divisor"), &cell_load(&v_divisor, "divisor")), &cell_load(&v_target, "target")))) {
             cell_store(&v_total, py_aug_assign("+", &cell_load(&v_total, "total"), &py_bin_op("//", &cell_load(&v_target, "target"), &cell_load(&v_divisor, "divisor"))));
         }
     }

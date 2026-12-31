@@ -6,6 +6,7 @@ CI がロックどおりにインストールする前に実行し、pyproject.t
 標準ライブラリだけで動くため、依存インストール前でも実行できる。
 """
 
+import contextlib
 import re
 import sys
 import tomllib
@@ -58,9 +59,9 @@ def _version_key(version: str) -> tuple:
         release = release[:-1]
     pre_label, pre_num, post_num, dev_num = match.groups()[1:]
     if pre_label is None and post_num is None and dev_num is not None:
-        pre_key: tuple = (-1, 0)  # 1.0.dev1 は 1.0a1 より前
+        pre_key: tuple = (-1, 0)  # 💡 1.0.dev1 は 1.0a1 より前
     elif pre_label is None:
-        pre_key = (3, 0)  # 通常版は pre 版より後
+        pre_key = (3, 0)  # 💡 通常版は pre 版より後
     else:
         pre_key = (_PRE_ORDER[pre_label], int(pre_num or 0))
     post_key = -1 if post_num is None else int(post_num or 0)
@@ -116,9 +117,9 @@ def satisfies(version: str, specifiers: str) -> bool:
             return False
         if operator == "<" and not locked < target:
             return False
-        if operator == "==" and not locked == target:
+        if operator == "==" and locked != target:
             return False
-        if operator == "!=" and not locked != target:
+        if operator == "!=" and locked == target:
             return False
         if operator == "~=":
             # 📌 ~=2 は >=2 かつ ==2.*、~=2.2 は >=2.2 かつ ==2.*
@@ -197,10 +198,8 @@ def check(pyproject_text: bytes, lock_text: str) -> list[str]:
 # ⚙️ Windowsコンソールでも絵文字や日本語で落ちないよう標準入出力をUTF-8へ統一
 def _configure_streams() -> None:
     for stream in (sys.stdin, sys.stdout, sys.stderr):
-        try:
+        with contextlib.suppress(AttributeError, ValueError, OSError):
             stream.reconfigure(encoding="utf-8", errors="replace")
-        except (AttributeError, ValueError, OSError):
-            pass
 
 
 # 📌 入口

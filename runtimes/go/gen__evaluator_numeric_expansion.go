@@ -445,11 +445,7 @@ func aslInit__evaluator_numeric_expansion() {
 			}
 			if pyTruthy(pyContains(&pyTuple{items: []any{"percent_to_per_mille", "per_mille_to_percent"}}, v_name)) {
 				v_value = pyCall(pyAttr(v_self, "_finite_number"), []any{pySubscript(v_values, pyInt(0)), v_line, v_name}, nil)
-				if pyTruthy(pyEq(v_name, "percent_to_per_mille")) {
-					v_result = pyBinOp("*", pyLoadLocal(v_value, "value"), pyInt(10))
-				} else {
-					v_result = pyBinOp("/", pyLoadLocal(v_value, "value"), pyInt(10))
-				}
+				v_result = pyCond(pyTruthy(pyEq(v_name, "percent_to_per_mille")), func() any { return pyBinOp("*", pyLoadLocal(v_value, "value"), pyInt(10)) }, func() any { return pyBinOp("/", pyLoadLocal(v_value, "value"), pyInt(10)) })
 				if pyTruthy((!pyTruthy(pyCall(pyAttr(pyLoadGlobal(asl__evaluator_numeric_expansion_math, "math"), "isfinite"), []any{pyLoadLocal(v_result, "result")}, nil)))) {
 					pyRaise(pyCall(pyLoadGlobal(asl__evaluator_numeric_expansion_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": 計算結果が大きすぎます")}, nil))
 				}
@@ -861,11 +857,7 @@ func aslInit__evaluator_numeric_expansion() {
 					v_divisor = pyCall(pyAttr(pyLoadGlobal(asl__evaluator_numeric_expansion_math, "math"), "gcd"), []any{pyLoadLocal(v_numerator, "numerator"), pyLoadLocal(v_denominator, "denominator")}, nil)
 					panic(pyReturnSignal{value: &pyList{items: []any{pyBinOp("//", pyLoadLocal(v_numerator, "numerator"), pyLoadLocal(v_divisor, "divisor")), pyBinOp("//", pyLoadLocal(v_denominator, "denominator"), pyLoadLocal(v_divisor, "divisor"))}}})
 				}
-				if pyTruthy(pyEq(v_name, "ratio_to_basis_points")) {
-					v_result = pyBinOp("*", pyLoadLocal(v_value, "value"), pyInt(10000))
-				} else {
-					v_result = pyBinOp("/", pyLoadLocal(v_value, "value"), pyInt(10000))
-				}
+				v_result = pyCond(pyTruthy(pyEq(v_name, "ratio_to_basis_points")), func() any { return pyBinOp("*", pyLoadLocal(v_value, "value"), pyInt(10000)) }, func() any { return pyBinOp("/", pyLoadLocal(v_value, "value"), pyInt(10000)) })
 				if pyTruthy((!pyTruthy(pyCall(pyAttr(pyLoadGlobal(asl__evaluator_numeric_expansion_math, "math"), "isfinite"), []any{pyLoadLocal(v_result, "result")}, nil)))) {
 					pyRaise(pyCall(pyLoadGlobal(asl__evaluator_numeric_expansion_AslRuntimeError, "AslRuntimeError"), []any{pyFStr("line ", pyFStrValue(v_line, 0, ""), ": 計算結果が大きすぎます")}, nil))
 				}
@@ -1138,12 +1130,9 @@ func aslInit__evaluator_numeric_expansion() {
 						break
 					}
 				}
-				if pyTruthy(pyAnd(pyCompareOp(">", pyLoadLocal(v_rest, "rest"), pyInt(1)), func() any {
+				panic(pyReturnSignal{value: (!pyTruthy(pyAnd(pyCompareOp(">", pyLoadLocal(v_rest, "rest"), pyInt(1)), func() any {
 					return pyCompareOp(">", pyLoadLocal(v_rest, "rest"), pyBinOp("+", pyLoadLocal(v_divisor_sum, "divisor_sum"), pyInt(1)))
-				})) {
-					panic(pyReturnSignal{value: false})
-				}
-				panic(pyReturnSignal{value: true})
+				})))})
 			}
 			v_limits = pyDictLiteral("hendecagonal_number", pyInt(1000000), "dodecagonal_number", pyInt(1000000), "pentagonal_pyramidal_number", pyInt(1000000), "jacobsthal_lucas_number", pyInt(10000), "pell_lucas_number", pyInt(10000))
 			v_limit = pySubscript(pyLoadLocal(v_limits, "limits"), v_name)

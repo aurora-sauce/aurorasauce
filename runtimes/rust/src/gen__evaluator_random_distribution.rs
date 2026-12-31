@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/_evaluator_random_distribution.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init__evaluator_random_distribution() {

@@ -449,7 +449,6 @@ func aslInit__evaluator_date() {
 							pyCurrentExc = append(pyCurrentExc, t23_exc)
 							defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 							panic(pyReturnSignal{value: false})
-							return
 						}
 						panic(t23_exc)
 					}()
@@ -2990,7 +2989,6 @@ func aslInit__evaluator_date() {
 						pyCurrentExc = append(pyCurrentExc, t281_exc)
 						defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
 						panic(pyReturnSignal{value: nil})
-						return
 					}
 					panic(t281_exc)
 				}()

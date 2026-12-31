@@ -23,8 +23,8 @@ func (ns *pyNamespace) set(name string, value any) {
 type pyArgAction struct {
 	dest          string
 	help          string
-	nargs         string // "" / "+" / "*" / "?" / "..."（REMAINDER）
-	action        string // store / store_true / version / help
+	nargs         string // 💡 "" / "+" / "*" / "?" / "..."（REMAINDER）
+	action        string // 💡 store / store_true / version / help
 	version       string
 	optionStrings []string
 	choices       []string
@@ -32,7 +32,7 @@ type pyArgAction struct {
 	isSubparsers  bool
 	subParsers    map[string]*pyArgParser
 	subOrder      []string
-	mutexGroup    int // -1: なし
+	mutexGroup    int // 💡 -1: なし
 }
 
 type pyArgParser struct {
@@ -40,7 +40,7 @@ type pyArgParser struct {
 	description string
 	helpText    string // 💡 親の一覧表示用（descriptionとは別）
 	epilog      string
-	actions     []*pyArgAction // 定義順（-h含む）
+	actions     []*pyArgAction // 💡 定義順（-h含む）
 	mutexCount  int
 }
 
@@ -532,7 +532,7 @@ func (p *pyArgParser) parseInto(argv []string,
 						explicit))
 				}
 				ns.set(action.dest, action.action == "store_true")
-			default: // store
+			default: // 💡 store
 				var value string
 				if hasExplicit {
 					value = explicit

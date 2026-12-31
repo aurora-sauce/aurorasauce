@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/_evaluator_numeric.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init__evaluator_numeric() {
@@ -196,7 +196,7 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("divide_trunc")))
     }
     if py_truthy(&py_and(&py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_left, "left"), py_builtin("int")]), { let v_right = v_right.clone(); move || py_call_no_kw(&py_builtin("isinstance"), &[cell_load(&v_right, "right"), py_builtin("int")]) })) {
         cell_store(&v_quotient, py_bin_op("//", &py_call_no_kw(&py_builtin("abs"), &[cell_load(&v_left, "left")]), &py_call_no_kw(&py_builtin("abs"), &[cell_load(&v_right, "right")])));
-        return py_cond(py_truthy(&v_bool((!py_eq(&v_bool(py_compare_op("<", &cell_load(&v_left, "left"), &v_int(0))), &v_bool(py_compare_op("<", &cell_load(&v_right, "right"), &v_int(0))))))), { let v_quotient = v_quotient.clone(); move || py_unary("-", &cell_load(&v_quotient, "quotient")) }, { let v_quotient = v_quotient.clone(); move || cell_load(&v_quotient, "quotient") });
+        return py_cond(py_truthy(&v_bool(!py_eq(&v_bool(py_compare_op("<", &cell_load(&v_left, "left"), &v_int(0))), &v_bool(py_compare_op("<", &cell_load(&v_right, "right"), &v_int(0)))))), { let v_quotient = v_quotient.clone(); move || py_unary("-", &cell_load(&v_quotient, "quotient")) }, { let v_quotient = v_quotient.clone(); move || cell_load(&v_quotient, "quotient") });
     }
     let t16_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe({ let v_quotient = v_quotient.clone(); let v_left = v_left.clone(); let v_right = v_right.clone(); move || {
     cell_store(&v_quotient, py_bin_op("/", &py_call_no_kw(&py_builtin("float"), &[cell_load(&v_left, "left")]), &py_call_no_kw(&py_builtin("float"), &[cell_load(&v_right, "right")])));
@@ -340,7 +340,7 @@ if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("gcd"), v_str("lcm")]), &ce
 }
 if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("is_even"), v_str("is_odd")]), &cell_load(&v_name, "name")))) {
     cell_store(&v_value, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("値")]));
-    return py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_even")))), { let v_value = v_value.clone(); move || v_bool(py_eq(&py_bin_op("%", &cell_load(&v_value, "value"), &v_int(2)), &v_int(0))) }, { let v_value = v_value.clone(); move || v_bool((!py_eq(&py_bin_op("%", &cell_load(&v_value, "value"), &v_int(2)), &v_int(0)))) });
+    return py_cond(py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("is_even")))), { let v_value = v_value.clone(); move || v_bool(py_eq(&py_bin_op("%", &cell_load(&v_value, "value"), &v_int(2)), &v_int(0))) }, { let v_value = v_value.clone(); move || v_bool(!py_eq(&py_bin_op("%", &cell_load(&v_value, "value"), &v_int(2)), &v_int(0))) });
 }
 cell_store(&v_value, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_number", &[py_subscript(&cell_load(&v_values, "values"), &v_int(0)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
 cell_store(&v_digits, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_integer", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name"), v_str("桁数")]));
@@ -516,7 +516,7 @@ if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("divisors")))) {
     while py_truthy(&v_bool(py_compare_op("<=", &py_bin_op("*", &cell_load(&v_divisor, "divisor"), &cell_load(&v_divisor, "divisor")), &cell_load(&v_target, "target")))) {
         if py_truthy(&v_bool(py_eq(&py_bin_op("%", &cell_load(&v_target, "target"), &cell_load(&v_divisor, "divisor")), &v_int(0)))) {
             let _ = py_call_method_no_kw(&cell_load(&v_small, "small"), "append", &[cell_load(&v_divisor, "divisor")]);
-            if py_truthy(&v_bool((!py_eq(&py_bin_op("*", &cell_load(&v_divisor, "divisor"), &cell_load(&v_divisor, "divisor")), &cell_load(&v_target, "target"))))) {
+            if py_truthy(&v_bool(!py_eq(&py_bin_op("*", &cell_load(&v_divisor, "divisor"), &cell_load(&v_divisor, "divisor")), &cell_load(&v_target, "target")))) {
                 let _ = py_call_method_no_kw(&cell_load(&v_large, "large"), "append", &[py_bin_op("//", &cell_load(&v_target, "target"), &cell_load(&v_divisor, "divisor"))]);
             }
         }
@@ -772,7 +772,7 @@ cell_store(&v_candidate, py_bin_op("-", &cell_load(&v_value, "value"), &v_int(1)
 while py_truthy(&py_and(&v_bool(py_compare_op(">=", &cell_load(&v_candidate, "candidate"), &v_int(2))), { let v_self = v_self.clone(); let v_candidate = v_candidate.clone(); move || v_bool(!py_truthy(&py_call_method_no_kw(&cell_load(&v_self, "self"), "_is_prime", &[cell_load(&v_candidate, "candidate")]))) })) {
     cell_store(&v_candidate, py_aug_assign("-", &cell_load(&v_candidate, "candidate"), &v_int(1)));
 }
-return py_cond(py_truthy(&v_bool(py_compare_op(">=", &cell_load(&v_candidate, "candidate"), &v_int(2)))), { let v_candidate = v_candidate.clone(); move || cell_load(&v_candidate, "candidate") }, move || v_none());
+return py_cond(py_truthy(&v_bool(py_compare_op(">=", &cell_load(&v_candidate, "candidate"), &v_int(2)))), { let v_candidate = v_candidate.clone(); move || cell_load(&v_candidate, "candidate") }, v_none);
 })), ("_integer_percent3_builtin", py_method("instance", move |self_value: Value, args: &[Value], kwargs: &Kwargs| -> Value {
 let t75_bound = py_bind("_integer_percent3_builtin", &["name", "values", "line"], vec![], &[], vec![], args, kwargs);
 let v_name = cell(t75_bound[0].clone());

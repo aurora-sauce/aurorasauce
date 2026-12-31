@@ -2,8 +2,8 @@
 // 💡 Go版はRE2へ変換し末尾先読みのみ後段確認だったが、Rust版は
 // 先読み・後読み・後方参照も含めて直接解釈する。\d \w \s はUnicode意味。
 use crate::*;
-use std::rc::Rc;
 use std::collections::HashMap;
+use std::rc::Rc;
 
 pub const PY_RE_TEMPLATE: i64 = 1;
 pub const PY_RE_IGNORE_CASE: i64 = 2;
@@ -28,7 +28,12 @@ pub enum ReNode {
     // 💡 文字、大文字小文字を区別しないか、ASCII範囲だけか
     Char(char, bool, bool),
     AnyChar(bool),
-    Class { neg: bool, items: Vec<ReClassItem>, ignore_case: bool, ascii: bool },
+    Class {
+        neg: bool,
+        items: Vec<ReClassItem>,
+        ignore_case: bool,
+        ascii: bool,
+    },
     StartText,
     EndText,
     StartLine(bool),
@@ -37,7 +42,13 @@ pub enum ReNode {
     Group(Option<usize>, Box<ReNode>),
     Concat(Vec<ReNode>),
     Alt(Vec<ReNode>),
-    Repeat { node: Box<ReNode>, min: usize, max: Option<usize>, greedy: bool, possessive: bool },
+    Repeat {
+        node: Box<ReNode>,
+        min: usize,
+        max: Option<usize>,
+        greedy: bool,
+        possessive: bool,
+    },
     Lookahead(Box<ReNode>, bool),
     Lookbehind(Box<ReNode>, bool),
     // 💡 原子的グループ（(?>...)、中へ戻って試し直さない）
@@ -67,7 +78,7 @@ pub struct MatchData {
 }
 thread_local! {
     // 💡 現在組み立て中/展開中のパターン（re.error.pattern用）
-    static RE_CURRENT_PATTERN: std::cell::RefCell<Option<String>> = std::cell::RefCell::new(None);
+    static RE_CURRENT_PATTERN: std::cell::RefCell<Option<String>> = const { std::cell::RefCell::new(None) };
 }
 pub fn py_re_error_class() -> Rc<ClassData> {
     // 💡 re.error（PatternError）はException派生。登録側と同じ
@@ -87,14 +98,20 @@ pub fn py_re_error_pos(msg: &str, pos: Option<usize>) -> ! {
     if let Value::Obj(obj) = &value {
         let mut data = obj.borrow_mut();
         data.fields.insert("msg".to_string(), v_str_owned(msg));
-        data.fields.insert("pos".to_string(), match pos {
-            Some(pos) => v_int(pos as i64),
-            None => Value::None,
-        });
-        data.fields.insert("pattern".to_string(), match &pattern {
-            Some(pattern) => v_str_owned(pattern),
-            None => Value::None,
-        });
+        data.fields.insert(
+            "pos".to_string(),
+            match pos {
+                Some(pos) => v_int(pos as i64),
+                None => Value::None,
+            },
+        );
+        data.fields.insert(
+            "pattern".to_string(),
+            match &pattern {
+                Some(pattern) => v_str_owned(pattern),
+                None => Value::None,
+            },
+        );
     }
     py_raise_value(value)
 }
@@ -115,11 +132,17 @@ struct ReParser {
     open_groups: Vec<usize>,
 }
 impl ReParser {
-    fn peek(&self) -> Option<char> { self.chars.get(self.pos).copied() }
-    fn peek2(&self) -> Option<char> { self.chars.get(self.pos + 1).copied() }
+    fn peek(&self) -> Option<char> {
+        self.chars.get(self.pos).copied()
+    }
+    fn peek2(&self) -> Option<char> {
+        self.chars.get(self.pos + 1).copied()
+    }
     fn bump(&mut self) -> Option<char> {
         let c = self.peek();
-        if c.is_some() { self.pos += 1; }
+        if c.is_some() {
+            self.pos += 1;
+        }
         c
     }
     fn parse_alt(&mut self, flags: ReFlags) -> ReNode {
@@ -128,20 +151,28 @@ impl ReParser {
             self.pos += 1;
             alts.push(self.parse_concat(flags));
         }
-        if alts.len() == 1 { alts.pop().unwrap() } else { ReNode::Alt(alts) }
+        if alts.len() == 1 {
+            alts.pop().unwrap()
+        } else {
+            ReNode::Alt(alts)
+        }
     }
     // 💡 verbose時の空白と#コメントを読み飛ばす
     fn skip_verbose(&mut self, flags: ReFlags) {
-        if !flags.verbose { return; }
+        if !flags.verbose {
+            return;
+        }
         loop {
             match self.peek() {
                 Some('#') => {
                     while let Some(c) = self.peek() {
                         self.pos += 1;
-                        if c == '\n' { break; }
+                        if c == '\n' {
+                            break;
+                        }
                     }
                 }
-                Some(c) if matches!(c, ' ' | '\t' | '\n' | '\r' | '\u{000b}' | '\u{000c}') => {
+                Some(' ' | '\t' | '\n' | '\r' | '\u{000b}' | '\u{000c}') => {
                     self.pos += 1;
                 }
                 _ => break,
@@ -180,7 +211,9 @@ impl ReParser {
         let mut saw_dash = false;
         while j < self.chars.len() && "aiLmsux-".contains(self.chars[j]) {
             saw = true;
-            if self.chars[j] == '-' { saw_dash = true; }
+            if self.chars[j] == '-' {
+                saw_dash = true;
+            }
             j += 1;
         }
         if saw && self.chars.get(j) == Some(&')') {
@@ -211,21 +244,29 @@ impl ReParser {
             }
             max_s = Some(s);
         }
-        if self.chars.get(j) != Some(&'}') || (min_s.is_empty() && max_s.as_deref().unwrap_or("").is_empty()) {
+        if self.chars.get(j) != Some(&'}')
+            || (min_s.is_empty() && max_s.as_deref().unwrap_or("").is_empty())
+        {
             return None;
         }
         let parse_bound = |text: &str| -> usize {
             // 💡 CPythonは4294967295以上でOverflowError
             let mut value: u64 = 0;
             for c in text.chars() {
-                value = value.saturating_mul(10).saturating_add(c as u64 - '0' as u64);
+                value = value
+                    .saturating_mul(10)
+                    .saturating_add(c as u64 - '0' as u64);
                 if value >= 4294967295 {
                     py_raise("OverflowError", "the repetition number is too large");
                 }
             }
             value as usize
         };
-        let min = if min_s.is_empty() { 0 } else { parse_bound(&min_s) };
+        let min = if min_s.is_empty() {
+            0
+        } else {
+            parse_bound(&min_s)
+        };
         let max = match &max_s {
             None => Some(min),
             Some(s) if s.is_empty() => None,
@@ -241,18 +282,25 @@ impl ReParser {
     fn parse_quantifier(&mut self, atom: ReNode, repeatable: bool, flags: ReFlags) -> ReNode {
         let quantifier_pos = self.pos;
         let (min, max) = match self.peek() {
-            Some('*') => { self.pos += 1; (0, None) }
-            Some('+') => { self.pos += 1; (1, None) }
-            Some('?') => { self.pos += 1; (0, Some(1)) }
-            Some('{') => {
-                match self.try_parse_brace_repeat() {
-                    Some((min, max, next)) => {
-                        self.pos = next;
-                        (min, max)
-                    }
-                    None => return atom,
-                }
+            Some('*') => {
+                self.pos += 1;
+                (0, None)
             }
+            Some('+') => {
+                self.pos += 1;
+                (1, None)
+            }
+            Some('?') => {
+                self.pos += 1;
+                (0, Some(1))
+            }
+            Some('{') => match self.try_parse_brace_repeat() {
+                Some((min, max, next)) => {
+                    self.pos = next;
+                    (min, max)
+                }
+                None => return atom,
+            },
             _ => return atom,
         };
         if !repeatable {
@@ -261,8 +309,14 @@ impl ReParser {
         let mut greedy = true;
         let mut possessive = false;
         match self.peek() {
-            Some('?') => { greedy = false; self.pos += 1; }
-            Some('+') => { possessive = true; self.pos += 1; }
+            Some('?') => {
+                greedy = false;
+                self.pos += 1;
+            }
+            Some('+') => {
+                possessive = true;
+                self.pos += 1;
+            }
             _ => {}
         }
         // 💡 繰り返しの直後の繰り返し指定はmultiple repeat
@@ -271,14 +325,18 @@ impl ReParser {
             Some('*' | '+' | '?') => {
                 py_re_error("multiple repeat", self.pos);
             }
-            Some('{') => {
-                if self.try_parse_brace_repeat().is_some() {
-                    py_re_error("multiple repeat", self.pos);
-                }
+            Some('{') if self.try_parse_brace_repeat().is_some() => {
+                py_re_error("multiple repeat", self.pos);
             }
             _ => {}
         }
-        ReNode::Repeat { node: Box::new(atom), min, max, greedy, possessive }
+        ReNode::Repeat {
+            node: Box::new(atom),
+            min,
+            max,
+            greedy,
+            possessive,
+        }
     }
     // 💡 原子と、それに繰り返し指定を付けられるかどうかを返す
     fn parse_atom(&mut self, flags: ReFlags) -> (ReNode, bool) {
@@ -299,9 +357,7 @@ impl ReParser {
                 );
                 (node, repeatable)
             }
-            Some('*' | '+' | '?') => {
-                py_re_error("nothing to repeat", start)
-            }
+            Some('*' | '+' | '?') => py_re_error("nothing to repeat", start),
             Some('{') => {
                 // 💡 繰り返し指定の形をした{...}が単独で来たらエラー
                 self.pos = start;
@@ -321,7 +377,8 @@ impl ReParser {
         }
         let mut chars = name.chars();
         let first = chars.next().unwrap();
-        let valid = (first == '_' || py_in_ranges(crate::unicode_data::PY_IDENTIFIER_START_RANGES, first))
+        let valid = (first == '_'
+            || py_in_ranges(crate::unicode_data::PY_IDENTIFIER_START_RANGES, first))
             && chars.all(|c| py_in_ranges(crate::unicode_data::PY_IDENTIFIER_CONTINUE_RANGES, c));
         if !valid {
             py_re_error(&format!("bad character in group name '{}'", name), name_pos);
@@ -377,20 +434,27 @@ impl ReParser {
                         Some('<') => {
                             self.pos += 1;
                             let name_pos = self.pos;
-                            let name = self.read_until('>', "missing >, unterminated name", name_pos);
+                            let name =
+                                self.read_until('>', "missing >, unterminated name", name_pos);
                             self.check_group_name(&name, name_pos);
-                            return (self.capture_group(Some((name, name_pos)), flags, open_pos), true);
+                            return (
+                                self.capture_group(Some((name, name_pos)), flags, open_pos),
+                                true,
+                            );
                         }
                         Some('=') => {
                             self.pos += 1;
                             let name_pos = self.pos;
-                            let name = self.read_until(')', "missing ), unterminated subpattern", open_pos);
+                            let name = self.read_until(
+                                ')',
+                                "missing ), unterminated subpattern",
+                                open_pos,
+                            );
                             let idx = match self.names.get(&name) {
                                 Some(&idx) => idx,
-                                None => py_re_error(
-                                    &format!("unknown group name '{}'", name),
-                                    name_pos,
-                                ),
+                                None => {
+                                    py_re_error(&format!("unknown group name '{}'", name), name_pos)
+                                }
                             };
                             if self.open_groups.contains(&idx) {
                                 py_re_error("cannot refer to an open group", open_pos);
@@ -423,7 +487,8 @@ impl ReParser {
                     self.pos += 1;
                     let cond_pos = self.pos;
                     let cond = self.read_until(')', "missing ), unterminated subpattern", open_pos);
-                    let idx: usize = if !cond.is_empty() && cond.chars().all(|c| c.is_ascii_digit()) {
+                    let idx: usize = if !cond.is_empty() && cond.chars().all(|c| c.is_ascii_digit())
+                    {
                         let idx: usize = cond.parse().unwrap_or(usize::MAX);
                         if idx == 0 {
                             py_re_error("bad group number", cond_pos);
@@ -436,10 +501,9 @@ impl ReParser {
                         self.check_group_name(&cond, cond_pos);
                         match self.names.get(&cond) {
                             Some(&idx) => idx,
-                            None => py_re_error(
-                                &format!("unknown group name '{}'", cond),
-                                cond_pos,
-                            ),
+                            None => {
+                                py_re_error(&format!("unknown group name '{}'", cond), cond_pos)
+                            }
                         }
                     };
                     let yes = self.parse_concat(flags);
@@ -485,7 +549,12 @@ impl ReParser {
         }
         (self.capture_group(None, flags, open_pos), true)
     }
-    fn capture_group(&mut self, name: Option<(String, usize)>, flags: ReFlags, open_pos: usize) -> ReNode {
+    fn capture_group(
+        &mut self,
+        name: Option<(String, usize)>,
+        flags: ReFlags,
+        open_pos: usize,
+    ) -> ReNode {
         self.groups += 1;
         let idx = self.groups;
         if let Some((name, name_pos)) = name {
@@ -516,7 +585,9 @@ impl ReParser {
     fn read_until(&mut self, end: char, error_msg: &str, error_pos: usize) -> String {
         let mut out = String::new();
         while let Some(c) = self.bump() {
-            if c == end { return out; }
+            if c == end {
+                return out;
+            }
             out.push(c);
         }
         py_re_error(error_msg, error_pos)
@@ -544,24 +615,17 @@ impl ReParser {
             // 💡 クラス内エスケープ（\d等）。範囲の端にはできない
             if self.peek() == Some('\\') {
                 if let Some((item, raw)) = self.try_class_escape() {
-                    if self.peek() == Some('-')
-                        && self.peek2().map(|c| c != ']').unwrap_or(false)
-                    {
+                    if self.peek() == Some('-') && self.peek2().map(|c| c != ']').unwrap_or(false) {
                         self.pos += 1;
                         let hi_raw = self.class_range_hi_raw(flags, open_pos);
-                        py_re_error(
-                            &format!("bad character range {}-{}", raw, hi_raw),
-                            lo_pos,
-                        );
+                        py_re_error(&format!("bad character range {}-{}", raw, hi_raw), lo_pos);
                     }
                     items.push(item);
                     continue;
                 }
             }
             let (lo, lo_raw) = self.parse_class_char(flags, open_pos);
-            if self.peek() == Some('-')
-                && self.peek2().map(|c| c != ']').unwrap_or(false)
-            {
+            if self.peek() == Some('-') && self.peek2().map(|c| c != ']').unwrap_or(false) {
                 self.pos += 1;
                 if self.peek() == Some('\\') {
                     if let Some((_, hi_raw)) = self.try_class_escape() {
@@ -583,7 +647,12 @@ impl ReParser {
                 items.push(ReClassItem::Range(lo, lo));
             }
         }
-        ReNode::Class { neg, items, ignore_case: flags.ignore_case, ascii: flags.ascii }
+        ReNode::Class {
+            neg,
+            items,
+            ignore_case: flags.ignore_case,
+            ascii: flags.ascii,
+        }
     }
     // 💡 範囲の右端の原文だけを取り出す（エラー文面用）
     fn class_range_hi_raw(&mut self, flags: ReFlags, open_pos: usize) -> String {
@@ -614,9 +683,7 @@ impl ReParser {
         let start = self.pos;
         match self.bump() {
             Some('\\') => match self.parse_escape_char(flags, true, start) {
-                EscapeResult::Char(c) => {
-                    (c, self.chars[start..self.pos].iter().collect())
-                }
+                EscapeResult::Char(c) => (c, self.chars[start..self.pos].iter().collect()),
                 EscapeResult::Node(_) => py_re_error("bad escape", start),
             },
             Some(c) => (c, c.to_string()),
@@ -678,14 +745,18 @@ impl ReParser {
                 py_re_error(&format!("undefined character name '{}'", name), start)
             }
             '0'..='9' => self.parse_digit_escape(c, flags, in_class, start),
-            c if c.is_ascii_alphanumeric() => {
-                py_re_error(&format!("bad escape \\{}", c), start)
-            }
+            c if c.is_ascii_alphanumeric() => py_re_error(&format!("bad escape \\{}", c), start),
             c => EscapeResult::Char(c),
         }
     }
     // 💡 数字エスケープ: 8進数か後方参照かはCPythonの規則で決める
-    fn parse_digit_escape(&mut self, first: char, flags: ReFlags, in_class: bool, start: usize) -> EscapeResult {
+    fn parse_digit_escape(
+        &mut self,
+        first: char,
+        flags: ReFlags,
+        in_class: bool,
+        start: usize,
+    ) -> EscapeResult {
         let is_oct = |c: Option<char>| c.map(|c| ('0'..='7').contains(&c)).unwrap_or(false);
         // 💡 クラス内は常に8進数（\8 \9はbad escape）
         // 💡 クラス外でも3桁そろった8進数と\0始まりは8進数
@@ -698,7 +769,9 @@ impl ReParser {
             while digits.len() < 3 && is_oct(self.peek()) {
                 digits.push(self.bump().unwrap());
             }
-            let value = digits.iter().fold(0u32, |acc, d| acc * 8 + (*d as u32 - '0' as u32));
+            let value = digits
+                .iter()
+                .fold(0u32, |acc, d| acc * 8 + (*d as u32 - '0' as u32));
             if value > 0o377 {
                 let text: String = digits.iter().collect();
                 py_re_error(
@@ -731,16 +804,12 @@ impl ReParser {
                     value = value * 16 + d;
                     digits.push(self.bump().unwrap());
                 }
-                None => py_re_error(
-                    &format!("incomplete escape \\{}{}", kind, digits),
-                    start,
-                ),
+                None => py_re_error(&format!("incomplete escape \\{}{}", kind, digits), start),
             }
         }
         // 💡 サロゲートはRustのcharで表せないためエラーにする（差異として残る）
-        char::from_u32(value).unwrap_or_else(|| {
-            py_re_error(&format!("bad escape \\{}{}", kind, digits), start)
-        })
+        char::from_u32(value)
+            .unwrap_or_else(|| py_re_error(&format!("bad escape \\{}{}", kind, digits), start))
     }
 }
 enum EscapeResult {
@@ -755,7 +824,10 @@ fn apply_flag_spec(mut flags: ReFlags, spec: &str, end_pos: usize) -> ReFlags {
     };
     if on.contains('L') || off.contains('L') {
         // 💡 (?L:a)はLの直後、(?L)は')'の位置がエラー位置になる
-        py_re_error("bad inline flags: cannot use 'L' flag with a str pattern", end_pos);
+        py_re_error(
+            "bad inline flags: cannot use 'L' flag with a str pattern",
+            end_pos,
+        );
     }
     for c in on.chars() {
         if off.contains(c) {
@@ -763,12 +835,19 @@ fn apply_flag_spec(mut flags: ReFlags, spec: &str, end_pos: usize) -> ReFlags {
         }
     }
     if on.chars().filter(|c| matches!(c, 'a' | 'u')).count() > 1
-        && on.contains('a') && on.contains('u')
+        && on.contains('a')
+        && on.contains('u')
     {
-        py_re_error("bad inline flags: flags 'a', 'u' and 'L' are incompatible", end_pos - 1);
+        py_re_error(
+            "bad inline flags: flags 'a', 'u' and 'L' are incompatible",
+            end_pos - 1,
+        );
     }
     if off.contains('a') || off.contains('u') {
-        py_re_error("bad inline flags: cannot turn off flags 'a', 'u' and 'L'", end_pos);
+        py_re_error(
+            "bad inline flags: cannot turn off flags 'a', 'u' and 'L'",
+            end_pos,
+        );
     }
     for c in on.chars() {
         match c {
@@ -817,10 +896,12 @@ pub fn py_re_compile(pattern: &str, flags: i64) -> Rc<PatternData> {
                         while pos < chars.len() {
                             let c = chars[pos];
                             pos += 1;
-                            if c == '\n' { break; }
+                            if c == '\n' {
+                                break;
+                            }
                         }
                     }
-                    Some(c) if matches!(c, ' ' | '\t' | '\n' | '\r' | '\u{000b}' | '\u{000c}') => {
+                    Some(' ' | '\t' | '\n' | '\r' | '\u{000b}' | '\u{000c}') => {
                         pos += 1;
                     }
                     _ => break,
@@ -832,7 +913,10 @@ pub fn py_re_compile(pattern: &str, flags: i64) -> Rc<PatternData> {
             pos += 2;
             loop {
                 match chars.get(pos) {
-                    Some(')') => { pos += 1; break; }
+                    Some(')') => {
+                        pos += 1;
+                        break;
+                    }
                     Some(_) => pos += 1,
                     None => py_re_error("missing ), unterminated comment", open_pos),
                 }
@@ -915,7 +999,11 @@ impl<'a> Matcher<'a> {
         items.iter().any(|item| match item {
             ReClassItem::Range(lo, hi) => *lo <= c && c <= *hi,
             ReClassItem::Digit(neg) => {
-                let m = if ascii { c.is_ascii_digit() } else { py_is_decimal_rune(c) };
+                let m = if ascii {
+                    c.is_ascii_digit()
+                } else {
+                    py_is_decimal_rune(c)
+                };
                 m != *neg
             }
             ReClassItem::Word(neg) => self.is_word(c, ascii) != *neg,
@@ -946,7 +1034,9 @@ impl<'a> Matcher<'a> {
         ] {
             if group.contains(&c) {
                 for g in group {
-                    if !variants.contains(&g) { variants.push(g); }
+                    if !variants.contains(&g) {
+                        variants.push(g);
+                    }
                 }
             }
         }
@@ -967,8 +1057,12 @@ impl<'a> Matcher<'a> {
         variants
     }
     fn char_eq(&self, a: char, b: char, ignore_case: bool, ascii: bool) -> bool {
-        if a == b { return true; }
-        if !ignore_case { return false; }
+        if a == b {
+            return true;
+        }
+        if !ignore_case {
+            return false;
+        }
         self.case_variants(a, ascii).contains(&b)
     }
     // 💡 1文字だけに一致する原子（繰り返しの高速経路用）
@@ -978,10 +1072,16 @@ impl<'a> Matcher<'a> {
                 Some(self.char_eq(c, *expected, *ignore_case, *ascii))
             }
             ReNode::AnyChar(dotall) => Some(*dotall || c != '\n'),
-            ReNode::Class { neg, items, ignore_case, ascii } => {
+            ReNode::Class {
+                neg,
+                items,
+                ignore_case,
+                ascii,
+            } => {
                 let mut matched = self.class_matches(items, c, *ascii);
                 if !matched && *ignore_case {
-                    matched = self.case_variants(c, *ascii)
+                    matched = self
+                        .case_variants(c, *ascii)
                         .iter()
                         .any(|&v| self.class_matches(items, v, *ascii));
                 }
@@ -1011,16 +1111,22 @@ impl<'a> Matcher<'a> {
                     && cont(caps, pos + 1)
             }
             ReNode::AnyChar(dotall) => {
-                pos < self.text.len()
-                    && (*dotall || self.text[pos] != '\n')
-                    && cont(caps, pos + 1)
+                pos < self.text.len() && (*dotall || self.text[pos] != '\n') && cont(caps, pos + 1)
             }
-            ReNode::Class { neg, items, ignore_case, ascii } => {
-                if pos >= self.text.len() { return false; }
+            ReNode::Class {
+                neg,
+                items,
+                ignore_case,
+                ascii,
+            } => {
+                if pos >= self.text.len() {
+                    return false;
+                }
                 let c = self.text[pos];
                 let mut matched = self.class_matches(items, c, *ascii);
                 if !matched && *ignore_case {
-                    matched = self.case_variants(c, *ascii)
+                    matched = self
+                        .case_variants(c, *ascii)
                         .iter()
                         .any(|&v| self.class_matches(items, v, *ascii));
                 }
@@ -1060,8 +1166,8 @@ impl<'a> Matcher<'a> {
                             false
                         }
                     });
-                    if !result {
-                        if idx < caps.len() { caps[idx] = saved; }
+                    if !result && idx < caps.len() {
+                        caps[idx] = saved;
                     }
                     result
                 }
@@ -1077,12 +1183,25 @@ impl<'a> Matcher<'a> {
                 }
                 false
             }
-            ReNode::Repeat { node, min, max, greedy, possessive } => {
+            ReNode::Repeat {
+                node,
+                min,
+                max,
+                greedy,
+                possessive,
+            } => {
                 // 💡 1文字原子の繰り返しは再帰せず数えて試す
                 // （長い文字列でもスタックを積まない）
                 if self.atom_matches(node, 'a').is_some() {
                     return self.run_repeat_atom(
-                        node, *min, *max, *greedy, *possessive, pos, caps, cont,
+                        node,
+                        *min,
+                        *max,
+                        *greedy,
+                        *possessive,
+                        pos,
+                        caps,
+                        cont,
                     );
                 }
                 if *possessive {
@@ -1160,19 +1279,24 @@ impl<'a> Matcher<'a> {
                     false
                 }
             }
-            ReNode::Backref(idx, ignore_case, ascii) => {
-                match caps.get(*idx).copied().flatten() {
-                    None => false,
-                    Some((start, end, _)) => {
-                        let len = end - start;
-                        if pos + len > self.text.len() { return false; }
-                        let matched = (0..len).all(|i| {
-                            self.char_eq(self.text[pos + i], self.text[start + i], *ignore_case, *ascii)
-                        });
-                        matched && cont(caps, pos + len)
+            ReNode::Backref(idx, ignore_case, ascii) => match caps.get(*idx).copied().flatten() {
+                None => false,
+                Some((start, end, _)) => {
+                    let len = end - start;
+                    if pos + len > self.text.len() {
+                        return false;
                     }
+                    let matched = (0..len).all(|i| {
+                        self.char_eq(
+                            self.text[pos + i],
+                            self.text[start + i],
+                            *ignore_case,
+                            *ascii,
+                        )
+                    });
+                    matched && cont(caps, pos + len)
                 }
-            }
+            },
             ReNode::Conditional(idx, yes, no) => {
                 let participated = caps.get(*idx).copied().flatten().is_some();
                 if participated {
@@ -1200,6 +1324,7 @@ impl<'a> Matcher<'a> {
             self.run_concat(nodes, index + 1, next, caps, cont)
         })
     }
+    #[allow(clippy::too_many_arguments)]
     fn run_repeat(
         &self,
         node: &ReNode,
@@ -1224,14 +1349,18 @@ impl<'a> Matcher<'a> {
                         self.run_repeat(node, min, max, greedy, count + 1, next, caps, cont)
                     }
                 });
-                if matched { return true; }
+                if matched {
+                    return true;
+                }
                 *caps = saved;
             }
             count >= min && cont(caps, pos)
         } else {
             if count >= min {
                 let saved = caps.clone();
-                if cont(caps, pos) { return true; }
+                if cont(caps, pos) {
+                    return true;
+                }
                 *caps = saved;
             }
             if can_more {
@@ -1248,6 +1377,7 @@ impl<'a> Matcher<'a> {
     }
     // 💡 所有格の繰り返し: 各回は最初の成功だけを採用し、回数を
     // 減らして試し直すことはしない
+    #[allow(clippy::too_many_arguments)]
     fn run_repeat_possessive(
         &self,
         node: &ReNode,
@@ -1281,6 +1411,7 @@ impl<'a> Matcher<'a> {
         self.run_repeat_possessive(node, min, max, count + 1, first_end, caps, cont)
     }
     // 💡 1文字原子の繰り返し: 一致する文字数を数えてから試す
+    #[allow(clippy::too_many_arguments)]
     fn run_repeat_atom(
         &self,
         node: &ReNode,
@@ -1296,7 +1427,9 @@ impl<'a> Matcher<'a> {
         let mut avail = 0usize;
         while avail < limit
             && pos + avail < self.text.len()
-            && self.atom_matches(node, self.text[pos + avail]).unwrap_or(false)
+            && self
+                .atom_matches(node, self.text[pos + avail])
+                .unwrap_or(false)
         {
             avail += 1;
         }
@@ -1311,18 +1444,26 @@ impl<'a> Matcher<'a> {
         if greedy {
             let mut take = avail;
             loop {
-                if cont(caps, pos + take) { return true; }
+                if cont(caps, pos + take) {
+                    return true;
+                }
                 *caps = saved.clone();
-                if take == min { break; }
+                if take == min {
+                    break;
+                }
                 take -= 1;
             }
             false
         } else {
             let mut take = min;
             loop {
-                if cont(caps, pos + take) { return true; }
+                if cont(caps, pos + take) {
+                    return true;
+                }
                 *caps = saved.clone();
-                if take == avail { break; }
+                if take == avail {
+                    break;
+                }
                 take += 1;
             }
             false
@@ -1330,12 +1471,23 @@ impl<'a> Matcher<'a> {
     }
 }
 fn char_to_byte(text: &str, char_pos: usize) -> usize {
-    text.char_indices().nth(char_pos).map(|(i, _)| i).unwrap_or(text.len())
+    text.char_indices()
+        .nth(char_pos)
+        .map(|(i, _)| i)
+        .unwrap_or(text.len())
 }
 fn byte_to_char(text: &str, byte_pos: usize) -> usize {
     text[..byte_pos.min(text.len())].chars().count()
 }
-fn make_match(pattern: &Rc<PatternData>, text: &str, caps: &Captures, start: usize, end: usize, pos: i64, endpos: i64) -> MatchData {
+fn make_match(
+    pattern: &Rc<PatternData>,
+    text: &str,
+    caps: &Captures,
+    start: usize,
+    end: usize,
+    pos: i64,
+    endpos: i64,
+) -> MatchData {
     let mut indexes = Vec::with_capacity((pattern.groups + 1) * 2);
     indexes.push(char_to_byte(text, start) as i64);
     indexes.push(char_to_byte(text, end) as i64);
@@ -1358,9 +1510,21 @@ fn make_match(pattern: &Rc<PatternData>, text: &str, caps: &Captures, start: usi
             }
         }
     }
-    MatchData { pattern: pattern.clone(), text: text.to_string(), indexes, pos, endpos, lastindex }
+    MatchData {
+        pattern: pattern.clone(),
+        text: text.to_string(),
+        indexes,
+        pos,
+        endpos,
+        lastindex,
+    }
 }
-fn try_match_at(pattern: &Rc<PatternData>, chars: &[char], start: usize, require_end: Option<usize>) -> Option<(Captures, usize)> {
+fn try_match_at(
+    pattern: &Rc<PatternData>,
+    chars: &[char],
+    start: usize,
+    require_end: Option<usize>,
+) -> Option<(Captures, usize)> {
     try_match_at_filtered(pattern, chars, start, require_end, false)
 }
 // 💡 reject_emptyはfinditerで空一致の次に同位置の空でない一致を探す用
@@ -1379,9 +1543,13 @@ fn try_match_at_filtered(
     let mut caps: Captures = vec![None; pattern.groups + 1];
     let mut end_found: Option<usize> = None;
     let matched = matcher.run(&pattern.ast, start, &mut caps, &mut |_, end| {
-        if reject_empty && end == start { return false; }
+        if reject_empty && end == start {
+            return false;
+        }
         if let Some(required) = require_end {
-            if end != required { return false; }
+            if end != required {
+                return false;
+            }
         }
         end_found = Some(end);
         true
@@ -1392,36 +1560,86 @@ fn try_match_at_filtered(
         None
     }
 }
-pub fn py_re_search(p: &Rc<PatternData>, text: &str, pos: usize, endpos: usize) -> Option<MatchData> {
+pub fn py_re_search(
+    p: &Rc<PatternData>,
+    text: &str,
+    pos: usize,
+    endpos: usize,
+) -> Option<MatchData> {
     let chars: Vec<char> = text.chars().collect();
     let endpos = endpos.min(chars.len());
-    if pos > endpos { return None; }
+    if pos > endpos {
+        return None;
+    }
     // 💡 endpos以降は見えないものとして切り取る（$の意味も合わせる）
     let slice = &chars[..endpos];
     for start in pos..=endpos {
         if let Some((caps, end)) = try_match_at(p, slice, start, None) {
-            return Some(make_match(p, text, &caps, start, end, pos as i64, endpos as i64));
+            return Some(make_match(
+                p,
+                text,
+                &caps,
+                start,
+                end,
+                pos as i64,
+                endpos as i64,
+            ));
         }
     }
     None
 }
-pub fn py_re_match_at(p: &Rc<PatternData>, text: &str, pos: usize, endpos: usize) -> Option<MatchData> {
+pub fn py_re_match_at(
+    p: &Rc<PatternData>,
+    text: &str,
+    pos: usize,
+    endpos: usize,
+) -> Option<MatchData> {
     let chars: Vec<char> = text.chars().collect();
     let endpos = endpos.min(chars.len());
-    if pos > endpos { return None; }
+    if pos > endpos {
+        return None;
+    }
     let slice = &chars[..endpos];
     let (caps, end) = try_match_at(p, slice, pos, None)?;
-    Some(make_match(p, text, &caps, pos, end, pos as i64, endpos as i64))
+    Some(make_match(
+        p,
+        text,
+        &caps,
+        pos,
+        end,
+        pos as i64,
+        endpos as i64,
+    ))
 }
-pub fn py_re_full_match(p: &Rc<PatternData>, text: &str, pos: usize, endpos: usize) -> Option<MatchData> {
+pub fn py_re_full_match(
+    p: &Rc<PatternData>,
+    text: &str,
+    pos: usize,
+    endpos: usize,
+) -> Option<MatchData> {
     let chars: Vec<char> = text.chars().collect();
     let endpos = endpos.min(chars.len());
-    if pos > endpos { return None; }
+    if pos > endpos {
+        return None;
+    }
     let slice = &chars[..endpos];
     let (caps, end) = try_match_at(p, slice, pos, Some(endpos))?;
-    Some(make_match(p, text, &caps, pos, end, pos as i64, endpos as i64))
+    Some(make_match(
+        p,
+        text,
+        &caps,
+        pos,
+        end,
+        pos as i64,
+        endpos as i64,
+    ))
 }
-pub fn py_re_find_iter(p: &Rc<PatternData>, text: &str, pos: usize, endpos: usize) -> Vec<MatchData> {
+pub fn py_re_find_iter(
+    p: &Rc<PatternData>,
+    text: &str,
+    pos: usize,
+    endpos: usize,
+) -> Vec<MatchData> {
     let chars: Vec<char> = text.chars().collect();
     let endpos = endpos.min(chars.len());
     let slice = &chars[..endpos];
@@ -1450,7 +1668,15 @@ pub fn py_re_find_iter(p: &Rc<PatternData>, text: &str, pos: usize, endpos: usiz
             Some(f) => f,
             None => break,
         };
-        out.push(make_match(p, text, &caps, start, end, pos as i64, endpos as i64));
+        out.push(make_match(
+            p,
+            text,
+            &caps,
+            start,
+            end,
+            pos as i64,
+            endpos as i64,
+        ));
         empty_at = if end == start { Some(end) } else { None };
         search_from = end;
     }
@@ -1473,14 +1699,19 @@ pub fn py_re_expand(m: &MatchData, template: &str) -> String {
         }
         let next = chars[i + 1];
         match next {
-            '\\' => { out.push('\\'); i += 2; }
+            '\\' => {
+                out.push('\\');
+                i += 2;
+            }
             'g' => {
                 if chars.get(i + 2) != Some(&'<') {
                     py_re_error("missing < in \\g", i + 2);
                 }
                 let name_pos = i + 3;
                 let mut end = name_pos;
-                while end < chars.len() && chars[end] != '>' { end += 1; }
+                while end < chars.len() && chars[end] != '>' {
+                    end += 1;
+                }
                 if end >= chars.len() {
                     py_re_error("missing >, unterminated name", name_pos);
                 }
@@ -1505,17 +1736,11 @@ pub fn py_re_expand(m: &MatchData, template: &str) -> String {
                             py_in_ranges(crate::unicode_data::PY_IDENTIFIER_CONTINUE_RANGES, c)
                         });
                     if !valid {
-                        py_re_error(
-                            &format!("bad character in group name '{}'", name),
-                            name_pos,
-                        );
+                        py_re_error(&format!("bad character in group name '{}'", name), name_pos);
                     }
                     match m.pattern.names.get(&name) {
                         Some(&n) => out.push_str(&match_group(m, n)),
-                        None => py_raise(
-                            "IndexError",
-                            &format!("unknown group name '{}'", name),
-                        ),
+                        None => py_raise("IndexError", &format!("unknown group name '{}'", name)),
                     }
                 }
                 i = end + 1;
@@ -1523,12 +1748,9 @@ pub fn py_re_expand(m: &MatchData, template: &str) -> String {
             '0'..='9' => {
                 // 💡 パターン側と同じ規則: 3桁の8進数と\0始まりは
                 // 8進数、それ以外はグループ参照
-                let is_oct = |c: Option<&char>| {
-                    c.map(|c| ('0'..='7').contains(c)).unwrap_or(false)
-                };
-                let three_octal = is_oct(Some(&next))
-                    && is_oct(chars.get(i + 2))
-                    && is_oct(chars.get(i + 3));
+                let is_oct = |c: Option<&char>| c.map(|c| ('0'..='7').contains(c)).unwrap_or(false);
+                let three_octal =
+                    is_oct(Some(&next)) && is_oct(chars.get(i + 2)) && is_oct(chars.get(i + 3));
                 if three_octal || next == '0' {
                     let mut value = 0u32;
                     let mut consumed = 0usize;
@@ -1539,10 +1761,7 @@ pub fn py_re_expand(m: &MatchData, template: &str) -> String {
                     if value > 0o377 {
                         let text: String = chars[i + 1..i + 1 + consumed].iter().collect();
                         py_re_error(
-                            &format!(
-                                "octal escape value \\{} outside of range 0-0o377",
-                                text
-                            ),
+                            &format!("octal escape value \\{} outside of range 0-0o377", text),
                             i,
                         );
                     }
@@ -1562,22 +1781,37 @@ pub fn py_re_expand(m: &MatchData, template: &str) -> String {
                     i += 1 + consumed;
                 }
             }
-            'n' => { out.push('\n'); i += 2; }
-            'r' => { out.push('\r'); i += 2; }
-            't' => { out.push('\t'); i += 2; }
-            'a' => { out.push('\u{0007}'); i += 2; }
-            'f' => { out.push('\u{000c}'); i += 2; }
-            'v' => { out.push('\u{000b}'); i += 2; }
+            'n' => {
+                out.push('\n');
+                i += 2;
+            }
+            'r' => {
+                out.push('\r');
+                i += 2;
+            }
+            't' => {
+                out.push('\t');
+                i += 2;
+            }
+            'a' => {
+                out.push('\u{0007}');
+                i += 2;
+            }
+            'f' => {
+                out.push('\u{000c}');
+                i += 2;
+            }
+            'v' => {
+                out.push('\u{000b}');
+                i += 2;
+            }
             _ => py_re_error(&format!("bad escape \\{}", next), i),
         }
     }
     out
 }
 pub fn match_group(m: &MatchData, n: usize) -> String {
-    match match_group_or_none(m, n) {
-        Some(s) => s,
-        None => String::new(),
-    }
+    match_group_or_none(m, n).unwrap_or_default()
 }
 pub fn match_group_or_none(m: &MatchData, n: usize) -> Option<String> {
     if n > m.pattern.groups {
@@ -1585,7 +1819,9 @@ pub fn match_group_or_none(m: &MatchData, n: usize) -> Option<String> {
     }
     let start = m.indexes[n * 2];
     let end = m.indexes[n * 2 + 1];
-    if start < 0 { return None; }
+    if start < 0 {
+        return None;
+    }
     Some(m.text[start as usize..end as usize].to_string())
 }
 pub fn match_group_by_name(m: &MatchData, name: &str) -> String {
@@ -1608,9 +1844,10 @@ pub fn py_re_split(p: &Rc<PatternData>, text: &str, maxsplit: usize) -> Vec<Valu
     let matches = py_re_find_iter(p, text, 0, text.chars().count());
     let mut out: Vec<Value> = Vec::new();
     let mut last = 0usize;
-    let mut done = 0;
-    for m in &matches {
-        if maxsplit > 0 && done >= maxsplit { break; }
+    for (done, m) in matches.iter().enumerate() {
+        if maxsplit > 0 && done >= maxsplit {
+            break;
+        }
         out.push(v_str_owned(&text[last..m.indexes[0] as usize]));
         for g in 1..=p.groups {
             out.push(match match_group_or_none(m, g) {
@@ -1619,7 +1856,6 @@ pub fn py_re_split(p: &Rc<PatternData>, text: &str, maxsplit: usize) -> Vec<Valu
             });
         }
         last = m.indexes[1] as usize;
-        done += 1;
     }
     out.push(v_str_owned(&text[last..]));
     out
@@ -1630,7 +1866,9 @@ pub fn py_re_sub(p: &Rc<PatternData>, repl: &Value, text: &str, count: usize) ->
     let mut last = 0usize;
     let mut done = 0;
     for m in matches {
-        if count > 0 && done >= count { break; }
+        if count > 0 && done >= count {
+            break;
+        }
         out.push_str(&text[last..m.indexes[0] as usize]);
         let match_end = m.indexes[1] as usize;
         match repl {
@@ -1639,10 +1877,13 @@ pub fn py_re_sub(p: &Rc<PatternData>, repl: &Value, text: &str, count: usize) ->
                 let result = py_call(repl, &[Value::Match(Rc::new(m))], &Vec::new());
                 match &result {
                     Value::Str(text) => out.push_str(text),
-                    _ => py_raise("TypeError", &format!(
-                        "expected string or bytes-like object, got '{}'",
-                        py_type_name(&result)
-                    )),
+                    _ => py_raise(
+                        "TypeError",
+                        &format!(
+                            "expected string or bytes-like object, got '{}'",
+                            py_type_name(&result)
+                        ),
+                    ),
                 }
             }
         }
@@ -1654,18 +1895,24 @@ pub fn py_re_sub(p: &Rc<PatternData>, repl: &Value, text: &str, count: usize) ->
 }
 // 📌 Pattern / Match属性
 // 💡 パターン文字列（repr用）
-pub fn pattern_source(p: &PatternData) -> String { p.source.clone() }
+pub fn pattern_source(p: &PatternData) -> String {
+    p.source.clone()
+}
 pub fn pattern_attr(p: &Rc<PatternData>, name: &str) -> Option<Value> {
     let p2 = p.clone();
-    let method = |n: &'static str, f: Box<dyn Fn(&Rc<PatternData>, &[Value], &Kwargs) -> Value>| -> Value {
+    type PatternMethod = Box<dyn Fn(&Rc<PatternData>, &[Value], &Kwargs) -> Value>;
+    let method = |n: &'static str, f: PatternMethod| -> Value {
         let pp = p2.clone();
-        v_func(n, Rc::new(move |args: &[Value], kw: &Kwargs| f(&pp, args, kw)))
+        v_func(
+            n,
+            Rc::new(move |args: &[Value], kw: &Kwargs| f(&pp, args, kw)),
+        )
     };
     let text_pos = |args: &[Value]| -> (String, usize, usize) {
         let text = py_arg_str(&args[0]);
         let total = text.chars().count();
-        let pos = args.get(1).map(|v| py_to_i64_value(v)).unwrap_or(0);
-        let endpos = args.get(2).map(|v| py_to_i64_value(v)).unwrap_or(total as i64);
+        let pos = args.get(1).map(py_to_i64_value).unwrap_or(0);
+        let endpos = args.get(2).map(py_to_i64_value).unwrap_or(total as i64);
         // 💡 CPythonはpos/endposを0..lenへ丸める（負数は0）
         let pos = pos.clamp(0, total as i64) as usize;
         let endpos = endpos.clamp(0, total as i64) as usize;
@@ -1684,92 +1931,138 @@ pub fn pattern_attr(p: &Rc<PatternData>, name: &str) -> Option<Value> {
             }
             dict
         }
-        "search" => method("search", Box::new(move |p, args, _kw| {
-            let (text, pos, endpos) = text_pos(args);
-            match py_re_search(p, &text, pos, endpos) {
-                Some(m) => Value::Match(Rc::new(m)),
-                None => Value::None,
-            }
-        })),
-        "match" => method("match", Box::new(move |p, args, _kw| {
-            let (text, pos, endpos) = text_pos(args);
-            match py_re_match_at(p, &text, pos, endpos) {
-                Some(m) => Value::Match(Rc::new(m)),
-                None => Value::None,
-            }
-        })),
-        "fullmatch" => method("fullmatch", Box::new(move |p, args, _kw| {
-            let (text, pos, endpos) = text_pos(args);
-            match py_re_full_match(p, &text, pos, endpos) {
-                Some(m) => Value::Match(Rc::new(m)),
-                None => Value::None,
-            }
-        })),
-        "finditer" => method("finditer", Box::new(move |p, args, _kw| {
-            let (text, pos, endpos) = text_pos(args);
-            v_list(py_re_find_iter(p, &text, pos, endpos).into_iter()
-                .map(|m| Value::Match(Rc::new(m))).collect())
-        })),
-        "findall" => method("findall", Box::new(move |p, args, _kw| {
-            let (text, pos, endpos) = text_pos(args);
-            let mut out = Vec::new();
-            for m in py_re_find_iter(p, &text, pos, endpos) {
-                if p.groups == 0 {
-                    out.push(v_str_owned(&match_group(&m, 0)));
-                } else if p.groups == 1 {
-                    out.push(v_str_owned(&match_group(&m, 1)));
-                } else {
-                    out.push(v_tuple((1..=p.groups).map(|g| v_str_owned(&match_group(&m, g))).collect()));
+        "search" => method(
+            "search",
+            Box::new(move |p, args, _kw| {
+                let (text, pos, endpos) = text_pos(args);
+                match py_re_search(p, &text, pos, endpos) {
+                    Some(m) => Value::Match(Rc::new(m)),
+                    None => Value::None,
                 }
-            }
-            v_list(out)
-        })),
-        "split" => method("split", Box::new(|p, args, kw| {
-            let text = py_arg_str(&args[0]);
-            let maxsplit = kw_get(kw, "maxsplit").map(|v| py_to_i64_value(v))
-                .or_else(|| args.get(1).map(|v| py_to_i64_value(v))).unwrap_or(0);
-            // 💡 負のmaxsplitは分割しない（CPython仕様）
-            if maxsplit < 0 {
-                return v_list(vec![v_str_owned(&text)]);
-            }
-            v_list(py_re_split(p, &text, maxsplit as usize))
-        })),
-        "sub" => method("sub", Box::new(|p, args, kw| {
-            let text = py_arg_str(&args[1]);
-            let count = kw_get(kw, "count").map(|v| py_to_i64_value(v))
-                .or_else(|| args.get(2).map(|v| py_to_i64_value(v))).unwrap_or(0);
-            // 💡 負のcountは置換しない（CPython仕様）
-            if count < 0 {
-                return v_str_owned(&text);
-            }
-            let (result, _) = py_re_sub(p, &args[0], &text, count as usize);
-            v_str_owned(&result)
-        })),
-        "subn" => method("subn", Box::new(|p, args, kw| {
-            let text = py_arg_str(&args[1]);
-            let count = kw_get(kw, "count").map(|v| py_to_i64_value(v))
-                .or_else(|| args.get(2).map(|v| py_to_i64_value(v))).unwrap_or(0);
-            if count < 0 {
-                return v_tuple(vec![v_str_owned(&text), v_int(0)]);
-            }
-            let (result, n) = py_re_sub(p, &args[0], &text, count as usize);
-            v_tuple(vec![v_str_owned(&result), v_int(n as i64)])
-        })),
-        "scanner" => method("scanner", Box::new(|p, _args, _kw| {
-            Value::Pattern(p.clone())
-        })),
+            }),
+        ),
+        "match" => method(
+            "match",
+            Box::new(move |p, args, _kw| {
+                let (text, pos, endpos) = text_pos(args);
+                match py_re_match_at(p, &text, pos, endpos) {
+                    Some(m) => Value::Match(Rc::new(m)),
+                    None => Value::None,
+                }
+            }),
+        ),
+        "fullmatch" => method(
+            "fullmatch",
+            Box::new(move |p, args, _kw| {
+                let (text, pos, endpos) = text_pos(args);
+                match py_re_full_match(p, &text, pos, endpos) {
+                    Some(m) => Value::Match(Rc::new(m)),
+                    None => Value::None,
+                }
+            }),
+        ),
+        "finditer" => method(
+            "finditer",
+            Box::new(move |p, args, _kw| {
+                let (text, pos, endpos) = text_pos(args);
+                v_list(
+                    py_re_find_iter(p, &text, pos, endpos)
+                        .into_iter()
+                        .map(|m| Value::Match(Rc::new(m)))
+                        .collect(),
+                )
+            }),
+        ),
+        "findall" => method(
+            "findall",
+            Box::new(move |p, args, _kw| {
+                let (text, pos, endpos) = text_pos(args);
+                let mut out = Vec::new();
+                for m in py_re_find_iter(p, &text, pos, endpos) {
+                    if p.groups == 0 {
+                        out.push(v_str_owned(&match_group(&m, 0)));
+                    } else if p.groups == 1 {
+                        out.push(v_str_owned(&match_group(&m, 1)));
+                    } else {
+                        out.push(v_tuple(
+                            (1..=p.groups)
+                                .map(|g| v_str_owned(&match_group(&m, g)))
+                                .collect(),
+                        ));
+                    }
+                }
+                v_list(out)
+            }),
+        ),
+        "split" => method(
+            "split",
+            Box::new(|p, args, kw| {
+                let text = py_arg_str(&args[0]);
+                let maxsplit = kw_get(kw, "maxsplit")
+                    .map(py_to_i64_value)
+                    .or_else(|| args.get(1).map(py_to_i64_value))
+                    .unwrap_or(0);
+                // 💡 負のmaxsplitは分割しない（CPython仕様）
+                if maxsplit < 0 {
+                    return v_list(vec![v_str_owned(&text)]);
+                }
+                v_list(py_re_split(p, &text, maxsplit as usize))
+            }),
+        ),
+        "sub" => method(
+            "sub",
+            Box::new(|p, args, kw| {
+                let text = py_arg_str(&args[1]);
+                let count = kw_get(kw, "count")
+                    .map(py_to_i64_value)
+                    .or_else(|| args.get(2).map(py_to_i64_value))
+                    .unwrap_or(0);
+                // 💡 負のcountは置換しない（CPython仕様）
+                if count < 0 {
+                    return v_str_owned(&text);
+                }
+                let (result, _) = py_re_sub(p, &args[0], &text, count as usize);
+                v_str_owned(&result)
+            }),
+        ),
+        "subn" => method(
+            "subn",
+            Box::new(|p, args, kw| {
+                let text = py_arg_str(&args[1]);
+                let count = kw_get(kw, "count")
+                    .map(py_to_i64_value)
+                    .or_else(|| args.get(2).map(py_to_i64_value))
+                    .unwrap_or(0);
+                if count < 0 {
+                    return v_tuple(vec![v_str_owned(&text), v_int(0)]);
+                }
+                let (result, n) = py_re_sub(p, &args[0], &text, count as usize);
+                v_tuple(vec![v_str_owned(&result), v_int(n as i64)])
+            }),
+        ),
+        "scanner" => method(
+            "scanner",
+            Box::new(|p, _args, _kw| Value::Pattern(p.clone())),
+        ),
         _ => return None,
     })
 }
 pub fn match_attr(m: &Rc<MatchData>, name: &str) -> Option<Value> {
     let m2 = m.clone();
-    let method = |n: &'static str, f: Box<dyn Fn(&MatchData, &[Value], &Kwargs) -> Value>| -> Value {
+    type MatchMethod = Box<dyn Fn(&MatchData, &[Value], &Kwargs) -> Value>;
+    let method = |n: &'static str, f: MatchMethod| -> Value {
         let mm = m2.clone();
-        v_func(n, Rc::new(move |args: &[Value], kw: &Kwargs| f(&mm, args, kw)))
+        v_func(
+            n,
+            Rc::new(move |args: &[Value], kw: &Kwargs| f(&mm, args, kw)),
+        )
     };
     let group_index = |m: &MatchData, v: &Value| -> usize {
         match v {
-            Value::Str(s) => *m.pattern.names.get(&**s)
+            Value::Str(s) => *m
+                .pattern
+                .names
+                .get(&**s)
                 .unwrap_or_else(|| py_raise("IndexError", "no such group")),
             _ => {
                 let n = py_to_i64_value(v);
@@ -1792,7 +2085,9 @@ pub fn match_attr(m: &Rc<MatchData>, name: &str) -> Option<Value> {
         "lastgroup" => {
             // 💡 最後に閉じたグループが名前付きのときだけその名前
             let found = m.lastindex.and_then(|g| {
-                m.pattern.names.iter()
+                m.pattern
+                    .names
+                    .iter()
                     .find(|(_, idx)| **idx == g)
                     .map(|(n, _)| n.clone())
             });
@@ -1801,88 +2096,142 @@ pub fn match_attr(m: &Rc<MatchData>, name: &str) -> Option<Value> {
                 None => Value::None,
             }
         }
-        "group" => method("group", Box::new(move |m, args, _kw| {
-            if args.is_empty() {
-                return v_str_owned(&match_group(m, 0));
-            }
-            if args.len() == 1 {
-                return match match_group_or_none(m, group_index(m, &args[0])) {
-                    Some(s) => v_str_owned(&s),
-                    None => Value::None,
-                };
-            }
-            v_tuple(args.iter().map(|a| match match_group_or_none(m, group_index(m, a)) {
-                Some(s) => v_str_owned(&s),
-                None => Value::None,
-            }).collect())
-        })),
-        "groups" => method("groups", Box::new(|m, args, _kw| {
-            let default = args.first().cloned().unwrap_or(Value::None);
-            v_tuple((1..=m.pattern.groups).map(|g| match match_group_or_none(m, g) {
-                Some(s) => v_str_owned(&s),
-                None => default.clone(),
-            }).collect())
-        })),
-        "groupdict" => method("groupdict", Box::new(|m, args, _kw| {
-            let default = args.first().cloned().unwrap_or(Value::None);
-            let dict = v_dict();
-            let mut ordered: Vec<(&String, &usize)> = m.pattern.names.iter().collect();
-            ordered.sort_by_key(|(_, idx)| **idx);
-            for (name, idx) in ordered {
-                let value = match match_group_or_none(m, *idx) {
-                    Some(s) => v_str_owned(&s),
-                    None => default.clone(),
-                };
-                py_dict_set(&dict, &v_str_owned(name), &value);
-            }
-            dict
-        })),
-        "start" => method("start", Box::new(move |m, args, _kw| {
-            let g = args.first().map(|a| group_index(m, a)).unwrap_or(0);
-            let start = m.indexes[g * 2];
-            if start < 0 { v_int(-1) } else { v_int(byte_to_char(&m.text, start as usize) as i64) }
-        })),
-        "end" => method("end", Box::new(move |m, args, _kw| {
-            let g = args.first().map(|a| group_index(m, a)).unwrap_or(0);
-            let end = m.indexes[g * 2 + 1];
-            if end < 0 { v_int(-1) } else { v_int(byte_to_char(&m.text, end as usize) as i64) }
-        })),
-        "span" => method("span", Box::new(move |m, args, _kw| {
-            let g = args.first().map(|a| group_index(m, a)).unwrap_or(0);
-            let start = m.indexes[g * 2];
-            let end = m.indexes[g * 2 + 1];
-            if start < 0 {
-                v_tuple(vec![v_int(-1), v_int(-1)])
-            } else {
-                v_tuple(vec![
-                    v_int(byte_to_char(&m.text, start as usize) as i64),
-                    v_int(byte_to_char(&m.text, end as usize) as i64),
-                ])
-            }
-        })),
-        "expand" => method("expand", Box::new(|m, args, _kw| {
-            v_str_owned(&py_re_expand(m, &py_arg_str(&args[0])))
-        })),
+        "group" => method(
+            "group",
+            Box::new(move |m, args, _kw| {
+                if args.is_empty() {
+                    return v_str_owned(&match_group(m, 0));
+                }
+                if args.len() == 1 {
+                    return match match_group_or_none(m, group_index(m, &args[0])) {
+                        Some(s) => v_str_owned(&s),
+                        None => Value::None,
+                    };
+                }
+                v_tuple(
+                    args.iter()
+                        .map(|a| match match_group_or_none(m, group_index(m, a)) {
+                            Some(s) => v_str_owned(&s),
+                            None => Value::None,
+                        })
+                        .collect(),
+                )
+            }),
+        ),
+        "groups" => method(
+            "groups",
+            Box::new(|m, args, _kw| {
+                let default = args.first().cloned().unwrap_or(Value::None);
+                v_tuple(
+                    (1..=m.pattern.groups)
+                        .map(|g| match match_group_or_none(m, g) {
+                            Some(s) => v_str_owned(&s),
+                            None => default.clone(),
+                        })
+                        .collect(),
+                )
+            }),
+        ),
+        "groupdict" => method(
+            "groupdict",
+            Box::new(|m, args, _kw| {
+                let default = args.first().cloned().unwrap_or(Value::None);
+                let dict = v_dict();
+                let mut ordered: Vec<(&String, &usize)> = m.pattern.names.iter().collect();
+                ordered.sort_by_key(|(_, idx)| **idx);
+                for (name, idx) in ordered {
+                    let value = match match_group_or_none(m, *idx) {
+                        Some(s) => v_str_owned(&s),
+                        None => default.clone(),
+                    };
+                    py_dict_set(&dict, &v_str_owned(name), &value);
+                }
+                dict
+            }),
+        ),
+        "start" => method(
+            "start",
+            Box::new(move |m, args, _kw| {
+                let g = args.first().map(|a| group_index(m, a)).unwrap_or(0);
+                let start = m.indexes[g * 2];
+                if start < 0 {
+                    v_int(-1)
+                } else {
+                    v_int(byte_to_char(&m.text, start as usize) as i64)
+                }
+            }),
+        ),
+        "end" => method(
+            "end",
+            Box::new(move |m, args, _kw| {
+                let g = args.first().map(|a| group_index(m, a)).unwrap_or(0);
+                let end = m.indexes[g * 2 + 1];
+                if end < 0 {
+                    v_int(-1)
+                } else {
+                    v_int(byte_to_char(&m.text, end as usize) as i64)
+                }
+            }),
+        ),
+        "span" => method(
+            "span",
+            Box::new(move |m, args, _kw| {
+                let g = args.first().map(|a| group_index(m, a)).unwrap_or(0);
+                let start = m.indexes[g * 2];
+                let end = m.indexes[g * 2 + 1];
+                if start < 0 {
+                    v_tuple(vec![v_int(-1), v_int(-1)])
+                } else {
+                    v_tuple(vec![
+                        v_int(byte_to_char(&m.text, start as usize) as i64),
+                        v_int(byte_to_char(&m.text, end as usize) as i64),
+                    ])
+                }
+            }),
+        ),
+        "expand" => method(
+            "expand",
+            Box::new(|m, args, _kw| v_str_owned(&py_re_expand(m, &py_arg_str(&args[0])))),
+        ),
         _ => return None,
     })
 }
 pub fn match_repr(m: &MatchData) -> String {
     let start = byte_to_char(&m.text, m.indexes[0] as usize);
     let end = byte_to_char(&m.text, m.indexes[1] as usize);
-    format!("<re.Match object; span=({}, {}), match={}>", start, end, py_str_repr(&match_group(m, 0)))
+    format!(
+        "<re.Match object; span=({}, {}), match={}>",
+        start,
+        end,
+        py_str_repr(&match_group(m, 0))
+    )
 }
 pub fn pattern_repr(p: &PatternData) -> String {
     // 💡 フラグはre.XXXの組み合わせで表示する
     let mut names: Vec<&str> = Vec::new();
-    if p.flags & PY_RE_IGNORE_CASE != 0 { names.push("re.IGNORECASE"); }
-    if p.flags & PY_RE_MULTILINE != 0 { names.push("re.MULTILINE"); }
-    if p.flags & PY_RE_DOT_ALL != 0 { names.push("re.DOTALL"); }
-    if p.flags & PY_RE_VERBOSE != 0 { names.push("re.VERBOSE"); }
-    if p.flags & PY_RE_ASCII != 0 { names.push("re.ASCII"); }
+    if p.flags & PY_RE_IGNORE_CASE != 0 {
+        names.push("re.IGNORECASE");
+    }
+    if p.flags & PY_RE_MULTILINE != 0 {
+        names.push("re.MULTILINE");
+    }
+    if p.flags & PY_RE_DOT_ALL != 0 {
+        names.push("re.DOTALL");
+    }
+    if p.flags & PY_RE_VERBOSE != 0 {
+        names.push("re.VERBOSE");
+    }
+    if p.flags & PY_RE_ASCII != 0 {
+        names.push("re.ASCII");
+    }
     if names.is_empty() {
         format!("re.compile({})", py_str_repr(&p.source))
     } else {
-        format!("re.compile({}, {})", py_str_repr(&p.source), names.join("|"))
+        format!(
+            "re.compile({}, {})",
+            py_str_repr(&p.source),
+            names.join("|")
+        )
     }
 }
 // 📌 reモジュール登録
@@ -1908,62 +2257,108 @@ pub fn py_register_re_module(attrs: &mut HashMap<String, Value>) {
     attrs.insert("Match".into(), Value::Type(Rc::from("Match")));
     attrs.insert("error".into(), Value::Class(py_re_error_class()));
     attrs.insert("PatternError".into(), Value::Class(py_re_error_class()));
-    attrs.insert("purge".into(), v_func("purge", Rc::new(|_args: &[Value], _kw: &Kwargs| {
-        // 💡 キャッシュを持たないため何もしない
-        Value::None
-    })));
-    attrs.insert("compile".into(), v_func("compile", Rc::new(|args: &[Value], kw: &Kwargs| {
-        // 💡 Patternをそのまま受けた場合はflags指定時のみ再コンパイル
-        if let Value::Pattern(p) = &args[0] {
-            let flags = kw_get(kw, "flags").map(|v| py_to_i64_value(v))
-                .or_else(|| args.get(1).map(|v| py_to_i64_value(v)));
-            return match flags {
-                Some(f) if f != 0 => Value::Pattern(py_re_compile(&p.source, f)),
-                _ => Value::Pattern(p.clone()),
-            };
-        }
-        let pattern = py_arg_str(&args[0]);
-        let flags = kw_get(kw, "flags").map(|v| py_to_i64_value(v))
-            .or_else(|| args.get(1).map(|v| py_to_i64_value(v))).unwrap_or(0);
-        Value::Pattern(py_re_compile(&pattern, flags))
-    })));
-    attrs.insert("escape".into(), v_func("escape", Rc::new(|args: &[Value], _kw: &Kwargs| {
-        v_str_owned(&py_re_escape(&py_arg_str(&args[0])))
-    })));
-    for name in ["search", "match", "fullmatch", "finditer", "findall", "split", "sub", "subn"] {
-        attrs.insert(name.into(), v_func(name, Rc::new(move |args: &[Value], kw: &Kwargs| {
-            let (flags, rest): (i64, Vec<Value>) = match name {
-                "sub" | "subn" => {
-                    let flags = kw_get(kw, "flags").map(|v| py_to_i64_value(v))
-                        .or_else(|| args.get(4).map(|v| py_to_i64_value(v))).unwrap_or(0);
-                    let mut rest: Vec<Value> = args[1..].iter().take(3).cloned().collect();
-                    if let Some(count) = kw_get(kw, "count") {
-                        if rest.len() < 3 { rest.push(count.clone()); }
-                    }
-                    (flags, rest)
+    attrs.insert(
+        "purge".into(),
+        v_func(
+            "purge",
+            Rc::new(|_args: &[Value], _kw: &Kwargs| {
+                // 💡 キャッシュを持たないため何もしない
+                Value::None
+            }),
+        ),
+    );
+    attrs.insert(
+        "compile".into(),
+        v_func(
+            "compile",
+            Rc::new(|args: &[Value], kw: &Kwargs| {
+                // 💡 Patternをそのまま受けた場合はflags指定時のみ再コンパイル
+                if let Value::Pattern(p) = &args[0] {
+                    let flags = kw_get(kw, "flags")
+                        .map(py_to_i64_value)
+                        .or_else(|| args.get(1).map(py_to_i64_value));
+                    return match flags {
+                        Some(f) if f != 0 => Value::Pattern(py_re_compile(&p.source, f)),
+                        _ => Value::Pattern(p.clone()),
+                    };
                 }
-                "split" => {
-                    let flags = kw_get(kw, "flags").map(|v| py_to_i64_value(v))
-                        .or_else(|| args.get(3).map(|v| py_to_i64_value(v))).unwrap_or(0);
-                    let mut rest: Vec<Value> = args[1..].iter().take(2).cloned().collect();
-                    if let Some(maxsplit) = kw_get(kw, "maxsplit") {
-                        if rest.len() < 2 { rest.push(maxsplit.clone()); }
-                    }
-                    (flags, rest)
-                }
-                _ => {
-                    let flags = kw_get(kw, "flags").map(|v| py_to_i64_value(v))
-                        .or_else(|| args.get(2).map(|v| py_to_i64_value(v))).unwrap_or(0);
-                    (flags, vec![args[1].clone()])
-                }
-            };
-            let compiled = match &args[0] {
-                Value::Pattern(p) => p.clone(),
-                v => py_re_compile(&py_arg_str(v), flags),
-            };
-            let method = pattern_attr(&compiled, name)
-                .unwrap_or_else(|| py_raise("AttributeError", name));
-            py_call(&method, &rest, &Vec::new())
-        })));
+                let pattern = py_arg_str(&args[0]);
+                let flags = kw_get(kw, "flags")
+                    .map(py_to_i64_value)
+                    .or_else(|| args.get(1).map(py_to_i64_value))
+                    .unwrap_or(0);
+                Value::Pattern(py_re_compile(&pattern, flags))
+            }),
+        ),
+    );
+    attrs.insert(
+        "escape".into(),
+        v_func(
+            "escape",
+            Rc::new(|args: &[Value], _kw: &Kwargs| {
+                v_str_owned(&py_re_escape(&py_arg_str(&args[0])))
+            }),
+        ),
+    );
+    for name in [
+        "search",
+        "match",
+        "fullmatch",
+        "finditer",
+        "findall",
+        "split",
+        "sub",
+        "subn",
+    ] {
+        attrs.insert(
+            name.into(),
+            v_func(
+                name,
+                Rc::new(move |args: &[Value], kw: &Kwargs| {
+                    let (flags, rest): (i64, Vec<Value>) = match name {
+                        "sub" | "subn" => {
+                            let flags = kw_get(kw, "flags")
+                                .map(py_to_i64_value)
+                                .or_else(|| args.get(4).map(py_to_i64_value))
+                                .unwrap_or(0);
+                            let mut rest: Vec<Value> = args[1..].iter().take(3).cloned().collect();
+                            if let Some(count) = kw_get(kw, "count") {
+                                if rest.len() < 3 {
+                                    rest.push(count.clone());
+                                }
+                            }
+                            (flags, rest)
+                        }
+                        "split" => {
+                            let flags = kw_get(kw, "flags")
+                                .map(py_to_i64_value)
+                                .or_else(|| args.get(3).map(py_to_i64_value))
+                                .unwrap_or(0);
+                            let mut rest: Vec<Value> = args[1..].iter().take(2).cloned().collect();
+                            if let Some(maxsplit) = kw_get(kw, "maxsplit") {
+                                if rest.len() < 2 {
+                                    rest.push(maxsplit.clone());
+                                }
+                            }
+                            (flags, rest)
+                        }
+                        _ => {
+                            let flags = kw_get(kw, "flags")
+                                .map(py_to_i64_value)
+                                .or_else(|| args.get(2).map(py_to_i64_value))
+                                .unwrap_or(0);
+                            (flags, vec![args[1].clone()])
+                        }
+                    };
+                    let compiled = match &args[0] {
+                        Value::Pattern(p) => p.clone(),
+                        v => py_re_compile(&py_arg_str(v), flags),
+                    };
+                    let method = pattern_attr(&compiled, name)
+                        .unwrap_or_else(|| py_raise("AttributeError", name));
+                    py_call(&method, &rest, &Vec::new())
+                }),
+            ),
+        );
     }
 }

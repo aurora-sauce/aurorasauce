@@ -347,7 +347,7 @@ def snapshot(workdir, normalize):
             try:
                 files[name] = normalize(path.read_bytes())
             except OSError:
-                files[name] = "<読めない>".encode("utf-8")
+                files[name] = "<読めない>".encode()
     return files
 
 
@@ -519,7 +519,7 @@ def main():
     matched = []
     mismatched = []
     invalid = []
-    for entry, (problems, diff) in zip(cases, outcomes):
+    for entry, (problems, diff) in zip(cases, outcomes, strict=True):
         if problems:
             invalid.append(entry.name)
             print(f"=== {entry.name}（Python側ケース不成立）")
