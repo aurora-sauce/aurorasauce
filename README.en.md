@@ -231,8 +231,8 @@ Most project documents are currently written in Japanese.
 - [Testing policy](TESTING.md)
 - [Architecture](ARCHITECTURE.md)
 - [Design and decision log](DESIGN.md)
-- [Security](SECURITY.md) ([日本語](SECURITY.ja.md))
-- [Contributing](CONTRIBUTING.md) ([日本語](CONTRIBUTING.ja.md))
+- [Security](SECURITY.en.md) ([日本語](SECURITY.md))
+- [Contributing](CONTRIBUTING.en.md) ([日本語](CONTRIBUTING.md))
 - [Roadmap](ROADMAP.md)
 - [Changelog](CHANGELOG.md)
 

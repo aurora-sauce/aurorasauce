@@ -1084,8 +1084,8 @@ build.bat
 - [テスト方針](TESTING.md)
 - [アーキテクチャ](ARCHITECTURE.md)
 - [設計と判断記録](DESIGN.md)
-- [セキュリティ](SECURITY.ja.md)
-- [コントリビューション](CONTRIBUTING.ja.md)
+- [セキュリティ](SECURITY.md)
+- [コントリビューション](CONTRIBUTING.md)
 - [ロードマップ](ROADMAP.md)
 - [変更履歴](CHANGELOG.md)
 
