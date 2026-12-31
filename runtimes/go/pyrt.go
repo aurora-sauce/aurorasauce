@@ -39,7 +39,7 @@ type pyModule struct {
 	attrs map[string]any
 }
 type pyMethod struct {
-	kind string // instance / static / class
+	kind string // 💡 instance / static / class
 	fn   func(self any, args []any, kwargs map[string]any) any
 }
 type pyClass struct {
@@ -49,7 +49,7 @@ type pyClass struct {
 	classVars       map[string]any
 	dataclassFields []string
 	frozen          bool
-	builtin         string // 対応する組み込み型名（例外など）
+	builtin         string // 💡 対応する組み込み型名（例外など）
 }
 type pyObj struct {
 	class  *pyClass
@@ -373,7 +373,7 @@ func pyFloatRepr(f float64) string {
 		}
 		return "0.0"
 	}
-	s := strconv.FormatFloat(f, 'e', -1, 64) // 例: -1.2345e+16
+	s := strconv.FormatFloat(f, 'e', -1, 64) // 💡 例: -1.2345e+16
 	mant, expStr, _ := strings.Cut(s, "e")
 	exp, _ := strconv.Atoi(expStr)
 	neg := strings.HasPrefix(mant, "-")

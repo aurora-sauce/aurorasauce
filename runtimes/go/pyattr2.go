@@ -363,7 +363,7 @@ func pyCSVReaderAttr(x *pyCSVReader, name string) (any, bool) {
 func pyCSVWriterAttr(x *pyCSVWriter, name string) (any, bool) {
 	delimiter := ","
 	lineterminator := "\r\n"
-	quoting := 0 // QUOTE_MINIMAL
+	quoting := 0 // 💡 QUOTE_MINIMAL
 	if v, ok := x.kwargs["delimiter"]; ok {
 		delimiter = v.(string)
 	}

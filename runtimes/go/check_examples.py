@@ -11,6 +11,7 @@
 """
 
 import argparse
+import contextlib
 import os
 import pathlib
 import shutil
@@ -49,11 +50,8 @@ def run_one(command, example, workdir):
     files = {}
     for path in sorted(workdir.rglob("*")):
         if path.is_file() and path.suffix != ".asl":
-            try:
-                files[str(path.relative_to(workdir))] = \
-                    path.read_bytes()
-            except OSError:
-                pass
+            with contextlib.suppress(OSError):
+                files[str(path.relative_to(workdir))] = path.read_bytes()
     return result, files
 
 

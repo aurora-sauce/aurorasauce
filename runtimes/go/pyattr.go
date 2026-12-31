@@ -13,7 +13,7 @@ import (
 
 type pyDictView struct {
 	dict *pyDict
-	kind string // keys / values / items
+	kind string // 💡 keys / values / items
 }
 
 func pyDictViewItems(v *pyDictView) []any {

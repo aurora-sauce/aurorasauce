@@ -585,7 +585,7 @@ func pyPad(text string, width int, fill rune, align byte, signPart string) strin
 			strings.Repeat(string(fill), pad-left)
 	case '=':
 		return signPart + strings.Repeat(string(fill), pad) + text
-	default: // '>'
+	default: // 💡 '>'
 		return strings.Repeat(string(fill), pad) + signPart + text
 	}
 }
