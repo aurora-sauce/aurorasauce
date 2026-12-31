@@ -12,8 +12,8 @@
 |---|---|
 | 状態 | 開発中（初期開発段階） |
 | 公式サイト | https://aurorasauce.vercel.app |
-| 入手先 | [PyPI](https://pypi.org/project/aurora-sauce-language/) / GitHub（aurora-sauce/aurorasauce） |
-| 実装 | Python 3.11+ |
+| 入手先 | [GitHub Release](https://github.com/aurora-sauce/aurorasauce/releases)（単体バイナリ）/ [PyPI](https://pypi.org/project/aurora-sauce-language/) |
+| 実装 | 単体バイナリ（Go / Rust）/ Python 3.11+ |
 | 更新履歴 | [CHANGELOG.md](CHANGELOG.md) |
 
 ## 📖 概要
@@ -29,7 +29,26 @@
 
 ## 🚀 導入
 
-PyPIから入れるのがおすすめです。
+単体バイナリがおすすめです（Python不要）。
+[GitHub Release](https://github.com/aurora-sauce/aurorasauce/releases)
+からプラットフォームに合った `asl-go-<os>-<arch>`（Go版）か
+`asl-rust-<os>-<arch>`（Rust版）
+（linux/amd64・linux/arm64・windows/amd64・darwin/arm64）を
+入手して、そのまま実行できます。どちらも `run` / `repl` /
+`check` / `format` / `lsp` と全組み込みを含む `asl` コマンド
+全体がファイル1つに入っています。詳細は
+[runtimes/go/README.md](runtimes/go/README.md) と
+[runtimes/rust/README.md](runtimes/rust/README.md) を
+見てください。
+
+```bash
+./asl-go-linux-amd64 --version
+./asl-go-linux-amd64 run examples/hello.asl
+# Rust版も同じCLIです
+./asl-rust-linux-amd64 run examples/hello.asl
+```
+
+PyPIから入れる場合（Python 3.11+）:
 
 ```bash
 python -m pip install aurora-sauce-language
@@ -61,12 +80,12 @@ python -m pip install "git+https://github.com/aurora-sauce/aurorasauce.git@main"
 Release（VSIX）で入手できます。公開手順は
 [PUBLISHING.md](PUBLISHING.md) を見てください。
 
-Pythonを入れずに実行したい場合は、単体実行系 `asl-go`
-（Go製・静的リンク、言語コア対応）も
+単体実行系 `asl-go`（Go製）と `asl-rust`（Rust製）は
 [GitHub Release](https://github.com/aurora-sauce/aurorasauce/releases)
-へ添付します。対応・未対応範囲は
-[runtimes/go/README.md](runtimes/go/README.md) を見てください
-（全組み込みはPython版が正本です）。
+へ各4プラットフォーム分を添付します。対応範囲と既知の差異は
+[runtimes/go/README.md](runtimes/go/README.md) と
+[runtimes/rust/README.md](runtimes/rust/README.md) を
+見てください。
 
 サンプルの目的別読み順は
 [examples/README.md](examples/README.md) にあります（179 件）。

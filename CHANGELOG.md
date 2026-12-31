@@ -4,23 +4,43 @@
 
 ## [Unreleased]
 
-- docs・CONTRIBUTING・SECURITY等へ説明画像と流れ図を追加しました。
-- READMEへ生成バナー画像を追加しました。
+## v2.71.0（2026-12-31）
 
 ### 追加
 
 - 🍅 Python不要の単体実行系 `asl-go`（Go、標準ライブラリのみ、
-  静的リンク）を `runtimes/go/` に追加した。言語コア
-  （変数・算術・文字列・条件分岐・繰り返し・レシピ・リスト・辞書・
-  基本組み込み）に対応し、examples代表8件でPython版と出力一致を
-  確認済み。対応・未対応範囲は `runtimes/go/README.md` に明記。
-  リリース時は単体バイナリ4種をGitHub Releaseへ添付する
+  静的リンク）を `runtimes/go/` に追加し、完全移行した。
+  CLI全サブコマンド（`run` / `repl` / `check` / `format` / `lsp`）、
+  `import`、組み込み全1,979種に対応し、examples全179件で
+  Python版と出力（stdout・stderr・終了コード・生成ファイル）が
+  完全一致することを確認済み。Python版ソースを `gen.py` で
+  Goへ機械変換する生成方式で、実行時にPythonは不要。
+  対応範囲と既知の差異は `runtimes/go/README.md` に明記。
+  リリース時は単体バイナリ4種（linux/amd64・linux/arm64・
+  windows/amd64・darwin/arm64）をGitHub Releaseへ添付する
+- 🦀 Python不要の単体実行系 `asl-rust`（Rust、外部クレート
+  なし・標準ライブラリのみ）を `runtimes/rust/` に追加した。
+  Go版と同じくCLI全サブコマンド（`run` / `repl` / `check` /
+  `format` / `lsp`）、`import`、組み込み全種に対応し、
+  Python版ソースを `gen.py` でRustへ機械変換する生成方式で、
+  実行時にPythonは不要。examples全179件とCLIケース62件で
+  Python版と出力（stdout・stderr・終了コード・生成ファイル）が
+  完全一致することを確認済み。対応範囲と
+  既知の差異は `runtimes/rust/README.md` に明記。
+  リリース時は単体バイナリ4種（linux/amd64・linux/arm64・
+  windows/amd64・darwin/arm64）を `asl-rust-<os>-<arch>` として
+  GitHub Releaseへ添付する
+- 🧪 CIに単体実行系のジョブ（生成コード鮮度確認・`go test`・
+  4プラットフォームのクロスビルド確認、Rust版の生成コード
+  鮮度確認・`cargo test`・4プラットフォームのビルド確認）を
+  追加した
 - 🔗 Markdown相対リンク切れ検査 `scripts/check_links.py` と
-  そのテストを追加し、CIにドキュメントジョブと `asl-go` の
-  Goジョブ（vet・テスト・単体バイナリのビルド確認）を追加した
-- 📝 次回リリースノートの下書き `docs/release-notes-next.md` を
-  追加し、リリースワークフローが `docs/release-notes-vX.Y.Z.md`
-  をRelease本文に使えるようにした
+  そのテストを追加し、CIにドキュメントジョブを追加した
+- 📝 リリースノート `docs/release-notes-v2.71.0.md` を追加し、
+  リリースワークフローが `docs/release-notes-vX.Y.Z.md` を
+  Release本文に使えるようにした
+- 🎨 docs・CONTRIBUTING・SECURITY等へ説明画像と流れ図を、
+  READMEへ生成バナー画像を追加した
 
 ### 変更
 
@@ -35,7 +55,9 @@
 - 📦 PyPI公開（2.70.1）とVS Codeマーケットプレイス公開
   （`i-mabu.aurorasauce` 0.1.1）に伴い、README（日本語正本・
   英語版）の導入案内と `PUBLISHING.md` を公開済みの実態へ
-  切り替えた（Trusted Publishing方式、VSIXは0.1.1）
+  切り替えた（Trusted Publishing方式、VSIXは0.1.1）。
+  導入案内は単体バイナリ（`asl-go` / `asl-rust`）を第一の
+  入手先とし、PyPIはPython版の入手先として併記した
 - ⚙️ 依存関係とCIを最新化した。開発依存ロックの `coverage` を
   7.18.1 へ更新（他は最新と一致を確認）、`actions/setup-go` を
   v7 へ上げてGoの版は `runtimes/go/go.mod`（Go 1.26）を正本とし、
@@ -45,10 +67,18 @@
 
 ### 修正
 
-- 🚀 リリースワークフローで、wheel / sdist作成前に `dist/` を
-  消していたため `asl-go` 単体バイナリ4種が消え、チェックサム
-  作成とRelease添付が失敗する不具合を修正した。成果物確認に
-  単体バイナリ4種の存在検査も追加した
+- 🚀 リリースワークフローで単体バイナリ作成後に `dist/` を
+  消してしまう不整合を修正し、単体バイナリ8種
+  （`asl-go` 4種・`asl-rust` 4種）がSHA256SUMSと
+  GitHub Releaseへ確実に含まれるようにした。成果物確認に
+  単体バイナリ8種の存在検査も追加した
+
+### 既知の差異
+
+- 🐢 `asl-rust` の `check` で examples 全179件を一括確認する
+  ケースは Python版の約3.9倍かかる（起動・実行系は
+  Python版の約0.02〜0.29倍）。詳細は
+  `runtimes/rust/README.md` に明記
 
 ## v2.70.1（2026-12-30）
 

@@ -14,7 +14,61 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  rust-build:
+    name: 🦀 asl-rust 単体バイナリ（${{ matrix.artifact }}）
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            artifact: asl-rust-linux-amd64
+            binary: asl-rust
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            artifact: asl-rust-linux-arm64
+            binary: asl-rust
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            artifact: asl-rust-windows-amd64.exe
+            binary: asl-rust.exe
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            artifact: asl-rust-darwin-arm64
+            binary: asl-rust
+    steps:
+      - name: 📥 ソース取得
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 🦀 Rust セットアップ
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: 🧪 cargo test
+        if: matrix.os == 'ubuntu-latest'
+        working-directory: runtimes/rust
+        run: cargo test --release --locked --target ${{ matrix.target }}
+      # 📦 Python不要の単体バイナリ（標準ライブラリのみ）
+      - name: 📦 asl-rust 単体バイナリを作成
+        working-directory: runtimes/rust
+        shell: bash
+        run: |
+          cargo build --release --locked --target ${{ matrix.target }}
+          mkdir -p ../../dist
+          cp "target/${{ matrix.target }}/release/${{ matrix.binary }}" "../../dist/${{ matrix.artifact }}"
+          ls -la ../../dist/
+      - name: 📤 成果物を保存
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist/${{ matrix.artifact }}
+          if-no-files-found: error
+
   release:
+    needs: rust-build
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -24,6 +78,12 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: 📥 asl-rust 成果物を受け取る
+        uses: actions/download-artifact@v8
+        with:
+          pattern: asl-rust-*
+          path: dist
+          merge-multiple: true
       - name: 🐍 Python セットアップ
         uses: actions/setup-python@v7
         with:
@@ -48,7 +108,7 @@ jobs:
         run: python -m pip install -e . --no-deps --no-build-isolation
       - name: 🧪 一括検証（テスト・Lint・監査・Build）
         run: python scripts/verify.py
-      - name: 🐹 Go セットアップ（単体実行系、go.mod が版の正本）
+      - name: 🐹 Go セットアップ（単体実行系）
         uses: actions/setup-go@v7
         with:
           go-version-file: runtimes/go/go.mod
@@ -64,13 +124,14 @@ jobs:
             GOOS=$os GOARCH=$arch CGO_ENABLED=0 go build -trimpath \
               -ldflags='-s -w' -o "../../dist/asl-go-$os-$arch$ext" .
           done
-      # 📦 wheelとsdistを作り、単体バイナリと合わせてチェックサムを添える
+      # 📦 wheelとsdistを作り、チェックサムを添える
       # 💡 VSIXは拡張リポジトリ（vscode-aurorasauce）のReleaseで配る
-      # ⚠️ dist/ は asl-go バイナリも入っているため、ここで消さない
       - name: 📦 wheelとsdistを作成
         run: |
+          # 💡 単体バイナリ（asl-go-* / asl-rust-*）は消さない
+          rm -f dist/*.whl dist/*.tar.gz dist/SHA256SUMS
           python -I -m build --wheel --sdist --outdir dist .
-          cd dist && sha256sum *.whl *.tar.gz asl-go-* > SHA256SUMS && cat SHA256SUMS
+          cd dist && sha256sum *.whl *.tar.gz asl-go-* asl-rust-* > SHA256SUMS && cat SHA256SUMS
       # 💡 成果物がそろっていなければ公開前に止める
       - name: 🔍 成果物の確認
         run: |
@@ -78,10 +139,10 @@ jobs:
           import glob
           wheels = glob.glob("dist/*.whl")
           sdists = glob.glob("dist/*.tar.gz")
-          binaries = glob.glob("dist/asl-go-*")
+          binaries = glob.glob("dist/asl-go-*") + glob.glob("dist/asl-rust-*")
           assert len(wheels) == 1 and len(sdists) == 1, (wheels, sdists)
-          assert len(binaries) == 4, binaries
-          print("artifacts ok:", wheels[0], sdists[0], sorted(binaries))
+          assert len(binaries) == 8, binaries
+          print("artifacts ok:", wheels[0], sdists[0], binaries)
           PY
       - name: 🚀 GitHub Releaseを作成
         env:
@@ -92,9 +153,9 @@ jobs:
           #    （下書きは docs/release-notes-next.md。手順は RELEASE.md）
           notes="docs/release-notes-${TAG}.md"
           if [ -f "$notes" ]; then
-            gh release create "$TAG" dist/*.whl dist/*.tar.gz dist/asl-go-* dist/SHA256SUMS \
+            gh release create "$TAG" dist/*.whl dist/*.tar.gz dist/asl-go-* dist/asl-rust-* dist/SHA256SUMS \
               --title "$TAG" --notes-file "$notes"
           else
-            gh release create "$TAG" dist/*.whl dist/*.tar.gz dist/asl-go-* dist/SHA256SUMS \
+            gh release create "$TAG" dist/*.whl dist/*.tar.gz dist/asl-go-* dist/asl-rust-* dist/SHA256SUMS \
               --title "$TAG" --generate-notes
           fi

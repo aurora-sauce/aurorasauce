@@ -7,7 +7,7 @@
 
 ## 📦 PyPI（`aurora-sauce-language`）
 
-- 状態: 公開済み（2026-12-30 に `2.70.1` を公開）。
+- 状態: 公開済み（2026-12-31 に `2.71.0` を公開（前版 `2.70.1` は 2026-12-30））。
   `python -m pip install aurora-sauce-language` で入ります。
 - 公開経路: 版タグ `v*` の push で
   `.github/workflows/publish.yml` が Trusted Publisher（OIDC、
