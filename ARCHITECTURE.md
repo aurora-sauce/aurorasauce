@@ -17,7 +17,8 @@
 | `src/asl/lexer.py` | ソース文字列をトークン列に変換する |
 | `src/asl/ast.py` | 抽象構文木のノード（不変 dataclass） |
 | `src/asl/parser.py` | 再帰下降でトークン列を文の列に変換する |
-| `src/asl/evaluator.py` | AST を実行する。変数は `Environment` に保持する |
+| `src/asl/evaluator.py` | AST を実行する本体と公開名の再公開。変数は `Environment` に保持する |
+| `src/asl/_evaluator_*.py` | 組み込みレシピの実装（担当ごとのミックスイン）と共通部品・引数の数・振り分け表 |
 | `src/asl/cli.py` | 入口。引数解析、エラー境界、対話モード（`asl repl`） |
 
 - **入口層**は `cli.py` のみ。ドメインロジックは持たない。

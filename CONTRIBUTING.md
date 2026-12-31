@@ -1,28 +1,27 @@
-# Contributing
+# コントリビューション
 
-[English](CONTRIBUTING.md) | [日本語](CONTRIBUTING.ja.md)
+[English](CONTRIBUTING.en.md) | [日本語](CONTRIBUTING.md)
 
-This project follows the unified development workflow shared across the
-maintainer's repositories (the standard set by aegis-app/aegis-bot).
+このプロジェクトは、管理者のリポジトリ群で共通の統一開発ワークフローに
+従います（aegis-app/aegis-bot が定めた標準）。
 
-## Development workflow
+## 開発ワークフロー
 
-1. **Open an issue first.** Every change starts with an issue (use the
-   issue templates). State the purpose, the planned work, and the
-   definition of done.
-2. **Create a branch from `main`** named `<type>/<issue-number>-<slug>`,
-   e.g. `feat/12-recipe-functions`, `fix/9-repeat-count`.
-3. **Implement and test.** Run the project's verification locally
-   (`python scripts/verify.py`, or `./build.sh` for the full one-command
-   build); it must pass before opening the pull request.
-4. **Open a pull request.** Fill in the PR template and link the issue
-   with `Closes #<number>`.
-5. **Merge with "Rebase and merge"** to keep the history of `main`
-   linear, then delete the branch.
+1. **まず Issue を立てる。** すべての変更は Issue から始まります（Issue
+   テンプレートを使ってください）。目的、作業内容、完了条件を書きます。
+2. **`main` からブランチを切る。** 名前は `<type>/<issue-number>-<slug>`
+   形式（例: `feat/12-recipe-functions`、`fix/9-repeat-count`）。
+3. **実装とテスト。** プロジェクトの検証をローカルで実行し
+   （`python scripts/verify.py`、一括ビルドは `./build.sh`）、
+   プルリクエストを開く前に通っていることを確認します。
+4. **プルリクエストを開く。** PR テンプレートを埋め、`Closes #<number>`
+   で Issue と紐付けます。
+5. **「Rebase and merge」でマージ**して `main` の履歴を直線に保ち、
+   ブランチを削除します。
 
-## Commit messages
+## コミットメッセージ
 
-Commit messages use **Conventional Commits with English subjects**:
+コミットメッセージは**英語の Conventional Commits** を使います。
 
 ```
 feat: add recipe definitions and calls
@@ -32,36 +31,33 @@ test: add golden output tests for the examples
 chore: update CI actions
 ```
 
-Types in use: `feat`, `fix`, `docs`, `test`, `chore`, `refactor`.
+使用する type: `feat`、`fix`、`docs`、`test`、`chore`、`refactor`。
 
-## Project rules
+## プロジェクトのルール
 
-- Implementation and tests land in the same change. Language changes
-  also update `ARCHITECTURE.md` (the language specification), the
-  examples, and both READMEs (`README.md` / `README.ja.md`) in the same
-  pull request.
-- User-facing messages are Japanese, with meaningful emoji where the
-  existing output already uses them. Runtime errors never show a
-  traceback to the user.
-- Never commit secrets, tokens, or real operational data.
-- Tests must keep the coverage floor (90%) green.
+- 実装とテストは同じ変更に入れます。言語の変更では `ARCHITECTURE.md`
+  （言語仕様）、サンプル、README 英日両方（`README.md` /
+  `README.md`）も同じプルリクエストで更新します。
+- ユーザー向けメッセージは日本語で、既存の出力が絵文字を使っている
+  箇所では意味のある絵文字を付けます。実行時エラーでユーザーに
+  トレースバックを見せません。
+- 秘密情報、トークン、実運用データをコミットしません。
+- テストのカバレッジ下限（90%）を緑に保ちます。
 
-## Dependencies
+## 依存関係
 
-- Runtime dependencies are zero. Development and build dependencies
-  are pinned exactly (direct and transitive) in
-  `requirements.lock.txt`; the ranges in `pyproject.toml` stay the
-  declaration of record.
-- CI checks the lock against `pyproject.toml`
-  (`python scripts/check_lock.py`), installs exactly the lock
-  (`python -m pip install -r requirements.lock.txt`), and audits the
-  installed environment with pip-audit via `scripts/verify.py`.
-- Dependabot proposes weekly updates: minor/patch updates are grouped
-  into one PR per ecosystem, major updates arrive as separate PRs and
-  are reviewed one by one. A pip PR may need the lock regenerated
-  (the consistency check fails until it matches).
-- To update, change the range in `pyproject.toml` if needed, then
-  regenerate the lock in a clean virtual environment:
+- 実行時依存はゼロです。開発・ビルド依存は直接・間接とも
+  `requirements.lock.txt` に完全固定し、範囲の宣言は
+  `pyproject.toml` が正本です。
+- CI はロックと `pyproject.toml` の一致を検査し
+  （`python scripts/check_lock.py`）、ロックどおりにインストールして
+  （`python -m pip install -r requirements.lock.txt`）、
+  `scripts/verify.py` 経由の pip-audit で環境を監査します。
+- Dependabot は週次で更新を提案します。minor/patch は生態系ごとに
+  1 PR へまとめ、major は個別 PR で1件ずつ確認します。pip の PR では
+  ロックの再生成が要る場合があります（一致するまで検査が失敗します）。
+- 更新時は必要なら `pyproject.toml` の範囲を変え、きれいな仮想環境で
+  ロックを再生成します。
 
   ```bash
   python -m venv .venv-lock
@@ -70,16 +66,16 @@ Types in use: `feat`, `fix`, `docs`, `test`, `chore`, `refactor`.
   .venv-lock/bin/pip freeze --exclude-editable
   ```
 
-  Write the freeze output (plus the `pip==...` line for the pip used)
-  into `requirements.lock.txt`, run `python scripts/check_lock.py`
-  and `python scripts/verify.py`, and commit `pyproject.toml` and
-  `requirements.lock.txt` together.
-- To roll back a dependency update, revert the update commit (both
-  `pyproject.toml` and `requirements.lock.txt`) and reinstall from
-  the lock.
+  freeze の出力（使った pip の `pip==...` 行も加える）を
+  `requirements.lock.txt` へ書き、`python scripts/check_lock.py` と
+  `python scripts/verify.py` を通して、`pyproject.toml` と
+  `requirements.lock.txt` を同じコミットに入れます。
+- 戻す場合は更新コミット（`pyproject.toml` と
+  `requirements.lock.txt` の両方）を revert し、ロックから
+  入れ直します。
 
-## Releases
+## リリース
 
-Releases are cut from `main`: bump the version in `pyproject.toml`,
-tag `vX.Y.Z`, and publish a GitHub Release with the built wheel and
-sdist attached.
+リリースは `main` から切ります。`pyproject.toml` のバージョンを上げ、
+`vX.Y.Z` タグを打ち、ビルドした wheel と sdist を添付して
+GitHub Release を公開します。

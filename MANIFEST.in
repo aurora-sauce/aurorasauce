@@ -3,4 +3,4 @@ recursive-include examples *.asl
 # 📦 sdist にエディタ支援と公開手順も含める。
 recursive-include editors *.json *.js *.md
 include PUBLISHING.md
-include examples/README.md examples/README.ja.md
+include examples/README.md examples/README.en.md
