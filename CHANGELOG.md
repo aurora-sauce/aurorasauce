@@ -18,6 +18,20 @@
   windows/amd64・darwin/arm64）をGitHub Releaseへ添付する
 - 🧪 CIに単体実行系のジョブ（生成コード鮮度確認・`go test`・
   4プラットフォームのクロスビルド確認）を追加した
+- 🦀 Python不要の単体実行系 `asl-rust`（Rust、外部クレート
+  なし・標準ライブラリのみ）を `runtimes/rust/` に追加した。
+  Go版と同じくCLI全サブコマンド（`run` / `repl` / `check` /
+  `format` / `lsp`）、`import`、組み込み全種に対応し、
+  Python版ソースを `gen.py` でRustへ機械変換する生成方式で、
+  実行時にPythonは不要。examples全179件とCLIケース62件で
+  Python版と出力（stdout・stderr・終了コード・生成ファイル）が
+  完全一致することを確認済み。対応範囲と
+  既知の差異は `runtimes/rust/README.md` に明記。
+  リリース時は単体バイナリ4種（linux/amd64・linux/arm64・
+  windows/amd64・darwin/arm64）を `asl-rust-<os>-<arch>` として
+  GitHub Releaseへ添付する
+- 🧪 CIにRust単体実行系のジョブ（生成コード鮮度確認・
+  `cargo test`・4プラットフォームのビルド確認）を追加した
 
 ### 変更
 

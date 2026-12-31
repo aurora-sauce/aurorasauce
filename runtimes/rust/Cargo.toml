@@ -1,0 +1,19 @@
+# 📌 asl-rust 単体実行系のパッケージ定義
+# 💡 外部クレートは使わず、標準ライブラリのみで実装する
+[package]
+name = "asl-rust"
+version = "2.70.1"
+edition = "2021"
+description = "Aurora Sauce Language standalone runtime (Rust)"
+license = "Apache-2.0"
+
+[[bin]]
+name = "asl-rust"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 8
+strip = true
+panic = "unwind"
