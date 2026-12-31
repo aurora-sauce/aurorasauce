@@ -6,7 +6,7 @@ pub fn asl_init_init() {
     g_set("init.PackageNotFoundError", py_attr(&py_module_of("importlib.metadata"), "PackageNotFoundError"));
     g_set("init.version", py_attr(&py_module_of("importlib.metadata"), "version"));
     let t2_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(move || {
-    g_set("init.__version__", py_call(&py_load_global(&g_get("init.version"), "version"), &vec![v_str("aurora-sauce-language")], &Vec::new()));
+    g_set("init.__version__", py_call_no_kw(&py_load_global(&g_get("init.version"), "version"), &[v_str("aurora-sauce-language")]));
 }));
     match t2_result {
         Ok(()) => {}
