@@ -1238,7 +1238,7 @@ class _BuiltinMixin:
                     "文字列同士で書いてください"
                 )
             return sum(
-                1 for char, other_char in zip(text, other)
+                1 for char, other_char in zip(text, other, strict=True)
                 if char != other_char
             )
         if name in ("starts_with_any", "ends_with_any"):
@@ -2025,7 +2025,7 @@ class _BuiltinMixin:
             # 平均。単語が 1 個以下なら空のリスト。平均の
             # 合計は math.fsum 経由で求める。
             lengths = [len(word) for word in text.split()]
-            pairs = list(zip(lengths, lengths[1:]))
+            pairs = list(zip(lengths, lengths[1:], strict=False))
             if name == "adjacent_word_length_maxima":
                 return [max(before, after) for before, after in pairs]
             if name == "adjacent_word_length_minima":
@@ -2118,7 +2118,7 @@ class _BuiltinMixin:
             lengths = [
                 len(row) for row in self._split_lines(text)
             ]
-            pairs = list(zip(lengths, lengths[1:]))
+            pairs = list(zip(lengths, lengths[1:], strict=False))
             if name == "adjacent_line_length_maxima":
                 return [max(before, after) for before, after in pairs]
             if name == "adjacent_line_length_minima":
@@ -2214,7 +2214,7 @@ class _BuiltinMixin:
                 lengths = [
                     len(row) for row in self._split_lines(text)
                 ]
-            pairs = list(zip(lengths, lengths[1:]))
+            pairs = list(zip(lengths, lengths[1:], strict=False))
             if name == "adjacent_line_length_differences":
                 return [
                     abs(before - after)
@@ -2296,7 +2296,7 @@ class _BuiltinMixin:
                 lengths = [
                     len(row) for row in self._split_lines(text)
                 ]
-            pairs = list(zip(lengths, lengths[1:]))
+            pairs = list(zip(lengths, lengths[1:], strict=False))
             return [
                 before * after for before, after in pairs
             ]

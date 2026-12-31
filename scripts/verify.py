@@ -23,6 +23,7 @@ Build の確認は dist/ が空でないことだけでなく、pyproject.toml �
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import subprocess
@@ -39,10 +40,8 @@ def _configure_streams() -> None:
     # ⚙️ Windows コンソール（cp932 など）でも絵文字や日本語の
     # 出力で落ちないよう、自プロセスの標準入出力も UTF-8 にする。
     for stream in (sys.stdin, sys.stdout, sys.stderr):
-        try:
+        with contextlib.suppress(AttributeError, ValueError, OSError):
             stream.reconfigure(encoding="utf-8", errors="replace")
-        except (AttributeError, ValueError, OSError):
-            pass
 
 
 def _child_env() -> dict[str, str]:

@@ -12,6 +12,7 @@ list_files_exactly_size / count_files_exactly_size を、
 字句解析から評価・CLI・対話モードまで通して確認する。
 """
 
+import contextlib
 import subprocess
 import sys
 from pathlib import Path
@@ -141,10 +142,8 @@ def test_files_at_most_and_exactly_size(tmp_path, capsys):
     nested = tmp_path / "nested"
     nested.mkdir()
     (nested / "inner.txt").write_bytes(b"abc")
-    try:
+    with contextlib.suppress(OSError):
         (tmp_path / "link.txt").symlink_to(tmp_path / "same.txt")
-    except OSError:
-        pass
     folder = str(tmp_path).replace("\\", "/")
     out = _run(
         f'say list_files_at_most_size("{folder}", 3);'

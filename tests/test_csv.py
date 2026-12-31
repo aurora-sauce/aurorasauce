@@ -91,7 +91,7 @@ def test_parse_csv_quoted_comma_quote_and_newline(capsys, tmp_path):
             '名前,メモ\n卵,"冷蔵庫, 上段"\n'
             '牛乳,"彼は""新鮮""と言った"\n'
             '砂糖,"1行目\n2行目"\n'
-        ).encode("utf-8")
+        ).encode()
     )
 
     out = _run(

@@ -1027,7 +1027,7 @@ class _DataFormatMixin:
                 return len(table_rows) - 1
             if name == "transpose_markdown_table":
                 table_rows = [
-                    list(column) for column in zip(*table_rows)
+                    list(column) for column in zip(*table_rows, strict=False)
                 ]
             else:
                 table_rows = [
@@ -1147,7 +1147,7 @@ class _DataFormatMixin:
                 return ""
             if name == "transpose_csv":
                 parsed_rows = [
-                    list(column) for column in zip(*parsed_rows)
+                    list(column) for column in zip(*parsed_rows, strict=False)
                 ]
             else:
                 parsed_rows = [
@@ -1659,9 +1659,13 @@ class _DataFormatMixin:
         cells.append("".join(current).strip())
         if text.startswith("|") and cells and not cells[0]:
             cells.pop(0)
-        if text.endswith("|") and not text.endswith("\\|"):
-            if cells and not cells[-1]:
-                cells.pop()
+        if (
+            text.endswith("|")
+            and not text.endswith("\\|")
+            and cells
+            and not cells[-1]
+        ):
+            cells.pop()
         return cells
 
     def _to_markdown_table(
