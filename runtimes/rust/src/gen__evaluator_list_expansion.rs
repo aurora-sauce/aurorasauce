@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/_evaluator_list_expansion.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init__evaluator_list_expansion() {
@@ -330,7 +330,7 @@ if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("take_at_indices"), v_str("
         let t39_unpack = py_unpack(&t38_item, 2);
         cell_store(&v_position, t39_unpack[0].clone());
         cell_store(&v_item, t39_unpack[1].clone());
-        if py_truthy(&v_bool((!py_contains(&cell_load(&v_chosen, "chosen"), &cell_load(&v_position, "position"))))) {
+        if py_truthy(&v_bool(!py_contains(&cell_load(&v_chosen, "chosen"), &cell_load(&v_position, "position")))) {
             items.push(cell_load(&v_item, "item"));
         }
     }
@@ -933,7 +933,7 @@ if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("adjacent_ratios"), v_str("
     loop {
         let Some(t112_item) = py_iter_next(&t111_iter) else { break; };
         cell_store(&v_item, t112_item);
-        if py_truthy(&v_bool((!py_eq(&cell_load(&v_item, "item"), &v_int(0))))) {
+        if py_truthy(&v_bool(!py_eq(&cell_load(&v_item, "item"), &v_int(0)))) {
             items.push(py_cond(py_truthy(&v_bool(py_compare_op(">", &cell_load(&v_item, "item"), &v_int(0)))), move || v_int(1), move || py_unary("-", &v_int(1))));
         }
     }
@@ -960,7 +960,7 @@ if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("adjacent_ratios"), v_str("
                 let t115_unpack = py_unpack(&t114_item, 2);
                 cell_store(&v_left, t115_unpack[0].clone());
                 cell_store(&v_right, t115_unpack[1].clone());
-                if !(py_truthy(&v_bool((!py_eq(&cell_load(&v_left, "left"), &cell_load(&v_right, "right")))))) { continue; }
+                if !(py_truthy(&v_bool(!py_eq(&cell_load(&v_left, "left"), &cell_load(&v_right, "right"))))) { continue; }
                 return Some(v_int(1));
             }
         }
@@ -1502,7 +1502,7 @@ return v_tuple(vec![py_subscript(&cell_load(&v_target, "target"), &cell_load(&v_
         let t183_unpack = py_unpack(&t182_item, 2);
         cell_store(&v_index, t183_unpack[0].clone());
         cell_store(&v_item, t183_unpack[1].clone());
-        if py_truthy(&v_bool((!py_contains(&cell_load(&v_removed, "removed"), &cell_load(&v_index, "index"))))) {
+        if py_truthy(&v_bool(!py_contains(&cell_load(&v_removed, "removed"), &cell_load(&v_index, "index")))) {
             items.push(cell_load(&v_item, "item"));
         }
     }
