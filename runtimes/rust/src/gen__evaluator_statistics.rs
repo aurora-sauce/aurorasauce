@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/_evaluator_statistics.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init__evaluator_statistics() {
@@ -4113,7 +4113,7 @@ return py_bin_op("-", &py_subscript(&cell_load(&v_ordered, "ordered"), &py_bin_o
     }
     if py_truthy(&v_bool(py_contains(&v_tuple(vec![v_str("weighted_mean"), v_str("weighted_variance"), v_str("weighted_standard_deviation"), v_str("weighted_median")]), &cell_load(&v_name, "name")))) {
         cell_store(&v_weights, py_call_method_no_kw(&cell_load(&v_self, "self"), "_require_numeric_list", &[py_subscript(&cell_load(&v_values, "values"), &v_int(1)), cell_load(&v_line, "line"), cell_load(&v_name, "name")]));
-        if py_truthy(&v_bool((!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_weights, "weights")]), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_target, "target")]))))) {
+        if py_truthy(&v_bool(!py_eq(&py_call_no_kw(&py_builtin("len"), &[cell_load(&v_weights, "weights")]), &py_call_no_kw(&py_builtin("len"), &[cell_load(&v_target, "target")])))) {
             py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_statistics.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": ", &py_fstr_value(&cell_load(&v_name, "name"), 0, ""), " の値と重みは同じ長さにしてください"]))]));
         }
         if py_truthy(&py_call_no_kw(&py_builtin("any"), &[{ let v_weights = v_weights.clone(); {
@@ -4275,7 +4275,7 @@ return py_bin_op("-", &py_subscript(&cell_load(&v_ordered, "ordered"), &py_bin_o
     }
     if py_truthy(&v_bool(py_eq(&cell_load(&v_name, "name"), &v_str("histogram_counts")))) {
         cell_store(&v_bins, py_subscript(&cell_load(&v_values, "values"), &v_int(1)));
-        if py_truthy(&py_or(&v_bool(!py_truthy(&py_call_no_kw(&py_load_global(&g_get("_evaluator_statistics._is_number"), "_is_number"), &[cell_load(&v_bins, "bins")]))), { let v_bins = v_bins.clone(); move || py_or(&v_bool((!py_eq(&py_call_no_kw(&py_builtin("int"), &[cell_load(&v_bins, "bins")]), &cell_load(&v_bins, "bins")))), { let v_bins = v_bins.clone(); move || py_or(&v_bool(py_compare_op("<", &cell_load(&v_bins, "bins"), &v_int(1))), { let v_bins = v_bins.clone(); move || v_bool(py_compare_op(">", &cell_load(&v_bins, "bins"), &v_int(10000))) }) }) })) {
+        if py_truthy(&py_or(&v_bool(!py_truthy(&py_call_no_kw(&py_load_global(&g_get("_evaluator_statistics._is_number"), "_is_number"), &[cell_load(&v_bins, "bins")]))), { let v_bins = v_bins.clone(); move || py_or(&v_bool(!py_eq(&py_call_no_kw(&py_builtin("int"), &[cell_load(&v_bins, "bins")]), &cell_load(&v_bins, "bins"))), { let v_bins = v_bins.clone(); move || py_or(&v_bool(py_compare_op("<", &cell_load(&v_bins, "bins"), &v_int(1))), { let v_bins = v_bins.clone(); move || v_bool(py_compare_op(">", &cell_load(&v_bins, "bins"), &v_int(10000))) }) }) })) {
             py_raise_obj(&py_call_no_kw(&py_load_global(&g_get("_evaluator_statistics.AslRuntimeError"), "AslRuntimeError"), &[v_string(py_fstr(&["line ", &py_fstr_value(&cell_load(&v_line, "line"), 0, ""), ": histogram_counts の区間数は 1 から 10000 までの整数で書いてください"]))]));
         }
         cell_store(&v_counts, py_bin_op("*", &v_list(vec![v_int(0)]), &py_call_no_kw(&py_builtin("int"), &[cell_load(&v_bins, "bins")])));

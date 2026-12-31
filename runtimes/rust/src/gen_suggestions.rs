@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/suggestions.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, non_snake_case, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init_suggestions() {
@@ -40,7 +40,7 @@ loop {
         let t10_unpack = py_unpack(&t9_item, 2);
         cell_store(&v_j, t10_unpack[0].clone());
         cell_store(&v_b, t10_unpack[1].clone());
-        cell_store(&v_best, py_call_no_kw(&py_builtin("min"), &[py_bin_op("+", &py_subscript(&cell_load(&v_previous, "previous"), &cell_load(&v_j, "j")), &v_int(1)), py_bin_op("+", &py_subscript(&cell_load(&v_current, "current"), &py_bin_op("-", &cell_load(&v_j, "j"), &v_int(1))), &v_int(1)), py_bin_op("+", &py_subscript(&cell_load(&v_previous, "previous"), &py_bin_op("-", &cell_load(&v_j, "j"), &v_int(1))), &v_bool((!py_eq(&cell_load(&v_a, "a"), &cell_load(&v_b, "b")))))]));
+        cell_store(&v_best, py_call_no_kw(&py_builtin("min"), &[py_bin_op("+", &py_subscript(&cell_load(&v_previous, "previous"), &cell_load(&v_j, "j")), &v_int(1)), py_bin_op("+", &py_subscript(&cell_load(&v_current, "current"), &py_bin_op("-", &cell_load(&v_j, "j"), &v_int(1))), &v_int(1)), py_bin_op("+", &py_subscript(&cell_load(&v_previous, "previous"), &py_bin_op("-", &cell_load(&v_j, "j"), &v_int(1))), &v_bool(!py_eq(&cell_load(&v_a, "a"), &cell_load(&v_b, "b"))))]));
         if py_truthy(&py_and(&v_bool(py_compare_op(">", &cell_load(&v_i, "i"), &v_int(1))), { let v_j = v_j.clone(); let v_a = v_a.clone(); let v_b = v_b.clone(); let v_i = v_i.clone(); let v_left = v_left.clone(); let v_right = v_right.clone(); move || py_and(&v_bool(py_compare_op(">", &cell_load(&v_j, "j"), &v_int(1))), { let v_a = v_a.clone(); let v_right = v_right.clone(); let v_j = v_j.clone(); let v_b = v_b.clone(); let v_i = v_i.clone(); let v_left = v_left.clone(); move || py_and(&v_bool(py_eq(&cell_load(&v_a, "a"), &py_subscript(&cell_load(&v_right, "right"), &py_bin_op("-", &cell_load(&v_j, "j"), &v_int(2))))), { let v_left = v_left.clone(); let v_i = v_i.clone(); let v_b = v_b.clone(); move || v_bool(py_eq(&py_subscript(&cell_load(&v_left, "left"), &py_bin_op("-", &cell_load(&v_i, "i"), &v_int(2))), &cell_load(&v_b, "b"))) }) }) })) {
             cell_store(&v_best, py_call_no_kw(&py_builtin("min"), &[cell_load(&v_best, "best"), py_bin_op("+", &py_subscript(&cell_load(&v_before_previous, "before_previous"), &py_bin_op("-", &cell_load(&v_j, "j"), &v_int(2))), &v_int(1))]));
         }
@@ -73,7 +73,7 @@ cell_store(&v_pool, py_call_no_kw(&py_builtin("sorted"), &[{ let v_candidates = 
     loop {
         let Some(t14_item) = py_iter_next(&t13_iter) else { break; };
         cell_store(&v_c, t14_item);
-        if py_truthy(&py_and(&cell_load(&v_c, "c"), { let v_c = v_c.clone(); let v_name = v_name.clone(); move || v_bool((!py_eq(&cell_load(&v_c, "c"), &cell_load(&v_name, "name")))) })) {
+        if py_truthy(&py_and(&cell_load(&v_c, "c"), { let v_c = v_c.clone(); let v_name = v_name.clone(); move || v_bool(!py_eq(&cell_load(&v_c, "c"), &cell_load(&v_name, "name"))) })) {
             items.push(cell_load(&v_c, "c"));
         }
     }

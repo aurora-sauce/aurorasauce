@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/cli.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, non_snake_case, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init_cli() {
@@ -235,7 +235,7 @@ loop {
     }
     cell_store(&v_formatted, py_call_no_kw(&py_load_global(&g_get("cli.format_source"), "format_source"), &[cell_load(&v_source, "source")]));
     if py_truthy(&cell_load(&v_check, "check")) {
-        if py_truthy(&v_bool((!py_eq(&cell_load(&v_formatted, "formatted"), &cell_load(&v_source, "source"))))) {
+        if py_truthy(&v_bool(!py_eq(&cell_load(&v_formatted, "formatted"), &cell_load(&v_source, "source")))) {
             let _ = py_call(&py_builtin("print"), &[v_string(py_fstr(&["❌ 整形が必要です: ", &py_fstr_value(&cell_load(&v_path, "path"), 0, "")]))], &py_kwargs(vec![(Some("file"), py_attr(&py_load_global(&g_get("cli.sys"), "sys"), "stderr"))]));
             cell_store(&v_failed, v_bool(true));
         } else {
@@ -243,7 +243,7 @@ loop {
         }
     } else {
         if py_truthy(&cell_load(&v_write, "write")) {
-            if py_truthy(&v_bool((!py_eq(&cell_load(&v_formatted, "formatted"), &cell_load(&v_source, "source"))))) {
+            if py_truthy(&v_bool(!py_eq(&cell_load(&v_formatted, "formatted"), &cell_load(&v_source, "source")))) {
                 let _ = py_call_method(&py_call_no_kw(&py_load_global(&g_get("cli.Path"), "Path"), &[cell_load(&v_path, "path")]), "write_text", &[cell_load(&v_formatted, "formatted")], &py_kwargs(vec![(Some("encoding"), v_str("utf-8"))]));
             }
             let _ = py_call_no_kw(&py_builtin("print"), &[v_string(py_fstr(&["✅ ", &py_fstr_value(&cell_load(&v_path, "path"), 0, "")]))]);
@@ -432,7 +432,7 @@ py_run_func({ let v_depth = v_depth.clone(); let v_error = v_error.clone(); let 
     loop {
         let Some(t54_item) = py_iter_next(&t53_iter) else { break; };
         cell_store(&v_token, t54_item);
-        if py_truthy(&v_bool((!py_is(&py_attr(&cell_load(&v_token, "token"), "type"), &py_attr(&py_load_global(&g_get("cli.TokenType"), "TokenType"), "EOF"))))) {
+        if py_truthy(&v_bool(!py_is(&py_attr(&cell_load(&v_token, "token"), "type"), &py_attr(&py_load_global(&g_get("cli.TokenType"), "TokenType"), "EOF")))) {
             items.push(cell_load(&v_token, "token"));
         }
     }
@@ -834,7 +834,7 @@ py_run_func({ let v_error = v_error.clone(); let v_program = v_program.clone(); 
     }
     cell_store(&v_buffer, v_list(vec![]));
     cell_store(&v_result, py_call_no_kw(&cell_load(&v_execute, "execute"), &[cell_load(&v_source, "source")]));
-    if py_truthy(&v_bool((!py_is(&cell_load(&v_result, "result"), &v_none())))) {
+    if py_truthy(&v_bool(!py_is(&cell_load(&v_result, "result"), &v_none()))) {
         signal_return(cell_load(&v_result, "result"));
     }
 } });

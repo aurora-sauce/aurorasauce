@@ -1,5 +1,5 @@
 // 📌 生成コード: src/asl/lexer.py から gen.py で変換（手編集しない）
-#![allow(unused_variables, unused_mut, dead_code)]
+#![allow(unused_variables, unused_mut, dead_code, non_snake_case, clippy::type_complexity, clippy::never_loop, clippy::needless_return)]
 use crate::*;
 
 pub fn asl_init_lexer() {
@@ -86,7 +86,7 @@ return cell_load(&v_tokens, "tokens");
 let t10_bound = py_bind("_skip_to_line_end", &[], vec![], &[], vec![], args, kwargs);
 let v_self = cell(self_value.clone());
 let _py_depth = PyDepthGuard::enter();
-while py_truthy(&py_and(&v_bool(py_compare_op("<", &py_attr(&cell_load(&v_self, "self"), "pos"), &py_call_no_kw(&py_builtin("len"), &[py_attr(&cell_load(&v_self, "self"), "source")]))), { let v_self = v_self.clone(); move || v_bool((!py_contains(&v_str("\n  "), &py_subscript(&py_attr(&cell_load(&v_self, "self"), "source"), &py_attr(&cell_load(&v_self, "self"), "pos"))))) })) {
+while py_truthy(&py_and(&v_bool(py_compare_op("<", &py_attr(&cell_load(&v_self, "self"), "pos"), &py_call_no_kw(&py_builtin("len"), &[py_attr(&cell_load(&v_self, "self"), "source")]))), { let v_self = v_self.clone(); move || v_bool(!py_contains(&v_str("\n  "), &py_subscript(&py_attr(&cell_load(&v_self, "self"), "source"), &py_attr(&cell_load(&v_self, "self"), "pos")))) })) {
     let t12_obj = cell_load(&v_self, "self");
     py_set_attr(&t12_obj, "pos", py_aug_assign("+", &py_attr(&t12_obj, "pos"), &v_int(1)));
 }
