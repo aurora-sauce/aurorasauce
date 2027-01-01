@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aurora-sauce-language"
-version = "2.71.1"
+version = "2.71.2"
 description = "オーロラソースをテーマにした学習用プログラミング言語（Aurora Sauce Language）"
 readme = "README.md"
 requires-python = ">=3.11"

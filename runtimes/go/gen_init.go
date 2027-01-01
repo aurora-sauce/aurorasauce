@@ -20,7 +20,7 @@ func aslInit_init() {
 			if pyExcMatches(t2_exc, pyLoadGlobal(asl_init_PackageNotFoundError, "PackageNotFoundError")) {
 				pyCurrentExc = append(pyCurrentExc, t2_exc)
 				defer func() { pyCurrentExc = pyCurrentExc[:len(pyCurrentExc)-1] }()
-				asl_init___version__ = "2.71.1"
+				asl_init___version__ = "2.71.2"
 				return
 			}
 			panic(t2_exc)

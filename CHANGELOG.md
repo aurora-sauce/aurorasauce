@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+## v2.71.2（2027-01-01）
+
+### 改善
+- 📦 CI（`.github/workflows/ci.yml`）に `installer-and-manifests` ジョブを追加し、`ubuntu-latest` / `macos-latest` / `windows-latest` の3環境で `install.sh`・`install.ps1` の構文/ヘルプ/ドライラン/不正バージョン拒否/ローカルHTTPモック導入・SHA-256検証・異常ハッシュ拒否・アンインストール、Homebrew/Scoop マニフェストの生成・構文検証、`asl-go` の `TestSelfUpdate` を自動検証するようにした。
+
 ## v2.71.1（2027-01-01）
 
 ### 修正
