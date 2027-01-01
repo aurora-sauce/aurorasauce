@@ -247,21 +247,39 @@ jobs:
           h = hashlib.sha256((d / name).read_bytes()).hexdigest()
           (d / "SHA256SUMS").write_text(f"{h}  {name}\n", encoding="utf-8")
           PY
-          python3 -m http.server 18941 --bind 127.0.0.1 --directory "$TMPD/srv" >/dev/null 2>&1 &
+          python3 - "$TMPD/srv" "$TMPD/port" <<'PY' &
+          import functools, http.server, pathlib, sys
+          directory, port_file = sys.argv[1], pathlib.Path(sys.argv[2])
+          class QuietHandler(http.server.SimpleHTTPRequestHandler):
+              def log_message(self, format, *args): pass
+          handler = functools.partial(QuietHandler, directory=directory)
+          srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+          port_file.write_text(str(srv.server_address[1]), encoding="utf-8")
+          srv.serve_forever()
+          PY
           SRV_PID=$!
-          sleep 0.5
-          ASL_BASE_URL="http://127.0.0.1:18941" sh install.sh --install-dir "$TMPD/bin" --runtime go
+          for _ in $(seq 1 50); do
+            if [ -s "$TMPD/port" ]; then break; fi
+            sleep 0.1
+          done
+          PORT="$(cat "$TMPD/port")"
+          BASE_URL="http://127.0.0.1:${PORT}"
+          for _ in $(seq 1 50); do
+            if curl -fsS "${BASE_URL}/SHA256SUMS" >/dev/null 2>&1; then break; fi
+            sleep 0.1
+          done
+          ASL_BASE_URL="$BASE_URL" sh install.sh --install-dir "$TMPD/bin" --runtime go
           test -x "$TMPD/bin/asl"
           "$TMPD/bin/asl" | grep -q "asl mock"
           ASL_INSTALL_DIR="$TMPD/bin" sh install.sh --uninstall
           test ! -e "$TMPD/bin/asl"
           printf 'not-a-hex  %s\n' "$ASSET" > "$TMPD/srv/SHA256SUMS"
-          if ASL_BASE_URL="http://127.0.0.1:18941" sh install.sh --install-dir "$TMPD/bin2" --runtime go >/dev/null 2>&1; then
+          if ASL_BASE_URL="$BASE_URL" sh install.sh --install-dir "$TMPD/bin2" --runtime go >/dev/null 2>&1; then
             echo "ERROR: malformed SHA256SUMS was accepted" >&2
             exit 1
           fi
           printf '%064d  %s\n' 0 "$ASSET" > "$TMPD/srv/SHA256SUMS"
-          if ASL_BASE_URL="http://127.0.0.1:18941" sh install.sh --install-dir "$TMPD/bin2" --runtime go >/dev/null 2>&1; then
+          if ASL_BASE_URL="$BASE_URL" sh install.sh --install-dir "$TMPD/bin2" --runtime go >/dev/null 2>&1; then
             echo "ERROR: mismatched SHA-256 was accepted" >&2
             exit 1
           fi
@@ -299,7 +317,17 @@ jobs:
           Set-Content -Path (Join-Path $srvDir "SHA256SUMS") -Value "$hash  $asset" -Encoding ASCII
           $proc = Start-Process -FilePath "python" -ArgumentList "-m", "http.server", "18942", "--bind", "127.0.0.1", "--directory", $srvDir -PassThru -NoNewWindow
           try {
-            Start-Sleep -Milliseconds 800
+            $ready = $false
+            for ($i = 0; $i -lt 50; $i++) {
+              try {
+                Invoke-WebRequest -Uri "http://127.0.0.1:18942/SHA256SUMS" -UseBasicParsing -TimeoutSec 2 | Out-Null
+                $ready = $true
+                break
+              } catch {
+                Start-Sleep -Milliseconds 100
+              }
+            }
+            if (-not $ready) { throw "mock HTTP server did not become ready" }
             & ./install.ps1 -BaseUrl "http://127.0.0.1:18942" -InstallDir $binDir -Runtime go -NoPath
             if (-not (Test-Path (Join-Path $binDir "asl.exe"))) { throw "asl.exe not installed" }
             $out = & (Join-Path $binDir "asl.exe") --version
