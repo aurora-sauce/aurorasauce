@@ -874,7 +874,7 @@ func pyInitOSModule() {
 
 // 📌 sys
 var pySysArgv []any
-var pyVersion = "2.71.0"
+var pyVersion = "2.71.1"
 
 func pyInitSysModule() {
 	pyInitStdio()

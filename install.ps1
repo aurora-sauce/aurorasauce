@@ -13,10 +13,29 @@ param(
     [string]$BaseUrl = $(if ($env:ASL_BASE_URL) { $env:ASL_BASE_URL } else { "" }),
     [switch]$NoPath,
     [switch]$DryRun,
-    [switch]$Uninstall
+    [switch]$Uninstall,
+    [switch]$Help
 )
 
 $ErrorActionPreference = "Stop"
+
+if ($Help) {
+    @"
+🍅 Aurora Sauce Language（asl）インストーラー（Windows PowerShell）
+
+オプション:
+  -Runtime <go|rust>     導入する単体バイナリ（既定: go / ASL_RUNTIME）
+  -Version <latest|vX.Y> 導入する版（既定: latest / ASL_VERSION）
+  -InstallDir <DIR>      配置先ディレクトリ（ASL_INSTALL_DIR）
+  -Repo <OWNER/REPO>     配布元リポジトリ（ASL_REPO）
+  -BaseUrl <URL>         ダウンロード元のベース URL（ASL_BASE_URL）
+  -NoPath                ユーザー PATH を変更しない
+  -DryRun                ダウンロードせず確認内容だけ表示する
+  -Uninstall             配置済みの asl.exe を削除する
+  -Help                  このヘルプを表示する
+"@
+    exit 0
+}
 
 # ⚙️ PowerShell 5.1 環境でも TLS 1.2 で GitHub へ接続できるようにする
 try {
@@ -63,6 +82,10 @@ if ($BaseUrl) {
     $DownloadBase = "https://github.com/$Repo/releases/latest/download"
 } else {
     $Tag = if ($Version.StartsWith("v")) { $Version } else { "v$Version" }
+    if ($Tag -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.]+)?$') {
+        Write-Error "❌ 不正なバージョン形式です: $Version（latest または vX.Y.Z を指定してください）"
+        exit 1
+    }
     $DownloadBase = "https://github.com/$Repo/releases/download/$Tag"
 }
 
@@ -86,7 +109,6 @@ try {
 
     Write-Output "📦 Aurora Sauce Language（$Runtime 版 / windows-amd64）を取得しています..."
     Invoke-WebRequest -Uri $SumsUrl -OutFile $TempSums -UseBasicParsing
-    Invoke-WebRequest -Uri $AssetUrl -OutFile $TempBin -UseBasicParsing
 
     # 💡 SHA256SUMS から対象アセットのハッシュを探して照合する
     $ExpectedHash = $null
@@ -99,9 +121,10 @@ try {
         }
     }
     if (-not $ExpectedHash) {
-        throw "SHA256SUMS に $Asset のエントリが見つかりませんでした。"
+        throw "SHA256SUMS に有効な $Asset のエントリが見つかりませんでした。"
     }
 
+    Invoke-WebRequest -Uri $AssetUrl -OutFile $TempBin -UseBasicParsing
     $ActualHash = (Get-FileHash -LiteralPath $TempBin -Algorithm SHA256).Hash.ToLowerInvariant()
     if ($ActualHash -ne $ExpectedHash) {
         throw "SHA-256 の検証に失敗しました（期待: $ExpectedHash / 実際: $ActualHash）。"
@@ -126,6 +149,9 @@ try {
             Move-Item -LiteralPath $StagedPath -Destination $TargetPath -Force
         } catch {
             Move-Item -LiteralPath $BackupPath -Destination $TargetPath -Force -ErrorAction SilentlyContinue
+            if (Test-Path -LiteralPath $StagedPath) {
+                Remove-Item -LiteralPath $StagedPath -Force -ErrorAction SilentlyContinue
+            }
             throw
         }
     } else {
