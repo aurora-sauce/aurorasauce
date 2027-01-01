@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [2.71.3] - 2027-01-01
+
+### 修正
+- 🐚 `install.sh` で全角括弧（`（`）直前の変数展開（`$1` / `$RUNTIME` / `$VERSION` / `$os_raw`）を波括弧付き（`${1}` / `${RUNTIME}` / `${VERSION}` / `${os_raw}`）へ修正し、macOS の `/bin/sh` 環境での互換性問題を解消した。
+- 🧪 CI（`.github/workflows/ci.yml`）の `install.sh` 検証で、不正な `--runtime` / `--version` 指定時のエラー出力（変数展開結果）も確認するようにした。
+
 ## v2.71.2（2027-01-01）
 
 ### 改善

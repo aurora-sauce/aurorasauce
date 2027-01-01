@@ -7,7 +7,7 @@ use std::collections::HashMap;
 use std::rc::Rc;
 
 // 📌 版数（importlib.metadata.versionが返す単体実行系の版）
-pub const PY_VERSION: &str = "2.71.2";
+pub const PY_VERSION: &str = "2.71.3";
 
 // 💡 版数を返す
 pub fn py_version() -> &'static str {
