@@ -4,4 +4,4 @@ version = 4
 
 [[package]]
 name = "asl-rust"
-version = "2.71.2"
+version = "2.71.3"

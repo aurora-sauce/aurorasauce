@@ -2,7 +2,7 @@
 # 💡 外部クレートは使わず、標準ライブラリのみで実装する
 [package]
 name = "asl-rust"
-version = "2.71.2"
+version = "2.71.3"
 edition = "2021"
 description = "Aurora Sauce Language standalone runtime (Rust)"
 license = "Apache-2.0"

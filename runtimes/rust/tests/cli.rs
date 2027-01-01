@@ -48,7 +48,7 @@ fn temp_dir(tag: &str) -> PathBuf {
 fn version() {
     let (code, out, _) = run_cli("", &["--version"]);
     assert_eq!(code, 0);
-    assert_eq!(out, "asl 2.71.2\n");
+    assert_eq!(out, "asl 2.71.3\n");
 }
 
 #[test]

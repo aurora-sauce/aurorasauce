@@ -61,7 +61,7 @@ func writeFile(t *testing.T, dir, name, content string) string {
 
 func TestVersion(t *testing.T) {
 	code, out, _ := runCLICapture(t, "", "--version")
-	if code != 0 || out != "asl 2.71.2\n" {
+	if code != 0 || out != "asl 2.71.3\n" {
 		t.Fatalf("code=%d out=%q", code, out)
 	}
 }

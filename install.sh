@@ -104,7 +104,7 @@ while [ "$#" -gt 0 ]; do
             exit 0
             ;;
         *)
-            say_err "不明なオプションです: $1（--help で使い方を確認できます）"
+            say_err "不明なオプションです: ${1}（--help で使い方を確認できます）"
             exit 1
             ;;
     esac
@@ -113,7 +113,7 @@ done
 case "$RUNTIME" in
     go|rust) ;;
     *)
-        say_err "未対応のランタイムです: $RUNTIME（go または rust を指定してください）"
+        say_err "未対応のランタイムです: ${RUNTIME}（go または rust を指定してください）"
         exit 1
         ;;
 esac
@@ -125,7 +125,7 @@ if [ "$VERSION" != "latest" ]; then
         *) NORMALIZED_VER="v$VERSION" ;;
     esac
     printf '%s\n' "$NORMALIZED_VER" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.]+)?$' || {
-        say_err "不正なバージョン形式です: $VERSION（latest または vX.Y.Z を指定してください）"
+        say_err "不正なバージョン形式です: ${VERSION}（latest または vX.Y.Z を指定してください）"
         exit 1
     }
     VERSION="$NORMALIZED_VER"
@@ -168,7 +168,7 @@ detect_os() {
         Linux) printf '%s' "linux" ;;
         Darwin) printf '%s' "darwin" ;;
         *)
-            say_err "未対応の OS です: $os_raw（Windows では install.ps1 を使用してください）"
+            say_err "未対応の OS です: ${os_raw}（Windows では install.ps1 を使用してください）"
             exit 1
             ;;
     esac
