@@ -20,7 +20,7 @@ pub fn asl_init_init() {
                 t4_matched = true;
                 py_current_exc_push(t3_exc.clone());
                 let t5_hresult = std::panic::catch_unwind(std::panic::AssertUnwindSafe(move || {
-    g_set("init.__version__", v_str("2.71.1"));
+    g_set("init.__version__", v_str("2.71.2"));
 }));
                 py_current_exc_pop();
                 if let Err(payload) = t5_hresult {

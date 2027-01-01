@@ -192,3 +192,201 @@ jobs:
           python-version: "3.12"
       - name: 🔗 Markdown 相対リンク切れ検査
         run: python scripts/check_links.py
+
+  installer-and-manifests:
+    name: 📦 インストーラー・自己更新・マニフェスト検証（${{ matrix.os }}）
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - name: 📥 ソース取得
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 🐍 Python セットアップ
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: 🐹 Go セットアップ（self-update 検証用）
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: runtimes/go/go.mod
+          cache-dependency-path: runtimes/go/go.mod
+      - name: 🧪 install.sh 検証（POSIX / macOS・Linux）
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh -n install.sh
+          sh install.sh --help >/dev/null
+          sh install.sh --dry-run --runtime go
+          sh install.sh --dry-run --runtime rust
+          if sh install.sh --version 'bad!ver' --dry-run >/dev/null 2>&1; then
+            echo "ERROR: invalid --version was accepted" >&2
+            exit 1
+          fi
+          TMPD="$(mktemp -d)"
+          trap 'kill "${SRV_PID:-}" 2>/dev/null || true; rm -rf "$TMPD"' EXIT
+          mkdir -p "$TMPD/srv" "$TMPD/bin" "$TMPD/bin2"
+          OS="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          ARCH="$(uname -m)"
+          case "$ARCH" in
+            x86_64|amd64) ARCH="amd64" ;;
+            aarch64|arm64) ARCH="arm64" ;;
+          esac
+          ASSET="asl-go-${OS}-${ARCH}"
+          printf '#!/bin/sh\necho "asl mock"\n' > "$TMPD/srv/$ASSET"
+          chmod +x "$TMPD/srv/$ASSET"
+          python3 - "$TMPD/srv" "$ASSET" <<'PY'
+          import hashlib, pathlib, sys
+          d, name = pathlib.Path(sys.argv[1]), sys.argv[2]
+          h = hashlib.sha256((d / name).read_bytes()).hexdigest()
+          (d / "SHA256SUMS").write_text(f"{h}  {name}\n", encoding="utf-8")
+          PY
+          python3 - "$TMPD/srv" "$TMPD/port" <<'PY' &
+          import functools, http.server, pathlib, socketserver, sys
+          directory, port_file = sys.argv[1], pathlib.Path(sys.argv[2])
+          class QuietHandler(http.server.SimpleHTTPRequestHandler):
+              def log_message(self, format, *args): pass
+          class FastServer(http.server.ThreadingHTTPServer):
+              def server_bind(self):
+                  socketserver.TCPServer.server_bind(self)
+                  self.server_name = "127.0.0.1"
+                  self.server_port = self.server_address[1]
+          handler = functools.partial(QuietHandler, directory=directory)
+          srv = FastServer(("127.0.0.1", 0), handler)
+          port_file.write_text(str(srv.server_address[1]), encoding="utf-8")
+          srv.serve_forever()
+          PY
+          SRV_PID=$!
+          for _ in $(seq 1 50); do
+            if [ -s "$TMPD/port" ]; then break; fi
+            sleep 0.1
+          done
+          PORT="$(cat "$TMPD/port")"
+          BASE_URL="http://127.0.0.1:${PORT}"
+          for _ in $(seq 1 50); do
+            if curl -fsS "${BASE_URL}/SHA256SUMS" >/dev/null 2>&1; then break; fi
+            sleep 0.1
+          done
+          ASL_BASE_URL="$BASE_URL" sh install.sh --install-dir "$TMPD/bin" --runtime go
+          test -x "$TMPD/bin/asl"
+          "$TMPD/bin/asl" | grep -q "asl mock"
+          ASL_INSTALL_DIR="$TMPD/bin" sh install.sh --uninstall
+          test ! -e "$TMPD/bin/asl"
+          printf 'not-a-hex  %s\n' "$ASSET" > "$TMPD/srv/SHA256SUMS"
+          if ASL_BASE_URL="$BASE_URL" sh install.sh --install-dir "$TMPD/bin2" --runtime go >/dev/null 2>&1; then
+            echo "ERROR: malformed SHA256SUMS was accepted" >&2
+            exit 1
+          fi
+          printf '%064d  %s\n' 0 "$ASSET" > "$TMPD/srv/SHA256SUMS"
+          if ASL_BASE_URL="$BASE_URL" sh install.sh --install-dir "$TMPD/bin2" --runtime go >/dev/null 2>&1; then
+            echo "ERROR: mismatched SHA-256 was accepted" >&2
+            exit 1
+          fi
+      - name: 🧪 install.ps1 検証（Windows）
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $tokens = $null; $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path "install.ps1").Path, [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Error $_.ToString() }
+            exit 1
+          }
+          & ./install.ps1 -Help | Out-Null
+          & ./install.ps1 -DryRun -Runtime go
+          & ./install.ps1 -DryRun -Runtime rust
+          & pwsh -NoProfile -ExecutionPolicy Bypass -File ./install.ps1 -Version 'bad!ver' -DryRun *> $null
+          if ($LASTEXITCODE -eq 0) { throw "invalid -Version was accepted" }
+          $tmp = Join-Path ([IO.Path]::GetTempPath()) ("asl-ci-" + [Guid]::NewGuid().ToString("N"))
+          $srvDir = Join-Path $tmp "srv"
+          $binDir = Join-Path $tmp "bin"
+          $binDir2 = Join-Path $tmp "bin2"
+          New-Item -ItemType Directory -Path $srvDir -Force | Out-Null
+          $mockGo = Join-Path $tmp "mock.go"
+          @'
+          package main
+          import "fmt"
+          func main() { fmt.Println("asl mock") }
+          '@ | Set-Content -Path $mockGo -Encoding UTF8
+          $asset = "asl-go-windows-amd64.exe"
+          $assetPath = Join-Path $srvDir $asset
+          go build -o $assetPath $mockGo
+          $hash = (Get-FileHash -LiteralPath $assetPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -Path (Join-Path $srvDir "SHA256SUMS") -Value "$hash  $asset" -Encoding ASCII
+          $proc = Start-Process -FilePath "python" -ArgumentList "-m", "http.server", "18942", "--bind", "127.0.0.1", "--directory", $srvDir -PassThru -NoNewWindow
+          try {
+            $ready = $false
+            for ($i = 0; $i -lt 50; $i++) {
+              try {
+                Invoke-WebRequest -Uri "http://127.0.0.1:18942/SHA256SUMS" -UseBasicParsing -TimeoutSec 2 | Out-Null
+                $ready = $true
+                break
+              } catch {
+                Start-Sleep -Milliseconds 100
+              }
+            }
+            if (-not $ready) { throw "mock HTTP server did not become ready" }
+            & ./install.ps1 -BaseUrl "http://127.0.0.1:18942" -InstallDir $binDir -Runtime go -NoPath
+            if (-not (Test-Path (Join-Path $binDir "asl.exe"))) { throw "asl.exe not installed" }
+            $out = & (Join-Path $binDir "asl.exe") --version
+            if ($out -notmatch "asl mock") { throw "unexpected mock output: $out" }
+            & ./install.ps1 -InstallDir $binDir -Uninstall
+            if (Test-Path (Join-Path $binDir "asl.exe")) { throw "asl.exe not uninstalled" }
+            $zeroHash = "0" * 64
+            Set-Content -Path (Join-Path $srvDir "SHA256SUMS") -Value "$zeroHash  $asset" -Encoding ASCII
+            $failed = $false
+            & pwsh -NoProfile -ExecutionPolicy Bypass -File ./install.ps1 -BaseUrl "http://127.0.0.1:18942" -InstallDir $binDir2 -Runtime go -NoPath *> $null
+            if ($LASTEXITCODE -ne 0) { $failed = $true }
+            $global:LASTEXITCODE = 0
+            if (-not $failed) { throw "mismatched SHA-256 was accepted" }
+          } finally {
+            Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
+          }
+      - name: 🍺 Homebrew / Scoop マニフェスト生成・構文検証
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, subprocess, sys, tempfile
+
+          root = pathlib.Path(".")
+          for p in sorted((root / "packaging" / "scoop").glob("*.json")):
+              data = json.loads(p.read_text(encoding="utf-8"))
+              for k in ("version", "architecture", "bin"):
+                  assert k in data, f"{p}: missing {k}"
+          with tempfile.TemporaryDirectory() as tmp:
+              t = pathlib.Path(tmp)
+              assets = [
+                  "asl-go-darwin-arm64", "asl-go-linux-amd64",
+                  "asl-go-linux-arm64", "asl-go-windows-amd64.exe",
+                  "asl-rust-darwin-arm64", "asl-rust-linux-amd64",
+                  "asl-rust-linux-arm64", "asl-rust-windows-amd64.exe",
+              ]
+              sums = t / "SHA256SUMS"
+              sums.write_text("".join(f"{str(i+1)*64}  {a}\n" for i, a in enumerate(assets)), encoding="utf-8")
+              out = t / "pkg"
+              subprocess.run([sys.executable, "scripts/generate_manifests.py", "--version", "9.9.9", "--checksums", str(sums), "--out-dir", str(out)], check=True)
+              for p in sorted((out / "scoop").glob("*.json")):
+                  data = json.loads(p.read_text(encoding="utf-8"))
+                  assert data["version"] == "9.9.9", p
+              if subprocess.run(["sh", "-c", "command -v ruby >/dev/null 2>&1"]).returncode == 0:
+                  for rb in sorted((out / "homebrew").glob("*.rb")):
+                      subprocess.run(["ruby", "-c", str(rb)], check=True)
+              print("scoop manifests validated OK")
+          PY
+          if command -v ruby >/dev/null 2>&1; then
+            for rb in packaging/homebrew/*.rb; do
+              ruby -c "$rb"
+            done
+          fi
+      - name: 🔄 asl-go self-update 単体テスト（実 OS 上）
+        working-directory: runtimes/go
+        run: go test -v -run TestSelfUpdate ./...
