@@ -17,7 +17,7 @@ Go標準ライブラリのみで実装し、静的リンクしたバイナリ1�
 # GitHub Releaseから asl-go-<os>-<arch> を入手して実行
 # （linux/amd64・linux/arm64・windows/amd64・darwin/arm64）
 ./asl-go-linux-amd64 run examples/hello.asl
-./asl-go-linux-amd64 --version   # asl 2.71.0（Python版と同一表記）
+./asl-go-linux-amd64 --version   # asl 2.71.1（Python版と同一表記）
 
 # ソースからビルドする場合（Go 1.26+）
 cd runtimes/go

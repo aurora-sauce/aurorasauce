@@ -118,6 +118,19 @@ case "$RUNTIME" in
         ;;
 esac
 
+# 💡 バージョン表記の妥当性を確認する（latest または v?X.Y.Z）
+if [ "$VERSION" != "latest" ]; then
+    case "$VERSION" in
+        v*) NORMALIZED_VER="$VERSION" ;;
+        *) NORMALIZED_VER="v$VERSION" ;;
+    esac
+    printf '%s\n' "$NORMALIZED_VER" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.]+)?$' || {
+        say_err "不正なバージョン形式です: $VERSION（latest または vX.Y.Z を指定してください）"
+        exit 1
+    }
+    VERSION="$NORMALIZED_VER"
+fi
+
 # 💡 既定の配置先を決める（書込みできるなら /usr/local/bin、なければ ~/.local/bin）
 choose_install_dir() {
     if [ -n "$INSTALL_DIR" ]; then
@@ -253,7 +266,6 @@ trap cleanup EXIT INT TERM
 
 say_info "📦 Aurora Sauce Language（${RUNTIME} 版 / ${OS}-${ARCH}）を取得しています..."
 download_file "$SUMS_URL" "${TMP_DIR}/SHA256SUMS"
-download_file "$ASSET_URL" "${TMP_DIR}/${ASSET}"
 
 # 💡 SHA256SUMS から対象アセットのハッシュを厳密に取り出して検証する
 EXPECTED_HASH="$(awk -v target="$ASSET" '$2 == target || $2 == "*" target { print $1; exit }' "${TMP_DIR}/SHA256SUMS" | tr '[:upper:]' '[:lower:]')"
@@ -261,6 +273,12 @@ if [ -z "$EXPECTED_HASH" ]; then
     say_err "SHA256SUMS に ${ASSET} のエントリが見つかりませんでした。導入を中止します。"
     exit 1
 fi
+printf '%s\n' "$EXPECTED_HASH" | grep -Eq '^[0-9a-f]{64}$' || {
+    say_err "SHA256SUMS のハッシュ形式が不正です（${ASSET}）。導入を中止します。"
+    exit 1
+}
+
+download_file "$ASSET_URL" "${TMP_DIR}/${ASSET}"
 
 ACTUAL_HASH="$(compute_sha256 "${TMP_DIR}/${ASSET}" | tr '[:upper:]' '[:lower:]')"
 if [ "$ACTUAL_HASH" != "$EXPECTED_HASH" ]; then

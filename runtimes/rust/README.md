@@ -18,7 +18,7 @@ Go版（`runtimes/go/`）と並ぶもう1つの単体実行系です。
 # GitHub Releaseから asl-rust-<os>-<arch> を入手して実行
 # （linux/amd64・linux/arm64・windows/amd64・darwin/arm64）
 ./asl-rust-linux-amd64 run examples/hello.asl
-./asl-rust-linux-amd64 --version   # asl 2.71.0（Python版と同一表記）
+./asl-rust-linux-amd64 --version   # asl 2.71.1（Python版と同一表記）
 
 # ソースからビルドする場合（Rust stable）
 cd runtimes/rust
