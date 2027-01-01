@@ -908,6 +908,8 @@ func aslInit_cli() {
 		var v_program any = pyUnbound
 		var v_repl_command any = pyUnbound
 		var v_run_command any = pyUnbound
+		var v_run_self_update any = pyUnbound
+		var v_self_update_command any = pyUnbound
 		var v_subcommands any = pyUnbound
 		_ = v_args
 		_ = v_argument_parser
@@ -921,6 +923,8 @@ func aslInit_cli() {
 		_ = v_program
 		_ = v_repl_command
 		_ = v_run_command
+		_ = v_run_self_update
+		_ = v_self_update_command
 		_ = v_subcommands
 		return pyRunFunc(func() {
 			_ = pyCall(pyLoadGlobal(asl_cli__configure_streams, "_configure_streams"), nil, nil)
@@ -940,7 +944,14 @@ func aslInit_cli() {
 			_ = pyCall(pyAttr(pyLoadLocal(v_format_mode, "format_mode"), "add_argument"), []any{"--check"}, pyKwargs("action", "store_true", "help", "整っているか確認する"))
 			_ = pyCall(pyAttr(pyLoadLocal(v_format_mode, "format_mode"), "add_argument"), []any{"--write"}, pyKwargs("action", "store_true", "help", "その場で書き換える"))
 			_ = pyCall(pyAttr(pyLoadLocal(v_subcommands, "subcommands"), "add_parser"), []any{"lsp"}, pyKwargs("help", "言語サーバーを標準入出力で起動する（エディタ用）"))
+			v_self_update_command = pyCall(pyAttr(pyLoadLocal(v_subcommands, "subcommands"), "add_parser"), []any{"self-update"}, pyKwargs("help", "新しいバージョンを確認・更新する", "epilog", "単体バイナリ（asl-go / asl-rust）では GitHub Release から SHA-256 を検証して本体を差し替えます。Python 版では更新の有無と更新コマンドを案内します。"))
+			_ = pyCall(pyAttr(pyLoadLocal(v_self_update_command, "self_update_command"), "add_argument"), []any{"--check"}, pyKwargs("action", "store_true", "help", "更新の有無だけ確認する"))
+			_ = pyCall(pyAttr(pyLoadLocal(v_self_update_command, "self_update_command"), "add_argument"), []any{"--runtime"}, pyKwargs("choices", &pyTuple{items: []any{"go", "rust"}}, "help", "更新先の単体バイナリ種類を切り替える（go / rust）"))
 			v_args = pyCall(pyAttr(pyLoadLocal(v_argument_parser, "argument_parser"), "parse_args"), []any{v_argv}, nil)
+			if pyTruthy(pyEq(pyAttr(pyLoadLocal(v_args, "args"), "command"), "self-update")) {
+				v_run_self_update = pyLoadGlobal(asl_self_update_run_self_update, "run_self_update")
+				panic(pyReturnSignal{value: pyCall(pyLoadLocal(v_run_self_update, "run_self_update"), nil, pyKwargs("check", pyAttr(pyLoadLocal(v_args, "args"), "check"), "runtime", pyAttr(pyLoadLocal(v_args, "args"), "runtime")))})
+			}
 			if pyTruthy(pyEq(pyAttr(pyLoadLocal(v_args, "args"), "command"), "lsp")) {
 				v_lsp_main = pyLoadGlobal(asl_lsp_main, "main")
 				panic(pyReturnSignal{value: pyCall(pyLoadLocal(v_lsp_main, "lsp_main"), nil, nil)})

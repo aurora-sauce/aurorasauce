@@ -27,20 +27,34 @@ Aurora Sauce Language 本体のリリースは、タグ push で自動化して
    ```
 
 5. タグ push で次のワークフローが走ります。
-   - `🚀 リリース（GitHub Release）`: 版とタグの一致検査 →
-     一括検証（`scripts/verify.py`）→ `asl-go` 単体バイナリ
-     4 種（linux/amd64・linux/arm64・windows/amd64・darwin/arm64）
-     と wheel / sdist 作成 → `SHA256SUMS` 作成 →
-     GitHub Release 作成（資産添付、本文は
-     `docs/release-notes-vX.Y.Z.md` があればそれを使用）
-   - `🚀 PyPIへ公開`: 版とタグの一致検査 → wheel / sdist 作成 →
-     Trusted Publisher で PyPI へ公開
-     （登録済み。公開状態は [PUBLISHING.md](PUBLISHING.md)）
+   | ワークフロー | 主な処理 |
+   |---|---|
+   | `🚀 リリース（GitHub Release）` | 版とタグの一致検査 → `scripts/verify.py` → `asl-go` / `asl-rust` 単体バイナリ計 8 種と wheel / sdist 作成 → `SHA256SUMS` 作成 → `scripts/generate_manifests.py` で Homebrew / Scoop マニフェスト作成 → GitHub Release 作成（本文は `docs/release-notes-vX.Y.Z.md` があればそれを使用） |
+   | `🚀 PyPIへ公開` | 版とタグの一致検査 → wheel / sdist 作成 → Trusted Publisher で PyPI へ公開（公開状態は [PUBLISHING.md](PUBLISHING.md)） |
 6. リリース後に確認します。
-   - GitHub Release に wheel / sdist / `asl-go` バイナリ 4 種 /
-     `SHA256SUMS` がそろっている
+   - GitHub Release に以下の成果物がすべてそろっている
    - wheel をまっさらな環境へ入れて `asl --version` が新しい版を出す
    - 公式サイトの版表記が新しい版になっている
+
+## 📦 GitHub Release の添付成果物
+
+| 種別 | ファイル名 | 個数 |
+|---|---|---|
+| Python パッケージ | `aurora_sauce_language-<ver>-py3-none-any.whl` / `.tar.gz` | 2 |
+| Go 単体バイナリ | `asl-go-{linux-amd64,linux-arm64,darwin-arm64,windows-amd64.exe}` | 4 |
+| Rust 単体バイナリ | `asl-rust-{linux-amd64,linux-arm64,darwin-arm64,windows-amd64.exe}` | 4 |
+| チェックサム | `SHA256SUMS` | 1 |
+| Homebrew Formula | `asl.rb` / `asl-rust.rb` | 2 |
+| Scoop Manifest | `asl.json` / `asl-rust.json` | 2 |
+
+リポジトリ内の `packaging/` を最新版に合わせたい場合は、リリース後の `SHA256SUMS` を渡して次を実行します。
+
+```bash
+python3 scripts/generate_manifests.py \
+  --version X.Y.Z \
+  --checksums SHA256SUMS \
+  --out-dir packaging
+```
 
 ## 🧩 VS Code 拡張のリリース
 

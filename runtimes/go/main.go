@@ -44,6 +44,7 @@ func aslInitAll() {
 	aslInit__evaluator_string()
 	aslInit_evaluator()
 	aslInit_lsp()
+	aslInitSelfUpdate()
 	aslInit_cli()
 }
 

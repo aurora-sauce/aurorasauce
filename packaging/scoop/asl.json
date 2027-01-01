@@ -1,0 +1,31 @@
+{
+  "version": "2.71.0",
+  "description": "A small, cooking-themed programming language for learning",
+  "homepage": "https://aurorasauce.vercel.app",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/aurora-sauce/aurorasauce/releases/download/v2.71.0/asl-go-windows-amd64.exe",
+      "hash": "2702137437e6073b94f56f8c9733847a10a20a05b89e5375560c96a265783f1a"
+    }
+  },
+  "bin": [
+    [
+      "asl-go-windows-amd64.exe",
+      "asl"
+    ]
+  ],
+  "checkver": {
+    "github": "https://github.com/aurora-sauce/aurorasauce"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/aurora-sauce/aurorasauce/releases/download/v$version/asl-go-windows-amd64.exe",
+        "hash": {
+          "url": "$baseurl/SHA256SUMS"
+        }
+      }
+    }
+  }
+}

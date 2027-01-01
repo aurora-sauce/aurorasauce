@@ -72,6 +72,7 @@ mod mathx;
 mod ops;
 mod pathfile;
 mod rex;
+mod self_update;
 mod strmethods;
 mod unicode_data;
 mod unicodex;
@@ -126,6 +127,7 @@ fn asl_init_all() {
     gen__evaluator_string::asl_init__evaluator_string();
     gen_evaluator::asl_init_evaluator();
     gen_lsp::asl_init_lsp();
+    self_update::asl_init_self_update();
     gen_cli::asl_init_cli();
 }
 

@@ -2538,8 +2538,32 @@ def main(argv: list[str] | None = None) -> int:
         "lsp",
         help="言語サーバーを標準入出力で起動する（エディタ用）",
     )
+    self_update_command = subcommands.add_parser(
+        "self-update",
+        help="新しいバージョンを確認・更新する",
+        epilog=(
+            "単体バイナリ（asl-go / asl-rust）では GitHub Release から "
+            "SHA-256 を検証して本体を差し替えます。"
+            "Python 版では更新の有無と更新コマンドを案内します。"
+        ),
+    )
+    self_update_command.add_argument(
+        "--check",
+        action="store_true",
+        help="更新の有無だけ確認する",
+    )
+    self_update_command.add_argument(
+        "--runtime",
+        choices=("go", "rust"),
+        help="更新先の単体バイナリ種類を切り替える（go / rust）",
+    )
 
     args = argument_parser.parse_args(argv)
+
+    if args.command == "self-update":
+        from .self_update import run_self_update
+
+        return run_self_update(check=args.check, runtime=args.runtime)
 
     if args.command == "lsp":
         from .lsp import main as lsp_main

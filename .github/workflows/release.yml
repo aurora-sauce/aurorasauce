@@ -132,6 +132,16 @@ jobs:
           rm -f dist/*.whl dist/*.tar.gz dist/SHA256SUMS
           python -I -m build --wheel --sdist --outdir dist .
           cd dist && sha256sum *.whl *.tar.gz asl-go-* asl-rust-* > SHA256SUMS && cat SHA256SUMS
+      # 🍺 Homebrew Formula / Scoop マニフェストを生成して Release に添える
+      - name: 📦 パッケージマネージャ用マニフェストを作成
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python scripts/generate_manifests.py \
+            --version "${TAG#v}" \
+            --checksums dist/SHA256SUMS \
+            --out-dir dist/manifests
+          ls -la dist/manifests/homebrew dist/manifests/scoop
       # 💡 成果物がそろっていなければ公開前に止める
       - name: 🔍 成果物の確認
         run: |
@@ -140,9 +150,11 @@ jobs:
           wheels = glob.glob("dist/*.whl")
           sdists = glob.glob("dist/*.tar.gz")
           binaries = glob.glob("dist/asl-go-*") + glob.glob("dist/asl-rust-*")
+          manifests = glob.glob("dist/manifests/homebrew/*.rb") + glob.glob("dist/manifests/scoop/*.json")
           assert len(wheels) == 1 and len(sdists) == 1, (wheels, sdists)
           assert len(binaries) == 8, binaries
-          print("artifacts ok:", wheels[0], sdists[0], binaries)
+          assert len(manifests) == 4, manifests
+          print("artifacts ok:", wheels[0], sdists[0], binaries, manifests)
           PY
       - name: 🚀 GitHub Releaseを作成
         env:
@@ -152,10 +164,19 @@ jobs:
           # 💡 docs/release-notes-<tag>.md があればそれを本文に使う
           #    （下書きは docs/release-notes-next.md。手順は RELEASE.md）
           notes="docs/release-notes-${TAG}.md"
+          assets=(
+            dist/*.whl
+            dist/*.tar.gz
+            dist/asl-go-*
+            dist/asl-rust-*
+            dist/SHA256SUMS
+            dist/manifests/homebrew/*.rb
+            dist/manifests/scoop/*.json
+          )
           if [ -f "$notes" ]; then
-            gh release create "$TAG" dist/*.whl dist/*.tar.gz dist/asl-go-* dist/asl-rust-* dist/SHA256SUMS \
+            gh release create "$TAG" "${assets[@]}" \
               --title "$TAG" --notes-file "$notes"
           else
-            gh release create "$TAG" dist/*.whl dist/*.tar.gz dist/asl-go-* dist/asl-rust-* dist/SHA256SUMS \
+            gh release create "$TAG" "${assets[@]}" \
               --title "$TAG" --generate-notes
           fi

@@ -98,7 +98,7 @@ FORMATTED = "if true {\n  say 1;\n}\n"
 CASES = [
     # 📌 ヘルプ・バージョン・引数エラー（argparse相当）
     case("help", ["--help"], expect_exit=0,
-         stdout_contains=("usage: asl", "{run,repl,check,format,lsp}")),
+         stdout_contains=("usage: asl", "{run,repl,check,format,lsp,self-update}")),
     case("help_short", ["-h"], expect_exit=0,
          stdout_contains=("usage: asl",)),
     case("help_run", ["run", "--help"], expect_exit=0,
@@ -111,6 +111,8 @@ CASES = [
          stdout_contains=("usage: asl format", "--check", "--write")),
     case("help_lsp", ["lsp", "--help"], expect_exit=0,
          stdout_contains=("usage: asl lsp",)),
+    case("help_self_update", ["self-update", "--help"], expect_exit=0,
+         stdout_contains=("usage: asl self-update", "--check", "--runtime")),
     case("version", ["--version"], expect_exit=0,
          stdout_exact="asl 2.71.0\n"),
     case("no_args", [], expect_exit=2,
