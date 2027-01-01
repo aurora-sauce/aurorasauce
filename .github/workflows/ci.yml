@@ -309,8 +309,9 @@ jobs:
             $zeroHash = "0" * 64
             Set-Content -Path (Join-Path $srvDir "SHA256SUMS") -Value "$zeroHash  $asset" -Encoding ASCII
             $failed = $false
-            & pwsh -NoProfile -ExecutionPolicy Bypass -File ./install.ps1 -BaseUrl "http://127.0.0.1:18942" -InstallDir $binDir2 -Runtime go -NoPath | Out-Null
+            & pwsh -NoProfile -ExecutionPolicy Bypass -File ./install.ps1 -BaseUrl "http://127.0.0.1:18942" -InstallDir $binDir2 -Runtime go -NoPath *> $null
             if ($LASTEXITCODE -ne 0) { $failed = $true }
+            $global:LASTEXITCODE = 0
             if (-not $failed) { throw "mismatched SHA-256 was accepted" }
           } finally {
             Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
