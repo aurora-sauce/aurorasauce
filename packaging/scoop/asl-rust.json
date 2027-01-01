@@ -1,0 +1,31 @@
+{
+  "version": "2.71.0",
+  "description": "A small, cooking-themed programming language for learning (Rust runtime)",
+  "homepage": "https://aurorasauce.vercel.app",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/aurora-sauce/aurorasauce/releases/download/v2.71.0/asl-rust-windows-amd64.exe",
+      "hash": "1c2ec9d19cc85a2edca88035c6973096910e4e92bc8667a44205ef13f674ee13"
+    }
+  },
+  "bin": [
+    [
+      "asl-rust-windows-amd64.exe",
+      "asl-rust"
+    ]
+  ],
+  "checkver": {
+    "github": "https://github.com/aurora-sauce/aurorasauce"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/aurora-sauce/aurorasauce/releases/download/v$version/asl-rust-windows-amd64.exe",
+        "hash": {
+          "url": "$baseurl/SHA256SUMS"
+        }
+      }
+    }
+  }
+}

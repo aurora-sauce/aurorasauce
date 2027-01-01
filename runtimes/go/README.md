@@ -6,6 +6,13 @@ Go標準ライブラリのみで実装し、静的リンクしたバイナリ1�
 
 ## 💡 使い方
 
+| 方法 | コマンド |
+|---|---|
+| ワンライン導入（Go 版） | `curl -fsSL https://raw.githubusercontent.com/aurora-sauce/aurorasauce/main/install.sh \| sh -s -- --runtime go` |
+| Windows PowerShell（Go 版） | `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/aurora-sauce/aurorasauce/main/install.ps1))) -Runtime go` |
+| 自己更新（確認のみ） | `asl self-update --check` |
+| 自己更新（本体差し替え） | `asl self-update` |
+
 ```bash
 # GitHub Releaseから asl-go-<os>-<arch> を入手して実行
 # （linux/amd64・linux/arm64・windows/amd64・darwin/arm64）
@@ -24,10 +31,15 @@ Python版 `asl` と同じCLIです。
 
 ## ✅ 対応範囲（完全移行）
 
-- CLI全サブコマンド: `run`（プログラム引数 `args()` 含む）/
-  `repl`（`:quit`・`:help`・複数行・式文表示）/ `check` /
-  `format`（`--check` / `--write` / 標準出力）/ `lsp`
-  （診断・補完・ホバー・整形・ドキュメントシンボル）
+| サブコマンド | 概要 |
+|---|---|
+| `run` | `.asl` ファイルを実行（プログラム引数 `args()` 含む） |
+| `repl` | 対話モード（`:quit`・`:help`・複数行・式文表示） |
+| `check` | 実行せずに構文・字句確認 |
+| `format` | 整形（`--check` / `--write` / 標準出力） |
+| `lsp` | 言語サーバー（診断・補完・ホバー・整形・ドキュメントシンボル） |
+| `self-update` | 最新版の確認・SHA-256 検証付き自己更新（`--check` / `--runtime go\|rust`） |
+
 - 言語全体: 変数・算術・文字列・条件分岐・繰り返し・レシピ・
   リスト・辞書・`try` / `rescue`・`import`（拡張子補完・
   循環検出・二重取り込み防止・エラーへのファイル名付与）

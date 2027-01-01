@@ -73,13 +73,15 @@ reading order over the 179 samples, and
 
 ## 📝 Usage
 
-```bash
-asl run examples/hello.asl
-asl run examples/pancake.asl
-asl run examples/chat.asl
-asl repl
-asl check examples/hello.asl
-```
+| Command | Purpose |
+|---|---|
+| `asl run examples/hello.asl` | Run a `.asl` file |
+| `asl repl` | Interactive session (keeps variables and recipes; `:help`, `:quit`) |
+| `asl check file.asl ...` | Lex and parse without running; report all failures |
+| `asl format --check file.asl ...` | Check formatting / indentation |
+| `asl format --write file.asl ...` | Format files in place |
+| `asl lsp` | Start the language server over stdio |
+| `asl self-update --check` | Check whether a newer release is available |
 
 `examples/hello.asl` is the smallest program:
 
@@ -110,74 +112,91 @@ full built-in library need the installed `asl` command.
 
 ## 🚀 Install
 
-Recommended: the standalone binary (no Python needed).
-Download `asl-go-<os>-<arch>` (Go) or `asl-rust-<os>-<arch>`
-(Rust) for your platform
-(linux/amd64, linux/arm64, windows/amd64, darwin/arm64) from the
-[GitHub Releases](https://github.com/aurora-sauce/aurorasauce/releases)
-page and run it directly. Either one is the full `asl` command —
-`run` / `repl` / `check` / `format` / `lsp` and all built-ins —
-in a single file. See
-[runtimes/go/README.md](runtimes/go/README.md) and
-[runtimes/rust/README.md](runtimes/rust/README.md) for details.
+### Installation options
+
+| Method | Python required | OS | Self-update | Best for |
+|---|---|---|---|---|
+| One-line installer (`install.sh` / `install.ps1`) | No | macOS / Linux / Windows | Yes (`asl self-update`) | **Recommended**: SHA-256 verified quick setup |
+| Standalone binary (Go / Rust) | No | macOS / Linux / Windows | Yes (`asl self-update`) | Offline installs or pinned versions |
+| PyPI (`pip`) | Python 3.11+ | Cross-platform | Check & guidance only | Python environments |
+| Homebrew / Scoop manifests | No | macOS / Linux / Windows | Package manager | Tap / Bucket management |
+
+### One-line install (recommended)
+
+Both scripts verify downloads against `SHA256SUMS` from [GitHub Releases](https://github.com/aurora-sauce/aurorasauce/releases). Go is the default runtime (matching `packaging/homebrew/asl.rb` and `packaging/scoop/asl.json`); pass `--runtime rust` / `-Runtime rust` to switch to Rust.
+
+**macOS / Linux (`install.sh`)**
 
 ```bash
-./asl-go-linux-amd64 --version
-./asl-go-linux-amd64 run examples/hello.asl
-# Rust build, same CLI:
-./asl-rust-linux-amd64 run examples/hello.asl
+# Default (Go)
+curl -fsSL https://raw.githubusercontent.com/aurora-sauce/aurorasauce/main/install.sh | sh
+
+# Rust runtime
+curl -fsSL https://raw.githubusercontent.com/aurora-sauce/aurorasauce/main/install.sh | sh -s -- --runtime rust
 ```
 
-From PyPI (Python 3.11+):
+**Windows PowerShell (`install.ps1`)**
 
-```bash
-python -m pip install aurora-sauce-language
-asl --version
+```powershell
+# Default (Go)
+irm https://raw.githubusercontent.com/aurora-sauce/aurorasauce/main/install.ps1 | iex
+
+# Rust runtime
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/aurora-sauce/aurorasauce/main/install.ps1))) -Runtime rust
 ```
 
-From source (development build):
+### Installer options
 
-```bash
-git clone https://github.com/aurora-sauce/aurorasauce.git
-cd aurorasauce
-python -m pip install .
-asl run examples/hello.asl
-```
+| Action | `install.sh` (macOS / Linux) | `install.ps1` (Windows) | Default |
+|---|---|---|---|
+| Switch runtime | `--runtime go \| rust` | `-Runtime go \| rust` | `go` |
+| Pin version | `--version v2.71.0` | `-Version v2.71.0` | Latest release |
+| Change install directory | `--install-dir <path>` | `-InstallDir <path>` | `/usr/local/bin` or `~/.local/bin` / `%LOCALAPPDATA%\Programs\asl\bin` |
+| Preview without modifying | `--dry-run` | `-DryRun` | Off |
+| Uninstall | `--uninstall` | `-Uninstall` | Off |
+| Skip user PATH update | — (prints hint only) | `-NoPath` | Off |
 
-The core is published on
-[PyPI](https://pypi.org/project/aurora-sauce-language/) and also
-distributed as wheel / sdist files on
-[GitHub Releases](https://github.com/aurora-sauce/aurorasauce/releases).
-To install a development build from git instead, use
-`python -m pip install "git+https://github.com/aurora-sauce/aurorasauce.git@main"`.
-The VS Code extension is on the
-[Marketplace](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce)
-and as a VSIX on the
-[extension repository's releases](https://github.com/aurora-sauce/vscode-aurorasauce/releases);
-see [PUBLISHING.md](PUBLISHING.md) for the publishing procedure.
-A standalone `asl-go` binary (Go, statically linked, language core)
-is attached to [GitHub Releases](https://github.com/aurora-sauce/aurorasauce/releases)
-for running `.asl` files without Python; see
-[runtimes/go/README.md](runtimes/go/README.md) for its scope
-(the Python implementation remains canonical).
+### Supported standalone binaries
+
+Both runtimes ship the full `asl` CLI (`run`, `repl`, `check`, `format`, `lsp`, `self-update`) and built-ins in a single file. See [runtimes/go/README.md](runtimes/go/README.md) and [runtimes/rust/README.md](runtimes/rust/README.md) for details (the Python implementation remains canonical).
+
+| OS | Architecture | Go binary | Rust binary |
+|---|---|---|---|
+| Linux | x86_64 (`amd64`) | `asl-go-linux-amd64` | `asl-rust-linux-amd64` |
+| Linux | ARM64 (`arm64`) | `asl-go-linux-arm64` | `asl-rust-linux-arm64` |
+| macOS | Apple Silicon (`arm64`) | `asl-go-darwin-arm64` | `asl-rust-darwin-arm64` |
+| Windows | x86_64 (`amd64`) | `asl-go-windows-amd64.exe` | `asl-rust-windows-amd64.exe` |
+
+### Updating (`asl self-update`)
+
+| Command | Behavior |
+|---|---|
+| `asl self-update --check` | Only check whether a newer version exists |
+| `asl self-update` | Verify SHA-256 and replace the standalone binary (`.old` backup on Windows) |
+| `asl self-update --runtime go` | Switch the standalone binary to the Go build |
+| `asl self-update --runtime rust` | Switch the standalone binary to the Rust build |
+
+In the Python (PyPI) installation, `self-update` does not overwrite files automatically; it checks the latest version and prints the upgrade command (`python -m pip install -U aurora-sauce-language`).
+
+### PyPI, Git, and package manager manifests
+
+| Source | Command / File |
+|---|---|
+| PyPI (Python 3.11+) | `python -m pip install aurora-sauce-language` |
+| Development build (`main`) | `python -m pip install "git+https://github.com/aurora-sauce/aurorasauce.git@main"` |
+| Homebrew Formulas (foundation) | [packaging/homebrew/asl.rb](packaging/homebrew/asl.rb) (Go) / [packaging/homebrew/asl-rust.rb](packaging/homebrew/asl-rust.rb) (Rust) |
+| Scoop Manifests (foundation) | [packaging/scoop/asl.json](packaging/scoop/asl.json) (Go) / [packaging/scoop/asl-rust.json](packaging/scoop/asl-rust.json) (Rust) |
+
+Each GitHub Release also attaches auto-generated Homebrew Formulas and Scoop Manifests alongside `SHA256SUMS` (via `scripts/generate_manifests.py`). See [PUBLISHING.md](PUBLISHING.md) and [RELEASE.md](RELEASE.md) for publishing steps.
 
 ## 🧩 Editor support
 
-- VS Code: install from the
-  [Marketplace](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce)
-  (`i-mabu.aurorasauce`), or install `aurorasauce-vscode-0.1.1.vsix`
-  from the
-  [extension repository's GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases)
-  (**Extensions: Install from VSIX...**) for highlighting,
-  snippets, completion, hover, diagnostics via `asl check`,
-  formatting, and document symbols. See
-  [vscode-aurorasauce](https://github.com/aurora-sauce/vscode-aurorasauce).
-- Other editors: `asl lsp` starts a language server over stdio
-  (diagnostics, completion, hover, formatting, document symbols).
-  It never connects anywhere and reads no secrets.
-- `asl format --check file.asl ...` checks indentation;
-  `asl format --write file.asl ...` rewrites in place. Without a
-  flag it prints the formatted source.
+| Editor / Tool | Setup / Command | Highlights |
+|---|---|---|
+| VS Code | [Marketplace](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce) (`i-mabu.aurorasauce`) or [VSIX release](https://github.com/aurora-sauce/vscode-aurorasauce/releases) ([repo](https://github.com/aurora-sauce/vscode-aurorasauce)) | Highlighting, snippets, completion, hover, `asl check` diagnostics, formatting, document symbols |
+| Other editors | `asl lsp` | Language server over stdio (offline, reads no secrets) |
+| Format check | `asl format --check file.asl ...` | Check indentation without editing |
+| Auto format | `asl format --write file.asl ...` | Rewrite files in place |
 
 ## 🧪 Samples and reading order
 

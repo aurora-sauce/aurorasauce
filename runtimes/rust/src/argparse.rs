@@ -86,7 +86,11 @@ impl ArgActionData {
             let mut part = name.clone();
             if self.action == "store" {
                 part.push(' ');
-                part.push_str(&self.dest.to_uppercase());
+                if !self.choices.is_empty() {
+                    part.push_str(&format!("{{{}}}", self.choices.join(",")));
+                } else {
+                    part.push_str(&self.dest.to_uppercase());
+                }
             }
             if self.required {
                 return part;
@@ -447,7 +451,11 @@ pub fn py_argparse_format_help(parser: &Rc<RefCell<ArgParserData>>) -> String {
         }
     }
     for action in &optionals {
-        measure(&format!("  {}", action.option_strings.join(", ")));
+        let mut header = action.option_strings.join(", ");
+        if action.action == "store" && !action.choices.is_empty() {
+            header.push_str(&format!(" {{{}}}", action.choices.join(",")));
+        }
+        measure(&format!("  {}", header));
     }
     let mut help_position = action_max + 2;
     if help_position > 24 {
@@ -502,11 +510,11 @@ pub fn py_argparse_format_help(parser: &Rc<RefCell<ArgParserData>>) -> String {
             if action.action == "version" && help.is_empty() {
                 help = "show program's version number and exit".to_string();
             }
-            write_action(
-                &mut out,
-                &format!("  {}", action.option_strings.join(", ")),
-                &help,
-            );
+            let mut header = action.option_strings.join(", ");
+            if action.action == "store" && !action.choices.is_empty() {
+                header.push_str(&format!(" {{{}}}", action.choices.join(",")));
+            }
+            write_action(&mut out, &format!("  {}", header), &help);
         }
     }
     if !epilog.is_empty() {
@@ -749,6 +757,19 @@ pub fn py_argparse_parse_into(
                             ),
                         );
                     };
+                    if !action.choices.is_empty() && !action.choices.iter().any(|c| c == &value) {
+                        let quoted: Vec<String> =
+                            action.choices.iter().map(|c| format!("'{}'", c)).collect();
+                        py_argparse_error(
+                            parser,
+                            &format!(
+                                "argument {}: invalid choice: '{}' (choose from {})",
+                                action.option_strings.join("/"),
+                                value,
+                                quoted.join(", ")
+                            ),
+                        );
+                    }
                     namespace.borrow_mut().set(&action.dest, v_string(value));
                 }
             }

@@ -894,8 +894,10 @@ let v_lsp_main = cell(v_unbound());
 let v_program = cell(v_unbound());
 let v_repl_command = cell(v_unbound());
 let v_run_command = cell(v_unbound());
+let v_run_self_update = cell(v_unbound());
+let v_self_update_command = cell(v_unbound());
 let v_subcommands = cell(v_unbound());
-py_run_func({ let v_args = v_args.clone(); let v_argument_parser = v_argument_parser.clone(); let v_argv = v_argv.clone(); let v_check_command = v_check_command.clone(); let v_devnull = v_devnull.clone(); let v_error = v_error.clone(); let v_format_command = v_format_command.clone(); let v_format_mode = v_format_mode.clone(); let v_lsp_main = v_lsp_main.clone(); let v_program = v_program.clone(); let v_repl_command = v_repl_command.clone(); let v_run_command = v_run_command.clone(); let v_subcommands = v_subcommands.clone(); move || {
+py_run_func({ let v_args = v_args.clone(); let v_argument_parser = v_argument_parser.clone(); let v_argv = v_argv.clone(); let v_check_command = v_check_command.clone(); let v_devnull = v_devnull.clone(); let v_error = v_error.clone(); let v_format_command = v_format_command.clone(); let v_format_mode = v_format_mode.clone(); let v_lsp_main = v_lsp_main.clone(); let v_program = v_program.clone(); let v_repl_command = v_repl_command.clone(); let v_run_command = v_run_command.clone(); let v_run_self_update = v_run_self_update.clone(); let v_self_update_command = v_self_update_command.clone(); let v_subcommands = v_subcommands.clone(); move || {
     let _ = py_call_no_kw(&py_load_global(&g_get("cli._configure_streams"), "_configure_streams"), &[]);
     cell_store(&v_argument_parser, py_call_method(&py_load_global(&g_get("cli.argparse"), "argparse"), "ArgumentParser", &[], &py_kwargs(vec![(Some("prog"), v_str("asl"))])));
     let _ = py_call_method(&cell_load(&v_argument_parser, "argument_parser"), "add_argument", &[v_str("--version")], &py_kwargs(vec![(Some("action"), v_str("version")), (Some("version"), v_string(py_fstr(&["%(prog)s ", &py_fstr_value(&py_load_global(&g_get("cli.__version__"), "__version__"), 0, "")])))]));
@@ -913,7 +915,14 @@ py_run_func({ let v_args = v_args.clone(); let v_argument_parser = v_argument_pa
     let _ = py_call_method(&cell_load(&v_format_mode, "format_mode"), "add_argument", &[v_str("--check")], &py_kwargs(vec![(Some("action"), v_str("store_true")), (Some("help"), v_str("整っているか確認する"))]));
     let _ = py_call_method(&cell_load(&v_format_mode, "format_mode"), "add_argument", &[v_str("--write")], &py_kwargs(vec![(Some("action"), v_str("store_true")), (Some("help"), v_str("その場で書き換える"))]));
     let _ = py_call_method(&cell_load(&v_subcommands, "subcommands"), "add_parser", &[v_str("lsp")], &py_kwargs(vec![(Some("help"), v_str("言語サーバーを標準入出力で起動する（エディタ用）"))]));
+    cell_store(&v_self_update_command, py_call_method(&cell_load(&v_subcommands, "subcommands"), "add_parser", &[v_str("self-update")], &py_kwargs(vec![(Some("help"), v_str("新しいバージョンを確認・更新する")), (Some("epilog"), v_str("単体バイナリ（asl-go / asl-rust）では GitHub Release から SHA-256 を検証して本体を差し替えます。Python 版では更新の有無と更新コマンドを案内します。"))])));
+    let _ = py_call_method(&cell_load(&v_self_update_command, "self_update_command"), "add_argument", &[v_str("--check")], &py_kwargs(vec![(Some("action"), v_str("store_true")), (Some("help"), v_str("更新の有無だけ確認する"))]));
+    let _ = py_call_method(&cell_load(&v_self_update_command, "self_update_command"), "add_argument", &[v_str("--runtime")], &py_kwargs(vec![(Some("choices"), v_tuple(vec![v_str("go"), v_str("rust")])), (Some("help"), v_str("更新先の単体バイナリ種類を切り替える（go / rust）"))]));
     cell_store(&v_args, py_call_method_no_kw(&cell_load(&v_argument_parser, "argument_parser"), "parse_args", &[cell_load(&v_argv, "argv")]));
+    if py_truthy(&v_bool(py_eq(&py_attr(&cell_load(&v_args, "args"), "command"), &v_str("self-update")))) {
+        cell_store(&v_run_self_update, py_load_global(&g_get("self_update.run_self_update"), "run_self_update"));
+        signal_return(py_call(&cell_load(&v_run_self_update, "run_self_update"), &[], &py_kwargs(vec![(Some("check"), py_attr(&cell_load(&v_args, "args"), "check")), (Some("runtime"), py_attr(&cell_load(&v_args, "args"), "runtime"))])));
+    }
     if py_truthy(&v_bool(py_eq(&py_attr(&cell_load(&v_args, "args"), "command"), &v_str("lsp")))) {
         cell_store(&v_lsp_main, py_load_global(&g_get("lsp.main"), "main"));
         signal_return(py_call_no_kw(&cell_load(&v_lsp_main, "lsp_main"), &[]));

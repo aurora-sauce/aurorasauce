@@ -151,7 +151,11 @@ func (a *pyArgAction) usagePart() string {
 		name := a.optionStrings[0]
 		part := name
 		if a.action == "store" {
-			part += " " + strings.ToUpper(a.dest)
+			if len(a.choices) > 0 {
+				part += " {" + strings.Join(a.choices, ",") + "}"
+			} else {
+				part += " " + strings.ToUpper(a.dest)
+			}
 		}
 		if a.required {
 			return part
@@ -292,7 +296,11 @@ func (p *pyArgParser) formatHelp() string {
 		}
 	}
 	for _, a := range p.optionals() {
-		measure("  " + strings.Join(a.optionStrings, ", "))
+		header := strings.Join(a.optionStrings, ", ")
+		if a.action == "store" && len(a.choices) > 0 {
+			header += " {" + strings.Join(a.choices, ",") + "}"
+		}
+		measure("  " + header)
 	}
 	helpPosition := actionMax + 2
 	if helpPosition > 24 {
@@ -338,8 +346,11 @@ func (p *pyArgParser) formatHelp() string {
 			if a.action == "version" && help == "" {
 				help = "show program's version number and exit"
 			}
-			writeAction("  "+strings.Join(a.optionStrings, ", "),
-				help)
+			header := strings.Join(a.optionStrings, ", ")
+			if a.action == "store" && len(a.choices) > 0 {
+				header += " {" + strings.Join(a.choices, ",") + "}"
+			}
+			writeAction("  "+header, help)
 		}
 	}
 	if p.epilog != "" {
@@ -543,6 +554,26 @@ func (p *pyArgParser) parseInto(argv []string,
 					p.errorExit(fmt.Sprintf(
 						"argument %s: expected one argument",
 						action.optionStrings[len(action.optionStrings)-1]))
+				}
+				if len(action.choices) > 0 {
+					matched := false
+					for _, c := range action.choices {
+						if c == value {
+							matched = true
+							break
+						}
+					}
+					if !matched {
+						quoted := make([]string, len(action.choices))
+						for j, c := range action.choices {
+							quoted[j] = "'" + c + "'"
+						}
+						p.errorExit(fmt.Sprintf(
+							"argument %s: invalid choice: '%s' (choose from %s)",
+							strings.Join(action.optionStrings, "/"),
+							value,
+							strings.Join(quoted, ", ")))
+					}
 				}
 				ns.set(action.dest, value)
 			}

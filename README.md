@@ -29,68 +29,95 @@
 
 ## 🚀 導入
 
-単体バイナリがおすすめです（Python不要）。
-[GitHub Release](https://github.com/aurora-sauce/aurorasauce/releases)
-からプラットフォームに合った `asl-go-<os>-<arch>`（Go版）か
-`asl-rust-<os>-<arch>`（Rust版）
-（linux/amd64・linux/arm64・windows/amd64・darwin/arm64）を
-入手して、そのまま実行できます。どちらも `run` / `repl` /
-`check` / `format` / `lsp` と全組み込みを含む `asl` コマンド
-全体がファイル1つに入っています。詳細は
-[runtimes/go/README.md](runtimes/go/README.md) と
-[runtimes/rust/README.md](runtimes/rust/README.md) を
-見てください。
+### 導入方法の比較
+
+| 方法 | Python要否 | 対応OS | 自己更新 | おすすめ用途 |
+|---|---|---|---|---|
+| ワンラインインストーラー（`install.sh` / `install.ps1`） | 不要 | macOS / Linux / Windows | 対応（`asl self-update`） | **おすすめ**。SHA-256 検証付きで最短導入 |
+| 単体バイナリ手動配置（Go / Rust） | 不要 | macOS / Linux / Windows | 対応（`asl self-update`） | オフライン環境やバージョン固定 |
+| PyPI（`pip`） | Python 3.11+ | 全環境 | 確認と案内のみ | Python 環境に統合したい場合 |
+| Homebrew / Scoop（マニフェスト同梱） | 不要 | macOS / Linux / Windows | 各パッケージマネージャ | Tap / Bucket 経由で管理したい場合 |
+
+### ワンラインインストール（推奨）
+
+どちらも [GitHub Release](https://github.com/aurora-sauce/aurorasauce/releases) の `SHA256SUMS` を検証したうえで配置します。既定は Go 版（`packaging/homebrew/asl.rb`・`packaging/scoop/asl.json` と同じ）、`--runtime rust` / `-Runtime rust` で Rust 版に切り替えられます。
+
+**macOS / Linux（`install.sh`）**
 
 ```bash
-./asl-go-linux-amd64 --version
-./asl-go-linux-amd64 run examples/hello.asl
-# Rust版も同じCLIです
-./asl-rust-linux-amd64 run examples/hello.asl
+# 既定（Go 版）をインストール
+curl -fsSL https://raw.githubusercontent.com/aurora-sauce/aurorasauce/main/install.sh | sh
+
+# Rust 版をインストール
+curl -fsSL https://raw.githubusercontent.com/aurora-sauce/aurorasauce/main/install.sh | sh -s -- --runtime rust
 ```
 
-PyPIから入れる場合（Python 3.11+）:
+**Windows PowerShell（`install.ps1`）**
 
-```bash
-python -m pip install aurora-sauce-language
-asl --version
+```powershell
+# 既定（Go 版）をインストール
+irm https://raw.githubusercontent.com/aurora-sauce/aurorasauce/main/install.ps1 | iex
+
+# Rust 版をインストール
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/aurora-sauce/aurorasauce/main/install.ps1))) -Runtime rust
 ```
 
-開発版をgitから入れたい場合は次を使います。
+### インストーラーの主なオプション
 
-```bash
-python -m pip install "git+https://github.com/aurora-sauce/aurorasauce.git@main"
-```
+| 用途 | `install.sh`（macOS / Linux） | `install.ps1`（Windows） | 既定値 |
+|---|---|---|---|
+| 実行系の切替 | `--runtime go \| rust` | `-Runtime go \| rust` | `go` |
+| バージョン指定 | `--version v2.71.0` | `-Version v2.71.0` | 最新リリース |
+| 配置先ディレクトリの変更 | `--install-dir <path>` | `-InstallDir <path>` | `/usr/local/bin` または `~/.local/bin` / `%LOCALAPPDATA%\Programs\asl\bin` |
+| 変更せず手順だけ確認 | `--dry-run` | `-DryRun` | オフ |
+| アンインストール | `--uninstall` | `-Uninstall` | オフ |
+| PATH 追記をスキップ | —（案内のみ） | `-NoPath` | オフ |
+
+### 対応プラットフォーム（単体バイナリ）
+
+全バイナリに `run` / `repl` / `check` / `format` / `lsp` / `self-update` と全組み込みが入っています。詳細は [runtimes/go/README.md](runtimes/go/README.md) と [runtimes/rust/README.md](runtimes/rust/README.md) を見てください。
+
+| OS | アーキテクチャ | Go 版 | Rust 版 |
+|---|---|---|---|
+| Linux | x86_64（`amd64`） | `asl-go-linux-amd64` | `asl-rust-linux-amd64` |
+| Linux | ARM64（`arm64`） | `asl-go-linux-arm64` | `asl-rust-linux-arm64` |
+| macOS | Apple Silicon（`arm64`） | `asl-go-darwin-arm64` | `asl-rust-darwin-arm64` |
+| Windows | x86_64（`amd64`） | `asl-go-windows-amd64.exe` | `asl-rust-windows-amd64.exe` |
+
+### アップデート（`asl self-update`）
+
+| コマンド | 動作 |
+|---|---|
+| `asl self-update --check` | 最新バージョンの有無だけを確認（ファイル変更なし） |
+| `asl self-update` | 単体バイナリは SHA-256 検証後に本体を差し替え（Windows は `.old` 退避） |
+| `asl self-update --runtime go` | 単体バイナリを Go 版へ切り替えて更新 |
+| `asl self-update --runtime rust` | 単体バイナリを Rust 版へ切り替えて更新 |
+
+※ Python 版（PyPI インストール）では自動上書きを行わず、最新の有無と `python -m pip install -U aurora-sauce-language` などの更新コマンドを案内します。
+
+### PyPI / Git / パッケージマネージャ
+
+| 入手方法 | コマンド / ファイル |
+|---|---|
+| PyPI（Python 3.11+） | `python -m pip install aurora-sauce-language` |
+| 開発版（GitHub `main`） | `python -m pip install "git+https://github.com/aurora-sauce/aurorasauce.git@main"` |
+| Homebrew Formula（土台） | [packaging/homebrew/asl.rb](packaging/homebrew/asl.rb)（Go 版）/ [packaging/homebrew/asl-rust.rb](packaging/homebrew/asl-rust.rb)（Rust 版） |
+| Scoop Manifest（土台） | [packaging/scoop/asl.json](packaging/scoop/asl.json)（Go 版）/ [packaging/scoop/asl-rust.json](packaging/scoop/asl-rust.json)（Rust 版） |
+
+各 GitHub Release にも `SHA256SUMS` とあわせて Homebrew Formula / Scoop Manifest を自動生成して添付します（生成スクリプト: `scripts/generate_manifests.py`）。
 
 ## 🧩 エディタ支援
 
-- VS Code: [マーケットプレイス](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce)
-  （`i-mabu.aurorasauce`）から入れるか、
-  [拡張リポジトリの GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases) の
-  `aurorasauce-vscode-0.1.1.vsix` を
-  「拡張機能: VSIX からインストール...」で入れると、ハイライト・
-  スニペット・補完・ホバー・`asl check` による診断・整形・
-  ドキュメントシンボルが使えます
-  （[vscode-aurorasauce](https://github.com/aurora-sauce/vscode-aurorasauce)）
-- ほかのエディタ: `asl lsp` で言語サーバーが標準入出力で起動します
-- `asl format --check ファイル...` で字下げ確認、
-  `asl format --write ファイル...` でその場で書き換え
+| エディタ / 用途 | 導入・実行方法 | 主な機能 |
+|---|---|---|
+| VS Code | [マーケットプレイス](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce)（`i-mabu.aurorasauce`）または [Release の VSIX](https://github.com/aurora-sauce/vscode-aurorasauce/releases)（[リポジトリ](https://github.com/aurora-sauce/vscode-aurorasauce)） | ハイライト・スニペット・補完・ホバー・`asl check` 診断・整形・ドキュメントシンボル |
+| ほかのエディタ | `asl lsp` | 標準入出力の言語サーバー（LSP） |
+| 整形チェック | `asl format --check ファイル...` | 字下げ・書式の差分確認 |
+| 自動整形 | `asl format --write ファイル...` | ファイルをその場で整形 |
 
-本体は [PyPI](https://pypi.org/project/aurora-sauce-language/) で
-公開しています。VS Code拡張はマーケットプレイスと拡張リポジトリの
-Release（VSIX）で入手できます。公開手順は
-[PUBLISHING.md](PUBLISHING.md) を見てください。
+本体と配布物の公開手順は [PUBLISHING.md](PUBLISHING.md) と [RELEASE.md](RELEASE.md) を見てください。
 
-単体実行系 `asl-go`（Go製）と `asl-rust`（Rust製）は
-[GitHub Release](https://github.com/aurora-sauce/aurorasauce/releases)
-へ各4プラットフォーム分を添付します。対応範囲と既知の差異は
-[runtimes/go/README.md](runtimes/go/README.md) と
-[runtimes/rust/README.md](runtimes/rust/README.md) を
-見てください。
-
-サンプルの目的別読み順は
-[examples/README.md](examples/README.md) にあります（179 件）。
-未定義の変数・レシピ、辞書のキー、キーワードの打ち間違いには
-「もしかして」候補がエラーに添えられます。
+サンプルの目的別読み順は [examples/README.md](examples/README.md) にあります（179 件）。未定義の変数・レシピ、辞書のキー、キーワードの打ち間違いには「もしかして」候補がエラーに添えられます。
 
 ## ✨ 機能
 
